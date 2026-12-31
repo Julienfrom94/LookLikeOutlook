@@ -948,7 +948,7 @@
     "message": "Verschieben"
   },
   "grpFlags": {
-    "message": "Kategorien"
+    "message": "Markierungen"
   },
   "grpFind": {
     "message": "Suchen"
@@ -1249,5 +1249,8 @@
   },
   "saveSends": {
     "message": "Beim Speichern wird auch eine Nachricht an die Teilnehmer gesendet."
+  },
+  "tabMessage": {
+    "message": "Nachricht"
   }
 }

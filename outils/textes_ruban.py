@@ -14,7 +14,7 @@ grpDelete|Supprimer|Delete|Elimina|Löschen|Eliminar|Удалить|删除
 grpReport|Signaler|Report|Segnala|Melden|Informar|Сообщить|报告
 grpRespond|Répondre|Respond|Rispondi|Antworten|Responder|Ответить|答复
 grpMove|Déplacer|Move|Sposta|Verschieben|Mover|Переместить|移动
-grpFlags|Indicateurs|Tags|Contrassegni|Kategorien|Etiquetas|Теги|标记
+grpFlags|Indicateurs|Tags|Contrassegni|Markierungen|Etiquetas|Теги|标记
 grpFind|Rechercher|Find|Trova|Suchen|Buscar|Найти|查找
 grpSendReceive|Envoyer et recevoir|Send & Receive|Invia e ricevi|Senden und Empfangen|Enviar y recibir|Отправка и получение|发送和接收
 grpConnection|Connexion|Connection|Connessione|Verbindung|Conexión|Подключение|连接
@@ -115,6 +115,8 @@ close|Fermer|Close|Chiudi|Schließen|Cerrar|Закрыть|关闭
 invUpdated|$1 a modifié cette réunion|$1 updated this meeting|$1 ha modificato questa riunione|$1 hat diese Besprechung geändert|$1 ha modificado esta reunión|$1: собрание изменено|$1 已更新此会议
 conflictWith|En conflit avec : $1|Conflicts with: $1|In conflitto con: $1|Konflikt mit: $1|En conflicto con: $1|Пересекается с: $1|与以下事件冲突：$1
 saveSends|Enregistrer enverra aussi un message aux participants.|Saving will also send a message to the attendees.|Il salvataggio invierà anche un messaggio ai partecipanti.|Beim Speichern wird auch eine Nachricht an die Teilnehmer gesendet.|Al guardar también se enviará un mensaje a los asistentes.|При сохранении участникам также будет отправлено сообщение.|保存时还会向与会者发送消息。
+tabMessage|Message|Message|Messaggio|Nachricht|Mensaje|Сообщение|邮件
+clearCategories|Effacer toutes les catégories|Clear all categories|Cancella tutte le categorie|Alle Kategorien löschen|Borrar todas las categorías|Очистить все категории|清除所有类别
 calendar|Agenda|Calendar|Calendario|Kalender|Calendario|Календарь|日历
 """
 for i,l in enumerate(L):

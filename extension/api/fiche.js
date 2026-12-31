@@ -203,7 +203,7 @@ function poserFiche(win, t, annuler) {
     boite.style.top = `${Math.max(8, Math.min(r.top, hauteur - h - 8))}px`;
   };
 
-  const ouvrir = source => {
+  const ouvrir = (source, clavier) => {
     const item = source.mOccurrence;
     fermer();
     if (Services.prefs.getBoolPref("calendar.dialogs.new.enabled", false)) {
@@ -217,6 +217,7 @@ function poserFiche(win, t, annuler) {
     doc.body.append(boite);
     ouverte = { boite, source, item };
     placer(boite, source);
+    clavier && boite.querySelector("button")?.focus();
   };
 
   const dehors = event => {
@@ -232,6 +233,9 @@ function poserFiche(win, t, annuler) {
       event.preventDefault();
       event.stopPropagation();
       fermer();
+    } else if (event.key == "Tab" && ouverte && !event.shiftKey && !ouverte.boite.contains(event.target)) {
+      event.preventDefault(); // la fiche est en fin de page : Tab y entre directement
+      ouverte.boite.querySelector("button")?.focus();
     }
   };
   // L'évènement change ou disparaît pendant que sa fiche est ouverte : elle n'est plus à jour.

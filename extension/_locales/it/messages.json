@@ -1249,5 +1249,8 @@
   },
   "saveSends": {
     "message": "Il salvataggio invierà anche un messaggio ai partecipanti."
+  },
+  "tabMessage": {
+    "message": "Messaggio"
   }
 }

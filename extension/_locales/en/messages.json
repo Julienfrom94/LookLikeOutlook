@@ -1249,5 +1249,8 @@
   },
   "saveSends": {
     "message": "Saving will also send a message to the attendees."
+  },
+  "tabMessage": {
+    "message": "Message"
   }
 }

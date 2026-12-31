@@ -228,6 +228,15 @@ function creerAgenda(win, t, envelopper) {
       }
     }, 250);
   }, true);
+  ecouter(zone, "keydown", event => {
+    const e = evenement(event);
+    if (e && (event.key == "Enter" || event.key == " ")) {
+      event.preventDefault();
+      event.stopPropagation();
+      e.select(event);
+      fiche.ouvrir(e, true);
+    }
+  }, true);
   ecouter(zone, "dblclick", event => {
     const e = evenement(event);
     oublier();

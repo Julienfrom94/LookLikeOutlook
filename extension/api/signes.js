@@ -290,7 +290,8 @@ function presenterCategories(popup) {
   if (!ajouter || !gerer || !effacer) {
     return null;
   }
-  const ordre = [...popup.children];
+  // Seulement ce qui est fixe : les étiquettes, refaites à chaque ouverture, n'ont pas d'identifiant.
+  const ordre = [...popup.children].filter(e => e.id || e.localName == "menuseparator");
   const avant = () => {
     popup.prepend(...ordre); // Thunderbird retrouve ses repères avant de refaire la liste
   };
@@ -312,6 +313,7 @@ function presenterCategories(popup) {
     habiller(gerer, "categories_16");
   };
   const rendre = () => {
+    [...popup.children].filter(e => !ordre.includes(e)).forEach(e => e.remove());
     popup.append(...ordre);
     popup.prepend(...ordre);
     outilsMenu(doc).deshabiller(gerer);
@@ -424,11 +426,11 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
     })().catch(console.error);
   });
   const chercher = sousMenu(t("findRelated"), "search_16_regular", null, miroir("mailContext-openConversation", "inConversation", "comment_multiple_16_regular"), deLExpediteur);
-  const creerRegle = element(t("createRule"), null, null, () => principale().MsgFilters(adresse(), choisis()[0].folder));
+  const creerRegle = element(t("createRule"), null, null, () => principale().MsgFilters(adresse(), choisis()[0]?.folder));
   const regles = sousMenu(t("rules"), "filter_16_regular", null, creerRegle, element(t("manageRules"), "settings_16_regular", null, () => principale().MsgFilters()));
 
   const autres = sousMenu(t("otherActions"), "more_horizontal_16_regular", null);
-  const REPLIER = ["mailContext-reply", "mailContext-forwardRedirect", "mailContext-editAsNew", "mailContext-mark", "mailContext-organize", "mailContext-threads", "mailContext-saveAs"];
+  const REPLIER = ["mailContext-downloadSelected", "mailContext-reply", "mailContext-forwardRedirect", "mailContext-editAsNew", "mailContext-mark", "mailContext-organize", "mailContext-threads", "mailContext-saveAs"];
   const HAUT = ["mailContext-editDraftMsg", "mailContext-newMsgFromTemplate", "mailContext-editTemplateMsg", "mailContext-open", "mailContext-openContainingFolder", "mailContext-print"];
   const [natifCategories, deplacer, copier, encore] = ["mailContext-tags", "mailContext-moveMenu", "mailContext-copyMenu", "mailContext-moveToFolderAgain"].map($);
   const debut = $("mailContext-sep-navigation");
@@ -438,9 +440,11 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
   const fin = [...menu.children].filter(e => e != debut && !e.id.startsWith("mailContext-navigation"));
   const speciaux = fin.slice(0, fin.findIndex(e => HAUT.includes(e.id)));
   const nommes = l => l.map($).filter(Boolean);
+  // Plusieurs mails : Outlook propose « Transférer » aussi, ils partent alors en pièces jointes.
+  const transfererTous = miroir("mailContext-forwardAsAttachment", "forward", "arrow_forward_16_regular", BLEU);
   const suite = [
     ...speciaux, trait(), ...nommes(HAUT), trait(),
-    miroir("navContext-reply", "reply", "arrow_reply_16_regular", VIOLET), miroir("mailContext-replyAll", "replyAllLong", "arrow_reply_all_16_regular", VIOLET), miroir("mailContext-forward", "forward", "arrow_forward_16_regular", BLEU), trait(),
+    miroir("navContext-reply", "reply", "arrow_reply_16_regular", VIOLET), miroir("mailContext-replyAll", "replyAllLong", "arrow_reply_all_16_regular", VIOLET), miroir("mailContext-forward", "forward", "arrow_forward_16_regular", BLEU), transfererTous, trait(),
     miroir("navContext-markRead", "markAsRead", "mail_read_16_regular"), miroir("navContext-markUnread", "markAsUnread", "mail_16_regular"), natifCategories, suivi, trait(),
     chercher, trait(), regles, deplacer, copier, encore, trait(),
     miroir("mailContext-ignoreThread", "ignore", "mail_prohibited_16_regular"), miroir("navContext-markAsJunk", "markJunk", "shield_16_regular", ROUGE), miroir("navContext-markAsNotJunk", "markNotJunk", "shield_16_regular"),
@@ -472,6 +476,7 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
       }
       doubles.forEach(e => e.closest("#mailContext-navigation") || (e.collapsed = e.parentNode == menu));
       const messages = surMessage ? choisis() : [];
+      transfererTous.hidden ||= messages.length < 2;
       suivi.hidden = !messages.length || !win.commandController.isCommandEnabled("cmd_markAsFlagged");
       lignes.actualiser(messages);
       regles.hidden = !messages.length;

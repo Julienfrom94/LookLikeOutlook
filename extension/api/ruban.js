@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Le ruban de la fenêtre principale, comme dans Outlook : « classique » (onglets, groupes titrés) ou
+/* Le ruban de la fenêtre principale et celui d'un mail ouvert dans sa fenêtre, comme dans Outlook : « classique » (onglets, groupes titrés) ou
  * « simplifié » (les mêmes onglets, sur une seule ligne).
  * Chaque bouton lance une commande de Thunderbird et suit son état. */
 
@@ -59,10 +59,12 @@ function creerRuban(win, t, { annuler }) {
   const doc = win.document;
   const racine = doc.documentElement;
   const tabmail = doc.getElementById("tabmail");
-  const conteneur = doc.getElementById("unifiedToolbarContainer");
-  if (!tabmail || !conteneur) {
+  // Sans onglets : la fenêtre d'un seul mail.
+  const conteneur = doc.getElementById(tabmail ? "unifiedToolbarContainer" : "mail-toolbox");
+  if (!conteneur) {
     return;
   }
+  const principale = () => (tabmail ? win : Services.wm.getMostRecentWindow("mail:3pane") ?? win);
   const creer = (nom, classe, texte) => {
     const e = doc.createElementNS(PAGE, nom);
     if (classe) {
@@ -73,7 +75,7 @@ function creerRuban(win, t, { annuler }) {
     }
     return e;
   };
-  const liste = () => tabmail.currentAbout3Pane;
+  const liste = () => tabmail?.currentAbout3Pane;
   const ROUGE = "var(--ol-rouge)";
   const VIOLET = "var(--ol-violet)";
   const BLEU = "var(--ol-bleu)";
@@ -180,6 +182,10 @@ function creerRuban(win, t, { annuler }) {
   });
 
   const choisis = () => {
+    if (!tabmail) {
+      const mail = doc.getElementById("messageBrowser")?.contentWindow?.gMessage;
+      return mail ? [mail] : [];
+    }
     const info = tabmail.currentTabInfo;
     const page = liste();
     return page ? page.gDBView?.getSelectedMsgHdrs() ?? [] : info?.message ? [info.message] : [];
@@ -200,7 +206,121 @@ function creerRuban(win, t, { annuler }) {
   const horsLigne = () => Services.io.offline;
   const g = { grand: true };
 
-  const ONGLETS = [
+  /** Comme Outlook : l'expéditeur et les destinataires sont invités, le mail est rappelé dans la description. */
+  const repondreParReunion = async mail => {
+    const { CalEvent } = ChromeUtils.importESModule("resource:///modules/CalEvent.sys.mjs");
+    const { CalAttendee } = ChromeUtils.importESModule("resource:///modules/CalAttendee.sys.mjs");
+    const { cal } = principale();
+    const e = new CalEvent();
+    e.title = mail.mime2DecodedSubject;
+    e.calendar = principale().getSelectedCalendar();
+    cal.dtz.setDefaultStartEndHour(e);
+    cal.alarms.setDefaultValues(e);
+    const lire = x => MailServices.headerParser.parseDecodedHeader(MailServices.mimeConverter.decodeMimeHeader(x ?? "", null, false, true) ?? "");
+    const vus = new Set(MailServices.accounts.allIdentities.map(i => i.email?.toLowerCase()));
+    vus.add(cal.email.removeMailTo(e.calendar.getProperty("organizerId") ?? "").toLowerCase());
+    for (const [adresses, role] of [[mail.author, "REQ-PARTICIPANT"], [mail.recipients, "REQ-PARTICIPANT"], [mail.ccList, "OPT-PARTICIPANT"]]) {
+      for (const { name, email } of lire(adresses)) {
+        if (!email.includes("@") || vus.has(email.toLowerCase())) {
+          continue;
+        }
+        vus.add(email.toLowerCase());
+        const p = new CalAttendee();
+        Object.assign(p, { id: `mailto:${email}`, commonName: name || null, role, rsvp: "TRUE", participationStatus: "NEEDS-ACTION" });
+        e.addAttendee(p);
+      }
+    }
+    const quand = new Date(mail.date / 1000).toLocaleString(Services.locale.appLocaleAsBCP47, { dateStyle: "full", timeStyle: "short" });
+    const lignes = [["hFrom", mail.mime2DecodedAuthor], ["hSent", quand], ["hTo", mail.mime2DecodedRecipients], ["hSubject", mail.mime2DecodedSubject]];
+    e.descriptionText = `\n\n${lignes.map(([cle, x]) => `${t(cle)} ${x}`).join("\n")}\n\n${await texteDuMail(mail).catch(() => "")}`;
+    principale().createEventWithDialog(e.calendar, null, null, null, e);
+  };
+  const texteDuMail = mail => new Promise((oui, non) => {
+    let texte = "";
+    const uri = mail.folder.getUriForMsg(mail);
+    MailServices.messageServiceFromURI(uri).streamMessage(uri, {
+      QueryInterface: ChromeUtils.generateQI(["nsIStreamListener"]),
+      onStartRequest() {},
+      onDataAvailable(_demande, flux, _debut, combien) {
+        texte ||= mail.folder.getMsgTextFromStream(flux, mail.charset, combien, 32768, false, true, {});
+      },
+      onStopRequest(_demande, etat) {
+        texte || Components.isSuccessCode(etat) ? oui(texte.trim()) : non(new Error(etat));
+      },
+    }, null, null, false, "");
+  });
+  let resserre = 1; // l'espacement choisi avant « plus étroit »
+
+  // Fenêtre d'un mail : les menus « Déplacer », « Catégorie » et « Marquer » de la fenêtre principale n'y sont pas.
+  const deplacerVers = b => {
+    doc.getElementById("ol-menu-dossiers")?.remove();
+    const menu = doc.createXULElement("menupopup", { is: "folder-menupopup" });
+    menu.id = "ol-menu-dossiers";
+    for (const [cle, valeur] of Object.entries({ mode: "filing", showFileHereLabel: "true", showRecent: "true", showFavorites: "true" })) {
+      menu.setAttribute(cle, valeur);
+    }
+    menu.addEventListener("command", event => {
+      event.stopPropagation();
+      win.goDoCommand("cmd_moveMessage", event.target._folder);
+    });
+    doc.getElementById("mainPopupSet").append(menu);
+    menu.openPopup(b, "after_start");
+  };
+  const categories = () => {
+    const [mail] = choisis();
+    const siennes = mail.getStringProperty("keywords").split(" ");
+    const basculer = (cles, poser) => mail.folder[poser ? "addKeywordsToMessages" : "removeKeywordsFromMessages"]([mail], cles);
+    const toutes = MailServices.tags.getAllTags();
+    const effacer = element(t("clearCategories"), null, null, () => basculer(toutes.map(x => x.key).join(" "), false));
+    effacer.disabled = !toutes.some(x => siennes.includes(x.key));
+    return [effacer, doc.createXULElement("menuseparator"), ...toutes.map(({ key, tag, color }) => {
+      const e = element(tag, "carre_16", color, () => basculer(key, !siennes.includes(key)));
+      e.classList.add("ol-categorie");
+      e.setAttribute("type", "checkbox");
+      e.toggleAttribute("checked", siennes.includes(key));
+      return e;
+    })];
+  };
+  const ongletsMail = () => [
+    ["tabMessage", [
+      ["grpDelete", "delete_32_light", [
+        [
+          bouton("junk", "shield_16_regular", ROUGE, { agir: event => lancer(indesirable() ? "cmd_markAsNotJunk" : "cmd_markAsJunk", event), actif: () => possible(indesirable() ? "cmd_markAsNotJunk" : "cmd_markAsJunk"), presse: indesirable, muet: true }),
+          bouton("undo", "arrow_undo_20_regular", null, { cmd: "cmd_undo", muet: true }),
+        ],
+        bouton("delete", "delete_32_light", null, { ...g, cmd: "cmd_delete" }),
+        bouton("archive", "archive_32_light", VERT, { ...g, cmd: "cmd_archive" }),
+      ]],
+      ["grpRespond", "arrow_reply_16_regular", [
+        [
+          bouton("reply", "arrow_reply_16_regular", VIOLET, { cmd: "cmd_reply" }),
+          bouton("replyAllLong", "arrow_reply_all_16_regular", VIOLET, { cmd: "cmd_replyall" }),
+          bouton("forward", "arrow_forward_16_regular", BLEU, { cmd: "cmd_forward" }),
+        ],
+        [
+          bouton("replyMeeting", "calendar_add_16_regular", null, { agir: () => repondreParReunion(choisis()[0]), actif: unSeul, muet: true }),
+          bouton("forwardAttached", "attach_16_regular", null, { cmd: "cmd_forwardAttachment", muet: true }),
+          bouton("redirect", "arrow_forward_16_regular", null, { cmd: "cmd_redirect", muet: true }),
+        ],
+      ]],
+      ["grpMove", "folder_arrow_right_20_regular", [bouton("move", "folder_arrow_right_20_regular", BLEU, { ...g, menu: deplacerVers, actif: () => !!choisis()[0]?.folder })]],
+      ["grpFlags", "tag_20_regular", [
+        bouton("readUnread", "mail_read_32_light", null, { ...g, agir: event => lancer(choisis().some(m => !m.isRead) ? "cmd_markAsRead" : "cmd_markAsUnread", event), actif: () => !!choisis()[0]?.folder }),
+        [
+          bouton("category", "categories_16", null, { menu: deroulant(categories), actif: () => !!choisis()[0]?.folder }),
+          bouton("followUp", "drapeau_16_duo", ROUGE, { menu: deroulant(() => lignesSuivi(doc, t, choisis)), actif: () => possible("cmd_markAsFlagged") }),
+        ],
+      ]],
+      ["grpFind", "print_16_regular", [bouton("print", "print_16_regular", null, { ...g, cmd: "cmd_print" })]],
+      ["grpZoom", "zoom_in_32_light", [[
+        bouton("zoomIn", "add_16_regular", null, { agir: () => win.ZoomManager.enlarge(), actif: lisible }),
+        bouton("zoomOut", "zoom_out_16_regular", null, { agir: () => win.ZoomManager.reduce(), actif: lisible }),
+        bouton("zoomReset", "search_16_regular", null, { agir: () => win.ZoomManager.reset(), actif: lisible }),
+      ]]],
+    ]],
+  ];
+
+  const ONGLETS = !tabmail ? ongletsMail() : [
     ["tabHome", [
       ["grpNew", "mail_add_24_regular", [
         bouton("newMail", "mail_add_24_regular", BLEU, { ...g, agir: event => win.MsgNewMessage(event) }),
@@ -228,7 +348,7 @@ function creerRuban(win, t, { annuler }) {
           bouton("forward", "arrow_forward_16_regular", BLEU, { cmd: "cmd_forward" }),
         ],
         [
-          bouton("replyMeeting", "calendar_add_16_regular", null, { agir: () => win.calendarExtract.extractFromEmail(choisis()[0], true), actif: unSeul, muet: true }),
+          bouton("replyMeeting", "calendar_add_16_regular", null, { agir: () => repondreParReunion(choisis()[0]), actif: unSeul, muet: true }),
           bouton("forwardAttached", "attach_16_regular", null, { cmd: "cmd_forwardAttachment", muet: true }),
           bouton("redirect", "arrow_forward_16_regular", null, { cmd: "cmd_redirect", muet: true }),
         ],
@@ -237,9 +357,9 @@ function creerRuban(win, t, { annuler }) {
         bouton("move", "folder_arrow_right_16_regular", BLEU, { menu: natif("toolbarMoveToPopup"), actif: () => choisis().length > 0 }),
         bouton("rules", "filter_16_regular", null, { menu: deroulant(() => {
           const adresse = MailServices.headerParser.parseEncodedHeader(choisis()[0]?.author ?? "")[0]?.email;
-          const creerRegle = element(t("createRule"), null, null, () => win.MsgFilters(adresse, choisis()[0].folder));
+          const creerRegle = element(t("createRule"), null, null, () => principale().MsgFilters(adresse, choisis()[0].folder));
           creerRegle.disabled = !adresse;
-          return [creerRegle, element(t("manageRules"), "settings_16_regular", null, () => win.MsgFilters())];
+          return [creerRegle, element(t("manageRules"), "settings_16_regular", null, () => principale().MsgFilters())];
         }) }),
         bouton("moveAgain", "folder_16_regular", null, { cmd: "cmd_moveToFolderAgain" }),
       ]]],
@@ -252,7 +372,7 @@ function creerRuban(win, t, { annuler }) {
         ],
       ]],
       ["grpFind", "search_16_regular", [[
-        bouton("filterMail", "filter_16_regular", null, { cmd: "cmd_toggleQuickFilterBar" }),
+        bouton("filterMail", "filter_16_regular", null, { cmd: "cmd_toggleQuickFilterBar", presse: () => liste()?.document.getElementById("quick-filter-bar")?.hidden === false }),
         bouton("addressBook", "book_contacts_16_regular", null, { agir: () => win.toAddressBook() }),
         bouton("print", "print_16_regular", null, { cmd: "cmd_print" }),
       ]]],
@@ -305,7 +425,11 @@ function creerRuban(win, t, { annuler }) {
         ],
       ]],
       ["grpLayout", "panel_left_28_regular", [
-        bouton("tighter", "text_line_spacing_24_regular", null, { ...g, agir: () => Services.prefs.setIntPref("mail.uidensity", pref("mail.uidensity", 1) ? 0 : 1), presse: () => !pref("mail.uidensity", 1) }),
+        bouton("tighter", "text_line_spacing_24_regular", null, { ...g, agir: () => {
+          const actuel = pref("mail.uidensity", 1);
+          resserre = actuel || resserre;
+          Services.prefs.setIntPref("mail.uidensity", actuel ? 0 : resserre);
+        }, presse: () => !pref("mail.uidensity", 1) }),
         bouton("folderPane", "panel_left_28_regular", BLEU, { ...g, cmd: "cmd_toggleFolderPane", presse: () => !liste()?.paneLayout?.folderPaneSplitter.isCollapsed }),
         bouton("readingPane", "panel_right_28_regular", BLEU, { ...g, actif: () => !!liste(), menu: deroulant(() => {
           const coupe = liste().paneLayout.messagePaneSplitter;
@@ -432,8 +556,9 @@ function creerRuban(win, t, { annuler }) {
   };
   onglets.addEventListener("keydown", event => {
     const pas = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (pas) {
-      const suivant = (choisi + pas * (win.getComputedStyle(onglets).direction == "rtl" ? -1 : 1) + panneaux.length) % panneaux.length;
+    const bout = { Home: 0, End: panneaux.length - 1 }[event.key];
+    if (pas || bout !== undefined) {
+      const suivant = bout ?? (choisi + pas * (win.getComputedStyle(onglets).direction == "rtl" ? -1 : 1) + panneaux.length) % panneaux.length;
       deplie = true;
       montrer(suivant);
       panneaux[suivant].o.focus();
@@ -492,7 +617,7 @@ function creerRuban(win, t, { annuler }) {
   }
   win.olRubanMaj = bientot; // appelé par la liste des mails
   const surOnglet = () => win.setTimeout(() => {
-    racine.toggleAttribute("ol-mail", ["mail3PaneTab", "mailMessageTab"].includes(tabmail.currentTabInfo?.mode.name));
+    racine.toggleAttribute("ol-mail", !tabmail || ["mail3PaneTab", "mailMessageTab"].includes(tabmail.currentTabInfo?.mode.name));
     actualiser();
     ajuster();
   }, 0);
@@ -508,13 +633,28 @@ function creerRuban(win, t, { annuler }) {
   }
   const mesure = new win.ResizeObserver(() => ajuster());
   mesure.observe(ruban);
-  const obs = { observe: (_s, _t, nom) => (nom.startsWith("extensions.") ? appliquer() : bientot()) };
-  const PREFS_SUIVIES = [PREF_RUBAN, PREF_ONGLETS_SEULS, "mail.uidensity", "mail.pane_config.dynamic"];
+  const obs = {
+    observe(_s, _t, nom) {
+      nom.startsWith("extensions.") ? appliquer() : bientot();
+      nom == "mail.uifontsize" && win.setTimeout(ajuster, 100);
+    },
+  };
+  const PREFS_SUIVIES = [PREF_RUBAN, PREF_ONGLETS_SEULS, "mail.uidensity", "mail.uifontsize", "mail.pane_config.dynamic"];
   PREFS_SUIVIES.forEach(p => Services.prefs.addObserver(p, obs));
   Services.obs.addObserver(bientot, "network:offline-status-changed");
   const surPage = () => bientot();
   win.addEventListener("commandstate", surPage);
-  tabmail.tabContainer.addEventListener("TabSelect", surOnglet);
+  win.addEventListener("command", surPage); // un menu de Thunderbird a pu changer un tri, un volet…
+  const panneauJour = doc.getElementById("today-pane-panel");
+  panneauJour && guetteur.observe(panneauJour, { attributes: true, attributeFilter: ["collapsed"] });
+  tabmail?.tabContainer.addEventListener("TabSelect", surOnglet);
+  const message = !tabmail && doc.getElementById("messageBrowser");
+  message && message.addEventListener("MsgLoaded", surPage, true);
+  const guetteurMails = {
+    QueryInterface: ChromeUtils.generateQI(["nsIFolderListener"]),
+    onFolderPropertyFlagChanged: bientot,
+  };
+  tabmail || MailServices.mailSession.AddFolderListener(guetteurMails, Ci.nsIFolderListener.propertyFlagChanged);
   surOnglet();
   appliquer();
 
@@ -525,13 +665,16 @@ function creerRuban(win, t, { annuler }) {
     PREFS_SUIVIES.forEach(p => Services.prefs.removeObserver(p, obs));
     Services.obs.removeObserver(bientot, "network:offline-status-changed");
     win.removeEventListener("commandstate", surPage);
+    win.removeEventListener("command", surPage);
     win.removeEventListener("mousedown", ailleurs, true);
-    tabmail.tabContainer.removeEventListener("TabSelect", surOnglet);
+    tabmail?.tabContainer.removeEventListener("TabSelect", surOnglet);
+    message && message.removeEventListener("MsgLoaded", surPage, true);
+    tabmail || MailServices.mailSession.RemoveFolderListener(guetteurMails);
     guetteur.disconnect();
     mesure.disconnect();
     delete win.olRubanMaj;
     ["ol-ruban", "ol-mail"].forEach(a => racine.removeAttribute(a));
-    ["ol-menu-ruban", "ol-menu-bouton"].forEach(id => doc.getElementById(id)?.remove());
+    ["ol-menu-ruban", "ol-menu-bouton", "ol-menu-dossiers"].forEach(id => doc.getElementById(id)?.remove());
     volet.remove();
     ruban.remove();
   });

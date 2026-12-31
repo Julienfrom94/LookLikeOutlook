@@ -1249,5 +1249,8 @@
   },
   "saveSends": {
     "message": "Enregistrer enverra aussi un message aux participants."
+  },
+  "tabMessage": {
+    "message": "Message"
   }
 }

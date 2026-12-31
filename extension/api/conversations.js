@@ -149,7 +149,8 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
         reste += e.getBoundingClientRect().height;
       }
     }
-    fiche.navigateur.style.blockSize = `${Math.min(Math.ceil(texte + barre + reste) + 2, HAUTEUR_MAX)}px`;
+    const zoom = f.devicePixelRatio / page.defaultView.devicePixelRatio || 1; // le texte seul est agrandi
+    fiche.navigateur.style.blockSize = `${Math.min(Math.ceil(texte * zoom + barre + reste) + 2, HAUTEUR_MAX)}px`;
   };
 
   /** Déplie, dans la page du mail, la conversation dont il est le premier : sinon une action les viserait tous. */
@@ -249,6 +250,13 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
           ["cmd_replyall", "cmd_forward", "cmd_replySender"].forEach(c => win.top.goUpdateCommand?.(c));
           win.top.document.commandDispatcher.updateCommands("mail-toolbar");
           zone.contentDocument.addEventListener("load", bientot, true); // images
+          let finesse = zone.contentWindow.devicePixelRatio;
+          zone.contentWindow.addEventListener("resize", ({ target }) => {
+            if (target.devicePixelRatio != finesse) {
+              finesse = target.devicePixelRatio;
+              bientot(); // zoom
+            }
+          });
           mesurer(fiche);
         });
         isoler(nav.contentWindow, fiche.message);

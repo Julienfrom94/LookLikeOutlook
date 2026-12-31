@@ -945,6 +945,12 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       annuler.push(() => e.setAttribute(nom, avant));
     }
 
+    // L'emplacement s'affiche sous les dates : le clavier suit le même ordre.
+    const rangLieu = $("event-grid-location-row");
+    const apresLieu = rangLieu.nextSibling;
+    table.append(rangLieu);
+    annuler.push(() => table.insertBefore(rangLieu, apresLieu));
+
     construireGrille();
     suivi = creer("div");
     suivi.id = "ol-ev-suivi";
@@ -1379,14 +1385,20 @@ function creerEvenement(win, t, { annuler, envelopper }) {
 
   let pageDescription = null;
   /** En sombre, Thunderbird peint la description d'un gris à peine différent du nôtre. */
+  const FOND = "data:text/css,body{background-color:transparent !important}";
   function unirFond() {
     const page = $("item-description").contentWindow;
     if (page && page.document != pageDescription) {
       pageDescription = page.document;
-      const { USER_SHEET } = Ci.nsIDOMWindowUtils;
-      page.windowUtils.loadSheetUsingURIString("data:text/css,body{background-color:transparent !important}", USER_SHEET);
+      page.windowUtils.loadSheetUsingURIString(FOND, Ci.nsIDOMWindowUtils.USER_SHEET);
     }
   }
+  annuler.push(() => {
+    const page = $("item-description")?.contentWindow;
+    if (page && page.document == pageDescription) {
+      page.windowUtils.removeSheetUsingURIString(FOND, Ci.nsIDOMWindowUtils.USER_SHEET);
+    }
+  });
 
   function actualiser() {
     if (!monte) {

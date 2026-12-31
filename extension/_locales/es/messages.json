@@ -1249,5 +1249,8 @@
   },
   "saveSends": {
     "message": "Al guardar también se enviará un mensaje a los asistentes."
+  },
+  "tabMessage": {
+    "message": "Mensaje"
   }
 }

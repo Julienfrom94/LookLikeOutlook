@@ -435,10 +435,14 @@ function habillerListe(win, annuler) {
   win.olAffichage = { conversations: conversations.menus, lecture: conversations.lecture };
   const direRuban = () => win.top.olRubanMaj?.();
   win.addEventListener("folderURIChanged", direRuban);
+  win.addEventListener("splitter-collapsed", direRuban, true);
+  win.addEventListener("splitter-expanded", direRuban, true);
   doc.addEventListener("select", direRuban, true);
   annuler.push(() => {
     delete win.olAffichage;
     win.removeEventListener("folderURIChanged", direRuban);
+    win.removeEventListener("splitter-collapsed", direRuban, true);
+    win.removeEventListener("splitter-expanded", direRuban, true);
     doc.removeEventListener("select", direRuban, true);
   });
   menuDensite.addEventListener("popupshowing", () => {
@@ -1345,14 +1349,16 @@ function citerEnDessous(win) {
   const c = win.gMsgCompose;
   const T = Ci.nsIMsgCompType;
   const reponses = [T.Reply, T.ReplyAll, T.ReplyToSender, T.ReplyToGroup, T.ReplyToSenderAndGroup, T.ReplyToList];
-  if (!c?.composeHTML || !reponses.includes(c.type) || !Services.prefs.getBoolPref(PREF_CITATION, true)) {
+  const transfert = c?.type == T.ForwardInline;
+  if (!c?.composeHTML || !(transfert || reponses.includes(c.type)) || !Services.prefs.getBoolPref(PREF_CITATION, true)) {
     return;
   }
   const editeur = win.GetCurrentEditor();
   const page = editeur.document;
   const corps = page.body;
-  const entete = corps.querySelector(":scope > .moz-cite-prefix");
-  const citations = corps.querySelectorAll(":scope > blockquote[type=cite]");
+  const tableau = transfert && corps.querySelector(":scope > .moz-forward-container > table.moz-email-headers-table");
+  const entete = transfert ? tableau && page.createElement("div") : corps.querySelector(":scope > .moz-cite-prefix");
+  const citations = corps.querySelectorAll(`:scope > ${transfert ? ".moz-forward-container" : "blockquote[type=cite]"}`);
   const uri = c.originalMsgURI;
   const mail = uri && MailServices.messageServiceFromURI(uri).messageURIToMsgHdr(uri);
   if (!entete || citations.length != 1 || !mail) {
@@ -1381,6 +1387,16 @@ function citerEnDessous(win) {
 
   editeur.enableUndo(false);
   try {
+    if (transfert) {
+      // « -------- Message transféré -------- », le tableau des en-têtes et les lignes vides autour laissent la place.
+      while (tableau.previousSibling) {
+        tableau.previousSibling.remove();
+      }
+      while (tableau.nextSibling && (tableau.nextSibling.nodeName == "BR" || (tableau.nextSibling.nodeType == 3 && !tableau.nextSibling.data.trim()))) {
+        tableau.nextSibling.remove();
+      }
+      tableau.remove();
+    }
     // Dans la citation, l'orthographe et le rappel de pièce jointe ne regardent pas ce bloc.
     citation.prepend(entete);
     entete.replaceChildren();
@@ -1390,7 +1406,8 @@ function citerEnDessous(win) {
       titre.textContent = libelle(cle);
       entete.append(...(i ? [page.createElement("br")] : []), titre, ` ${valeur}`);
     });
-    citation.setAttribute("style", "border: none; margin: 0; padding: 0;");
+    // Sans « color », Thunderbird affiche tout l'historique en bleu chez qui le reçoit.
+    transfert || citation.setAttribute("style", "border: none; margin: 0; padding: 0; color: inherit;");
     for (const pre of citation.querySelectorAll("pre.moz-quote-pre")) {
       pre.setAttribute("style", "font-family: inherit; white-space: pre-wrap; margin: 0;");
     }
@@ -1842,6 +1859,10 @@ const HABILLAGES = {
   "about:3pane": habillerListe,
   "about:message": habillerMessage,
   [DOC_PRINCIPAL]: habillerFenetre,
+  "chrome://messenger/content/messageWindow.xhtml": (win, annuler) => {
+    charge.creerRuban(win, t, { annuler });
+    return { annuler };
+  },
   "chrome://messenger/content/messengercompose/messengercompose.xhtml": habillerRedaction,
   "chrome://calendar/content/calendar-item-iframe.xhtml": habillerEvenement,
   "chrome://calendar/content/calendar-event-dialog-recurrence.xhtml": (win, annuler) => {
@@ -2030,9 +2051,20 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     }
     const annuler = [];
     this.fenetres.set(win, annuler);
+    // Poser ou retirer une feuille refait l'éditeur d'une rédaction ouverte : il oublie que le mail a changé, et
+    // Thunderbird le fermerait sans proposer de l'enregistrer.
+    const retenir = () => {
+      if (win.gMsgCompose?.bodyModified) {
+        win.gContentChanged = true;
+      }
+    };
+    dejaOuverte && retenir();
     for (const style of this.styles) {
       win.windowUtils.loadSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET);
-      annuler.push(() => win.windowUtils.removeSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET));
+      annuler.push(() => {
+        retenir();
+        win.windowUtils.removeSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET);
+      });
     }
     win.addEventListener("unload", event => event.target == doc && this.fenetres.delete(win));
     const habiller = HABILLAGES[doc.documentURI.split("?")[0]];

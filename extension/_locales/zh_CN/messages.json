@@ -1249,5 +1249,8 @@
   },
   "saveSends": {
     "message": "保存时还会向与会者发送消息。"
+  },
+  "tabMessage": {
+    "message": "邮件"
   }
 }

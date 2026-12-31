@@ -1092,7 +1092,8 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 }
 :root[ol-dans-fil] #expandedsubjectRow { display: none !important; }
 :root[ol-dans-fil] #messageHeader { border-block-start: 0 !important; }
-:root[ol-dans-fil] #headerSubjectSecurityContainer { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+:root[ol-dans-fil] #headerSubjectSecurityContainer { margin: 0 !important; padding: 0 !important; border: 0 !important; justify-content: flex-end; }
+:root[ol-dans-fil] #darkReaderToggle { margin-inline-end: 34px !important; } /* la flèche qui referme est dans le coin */
 #threadPane:has(~ #messagePane .ol-fil:not([hidden])) #threadPaneSelectedCount { display: none; }
 
 /* ---------- Importance, catégories, suivi ---------- */
@@ -1253,3 +1254,16 @@ notification-message[value="remoteContent"] { --message-bar-background-color: va
 
 /* L'en-tête limité en hauteur par Thunderbird couperait les bandeaux d'importance et de suivi. */
 #messageHeader.scrollable { max-block-size: none !important; }
+
+/* La barre de Thunderbird garde un pixel, sans prendre de place : à hauteur nulle, Cmd+K la croit cachée. */
+:root[ol-mail][ol-ruban]:not(.customizingUnifiedToolbar) #unifiedToolbar:not(:has(> #unifiedToolbarContent > li[item-id^="ext-"])) { min-block-size: 1px; margin-block-end: -1px; & > #unifiedToolbarContent { min-block-size: 1px !important; } }
+/* Titre de la rédaction : il s'efface quand un bouton occupe ce coin (texte brut, autres extensions). */
+:root[ol-redaction]:is(:has(#FormatToolbar:is([hidden], [collapsed])), :has(#composeToolbar2 > [id$="-composeAction-toolbarbutton"])) #titlebar-title-label { visibility: hidden; }
+#threadPaneFolderCountContainer { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Mail ouvert dans sa fenêtre : le ruban remplace la barre de Thunderbird ---------- */
+:root[ol-mail][ol-ruban] #mail-toolbox:has(+ #ol-ruban) {
+  background: var(--ol-fond) !important; border: 0 !important;
+  & > #mail-bar3:not(:has([id$="-toolbarbutton"])) { display: none; }
+}
+#mail-toolbox + #ol-ruban { background: var(--ol-fond); padding-block-end: 6px; }
