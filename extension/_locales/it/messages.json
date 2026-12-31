@@ -1074,7 +1074,7 @@
     "message": "Oggetto"
   },
   "byCategory": {
-    "message": "Etichette"
+    "message": "Categorie"
   },
   "bySize": {
     "message": "Dimensione"
@@ -1237,5 +1237,17 @@
   },
   "close": {
     "message": "Chiudi"
+  },
+  "beforeStart": {
+    "message": "$1 prima dell’inizio"
+  },
+  "invUpdated": {
+    "message": "$1 ha modificato questa riunione"
+  },
+  "conflictWith": {
+    "message": "In conflitto con: $1"
+  },
+  "saveSends": {
+    "message": "Il salvataggio invierà anche un messaggio ai partecipanti."
   }
 }

@@ -220,7 +220,10 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     e.addEventListener("change", () => e.valider());
     // Une proposition choisie, au clavier ou à la souris : la personne est ajoutée aussitôt.
     e.addEventListener("textEntered", () => win.setTimeout(() => e.valider(), 0));
-    e.addEventListener("input", () => e.removeAttribute("ol-faux"));
+    e.addEventListener("input", () => {
+      e.removeAttribute("ol-faux");
+      dire("");
+    });
     e.addEventListener("keydown", event => {
       if (event.key == "Enter" && (event.ctrlKey || event.metaKey)) {
         e.valider(); // et le raccourci enregistre
@@ -399,7 +402,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     const pastille = creer("span", "ol-ev-pastille");
     pastille.dataset.reponse = reponse;
     nom.append(pastille, creer("span", "", nomDe(p)));
-    nom.title = `${cal.email.removeMailTo(p.id)}\n${t(ETATS_REPONSE[reponse] ?? "noResponse")}`;
+    nom.title = [...new Set([nomDe(p), cal.email.removeMailTo(p.id), estOrganisateur(p) ? t("organizer") : t(ETATS_REPONSE[reponse] ?? "noResponse")])].join("\n");
     nom.addEventListener("click", () => ouvrirMenu(nom, p));
     e.append(nom);
     if (!estOrganisateur(p) && !fige()) {
@@ -965,6 +968,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     (racine.hasAttribute("ol-invite") ? zones.req.champ : $("item-title")).focus();
   }
 
+  /** Enregistrer enverra un message aux participants. */
+  const previent = () => {
+    const c = $("notify-attendees-checkbox");
+    return !!(invites().length && win.organizer?.id && c.checked && !c.disabled);
+  };
   const estHaute = () => win.gConfig.priority > 0 && win.gConfig.priority < 5;
   const dire = texte => {
     alerte.textContent = texte;
@@ -1385,6 +1393,16 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       return;
     }
     unirFond();
+    // Rappel personnalisé : la liste le dit elle-même, en clair.
+    const liste = $("item-alarm");
+    const rappels = liste?.value == "custom" ? liste.querySelector(".reminder-custom-menuitem")?.reminders ?? [] : [];
+    racine.toggleAttribute("ol-rappel", rappels.length > 0);
+    if (rappels.length) {
+      liste.setAttribute("label", texteRappel(rappels[0], win.calendarItem, t) + (rappels.length > 1 ? ` +${rappels.length - 1}` : ""));
+      liste.title = rappels.map(r => texteRappel(r, win.calendarItem, t)).join("\n");
+    } else {
+      liste?.removeAttribute("title");
+    }
     const gens = invites();
     const reunion = gens.length > 0;
     const nouveau = !win.calendarItem.id;
@@ -1402,7 +1420,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     info.hidden = !reunion || nouveau;
     info.textContent = n.total ? t("responseCount", n.ACCEPTED, n.TENTATIVE, n.DECLINED) : t("noResponses");
 
-    const prevenir = reunion && win.organizer?.id && $("notify-attendees-checkbox").checked && !$("notify-attendees-checkbox").disabled;
+    const prevenir = previent();
     envoi.toggleAttribute("ol-envoyer", !!prevenir);
     envoi.lastChild.textContent = t(!prevenir ? "saveClose" : nouveau ? "send" : "sendUpdate");
     const accepter = commande("cmd_accept");
@@ -1430,8 +1448,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     let phrase = "";
     if (repete) {
       try {
-        const d = cal.dtz.jsDateToDateTime(champDebut(), cal.dtz.defaultTimezone);
-        const f = cal.dtz.jsDateToDateTime(champFin(), cal.dtz.defaultTimezone);
+        // Une seule occurrence ouverte : la phrase décrit la série, avec l'horaire de la série.
+        const serie = win.calendarItem.recurrenceId && win.calendarItem.parentItem;
+        const local = d => d.getInTimezone(cal.dtz.defaultTimezone);
+        const d = serie ? local(serie.startDate) : cal.dtz.jsDateToDateTime(champDebut(), cal.dtz.defaultTimezone);
+        const f = serie ? local(serie.endDate) : cal.dtz.jsDateToDateTime(champFin(), cal.dtz.defaultTimezone);
         phrase = win.recurrenceRule2String(repete, d, f, entiere())?.replace(/\n/g, " ") || t("recurring");
       } catch (e) {
         phrase = t("recurring");
@@ -1574,6 +1595,15 @@ function creerEvenement(win, t, { annuler, envelopper }) {
         return undefined;
       }
       valider();
+      // « Enregistrer » prévient aussi les participants. Enregistrer sans envoyer ferait croire ensuite à Thunderbird
+      // qu'ils sont déjà au courant : on demande donc avant.
+      if (monte && !fermer && previent()) {
+        const { prompt: p } = Services;
+        const boutons = p.BUTTON_POS_0 * p.BUTTON_TITLE_IS_STRING + p.BUTTON_POS_1 * p.BUTTON_TITLE_CANCEL;
+        if (p.confirmEx(win, genre(), t("saveSends"), boutons, t(win.calendarItem.id ? "sendUpdate" : "send"), null, null, null, {})) {
+          return undefined;
+        }
+      }
       const r = avant.call(this, fermer);
       win.setTimeout(bientot, 500); // l'agenda a répondu : « Supprimer » devient possible
       return r;

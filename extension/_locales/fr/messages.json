@@ -1074,7 +1074,7 @@
     "message": "Objet"
   },
   "byCategory": {
-    "message": "Étiquettes"
+    "message": "Catégories"
   },
   "bySize": {
     "message": "Taille"
@@ -1101,7 +1101,7 @@
     "message": "Volet de lecture"
   },
   "todayPane": {
-    "message": "Volet Aujourd’hui"
+    "message": "Panneau « Aujourd’hui »"
   },
   "paneRight": {
     "message": "À droite"
@@ -1237,5 +1237,17 @@
   },
   "close": {
     "message": "Fermer"
+  },
+  "beforeStart": {
+    "message": "$1 avant le début"
+  },
+  "invUpdated": {
+    "message": "$1 a modifié cette réunion"
+  },
+  "conflictWith": {
+    "message": "En conflit avec : $1"
+  },
+  "saveSends": {
+    "message": "Enregistrer enverra aussi un message aux participants."
   }
 }

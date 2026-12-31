@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /* Le ruban de la fenêtre principale, comme dans Outlook : « classique » (onglets, groupes titrés) ou
- * « simplifié » (la barre d'outils de Thunderbird, que l'on peut toujours personnaliser).
+ * « simplifié » (les mêmes onglets, sur une seule ligne).
  * Chaque bouton lance une commande de Thunderbird et suit son état. */
 
 /* global Services, Ci, ChromeUtils */
@@ -60,8 +60,7 @@ function creerRuban(win, t, { annuler }) {
   const racine = doc.documentElement;
   const tabmail = doc.getElementById("tabmail");
   const conteneur = doc.getElementById("unifiedToolbarContainer");
-  const barre = doc.getElementById("unifiedToolbar");
-  if (!tabmail || !conteneur || !barre) {
+  if (!tabmail || !conteneur) {
     return;
   }
   const creer = (nom, classe, texte) => {
@@ -84,8 +83,17 @@ function creerRuban(win, t, { annuler }) {
   // ---- Commandes de Thunderbird
   const possible = commande => {
     try {
+      if (win.getEnabledControllerForCommand(commande)) {
+        return true;
+      }
+      // Un contrôleur connaît la commande et la refuse : c'est non.
+      for (let i = 0; i < win.controllers.getControllerCount(); i++) {
+        if (win.controllers.getControllerAt(i).supportsCommand(commande)) {
+          return false;
+        }
+      }
       const e = doc.getElementById(commande);
-      return !!win.getEnabledControllerForCommand(commande) || !!(e?.hasAttribute("oncommand") && !e.hasAttribute("disabled"));
+      return !!(e?.hasAttribute("oncommand") && !e.hasAttribute("disabled"));
     } catch (e) {
       return false;
     }
@@ -94,7 +102,8 @@ function creerRuban(win, t, { annuler }) {
     let controleur = win.getEnabledControllerForCommand(commande);
     if (controleur) {
       controleur = controleur.wrappedJSObject ?? controleur;
-      controleur.doCommand(commande, event);
+      // Les commandes de dossier attendent un dossier, pas un évènement : sans rien, elles prennent celui qu'on voit.
+      /Folder|Trash|_properties/.test(commande) ? controleur.doCommand(commande) : controleur.doCommand(commande, event);
     } else {
       doc.getElementById(commande)?.doCommand();
     }
@@ -324,10 +333,10 @@ function creerRuban(win, t, { annuler }) {
   const onglets = creer("div", "ol-ruban-onglets");
   onglets.setAttribute("role", "tablist");
   const corps = creer("div", "ol-ruban-corps");
-  const fleche = nom => {
+  const fleche = () => {
     const b = creer("button", "ol-ruban-fleche");
     b.type = "button";
-    b.id = nom;
+    b.id = "ol-ruban-fleche-principale";
     b.title = t("ribbonOptions");
     b.setAttribute("aria-label", t("ribbonOptions"));
     b.setAttribute("aria-haspopup", "menu");
@@ -336,8 +345,8 @@ function creerRuban(win, t, { annuler }) {
       choixDisposition(t, classique(), oui => Services.prefs.setStringPref(PREF_RUBAN, oui ? "classique" : "simplifie")),
       [t("ribbonShow"), [
         [t("ribbonFullScreen"), win.fullScreen, () => (win.fullScreen = !win.fullScreen)],
-        [t("ribbonTabsOnly"), classique() && seuls(), () => Services.prefs.setBoolPref(PREF_ONGLETS_SEULS, true), !classique()],
-        [t("ribbonAlways"), !classique() || !seuls(), () => Services.prefs.setBoolPref(PREF_ONGLETS_SEULS, false)],
+        [t("ribbonTabsOnly"), seuls(), () => Services.prefs.setBoolPref(PREF_ONGLETS_SEULS, true)],
+        [t("ribbonAlways"), !seuls(), () => Services.prefs.setBoolPref(PREF_ONGLETS_SEULS, false)],
       ]],
     ]));
     return b;
@@ -347,6 +356,7 @@ function creerRuban(win, t, { annuler }) {
   let deplie = false; // « onglets uniquement » : ouvert le temps d'une action
   const panneaux = ONGLETS.map(([cle, groupes], i) => {
     const o = creer("button", "ol-ruban-onglet", t(cle));
+    o.dataset.texte = t(cle); // place du gras, réservée d'avance
     o.type = "button";
     o.id = `ol-onglet-${cle}`;
     o.setAttribute("role", "tab");
@@ -385,11 +395,8 @@ function creerRuban(win, t, { annuler }) {
     corps.append(p);
     return { o, p, blocs };
   });
-  corps.append(fleche("ol-ruban-fleche-classique"));
-  ruban.append(onglets, corps);
+  ruban.append(onglets, corps, fleche());
   conteneur.after(ruban);
-  const seconde = fleche("ol-ruban-fleche-simple");
-  barre.append(seconde);
 
   /** Groupe replié faute de place : son contenu s'ouvre dessous, le temps d'un clic. */
   const volet = doc.createXULElement("panel");
@@ -419,6 +426,7 @@ function creerRuban(win, t, { annuler }) {
       p.hidden = n != i;
     });
     corps.hidden = seuls() && !deplie;
+    ruban.toggleAttribute("ol-seuls", seuls());
     actualiser();
     ajuster();
   };
@@ -464,7 +472,7 @@ function creerRuban(win, t, { annuler }) {
 
   // ---- État des boutons
   const actualiser = () => {
-    if (!racine.hasAttribute("ol-mail") || !classique()) {
+    if (!racine.hasAttribute("ol-mail")) {
       return;
     }
     for (const f of boutons) {
@@ -526,6 +534,5 @@ function creerRuban(win, t, { annuler }) {
     ["ol-menu-ruban", "ol-menu-bouton"].forEach(id => doc.getElementById(id)?.remove());
     volet.remove();
     ruban.remove();
-    seconde.remove();
   });
 }

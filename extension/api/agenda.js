@@ -19,9 +19,18 @@ const DISPOS = {
   BUSY: ["busy", "OPAQUE"],
   OOF: ["away", "OPAQUE"],
 };
+function estInvite(evenement) {
+  const agenda = evenement.calendar;
+  return !!agenda?.supportsScheduling && agenda.getSchedulingSupport().isInvitation(evenement);
+}
 function disponibilite(evenement, transp = evenement.getProperty("TRANSP"), statut = evenement.getProperty("STATUS")) {
   const simple = transp == "TRANSPARENT" ? "FREE" : statut == "TENTATIVE" ? "TENTATIVE" : "BUSY";
   const outlook = evenement.getProperty(PROP_DISPO)?.toUpperCase();
+  // Réunion qu'on organise : « provisoire » ne vaut que pour soi (voir saveDialog). Dans une invitation reçue, Outlook
+  // écrit toujours « provisoire », avec la disponibilité prévue à côté.
+  if (outlook == "TENTATIVE" && simple == "BUSY" && statut != "CONFIRMED" && !evenement.getProperty("X-MICROSOFT-CDO-INTENDEDSTATUS") && !estInvite(evenement)) {
+    return "TENTATIVE";
+  }
   // La valeur d'Outlook ne compte que si elle dit la même chose que les deux propriétés standard.
   return { OOF: "BUSY", WORKINGELSEWHERE: "FREE" }[outlook] == simple ? outlook : simple;
 }
@@ -92,7 +101,15 @@ function creerDisponibilite(win, t, { annuler, envelopper }) {
     }),
     envelopper(win, "saveDialog", avant => function (item) {
       const r = avant.call(this, item);
-      if (menu && item.isEvent() && (item.hasProperty(PROP_DISPO) || ["OOF", "WORKINGELSEWHERE"].includes(menu.value))) {
+      if (!menu || !item.isEvent()) {
+        return r;
+      }
+      // STATUS:TENTATIVE annoncerait aux invités une réunion incertaine.
+      const pourSoi = menu.value == "TENTATIVE" && win.attendees?.length && !estInvite(item);
+      if (pourSoi) {
+        item.deleteProperty("STATUS");
+      }
+      if (pourSoi || item.hasProperty(PROP_DISPO) || ["OOF", "WORKINGELSEWHERE"].includes(menu.value)) {
         item.setProperty(PROP_DISPO, menu.value);
       }
       return r;
@@ -215,12 +232,16 @@ function creerAgenda(win, t, envelopper) {
     const e = evenement(event);
     oublier();
     const { cal } = win;
-    if (!e || event.button || !cal.acl.isCalendarWritable(e.mOccurrence.calendar) || !cal.acl.userCanModifyItem(e.mOccurrence) || cal.itip.isInvitation(e.mOccurrence)) {
+    if (!e || event.button) {
       return;
     }
     event.stopPropagation();
     win.clearTimeout(e.editingTimer);
     e.editingTimer = null;
+    if (!cal.acl.isCalendarWritable(e.mOccurrence.calendar) || !cal.acl.userCanModifyItem(e.mOccurrence) || cal.itip.isInvitation(e.mOccurrence)) {
+      fiche.ouvrir(e); // rien à modifier : la fiche dit tout, et permet de répondre
+      return;
+    }
     fiche.fermer();
     win.modifyEventWithDialog(e.mOccurrence, true);
   }, true);
@@ -232,6 +253,8 @@ function creerAgenda(win, t, envelopper) {
   annuler.push(
     envelopper(win.calendarViewController, "createNewEvent", avant => function (calendrier, debut, fin, ...reste) {
       if (debut && fin && !debut.isDate && !fin.isDate) {
+        // Thunderbird demande la saisie du titre dans la grille pour le prochain évènement qui y arrive : plus besoin.
+        zone.querySelectorAll("calendar-event-column").forEach(c => (c.newEventNeedsEditing = false));
         return win.createEventWithDialog(calendrier, debut, fin);
       }
       return avant.call(this, calendrier, debut, fin, ...reste);

@@ -320,7 +320,7 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   & .ol-ev-reglage #item-alarm { min-inline-size: 70px !important; }
   & .ol-ev-reglage .reminder-details { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 96px; overflow: hidden; }
   & .ol-ev-reglage .reminder-details > label { overflow: hidden; margin-inline: 4px 0; text-overflow: ellipsis; white-space: nowrap; }
-  & .ol-ev-reglage .reminder-details:not(:has(label:not([hidden]))) { display: none; }
+  &[ol-rappel] .ol-ev-reglage .reminder-details, & .ol-ev-reglage .reminder-details:not(:has(label:not([hidden]))) { display: none; }
 
   /* Flèche et ruban simplifié : une ligne, sans titres de groupe */
   & #ol-ev-haut { position: relative; }
@@ -423,6 +423,7 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   &[ol-onglet="reunion"] #event-grid { border-block-end: 1px solid var(--ol-trait); }
   & #event-grid-tabbox { flex: 1; }
   & #FormatToolbox { padding: 0 !important; }
+  & #FormatToolbar .formatting-button { stroke-width: 1px; opacity: 0.85; }
   & #event-grid-tabpanel-description { padding-block-start: 10px !important; }
   & #item-description { border-color: transparent !important; }
   & #notify-options { display: none !important; }
@@ -491,6 +492,25 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   & #ol-ev-suivi tr > :first-child { inline-size: 40%; }
   & ::selection { background-color: #0f6cbd; color: #ffffff; }
   & #ol-ev-suivi input.ol-ev-saisie { box-sizing: border-box; inline-size: 100%; }
+}
+/* Fenêtre étroite (petit écran, échelle de 150 %) : le ruban se resserre, puis se réduit à ses icônes ; les heures passent à la ligne. */
+@media (max-width: 1000px) {
+  :root#calendar-event-dialog-inner[ol-evenement] {
+    & .ol-ev-groupe { padding-inline: 4px; }
+    & .ol-ev-grand { min-inline-size: 52px; max-inline-size: 84px; padding-inline: 4px; }
+    & .ol-ev-groupe:has(.ol-ev-reglages) { min-inline-size: 0; }
+    & .ol-ev-reglages > label { display: none; }
+    & .ol-ev-reglages { grid-template-columns: minmax(96px, 150px); }
+  }
+}
+@media (max-width: 860px) {
+  :root#calendar-event-dialog-inner[ol-evenement] {
+    --ol-ev-etiquette: 100px;
+    & .ol-ev-ruban:has(#ol-ev-inviter) :is(.ol-ev-grand, .ol-ev-petit) .ol-ev-texte { font-size: 0; }
+    & .ol-ev-grand { min-inline-size: 40px; min-block-size: 54px; justify-content: center; }
+    & .ol-ev-ruban:has(#ol-ev-inviter) { min-block-size: 92px; }
+    & #event-grid-startdate-picker-box, & #event-grid-enddate-picker-box { flex-wrap: wrap; row-gap: 4px; }
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root#calendar-event-dialog-inner[ol-evenement] { --ol-ev-pris: #9da2ff; --ol-ev-absent: #ee5fb7; --ol-ev-sur: #16161d; }
@@ -576,3 +596,6 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   & button:hover { background: var(--ol-survol); }
   & button:focus { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
 }
+
+/* ---------- Fiche native d'une invitation ou d'un évènement en lecture seule ---------- */
+.itip-icon { background: url("resource://modern-ribbon/icons/person_16_regular.svg") center / 16px no-repeat !important; -moz-context-properties: stroke; stroke: var(--ol-gris); }

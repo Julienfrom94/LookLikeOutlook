@@ -1074,7 +1074,7 @@
     "message": "Subject"
   },
   "byCategory": {
-    "message": "Tags"
+    "message": "Categories"
   },
   "bySize": {
     "message": "Size"
@@ -1237,5 +1237,17 @@
   },
   "close": {
     "message": "Close"
+  },
+  "beforeStart": {
+    "message": "$1 before the start"
+  },
+  "invUpdated": {
+    "message": "$1 updated this meeting"
+  },
+  "conflictWith": {
+    "message": "Conflicts with: $1"
+  },
+  "saveSends": {
+    "message": "Saving will also send a message to the attendees."
   }
 }

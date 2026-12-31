@@ -1,6 +1,6 @@
 # LookLikeOutlook
 
-Makes Thunderbird look and work like the new Outlook, in light and dark mode.
+Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 
 *[Lire en français](#en-français)*
 
@@ -10,23 +10,36 @@ Makes Thunderbird look and work like the new Outlook, in light and dark mode.
 |---|---|
 | ![Dark mode](docs/dark.png) | ![Calendar](docs/calendar.png) |
 
-![Compose window](docs/compose.png)
+| New meeting | Scheduling Assistant |
+|---|---|
+| ![Meeting window](docs/meeting.png) | ![Scheduling Assistant](docs/scheduling.png) |
 
-> **Early version.** It has been tested on macOS with Thunderbird 162, in English and French, using test accounts. Windows and Linux have not been tested yet.
+![Compose window](docs/compose.png)
 
 ## What it changes
 
-- **Mail:** a coloured ribbon, sender avatars, a preview line, quick actions when you hover over a message, All / Unread tabs and three densities.
-- **Writing:** a full ribbon, attachments above the text, font and paragraph windows, and emoji search.
-- **Pictures:** borders, shadows, cropping, rotation and resizing from the ribbon.
-- **Replies:** a From / Sent / To / Subject block above the quoted message, and your text above it.
-- **Calendar, tasks and contacts:** the same style as the mail window.
+**Mail**
+- A ribbon with Home, Send / Receive, Folder and View tabs. The small arrow on its right switches between the classic ribbon, the simplified one and tabs only.
+- Sender avatars, a preview line, quick actions when you hover over a message, All / Unread tabs and three densities.
+- Conversations, colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and settings.
+
+**Writing**
+- A full ribbon, font and paragraph windows, emoji search, and attachments above the text.
+- Picture tools: borders, shadows, cropping, rotation and resizing.
+- A From / Sent / To / Subject block above the quoted message when you reply.
+
+**Calendar**
+- Click an event to see its details, join the video call or answer the invitation. Drag across the grid to create one.
+- A meeting window with Scheduling Assistant and Tracking tabs, attendees picked from your address book, and Outlook's availability types: free, tentative, busy, away, working elsewhere.
+- Clear cards for the invitations and replies you receive.
+
+Tasks and contacts share the same style. The add-on is available in English, French, German, Italian, Spanish, Russian and Simplified Chinese.
 
 ## Install
 
 You need Thunderbird 162 to 165.
 
-1. Download `looklikeoutlook.xpi` from the [latest release](../../releases).
+1. Download `looklikeoutlook.xpi` from the [latest release](../../releases/latest).
 2. In Thunderbird, open **Add-ons and Themes**, click the gear, then **Install Add-on From File…** and choose the file.
 3. Accept the permission request, then restart Thunderbird.
 
@@ -43,16 +56,23 @@ Two settings change the messages you send. You can turn them off in **Add-ons an
 
 Disabling or removing the add-on gives you Thunderbird's own look and settings back.
 
+## Tested on
+
+Thunderbird 162, with test accounts. macOS had the most complete testing. On Windows and Linux, an automatic test checks the main windows for every version. German, Italian, Spanish, Russian and Chinese have not been proofread by native speakers.
+
 ## Known limits
 
-- If Thunderbird crashes within seconds of disabling the add-on, its toolbar layout can stay. Right-click the toolbar and choose **Customize…** to change it.
 - It relies on Thunderbird's internal code, so a new Thunderbird version can break parts of it.
+- If Thunderbird crashes within seconds of disabling the add-on, its toolbar layout can stay. Right-click the toolbar and choose **Customize…** to change it.
+- The Scheduling Assistant can only show other people's availability if your calendar server shares it.
+- On a Mac, contacts from the system address book can be read but not changed in Thunderbird. The add-on offers to copy them, or to open them in Contacts.
+- Quick Steps, room directories and sender blocking are not available.
 
 Found a problem? [Open an issue](../../issues) with your Thunderbird version, your system and a screenshot without personal information.
 
 ## Build
 
-`./emballer.sh` creates `looklikeoutlook.xpi` from the `extension` folder. The scripts in `outils` download the icons and the emoji names again. Code comments are in French.
+`./emballer.sh` creates `looklikeoutlook.xpi` from the `extension` folder. The scripts in `outils` download the icons and the emoji names again, and write the translations. `python essais/systeme.py <thunderbird> looklikeoutlook.xpi photos` runs the automatic test in a throwaway profile. Code comments are in French.
 
 ## Licence
 
@@ -64,16 +84,23 @@ This is an independent project. It is not affiliated with or endorsed by Microso
 
 ## En français
 
-LookLikeOutlook donne à Thunderbird l'aspect et les outils du nouvel Outlook, en clair et en sombre : ruban, pastilles des expéditeurs, fenêtre de rédaction, agenda et contacts.
+LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel, en clair et en sombre.
 
-**Première version publique.** Elle a été testée sur Mac avec Thunderbird 162, en français et en anglais, avec des comptes d'essai. Elle n'a pas encore été testée sur Windows ni Linux.
+- **Courrier :** ruban classique ou simplifié, pastilles des expéditeurs, conversations, catégories de couleur, suivi avec échéance, importance.
+- **Rédaction :** ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses.
+- **Agenda :** fiche de l'évènement au clic, création en glissant la souris, fenêtre de réunion avec Assistant Planification et Suivi, disponibilités d'Outlook, cartes claires pour les invitations et les réponses reçues.
+- **Langues :** français, anglais, allemand, italien, espagnol, russe et chinois simplifié.
 
 **Installer** (Thunderbird 162 à 165)
 
-1. Télécharge `looklikeoutlook.xpi` depuis la [dernière version](../../releases).
+1. Télécharge `looklikeoutlook.xpi` depuis la [dernière version](../../releases/latest).
 2. Dans Thunderbird, ouvre **Modules complémentaires et thèmes**, clique sur la roue dentée, puis sur **Installer un module depuis un fichier…** et choisis le fichier.
 3. Accepte la demande d'autorisation, puis redémarre Thunderbird.
 
-Thunderbird prévient que l'extension a un accès complet à l'ordinateur : c'est le cas de toutes celles qui modifient ses fenêtres. LookLikeOutlook n'envoie aucune donnée.
+Thunderbird prévient que l'extension a un accès complet à l'ordinateur : c'est le cas de toutes celles qui modifient ses fenêtres. LookLikeOutlook n'envoie aucune donnée. Les mises à jour ne sont pas automatiques : installe le nouveau fichier de la même façon.
 
 Deux réglages changent les mails envoyés : le bloc De / Envoyé / À / Objet dans les réponses, et la ligne `-- ` retirée au-dessus de la signature. Ils se désactivent dans la page de l'extension. Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
+
+**Testé** avec Thunderbird 162 et des comptes d'essai, surtout sur Mac. Sous Windows et Linux, un test automatique vérifie les fenêtres principales à chaque version. L'allemand, l'italien, l'espagnol, le russe et le chinois n'ont pas été relus par des personnes dont c'est la langue.
+
+**Limites :** l'Assistant Planification ne montre la disponibilité des autres que si le serveur d'agenda la partage ; sur Mac, les contacts du carnet d'adresses du système se lisent mais ne se modifient pas dans Thunderbird ; il n'y a pas d'Actions rapides, d'annuaire des salles ni de blocage d'expéditeur.

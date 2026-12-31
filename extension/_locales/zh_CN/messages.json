@@ -1074,7 +1074,7 @@
     "message": "主题"
   },
   "byCategory": {
-    "message": "标签"
+    "message": "类别"
   },
   "bySize": {
     "message": "大小"
@@ -1237,5 +1237,17 @@
   },
   "close": {
     "message": "关闭"
+  },
+  "beforeStart": {
+    "message": "开始前 $1"
+  },
+  "invUpdated": {
+    "message": "$1 已更新此会议"
+  },
+  "conflictWith": {
+    "message": "与以下事件冲突：$1"
+  },
+  "saveSends": {
+    "message": "保存时还会向与会者发送消息。"
   }
 }

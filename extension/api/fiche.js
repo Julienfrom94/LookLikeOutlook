@@ -13,6 +13,16 @@ function lienVisio(evenement) {
   return [p("X-MICROSOFT-SKYPETEAMSMEETINGURL"), p("X-GOOGLE-CONFERENCE"), p("LOCATION"), p("URL")].map(adresse).find(Boolean) ?? extractJoinLink(evenement.descriptionText ?? "") ?? undefined;
 }
 
+/** « 3 heures 20 minutes avant le début » : Thunderbird dirait « 200 minutes ». */
+function texteRappel(alarme, evenement, t) {
+  const minutes = Math.round(-(alarme.offset?.inSeconds ?? 0) / 60);
+  if (alarme.related != Ci.calIAlarm.ALARM_RELATED_START || minutes < 61 || !(minutes % 60)) {
+    return alarme.toString(evenement);
+  }
+  const duree = { days: Math.floor(minutes / 1440), hours: Math.floor((minutes % 1440) / 60), minutes: minutes % 60 };
+  return t("beforeStart", new Intl.DurationFormat(Services.locale.appLocaleAsBCP47, { style: "long" }).format(duree));
+}
+
 function poserFiche(win, t, annuler) {
   const doc = win.document;
   const { cal } = win;
@@ -92,7 +102,9 @@ function poserFiche(win, t, annuler) {
     };
 
     const tete = creer("div", "ol-fi-tete");
-    tete.append(icone(modifiable ? "edit_16_regular" : "eye_16_regular", t(modifiable ? "edit" : "open"), apres(() => win.modifyEventWithDialog(item, true))));
+    if (modifiable) {
+      tete.append(icone("edit_16_regular", t("edit"), apres(() => win.modifyEventWithDialog(item, true))));
+    }
     if (ecrivable && cal.acl.userCanDeleteItemsFromCalendar(item.calendar)) {
       tete.append(icone("delete_16_regular", t("delete"), apres(() => win.calendarViewController.deleteOccurrences([item], false, false))));
     }
@@ -142,7 +154,7 @@ function poserFiche(win, t, annuler) {
       corps.append(ligne("people_16_regular", liste));
     }
 
-    const rappels = item.getAlarms().map(r => r.toString(item)).filter(Boolean);
+    const rappels = item.getAlarms().map(r => texteRappel(r, item, t)).filter(Boolean);
     if (rappels.length) {
       corps.append(ligne("alert_20_regular", ...rappels.map(r => creer("div", "", r))));
     }
@@ -165,7 +177,7 @@ function poserFiche(win, t, annuler) {
     }
 
     boite.replaceChildren(tete, corps);
-    boite.style.setProperty("--ol-teinte", teinteEvenement(item));
+    boite.style.setProperty("--ol-teinte", teinteEvenement(item) || item.calendar.getProperty("color") || "");
     boite.setAttribute("aria-label", item.title || t("appointment"));
 
     const moi = invitation && ecrivable && !annulee ? cal.itip.getInvitedAttendee(item) : null;

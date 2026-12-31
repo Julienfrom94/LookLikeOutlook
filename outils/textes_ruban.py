@@ -56,7 +56,7 @@ conversationSettings|Paramètres de conversation|Conversation settings|Impostazi
 byDate|Date|Date|Data|Datum|Fecha|Дата|日期
 bySender|De|From|Da|Von|De|От|发件人
 bySubject|Objet|Subject|Oggetto|Betreff|Asunto|Тема|主题
-byCategory|Étiquettes|Tags|Etichette|Schlagwörter|Etiquetas|Метки|标签
+byCategory|Catégories|Categories|Categorie|Kategorien|Categorías|Категории|类别
 bySize|Taille|Size|Dimensione|Größe|Tamaño|Размер|大小
 byFlag|Indicateur|Flag|Contrassegno|Kennzeichnung|Marca|Флажок|标志
 reverseSort|Inverser le tri|Reverse sort|Inverti ordinamento|Umgekehrte Sortierung|Orden inverso|Обратный порядок|反向排序
@@ -65,7 +65,7 @@ collapseAll|Tout réduire|Collapse all|Comprimi tutto|Alle reduzieren|Contraer t
 tighter|Espacement plus étroit|Use tighter spacing|Spaziatura ridotta|Engerer Abstand|Espaciado más estrecho|Уменьшить интервалы|使用更紧凑的间距
 folderPane|Volet Dossiers|Folder pane|Riquadro cartelle|Ordnerbereich|Panel de carpetas|Область папок|文件夹窗格
 readingPane|Volet de lecture|Reading pane|Riquadro di lettura|Lesebereich|Panel de lectura|Область чтения|阅读窗格
-todayPane|Volet Aujourd’hui|Today pane|Riquadro Oggi|Tagesplan|Panel de hoy|Панель «Сегодня»|今日窗格
+todayPane|Panneau « Aujourd’hui »|Today pane|Riquadro Oggi|Tagesplan|Panel de hoy|Панель «Сегодня»|今日窗格
 paneRight|À droite|Right|A destra|Rechts|Derecha|Справа|靠右
 paneBottom|En bas|Bottom|In basso|Unten|Abajo|Снизу|底部
 paneOff|Désactivé|Off|Disattivato|Aus|Desactivado|Отключить|关闭
@@ -106,11 +106,15 @@ badAddressClose|« $1 » n’est pas une adresse connue : cette personne ne sera
 formatText|Format du texte|Format Text|Formato testo|Text formatieren|Formato de texto|Формат текста|设置文本格式
 cancelInvite|Annuler l’invitation|Cancel invitation|Annulla invito|Einladung abbrechen|Cancelar invitación|Отменить приглашение|取消邀请
 grpCategorize|Classer|Categorize|Categorizza|Kategorisieren|Clasificar|Категория|分类
+beforeStart|$1 avant le début|$1 before the start|$1 prima dell’inizio|$1 vor Beginn|$1 antes del inicio|за $1 до начала|开始前 $1
 accept|Accepter|Accept|Accetta|Zusagen|Aceptar|Принять|接受
 decline|Refuser|Decline|Rifiuta|Ablehnen|Rechazar|Отклонить|拒绝
 edit|Modifier|Edit|Modifica|Bearbeiten|Editar|Изменить|编辑
 open|Ouvrir|Open|Apri|Öffnen|Abrir|Открыть|打开
 close|Fermer|Close|Chiudi|Schließen|Cerrar|Закрыть|关闭
+invUpdated|$1 a modifié cette réunion|$1 updated this meeting|$1 ha modificato questa riunione|$1 hat diese Besprechung geändert|$1 ha modificado esta reunión|$1: собрание изменено|$1 已更新此会议
+conflictWith|En conflit avec : $1|Conflicts with: $1|In conflitto con: $1|Konflikt mit: $1|En conflicto con: $1|Пересекается с: $1|与以下事件冲突：$1
+saveSends|Enregistrer enverra aussi un message aux participants.|Saving will also send a message to the attendees.|Il salvataggio invierà anche un messaggio ai partecipanti.|Beim Speichern wird auch eine Nachricht an die Teilnehmer gesendet.|Al guardar también se enviará un mensaje a los asistentes.|При сохранении участникам также будет отправлено сообщение.|保存时还会向与会者发送消息。
 calendar|Agenda|Calendar|Calendario|Kalender|Calendario|Календарь|日历
 """
 for i,l in enumerate(L):

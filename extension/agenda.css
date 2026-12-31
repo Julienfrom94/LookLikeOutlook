@@ -57,11 +57,11 @@
   & .minimonth-nav-item input { padding: 0 3px !important; border: 0 !important; background: none !important; color: var(--ol-encre) !important; font-weight: 600 !important; opacity: 1 !important; }
   & .minimonth-month-name { text-align: end !important; }
   & .minimonth-year-name { text-align: start !important; }
-  & .minimonth-nav-btn { position: absolute; inset-block: 2px; block-size: 28px !important; min-inline-size: 22px !important; border-radius: 4px !important; }
+  & .minimonth-nav-btn { position: absolute; inset-block: 2px; block-size: 28px !important; min-inline-size: 20px !important; padding: 0 !important; border-radius: 4px !important; }
   & .minimonth-nav-btn:hover { background-color: var(--ol-survol-fond) !important; }
   & .years-back-button { inset-inline-start: 0; }
-  & .months-back-button { inset-inline-start: 21px; }
-  & .months-forward-button { inset-inline-end: 21px; }
+  & .months-back-button { inset-inline-start: 18px; }
+  & .months-forward-button { inset-inline-end: 18px; }
   & .years-forward-button { inset-inline-end: 0; }
   & :is(.years-back-button, .years-forward-button) { background-image: none !important; color: var(--ol-gris); font-size: 1.45rem !important; line-height: 1; }
   & :is(.years-back-button, .years-forward-button)::before { content: "«"; }
@@ -71,7 +71,7 @@
   & .minimonth-row-header { color: var(--ol-gris); font-weight: 600; }
   & :is(.minimonth-day, .minimonth-week) { position: relative; z-index: 0; block-size: 30px; padding: 0 !important; border: 0 !important; background: none !important; vertical-align: middle !important; font-weight: 400 !important; }
   & .minimonth-day { color: var(--ol-encre) !important; }
-  & .minimonth-day[othermonth="true"] { color: var(--ol-eteint) !important; }
+  & .minimonth-day[othermonth="true"] { color: var(--ol-gris) !important; opacity: 0.9; }
   & .minimonth-day::before { content: ""; position: absolute; z-index: -1; inset: 50% auto auto 50%; inline-size: 26px; block-size: 26px; border-radius: 50%; translate: -50% -50%; }
   & .minimonth-day:hover::before { background: var(--ol-survol-fond); }
   & .minimonth-day[selected]::before { background: var(--ol-bleu-clair); }
@@ -126,7 +126,7 @@
 .calendar-color-box .calendar-category-box { display: none !important; } /* toute la réunion porte déjà la couleur */
 .calendar-color-box .calendar-item-flex { padding-block: 4px 1px !important; padding-inline: 10px 5px !important; }
 .calendar-color-box .event-name-label { font-weight: 600 !important; }
-.calendar-color-box .location-desc { margin-block: 0 2px !important; margin-inline: 10px 5px !important; overflow: hidden; color: var(--ol-gris); font-size: 0.92em; opacity: 1 !important; }
+.calendar-color-box .location-desc { margin-block: 0 2px !important; margin-inline: 10px 5px !important; overflow: hidden; color: color-mix(in srgb, var(--ol-encre) 82%, transparent); font-size: 0.92em; opacity: 1 !important; }
 :is(calendar-month-day-box-item, calendar-event-box, calendar-editable-item)[selected].calendar-color-box.calendar-color-box { background-color: color-mix(in srgb, var(--ol-teinte) var(--ol-dose-forte), var(--ol-papier)) !important; color: var(--ol-encre) !important; box-shadow: inset 0 0 0 1px var(--ol-teinte) !important; }
 .calendar-color-box:is([status="TENTATIVE"], [invitation-status="TENTATIVE"], [invitation-status="NEEDS-ACTION"])::before { background: repeating-linear-gradient(-45deg, var(--ol-teinte) 0 3px, var(--ol-papier) 3px 6px); }
 .calendar-color-box[ol-dispo="FREE"]::before { background: var(--ol-papier); border: 1px solid var(--ol-teinte); box-sizing: border-box; }
@@ -183,7 +183,7 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
   & .ol-fi-point[data-reponse="TENTATIVE"] { border-color: #eaa300; background: linear-gradient(90deg, #eaa300 50%, transparent 50%); }
   & .ol-fi-point[data-reponse="DECLINED"] { border-color: #d13438; background: #d13438; }
   & .ol-fi-categorie { display: inline-block; margin: 0 6px 4px 0; padding: 1px 9px; border: 1px solid var(--ol-c); border-radius: 4px; background: color-mix(in srgb, var(--ol-c) 22%, var(--ol-papier)); }
-  & .ol-fi-texte { display: -webkit-box; overflow: hidden; padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); overflow-wrap: anywhere; white-space: pre-line; user-select: text; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+  & .ol-fi-texte { padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); overflow-wrap: anywhere; white-space: pre-line; user-select: text; }
   & .ol-fi-pied { display: flex; flex: none; gap: 8px; padding: 12px 18px; border-block-start: 1px solid var(--ol-trait); }
   & .ol-fi-pied button { flex: 1; padding: 5px 8px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; background: var(--ol-papier); }
   & .ol-fi-pied button:hover { background: var(--ol-survol-fond); }
@@ -229,3 +229,5 @@ calendar-month-day-box[ol-choisi] { background-color: var(--ol-bleu-clair) !impo
 
 /* Recherche d'évènements et volet Aujourd'hui : l'élément choisi reste lisible. */
 :root[lwt-tree] #agenda { --selected-background: var(--ol-bleu-clair); --selected-foreground: var(--ol-encre); }
+/* Évènement privé : un cadenas, comme dans Outlook (Thunderbird dessine une clé). */
+.item-classification-icon[src$="/private.svg"] { content: url("resource://modern-ribbon/icons/lock_closed_16_regular.svg"); inline-size: 14px; block-size: 14px; }

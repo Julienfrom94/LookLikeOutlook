@@ -1074,7 +1074,7 @@
     "message": "Asunto"
   },
   "byCategory": {
-    "message": "Etiquetas"
+    "message": "Categorías"
   },
   "bySize": {
     "message": "Tamaño"
@@ -1237,5 +1237,17 @@
   },
   "close": {
     "message": "Cerrar"
+  },
+  "beforeStart": {
+    "message": "$1 antes del inicio"
+  },
+  "invUpdated": {
+    "message": "$1 ha modificado esta reunión"
+  },
+  "conflictWith": {
+    "message": "En conflicto con: $1"
+  },
+  "saveSends": {
+    "message": "Al guardar también se enviará un mensaje a los asistentes."
   }
 }

@@ -90,11 +90,47 @@ function creerInvitation(win, t, { annuler, envelopper }) {
     return cal.dtz.formatter.formatItemInterval(e);
   };
 
+  /** Texte de l'organisateur, avec ses liens. */
+  const description = texte => {
+    const e = creer("div", "ol-inv-texte");
+    for (const [i, bout] of texte.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)\]])/).entries()) {
+      if (i % 2) {
+        const a = creer("button", "ol-inv-lien", bout);
+        a.type = "button";
+        a.addEventListener("click", () => ouvrir(bout));
+        e.append(a);
+      } else {
+        e.append(bout);
+      }
+    }
+    return e;
+  };
+
+  /** Ce que l'agenda contient déjà à ces heures. */
+  const conflits = async recu => {
+    const { ITEM_FILTER_TYPE_EVENT: genre, ITEM_FILTER_CLASS_OCCURRENCES: fois } = Ci.calICalendar;
+    const agendas = cal.manager.getCalendars().filter(a => !a.getProperty("disabled"));
+    const listes = await Promise.all(agendas.map(a => a.getItemsAsArray(genre | fois, 0, recu.startDate, recu.endDate).catch(() => [])));
+    return listes.flat().filter(
+      e =>
+        e.id != recu.id &&
+        !["FREE", "WORKINGELSEWHERE"].includes(disponibilite(e)) &&
+        e.getProperty("STATUS") != "CANCELLED" &&
+        cal.itip.getInvitedAttendee(e)?.participationStatus != "DECLINED"
+    );
+  };
+
+  let courant = null; // ce que montre la carte : { itip, trouves, id, avant }
+
   const dessiner = (itip, trouves = []) => {
     const recu = itip?.getItemList()[0];
     if (!recu?.isEvent() || !recu.startDate) {
       return effacer();
     }
+    if (courant?.itip != itip) {
+      courant = { itip, avant: "" };
+    }
+    Object.assign(courant, { trouves, id: recu.id });
     const methode = itip.receivedMethod;
     const de = cal.itip.getAttendeesBySender(recu.getAttendees(), itip.sender)[0];
     // Une réponse peut porter le titre et les détails réécrits par l'autre logiciel : l'évènement de l'agenda fait foi.
@@ -105,7 +141,15 @@ function creerInvitation(win, t, { annuler, envelopper }) {
     cacherOrigine();
 
     const pieces = [];
-    const b = reponse(itip, recu, de);
+    // Horaire que l'agenda connaissait avant ce message ; il reste affiché une fois la mise à jour faite.
+    const connu = trouves[0] && ((recu.recurrenceId && trouves[0].parentItem.recurrenceInfo?.getOccurrenceFor(recu.recurrenceId)) || trouves[0]);
+    if (connu && !courant.avant && (methode == "COUNTER" || (methode == "REQUEST" && cal.itip.compare(recu, connu) > 0)) && quand(connu) != quand(recu)) {
+      courant.avant = quand(connu);
+    }
+    let b = reponse(itip, recu, de);
+    if (b && methode == "REQUEST" && courant.avant) {
+      b = ["peutetre", t("invUpdated", nom(recu.organizer)), "clock_20_regular"];
+    }
     if (b) {
       const bandeau = creer("div", `ol-inv-reponse ${b[0]}`);
       const i = creer("span", "ol-inv-icone");
@@ -130,9 +174,8 @@ function creerInvitation(win, t, { annuler, envelopper }) {
     const infos = creer("div", "ol-inv-infos");
     const titre = creer("h2", methode == "CANCEL" ? "ol-inv-barre" : "", ref.title || t("meeting"));
     infos.append(titre);
-    if (methode == "COUNTER" && trouves[0]) {
-      const avant = creer("span", "ol-inv-barre", quand(trouves[0]));
-      infos.append(ligne("clock_20_regular", creer("strong", "", quand(recu)), " ", avant));
+    if (courant.avant) {
+      infos.append(ligne("clock_20_regular", creer("strong", "", quand(recu)), " ", creer("span", "ol-inv-barre", courant.avant)));
     } else {
       infos.append(ligne(ref.recurrenceInfo ? "arrow_repeat_all_20_regular" : "clock_20_regular", quand(ref)));
     }
@@ -160,7 +203,10 @@ function creerInvitation(win, t, { annuler, envelopper }) {
       const noms = creer("ul", "ol-inv-gens");
       for (const p of gens) {
         // La réponse qu'on lit est plus récente que l'agenda tant qu'il n'est pas mis à jour.
-        const etat = methode == "REPLY" && p.id.toLowerCase() == de?.id.toLowerCase() ? de.participationStatus : p.participationStatus;
+        const etat =
+          methode == "REPLY" && p.id.toLowerCase() == de?.id.toLowerCase()
+            ? de.participationStatus
+            : (methode == "REQUEST" && cal.itip.compare(recu, connu ?? recu) <= 0 && connu?.getAttendeeById(p.id)?.participationStatus) || p.participationStatus;
         const li = creer("li");
         const pastille = creer("span", "ol-inv-pastille");
         pastille.dataset.reponse = etat;
@@ -173,13 +219,41 @@ function creerInvitation(win, t, { annuler, envelopper }) {
       }
       infos.append(ligne("people_16_regular", noms));
     }
+    for (const piece of ref.getAttachments()) {
+      const adresse = piece.uri?.spec ?? "";
+      const nomPiece = piece.getParameter("FILENAME") || decodeURI(adresse.split("/").pop()) || adresse;
+      if (/^https?:/.test(adresse)) {
+        const a = creer("button", "ol-inv-lien", nomPiece);
+        a.type = "button";
+        a.title = adresse;
+        a.addEventListener("click", () => ouvrir(adresse));
+        infos.append(ligne("attach_16_regular", a));
+      } else if (nomPiece) {
+        infos.append(ligne("attach_16_regular", nomPiece));
+      }
+    }
     corps.append(date, infos);
     pieces.push(corps);
+    const texte = ref.descriptionText?.trim();
+    if (texte) {
+      pieces.push(description(texte));
+    }
+    if (methode == "REQUEST" && !ref.recurrenceInfo && ref.endDate) {
+      const { itip: montre } = courant;
+      conflits(recu).then(pris => {
+        if (pris.length && courant?.itip == montre && infos.isConnected && !infos.querySelector(".ol-inv-conflit")) {
+          const l = ligne("warning_16_regular", t("conflictWith", [...new Set(pris.map(e => e.title))].join(", ")));
+          l.classList.add("ol-inv-conflit");
+          infos.children[1].after(l);
+        }
+      }, console.error);
+    }
     carte.setAttribute("aria-label", ref.title || t("meeting"));
     carte.replaceChildren(...pieces);
     carte.hidden = false;
   };
   const effacer = () => {
+    courant = null;
     carte.hidden = true;
     carte.replaceChildren();
   };
@@ -192,6 +266,33 @@ function creerInvitation(win, t, { annuler, envelopper }) {
       effacer();
     }
   };
+
+  // Accepter, ou mettre à jour l'agenda : la carte suit.
+  const suivre = evenement => {
+    if (courant && evenement.id == courant.id) {
+      const { itip } = courant;
+      win.setTimeout(() => courant?.itip == itip && tenter(itip, [evenement]), 0);
+    }
+  };
+  const guetteur = {
+    QueryInterface: ChromeUtils.generateQI(["calIObserver"]),
+    onStartBatch() {},
+    onEndBatch() {},
+    onLoad() {},
+    onAddItem: suivre,
+    onModifyItem: suivre,
+    onDeleteItem() {},
+    onError() {},
+    onPropertyChanged() {},
+    onPropertyDeleting() {},
+  };
+  cal.manager.addCalendarObserver(guetteur);
+  const partir = () => cal.manager.removeCalendarObserver(guetteur);
+  win.addEventListener("unload", partir, { once: true });
+  annuler.push(() => {
+    win.removeEventListener("unload", partir);
+    partir();
+  });
 
   annuler.push(
     envelopper(barre, "showImipBar", avant => function (itip, methode) {

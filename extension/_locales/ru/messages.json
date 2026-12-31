@@ -1074,7 +1074,7 @@
     "message": "Тема"
   },
   "byCategory": {
-    "message": "Метки"
+    "message": "Категории"
   },
   "bySize": {
     "message": "Размер"
@@ -1237,5 +1237,17 @@
   },
   "close": {
     "message": "Закрыть"
+  },
+  "beforeStart": {
+    "message": "за $1 до начала"
+  },
+  "invUpdated": {
+    "message": "$1: собрание изменено"
+  },
+  "conflictWith": {
+    "message": "Пересекается с: $1"
+  },
+  "saveSends": {
+    "message": "При сохранении участникам также будет отправлено сообщение."
   }
 }

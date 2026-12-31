@@ -4,7 +4,7 @@
 :root {
   --ol-bleu: #0f6cbd;
   --ol-bleu-fonce: #115ea3;
-  --ol-bleu-clair: #deecf9;
+  --ol-bleu-clair: #e3effb;
   --ol-bleu-pale: #ebf3fc;
   --ol-encre: #242424;
   --ol-gris: #616161;
@@ -173,7 +173,7 @@ body#paneLayout:not(.layout-vertical) > #messagePaneSplitter { block-size: var(-
 #status-bar { background: var(--ol-fond) !important; border-block-start-color: var(--ol-trait) !important; color: var(--ol-gris) !important; }
 
 /* ---------- Agenda, contacts… : pas de ruban vide quand il n'y a aucun bouton ---------- */
-:root[ol-mail][ol-ruban="classique"]:not(.customizingUnifiedToolbar) #unifiedToolbar,
+:root[ol-mail][ol-ruban]:not(.customizingUnifiedToolbar) #unifiedToolbar:not(:has(> #unifiedToolbarContent > li[item-id^="ext-"])),
 :root:not(.customizingUnifiedToolbar) #unifiedToolbar:has(> #spacesPinnedButton[hidden]):not(:has(> #unifiedToolbarContent > li:not([hidden], [item-id="search-bar"], [item-id="spacer"]))) {
   margin-block: 0;
   padding: 0 !important;
@@ -462,13 +462,13 @@ global-search-bar kbd { display: none !important; }
 
 /* Dossiers : lignes plates sur toute la largeur */
 #folderTree { padding: 6px 0 0 !important; }
-#folderTree .container { border-radius: 0 !important; min-block-size: 34px !important; padding-inline: 10px 14px !important; }
+#folderTree .container { border-radius: 0 !important; min-block-size: 34px !important; padding-inline: calc(10px + var(--indent, 0px)) 14px !important; }
 #folderTree li.selected > .container > .name { color: var(--ol-bleu) !important; }
 #folderTree li[data-server-type] > .container > .name { font-weight: 600 !important; }
 #folderTree li:not([data-server-type], .selected) > .container > .name { font-weight: 400 !important; }
 
 /* En-tête : Tous / Non lus */
-.ol-choix { display: flex; flex: none; gap: 18px; padding-inline-start: min(46px, 8%); }
+.ol-choix { display: flex; flex: 0 1 auto; gap: min(18px, 4%); min-inline-size: 0; padding-inline-start: min(46px, 5%); }
 .ol-onglet {
   appearance: none;
   margin: 0;
@@ -482,7 +482,8 @@ global-search-bar kbd { display: none !important; }
   white-space: nowrap;
 }
 .ol-onglet[aria-pressed="true"] { border-block-end-color: var(--ol-bleu); font-weight: 600; color: var(--ol-encre); }
-.ol-onglet:hover { color: var(--ol-encre); }
+.ol-onglet:not(:disabled):hover { background-color: transparent !important; color: var(--ol-encre) !important; }
+.ol-onglet[aria-pressed="false"]:hover { border-block-end-color: var(--ol-bord-fort) !important; }
 #threadPaneHeaderBar { padding: 6px 12px 0 6px !important; border-block-end: 1px solid var(--ol-trait) !important; }
 #threadPaneHeaderBar .list-header-bar-container-start { flex: 1 1 auto; min-inline-size: 0; }
 body:not(.ol-recherche) :is(#threadPaneFolderName, #threadPaneFolderCount) { display: none !important; }
@@ -543,7 +544,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   font: inherit;
   -moz-context-properties: stroke;
 }
-.ol-reponse:hover { background-color: var(--ol-survol); }
+.ol-reponse:not(:disabled):hover { background-color: var(--ol-survol) !important; color: var(--ol-encre) !important; }
 .ol-repondre { background-image: var(--icon-reply); stroke: var(--ol-violet); }
 .ol-repondre-tous { background-image: var(--icon-reply-all); stroke: var(--ol-violet); }
 .ol-transferer { background-image: var(--icon-forward); stroke: var(--ol-bleu); }
@@ -862,7 +863,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 :root[ol-redaction] .address-label-container label { flex: 1 1 auto !important; text-align: center !important; }
 
 /* ---------- Palettes sous les boutons de rédaction ---------- */
-.ol-palette { --panel-background: var(--ol-papier); --panel-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 8px; --panel-padding: 0; color-scheme: light; }
+.ol-palette { --panel-background: var(--ol-papier); --panel-background-color: var(--ol-papier); --panel-color: var(--ol-encre); --panel-text-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 8px; --panel-padding: 0; color-scheme: light; }
 .ol-palette::part(content) { padding: 0; }
 @media (prefers-color-scheme: dark) { .ol-palette { color-scheme: dark; } }
 .ol-palette-boite {
@@ -878,7 +879,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-palette-boite .ol-couleur:hover { outline: 2px solid var(--ol-bleu, var(--ol-bleu)); outline-offset: 1px; }
 .ol-palette-boite .ol-palette-ligne { padding: 6px 8px; text-align: start; }
 .ol-palette-boite .ol-palette-ligne:hover { background: var(--ol-survol); }
-.ol-palette-boite .ol-auto::before { content: ""; display: inline-block; inline-size: 14px; block-size: 14px; margin-inline-end: 8px; vertical-align: -3px; border-radius: 3px; background: #000000; }
+.ol-palette-boite .ol-auto::before { content: ""; display: inline-block; inline-size: 14px; block-size: 14px; margin-inline-end: 8px; vertical-align: -3px; border-radius: 3px; background: var(--ol-encre); }
 .ol-palette-boite .ol-aucun::before { content: ""; display: inline-block; box-sizing: border-box; inline-size: 14px; block-size: 14px; margin-inline-end: 8px; vertical-align: -3px; border: 1px solid var(--ol-bord-fort); border-radius: 3px; background: linear-gradient(to top right, transparent 45%, var(--ol-rouge) 45% 55%, transparent 55%); }
 .ol-palette-boite .ol-plus { border-block-start: 1px solid var(--ol-trait); border-radius: 0 0 4px 4px; }
 #ol-palette-emoji .ol-palette-boite { inline-size: 322px; }
@@ -1109,7 +1110,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 /* Dans le message, la couleur est posée par Thunderbird en fond plein : un voile l'adoucit. */
 #expandedtagsBox .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 0; border-radius: 4px; background-image: linear-gradient(color-mix(in srgb, var(--ol-papier) 72%, transparent) 0 0) !important; color: var(--ol-encre) !important; font-size: 0.92em; font-weight: 400; line-height: 1.4; }
 .ol-retirer { appearance: none; inline-size: 16px; block-size: 16px; min-inline-size: 0; min-block-size: 0; margin: 0; margin-inline-end: -3px; padding: 0; border: 0; border-radius: 3px; background: var(--icon-close) center / 12px no-repeat; -moz-context-properties: stroke, fill; stroke: currentColor; fill: currentColor; color: inherit; }
-.ol-retirer:hover { background-color: var(--ol-voile); }
+.ol-retirer:not(:disabled):hover { background-color: var(--ol-voile) !important; }
 .ol-retirer:focus-visible { outline: 2px solid var(--ol-bleu); }
 #messageHeader #expandedtagsRow { padding-inline-start: 46px; }
 .ol-bandeau { display: flex; align-items: center; gap: 8px; margin-block-start: 6px; padding: 6px 10px; border-radius: 4px; background: var(--ol-fond); color: var(--ol-encre); }
@@ -1123,7 +1124,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 
 /* ---------- Menus du clic droit ---------- */
 [ol-menu], [ol-menu] menupopup, popupset > menupopup, #folderPaneContext {
-  --panel-background: var(--ol-papier); --panel-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 6px; --panel-padding: 4px;
+  --panel-background: var(--ol-papier); --panel-background-color: var(--ol-papier); --panel-color: var(--ol-encre); --panel-text-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 6px; --panel-padding: 4px;
   & :is(menu, menuitem) { min-block-size: 30px; padding: 3px 10px 3px 8px !important; border-radius: 4px; color: var(--ol-encre); }
   & :is(menu, menuitem)[disabled="true"] { color: var(--ol-eteint); }
   & :is(menu, menuitem)[_moz-menuactive]:not([disabled="true"]) { background-color: var(--ol-survol-fond) !important; color: var(--ol-encre) !important; }
@@ -1138,12 +1139,12 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 [ol-menu] :is(menu, menuitem):not([ol-icone], [checked]) > .menu-icon { visibility: hidden !important; }
 
 /* ---------- Ruban de la fenêtre principale (api/ruban.js) ---------- */
-#ol-ruban, #ol-ruban-fleche-simple { display: none; }
-:root[ol-mail][ol-ruban="classique"]:not(.customizingUnifiedToolbar) {
-  & #unifiedToolbarContent > li:not([item-id="search-bar"]) { display: none !important; }
+#ol-ruban { display: none; }
+:root[ol-mail][ol-ruban]:not(.customizingUnifiedToolbar) {
+  /* Les boutons des autres extensions restent dans le bandeau. */
+  & #unifiedToolbarContent > li:not([item-id="search-bar"], [item-id^="ext-"]) { display: none !important; }
   & #ol-ruban { display: block; }
 }
-:root[ol-mail][ol-ruban="simplifie"]:not(.customizingUnifiedToolbar) #ol-ruban-fleche-simple { display: block; }
 #ol-ruban, #ol-ruban-volet {
   color: var(--ol-encre);
   & [hidden] { display: none !important; }
@@ -1163,9 +1164,10 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   & .ol-ruban-colonne { display: flex; flex-direction: column; justify-content: space-evenly; }
 }
 #ol-ruban {
-  padding: 0 8px 6px; background: var(--ol-fond);
+  position: relative; padding: 0 8px 6px; background: var(--ol-fond);
   & .ol-ruban-onglets { display: flex; gap: 4px; padding-inline: 8px; overflow: auto hidden; scrollbar-width: none; }
   & .ol-ruban-onglet { appearance: none; flex: none; min-block-size: 30px; padding: 3px 9px 2px; border: 0; border-block-end: 2px solid transparent; border-radius: 0; background: transparent; color: var(--ol-encre); }
+  & .ol-ruban-onglet::after { content: attr(data-texte); display: block; block-size: 0; overflow: hidden; font-weight: 600; visibility: hidden; }
   & .ol-ruban-onglet:hover { border-block-end-color: var(--ol-bord-fort); }
   & .ol-ruban-onglet[aria-selected="true"] { border-block-end-color: var(--ol-bleu); font-weight: 600; }
   & .ol-ruban-corps { position: relative; margin-block-start: 6px; padding: 5px 30px 3px 4px; border-radius: var(--ol-rayon); background: var(--ol-papier); box-shadow: var(--ol-ombre); }
@@ -1178,9 +1180,22 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   & .ol-ruban-groupe.replie .ol-ruban-resume { display: flex; }
 }
 .ol-ruban-fleche { appearance: none; min-inline-size: 0; margin: 0; padding: 0; inline-size: 24px; block-size: 24px; border: 0; border-radius: 4px; background: url("resource://modern-ribbon/icons/chevron_down_16_regular.svg") center / 14px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }
-.ol-ruban-fleche:hover { background-color: var(--ol-survol-fond); }
-#ol-ruban-fleche-classique { position: absolute; inset-block-end: 4px; inset-inline-end: 4px; }
-#ol-ruban-fleche-simple { flex: none; align-self: center; margin-inline: 4px; }
+.ol-ruban-fleche:not(:disabled):hover { background-color: var(--ol-survol-fond) !important; }
+#ol-ruban-fleche-principale { position: absolute; z-index: 3; inset-block-end: 10px; inset-inline-end: 12px; }
+/* Onglets seuls : le ruban s'ouvre par-dessus la page. */
+#ol-ruban[ol-seuls] .ol-ruban-corps { position: absolute; z-index: 2; inset-inline: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), var(--ol-ombre); }
+#ol-ruban[ol-seuls] #ol-ruban-fleche-principale { inset-block: 3px auto; }
+/* Ruban simplifié : une ligne, sans titres de groupe. */
+:root[ol-ruban="simplifie"] #ol-ruban {
+  & .ol-ruban-corps { padding-block: 4px; }
+  & .ol-ruban-panneau { align-items: center; min-block-size: 30px; }
+  & .ol-ruban-groupe { flex-direction: row; align-items: center; padding-inline: 5px; }
+  & .ol-ruban-titre { display: none; }
+  & :is(.ol-ruban-dedans, .ol-ruban-colonne) { flex-direction: row; align-items: center; gap: 1px; }
+  & .ol-b-grand { flex-direction: row; justify-content: center; gap: 6px; min-inline-size: 0; max-inline-size: none; min-block-size: 28px; padding: 2px 7px; text-align: start; white-space: nowrap; }
+  & .ol-b-grand .ol-b-icone { inline-size: 18px; block-size: 18px; }
+  & .ol-ruban-groupe.serre + .ol-ruban-groupe.serre { padding-inline-start: 5px; }
+}
 #ol-ruban-volet { appearance: none; padding: 8px; border: 1px solid var(--ol-trait); border-radius: 6px; background: var(--ol-papier); }
 
 /* ---------- Invitation, réponse ou annulation reçue (api/invitation.js) ---------- */
@@ -1211,6 +1226,9 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   & .ol-inv-ligne { display: flex; gap: 10px; }
   & .ol-inv-ligne > .ol-inv-icone { margin-block-start: 1px; color: var(--ol-gris); }
   & .ol-inv-ligne > div { min-inline-size: 0; overflow-wrap: anywhere; }
+  & .ol-inv-conflit, & .ol-inv-conflit > .ol-inv-icone { color: var(--ol-ambre); }
+  & .ol-inv-texte { padding: 12px 16px; border-block-start: 1px solid var(--ol-trait); overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; }
+  & .ol-inv-texte > .ol-inv-lien { display: inline; text-align: start; user-select: text; }
   & .ol-inv-gris { color: var(--ol-gris); }
   & .ol-inv-barre { color: var(--ol-gris); text-decoration: line-through; }
   & .ol-inv-gens { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
@@ -1220,3 +1238,18 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   & .ol-inv-pastille[data-reponse="DECLINED"] { border-color: #d13438; background: #d13438; }
   & .ol-inv-lien { appearance: none; min-inline-size: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--ol-bleu); font: inherit; text-decoration: underline; cursor: pointer; }
 }
+
+/* ---------- Clavier : la ligne courante du volet actif se voit ---------- */
+:is(#folderTree:focus-within li.selected > .container, #threadTree:focus-within .card-layout.current .card-container) { outline: 1px solid var(--ol-bleu); outline-offset: -1px; }
+
+/* ---------- Bandeau « contenu distant bloqué » et voisins ---------- */
+notification-message[type="warning"] { --message-bar-background-color: var(--ol-suivi) !important; --message-bar-text-color: var(--ol-encre) !important; --message-bar-icon-color: var(--ol-ambre) !important; }
+notification-message[value="remoteContent"] { --message-bar-background-color: var(--ol-bleu-pale) !important; --message-bar-icon-color: var(--ol-bleu) !important; }
+
+/* Texte choisi dans les boîtes de Thunderbird, en sombre : il y échange fond et texte, ce qui devient illisible avec nos couleurs. */
+@media (prefers-color-scheme: dark) {
+  :root[lwt-tree-brighttext] :is(input, textarea)::selection { background-color: #0f6cbd !important; color: #ffffff !important; }
+}
+
+/* L'en-tête limité en hauteur par Thunderbird couperait les bandeaux d'importance et de suivi. */
+#messageHeader.scrollable { max-block-size: none !important; }

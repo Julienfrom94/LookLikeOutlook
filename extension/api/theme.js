@@ -30,7 +30,7 @@ const THEME_CLAIR = {
   sidebar: "#f3f3f3",
   sidebar_text: "#242424",
   sidebar_border: "#e0e0e0",
-  sidebar_highlight: "#deecf9",
+  sidebar_highlight: "#e3effb",
   sidebar_highlight_text: "#242424",
   button_background_hover: "#e6e6e6",
   button_background_active: "#d6d6d6",
