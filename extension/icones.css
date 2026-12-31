@@ -1,0 +1,170 @@
+/* Fabriqué par outils/icones.py : icônes Fluent de Microsoft (licence MIT). */
+:root, :host {
+  --icon-mail: url("resource://modern-ribbon/icons/mail_16_regular.svg") !important;
+  --icon-mail-secure: url("resource://modern-ribbon/icons/mail_shield_16_regular.svg") !important;
+  --icon-new-mail: url("resource://modern-ribbon/icons/mail_add_16_regular.svg") !important;
+  --icon-trash: url("resource://modern-ribbon/icons/delete_16_regular.svg") !important;
+  --icon-archive: url("resource://modern-ribbon/icons/archive_16_regular.svg") !important;
+  --icon-reply: url("resource://modern-ribbon/icons/arrow_reply_16_regular.svg") !important;
+  --icon-reply-all: url("resource://modern-ribbon/icons/arrow_reply_all_16_regular.svg") !important;
+  --icon-reply-list: url("resource://modern-ribbon/icons/arrow_reply_all_16_regular.svg") !important;
+  --icon-forward: url("resource://modern-ribbon/icons/arrow_forward_16_regular.svg") !important;
+  --icon-redirect: url("resource://modern-ribbon/icons/arrow_forward_16_regular.svg") !important;
+  --icon-reply-col: url("resource://modern-ribbon/icons/arrow_reply_16_regular.svg") !important;
+  --icon-forward-col: url("resource://modern-ribbon/icons/arrow_forward_16_regular.svg") !important;
+  --icon-redirect-col: url("resource://modern-ribbon/icons/arrow_forward_16_regular.svg") !important;
+  --icon-get-mail: url("resource://modern-ribbon/icons/cloud_arrow_down_16_regular.svg") !important;
+  --icon-cloud-download: url("resource://modern-ribbon/icons/arrow_sync_16_regular.svg") !important;
+  --icon-inbox: url("resource://modern-ribbon/icons/mail_inbox_16_regular.svg") !important;
+  --icon-draft: url("resource://modern-ribbon/icons/drafts_16_regular.svg") !important;
+  --icon-sent: url("resource://modern-ribbon/icons/send_16_regular.svg") !important;
+  --icon-outbox: url("resource://modern-ribbon/icons/arrow_upload_16_regular.svg") !important;
+  --icon-folder: url("resource://modern-ribbon/icons/folder_16_regular.svg") !important;
+  --icon-folder-filter: url("resource://modern-ribbon/icons/filter_16_regular.svg") !important;
+  --icon-folder-rss: url("resource://modern-ribbon/icons/rss_16_regular.svg") !important;
+  --icon-rss: url("resource://modern-ribbon/icons/rss_16_regular.svg") !important;
+  --icon-template: url("resource://modern-ribbon/icons/document_edit_16_regular.svg") !important;
+  --icon-spam: url("resource://modern-ribbon/icons/mail_prohibited_16_regular.svg") !important;
+  --icon-tag: url("resource://modern-ribbon/icons/tag_16_regular.svg") !important;
+  --icon-unread: url("resource://modern-ribbon/icons/mail_unread_16_regular.svg") !important;
+  --icon-file: url("resource://modern-ribbon/icons/folder_arrow_right_16_regular.svg") !important;
+  --icon-more: url("resource://modern-ribbon/icons/more_horizontal_16_regular.svg") !important;
+  --icon-kebab: url("resource://modern-ribbon/icons/more_horizontal_16_regular.svg") !important;
+  --icon-star: url("resource://modern-ribbon/icons/flag_16_regular.svg") !important;
+  --icon-filter: url("resource://modern-ribbon/icons/filter_16_regular.svg") !important;
+  --icon-pin: url("resource://modern-ribbon/icons/pin_16_regular.svg") !important;
+  --icon-search: url("resource://modern-ribbon/icons/search_16_regular.svg") !important;
+  --icon-calendar: url("resource://modern-ribbon/icons/calendar_ltr_16_regular.svg") !important;
+  --icon-new-event: url("resource://modern-ribbon/icons/calendar_add_16_regular.svg") !important;
+  --icon-tasks: url("resource://modern-ribbon/icons/clipboard_task_16_regular.svg") !important;
+  --icon-new-task: url("resource://modern-ribbon/icons/clipboard_task_16_regular.svg") !important;
+  --icon-chat: url("resource://modern-ribbon/icons/chat_16_regular.svg") !important;
+  --icon-new-chat: url("resource://modern-ribbon/icons/chat_add_16_regular.svg") !important;
+  --icon-address-book: url("resource://modern-ribbon/icons/people_16_regular.svg") !important;
+  --icon-new-address-book: url("resource://modern-ribbon/icons/book_contacts_16_regular.svg") !important;
+  --icon-settings: url("resource://modern-ribbon/icons/settings_16_regular.svg") !important;
+  --icon-attachment: url("resource://modern-ribbon/icons/attach_16_regular.svg") !important;
+  --icon-print: url("resource://modern-ribbon/icons/print_16_regular.svg") !important;
+  --icon-close: url("resource://modern-ribbon/icons/dismiss_16_regular.svg") !important;
+  --icon-app-menu: url("resource://modern-ribbon/icons/navigation_16_regular.svg") !important;
+  --icon-spaces-menu: url("resource://modern-ribbon/icons/navigation_16_regular.svg") !important;
+  --icon-collapse: url("resource://modern-ribbon/icons/panel_left_contract_16_regular.svg") !important;
+  --icon-nav-down: url("resource://modern-ribbon/icons/chevron_down_16_regular.svg") !important;
+  --icon-nav-up: url("resource://modern-ribbon/icons/chevron_up_16_regular.svg") !important;
+  --icon-nav-left: url("resource://modern-ribbon/icons/chevron_left_16_regular.svg") !important;
+  --icon-nav-right: url("resource://modern-ribbon/icons/chevron_right_16_regular.svg") !important;
+  --icon-nav-back: url("resource://modern-ribbon/icons/arrow_left_16_regular.svg") !important;
+  --icon-nav-forward: url("resource://modern-ribbon/icons/arrow_right_16_regular.svg") !important;
+  --icon-contact: url("resource://modern-ribbon/icons/person_16_regular.svg") !important;
+  --icon-new-contact: url("resource://modern-ribbon/icons/person_add_16_regular.svg") !important;
+  --icon-user: url("resource://modern-ribbon/icons/person_16_regular.svg") !important;
+  --icon-user-list: url("resource://modern-ribbon/icons/people_16_regular.svg") !important;
+  --icon-pencil: url("resource://modern-ribbon/icons/edit_16_regular.svg") !important;
+  --icon-copy: url("resource://modern-ribbon/icons/copy_16_regular.svg") !important;
+  --icon-cut: url("resource://modern-ribbon/icons/cut_16_regular.svg") !important;
+  --icon-paste: url("resource://modern-ribbon/icons/clipboard_paste_16_regular.svg") !important;
+  --icon-link: url("resource://modern-ribbon/icons/link_16_regular.svg") !important;
+  --icon-lock: url("resource://modern-ribbon/icons/lock_closed_16_regular.svg") !important;
+  --icon-shield: url("resource://modern-ribbon/icons/shield_16_regular.svg") !important;
+  --icon-warning: url("resource://modern-ribbon/icons/warning_16_regular.svg") !important;
+  --icon-info: url("resource://modern-ribbon/icons/info_16_regular.svg") !important;
+  --icon-question: url("resource://modern-ribbon/icons/question_circle_16_regular.svg") !important;
+  --icon-eye: url("resource://modern-ribbon/icons/eye_16_regular.svg") !important;
+  --icon-hidden: url("resource://modern-ribbon/icons/eye_off_16_regular.svg") !important;
+  --icon-download: url("resource://modern-ribbon/icons/arrow_download_16_regular.svg") !important;
+  --icon-import: url("resource://modern-ribbon/icons/arrow_download_16_regular.svg") !important;
+  --icon-export: url("resource://modern-ribbon/icons/arrow_upload_16_regular.svg") !important;
+  --icon-extension: url("resource://modern-ribbon/icons/puzzle_piece_16_regular.svg") !important;
+  --icon-globe: url("resource://modern-ribbon/icons/globe_16_regular.svg") !important;
+  --icon-conversation: url("resource://modern-ribbon/icons/comment_multiple_16_regular.svg") !important;
+  --icon-sync: url("resource://modern-ribbon/icons/arrow_sync_16_regular.svg") !important;
+  --icon-key: url("resource://modern-ribbon/icons/key_16_regular.svg") !important;
+  --icon-add: url("resource://modern-ribbon/icons/add_16_regular.svg") !important;
+  --icon-priority: url("resource://modern-ribbon/icons/important_16_regular.svg") !important;
+  --icon-quote: url("resource://modern-ribbon/icons/text_quote_16_regular.svg") !important;
+  --icon-display-options: url("resource://modern-ribbon/icons/options_16_regular.svg") !important;
+  --icon-spelling: url("resource://modern-ribbon/icons/text_grammar_checkmark_20_regular.svg") !important;
+  --ol-mail: url("resource://modern-ribbon/icons/mail_20_regular.svg");
+  --ol-calendar-ltr: url("resource://modern-ribbon/icons/calendar_ltr_20_regular.svg");
+  --ol-people: url("resource://modern-ribbon/icons/people_20_regular.svg");
+  --ol-clipboard-task: url("resource://modern-ribbon/icons/clipboard_task_20_regular.svg");
+  --ol-chat: url("resource://modern-ribbon/icons/chat_20_regular.svg");
+  --ol-settings: url("resource://modern-ribbon/icons/settings_20_regular.svg");
+  --ol-delete: url("resource://modern-ribbon/icons/delete_20_regular.svg");
+  --ol-archive: url("resource://modern-ribbon/icons/archive_20_regular.svg");
+  --ol-arrow-reply: url("resource://modern-ribbon/icons/arrow_reply_20_regular.svg");
+  --ol-arrow-reply-all: url("resource://modern-ribbon/icons/arrow_reply_all_20_regular.svg");
+  --ol-arrow-forward: url("resource://modern-ribbon/icons/arrow_forward_20_regular.svg");
+  --ol-folder-arrow-right: url("resource://modern-ribbon/icons/folder_arrow_right_20_regular.svg");
+  --ol-tag: url("resource://modern-ribbon/icons/tag_20_regular.svg");
+  --ol-mail-read: url("resource://modern-ribbon/icons/mail_read_20_regular.svg");
+  --ol-arrow-sync: url("resource://modern-ribbon/icons/arrow_sync_20_regular.svg");
+  --ol-compose: url("resource://modern-ribbon/icons/compose_20_regular.svg");
+  --ol-text-color: url("resource://modern-ribbon/icons/text_color_20_regular.svg");
+  --ol-highlight: url("resource://modern-ribbon/icons/highlight_20_regular.svg");
+  --ol-text-density: url("resource://modern-ribbon/icons/text_density_20_regular.svg");
+  --ol-location: url("resource://modern-ribbon/icons/location_20_regular.svg");
+  --ol-clock: url("resource://modern-ribbon/icons/clock_20_regular.svg");
+  --ol-arrow-repeat-all: url("resource://modern-ribbon/icons/arrow_repeat_all_20_regular.svg");
+  --ol-alert: url("resource://modern-ribbon/icons/alert_20_regular.svg");
+  --ol-text-align-left: url("resource://modern-ribbon/icons/text_align_left_20_regular.svg");
+  --ol-text-align-center: url("resource://modern-ribbon/icons/text_align_center_20_regular.svg");
+  --ol-text-align-right: url("resource://modern-ribbon/icons/text_align_right_20_regular.svg");
+  --ol-text-align-justify: url("resource://modern-ribbon/icons/text_align_justify_20_regular.svg");
+  --ol-mail-plein: url("resource://modern-ribbon/icons/mail_20_filled.svg");
+  --ol-calendar-ltr-plein: url("resource://modern-ribbon/icons/calendar_ltr_20_filled.svg");
+  --ol-people-plein: url("resource://modern-ribbon/icons/people_20_filled.svg");
+  --ol-clipboard-task-plein: url("resource://modern-ribbon/icons/clipboard_task_20_filled.svg");
+  --ol-chat-plein: url("resource://modern-ribbon/icons/chat_20_filled.svg");
+  --ol-settings-plein: url("resource://modern-ribbon/icons/settings_20_filled.svg");
+  --ol-mail-prohibited-duo: url("resource://modern-ribbon/icons/mail_prohibited_20_duo.svg");
+}
+#boldButton { list-style-image: url("resource://modern-ribbon/icons/text_bold_20_regular.svg") !important; }
+#italicButton { list-style-image: url("resource://modern-ribbon/icons/text_italic_20_regular.svg") !important; }
+#underlineButton { list-style-image: url("resource://modern-ribbon/icons/text_underline_20_regular.svg") !important; }
+#ol-r-al-left { list-style-image: url("resource://modern-ribbon/icons/text_align_left_20_regular.svg") !important; }
+#ol-r-al-center { list-style-image: url("resource://modern-ribbon/icons/text_align_center_20_regular.svg") !important; }
+#ol-r-al-right { list-style-image: url("resource://modern-ribbon/icons/text_align_right_20_regular.svg") !important; }
+#ol-r-al-justify { list-style-image: url("resource://modern-ribbon/icons/text_align_justify_20_regular.svg") !important; }
+#InsertPopupButton { list-style-image: url("resource://modern-ribbon/icons/more_horizontal_20_regular.svg") !important; }
+#smileButtonMenu { list-style-image: url("resource://modern-ribbon/icons/emoji_20_regular.svg") !important; }
+#AbsoluteFontSizeButton { list-style-image: url("resource://modern-ribbon/icons/text_font_size_20_regular.svg") !important; }
+#button-save { list-style-image: url("resource://modern-ribbon/icons/save_20_regular.svg") !important; }
+#button-saveandclose { list-style-image: url("resource://modern-ribbon/icons/save_20_regular.svg") !important; }
+#button-attendees { list-style-image: url("resource://modern-ribbon/icons/person_add_20_regular.svg") !important; }
+#button-privacy { list-style-image: url("resource://modern-ribbon/icons/lock_closed_20_regular.svg") !important; }
+#button-url { list-style-image: url("resource://modern-ribbon/icons/attach_20_regular.svg") !important; }
+#linkButton { list-style-image: url("resource://modern-ribbon/icons/link_20_regular.svg") !important; }
+#keepduration-button { list-style-image: url("resource://modern-ribbon/icons/link_20_regular.svg") !important; }
+#ol-r-cut { list-style-image: url("resource://modern-ribbon/icons/cut_20_regular.svg") !important; }
+#ol-r-copy { list-style-image: url("resource://modern-ribbon/icons/copy_20_regular.svg") !important; }
+#ol-r-undo { list-style-image: url("resource://modern-ribbon/icons/arrow_undo_20_regular.svg") !important; }
+#ol-r-redo { list-style-image: url("resource://modern-ribbon/icons/arrow_redo_20_regular.svg") !important; }
+#ol-r-strike { list-style-image: url("resource://modern-ribbon/icons/text_strikethrough_20_regular.svg") !important; }
+#ol-r-sub { list-style-image: url("resource://modern-ribbon/icons/text_subscript_20_regular.svg") !important; }
+#ol-r-sup { list-style-image: url("resource://modern-ribbon/icons/text_superscript_20_regular.svg") !important; }
+#ol-r-attach { list-style-image: url("resource://modern-ribbon/icons/attach_20_regular.svg") !important; }
+#ol-r-link { list-style-image: url("resource://modern-ribbon/icons/link_20_regular.svg") !important; }
+#ol-r-high { list-style-image: url("resource://modern-ribbon/icons/important_20_regular.svg") !important; }
+#ol-r-low { list-style-image: url("resource://modern-ribbon/icons/arrow_down_20_regular.svg") !important; }
+#ol-r-paste { list-style-image: url("resource://modern-ribbon/icons/clipboard_paste_32_duo.svg") !important; }
+#ol-r-print { list-style-image: url("resource://modern-ribbon/icons/print_32_light.svg") !important; }
+#ol-r-para { list-style-image: url("resource://modern-ribbon/icons/launcher_16_duo.svg") !important; }
+#ol-r-police { list-style-image: url("resource://modern-ribbon/icons/launcher_16_duo.svg") !important; }
+#ulButton { list-style-image: url("resource://modern-ribbon/icons/text_bullet_list_ltr_20_duo.svg") !important; }
+#olButton { list-style-image: url("resource://modern-ribbon/icons/text_number_list_ltr_20_duo.svg") !important; }
+#outdentButton { list-style-image: url("resource://modern-ribbon/icons/text_indent_decrease_ltr_20_duo.svg") !important; }
+#indentButton { list-style-image: url("resource://modern-ribbon/icons/text_indent_increase_ltr_20_duo.svg") !important; }
+#IncreaseFontSizeButton { list-style-image: url("resource://modern-ribbon/icons/font_increase_20_duo.svg") !important; }
+#DecreaseFontSizeButton { list-style-image: url("resource://modern-ribbon/icons/font_decrease_20_duo.svg") !important; }
+#removeStylingButton { list-style-image: url("resource://modern-ribbon/icons/text_clear_formatting_20_duo.svg") !important; }
+#ol-r-image { list-style-image: url("resource://modern-ribbon/icons/image_20_duo.svg") !important; }
+#ol-r-table { list-style-image: url("resource://modern-ribbon/icons/table_20_duo.svg") !important; }
+#ol-r-img-bordure { list-style-image: url("resource://modern-ribbon/icons/image_border_32_duo.svg") !important; }
+#ol-r-img-ombre { list-style-image: url("resource://modern-ribbon/icons/image_shadow_32_duo.svg") !important; }
+#ol-r-img-rogner { list-style-image: url("resource://modern-ribbon/icons/crop_32_duo.svg") !important; }
+#ol-r-img-taille { list-style-image: url("resource://modern-ribbon/icons/resize_image_32_duo.svg") !important; }
+#ol-r-img-pivoter { list-style-image: url("resource://modern-ribbon/icons/rotate_32_duo.svg") !important; }
+#ol-r-img-changer { list-style-image: url("resource://modern-ribbon/icons/image_add_32_duo.svg") !important; }
+#ol-r-img-alt { list-style-image: url("resource://modern-ribbon/icons/image_alt_text_32_duo.svg") !important; }
+#ol-r-img-lien { list-style-image: url("resource://modern-ribbon/icons/link_32_light.svg") !important; }

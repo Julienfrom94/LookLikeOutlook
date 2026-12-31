@@ -1,0 +1,33 @@
+[
+  {
+    "namespace": "modernRibbon",
+    "description": "LookLikeOutlook",
+    "functions": [
+      {
+        "name": "lire",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "ecrire",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "nom",
+            "type": "string",
+            "enum": [
+              "citation",
+              "sansTirets"
+            ]
+          },
+          {
+            "name": "valeur",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+]

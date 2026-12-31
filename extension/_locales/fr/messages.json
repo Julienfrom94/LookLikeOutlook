@@ -1,0 +1,546 @@
+{
+  "markRead": {
+    "message": "Marquer comme lu ou non lu"
+  },
+  "flag": {
+    "message": "Ajouter ou retirer l’indicateur"
+  },
+  "archive": {
+    "message": "Archiver"
+  },
+  "delete": {
+    "message": "Supprimer"
+  },
+  "today": {
+    "message": "Aujourd’hui"
+  },
+  "yesterday": {
+    "message": "Hier"
+  },
+  "thisWeek": {
+    "message": "Cette semaine"
+  },
+  "lastWeek": {
+    "message": "La semaine dernière"
+  },
+  "all": {
+    "message": "Tous"
+  },
+  "unread": {
+    "message": "Non lus"
+  },
+  "leaveSearch": {
+    "message": "Quitter"
+  },
+  "leaveSearchTitle": {
+    "message": "Quitter la recherche et revenir au dossier"
+  },
+  "searchResults": {
+    "message": "Résultats de la recherche"
+  },
+  "reply": {
+    "message": "Répondre"
+  },
+  "replyAll": {
+    "message": "Rép. à tous"
+  },
+  "forward": {
+    "message": "Transférer"
+  },
+  "moreSend": {
+    "message": "Autres façons d’envoyer"
+  },
+  "sendNow": {
+    "message": "Envoyer maintenant"
+  },
+  "discard": {
+    "message": "Ignorer"
+  },
+  "discardTitle": {
+    "message": "Fermer ce message (Thunderbird propose de garder un brouillon)"
+  },
+  "addSubject": {
+    "message": "Ajouter un objet"
+  },
+  "name": {
+    "message": "LookLikeOutlook"
+  },
+  "description": {
+    "message": "Donne à Thunderbird l’apparence du nouvel Outlook : ruban, mode sombre, pastilles d’expéditeur, rédaction, agenda et contacts. Projet indépendant, sans lien avec Microsoft."
+  },
+  "send": {
+    "message": "Envoyer"
+  },
+  "sendLater": {
+    "message": "Envoyer plus tard"
+  },
+  "resultsFor": {
+    "message": "Résultats pour « $TERM$ »",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "to": {
+    "message": "À"
+  },
+  "cc": {
+    "message": "Cc"
+  },
+  "bcc": {
+    "message": "Cci"
+  },
+  "grpClipboard": {
+    "message": "Presse-papiers"
+  },
+  "grpText": {
+    "message": "Texte de base"
+  },
+  "grpParagraph": {
+    "message": "Paragraphe"
+  },
+  "grpInsert": {
+    "message": "Insérer"
+  },
+  "grpTags": {
+    "message": "Balises"
+  },
+  "grpPrint": {
+    "message": "Imprimer"
+  },
+  "paste": {
+    "message": "Coller"
+  },
+  "cut": {
+    "message": "Couper"
+  },
+  "copy": {
+    "message": "Copier"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "redo": {
+    "message": "Rétablir"
+  },
+  "strike": {
+    "message": "Barré"
+  },
+  "sub": {
+    "message": "Indice"
+  },
+  "sup": {
+    "message": "Exposant"
+  },
+  "attachFile": {
+    "message": "Joindre un fichier"
+  },
+  "picture": {
+    "message": "Images"
+  },
+  "link": {
+    "message": "Lien"
+  },
+  "table": {
+    "message": "Tableau"
+  },
+  "high": {
+    "message": "Importance élevée"
+  },
+  "low": {
+    "message": "Importance faible"
+  },
+  "print": {
+    "message": "Imprimer"
+  },
+  "foldRibbon": {
+    "message": "Réduire ou agrandir le ruban"
+  },
+  "density": {
+    "message": "Densité"
+  },
+  "roomy": {
+    "message": "Spacieux"
+  },
+  "cozy": {
+    "message": "Confortable"
+  },
+  "compact": {
+    "message": "Compact"
+  },
+  "hFrom": {
+    "message": "De :"
+  },
+  "hSent": {
+    "message": "Envoyé :"
+  },
+  "hTo": {
+    "message": "À :"
+  },
+  "hCc": {
+    "message": "Cc :"
+  },
+  "hSubject": {
+    "message": "Objet :"
+  },
+  "autoColor": {
+    "message": "Automatique"
+  },
+  "themeColors": {
+    "message": "Couleurs du thème"
+  },
+  "standardColors": {
+    "message": "Couleurs standard"
+  },
+  "moreColors": {
+    "message": "Autres couleurs…"
+  },
+  "noHighlight": {
+    "message": "Aucun surlignage"
+  },
+  "textColor": {
+    "message": "Couleur du texte"
+  },
+  "highlight": {
+    "message": "Surlignage"
+  },
+  "insertTable": {
+    "message": "Insérer un tableau"
+  },
+  "moreTable": {
+    "message": "Options du tableau…"
+  },
+  "colorNames": {
+    "message": "Rouge foncé,Rouge,Orange,Jaune,Vert clair,Vert,Bleu clair,Bleu,Bleu foncé,Violet"
+  },
+  "fileOptions": {
+    "message": "Options du fichier"
+  },
+  "grpImgStyle": {
+    "message": "Styles d’images"
+  },
+  "grpImgSize": {
+    "message": "Disposer et dimensionner"
+  },
+  "grpImgAdjust": {
+    "message": "Ajuster"
+  },
+  "grpImgAlt": {
+    "message": "Accessibilité"
+  },
+  "imgBorder": {
+    "message": "Bordure"
+  },
+  "imgShadow": {
+    "message": "Ombre"
+  },
+  "crop": {
+    "message": "Rogner"
+  },
+  "imgSize": {
+    "message": "Taille"
+  },
+  "imgRotate": {
+    "message": "Pivoter"
+  },
+  "imgReplace": {
+    "message": "Changer d’image"
+  },
+  "altText": {
+    "message": "Texte de remplacement"
+  },
+  "altHelp": {
+    "message": "Décrivez l’image pour les personnes qui ne la voient pas."
+  },
+  "noBorder": {
+    "message": "Aucune bordure"
+  },
+  "thickness": {
+    "message": "Épaisseur"
+  },
+  "shadowNone": {
+    "message": "Aucune ombre"
+  },
+  "shadowLight": {
+    "message": "Légère"
+  },
+  "shadowMedium": {
+    "message": "Moyenne"
+  },
+  "shadowStrong": {
+    "message": "Forte"
+  },
+  "rotateRight": {
+    "message": "Pivoter à droite de 90°"
+  },
+  "rotateLeft": {
+    "message": "Pivoter à gauche de 90°"
+  },
+  "flipVertical": {
+    "message": "Retourner verticalement"
+  },
+  "flipHorizontal": {
+    "message": "Retourner horizontalement"
+  },
+  "sizeSmall": {
+    "message": "Petite"
+  },
+  "sizeMedium": {
+    "message": "Moyenne"
+  },
+  "sizeFit": {
+    "message": "Ajustée à la page"
+  },
+  "sizeOriginal": {
+    "message": "Taille d’origine"
+  },
+  "widthPx": {
+    "message": "Largeur (px)"
+  },
+  "cropReset": {
+    "message": "Image entière"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "linkText": {
+    "message": "Texte à afficher"
+  },
+  "linkAddress": {
+    "message": "Adresse"
+  },
+  "linkRemove": {
+    "message": "Supprimer le lien"
+  },
+  "emojiSearch": {
+    "message": "Rechercher un emoji"
+  },
+  "emojiRecent": {
+    "message": "Utilisés récemment"
+  },
+  "emojiNone": {
+    "message": "Aucun emoji trouvé"
+  },
+  "emojiGroups": {
+    "message": "Visages,Personnes,,Animaux et nature,Nourriture,Voyages et lieux,Activités,Objets,Symboles,Drapeaux"
+  },
+  "badPicture": {
+    "message": "« $NAME$ » ne peut pas être lu comme une image.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "paraSettings": {
+    "message": "Paramètres du paragraphe"
+  },
+  "paraAlign": {
+    "message": "Alignement"
+  },
+  "paraAlign_left": {
+    "message": "À gauche"
+  },
+  "paraAlign_center": {
+    "message": "Centré"
+  },
+  "paraAlign_right": {
+    "message": "À droite"
+  },
+  "paraAlign_justify": {
+    "message": "Justifié"
+  },
+  "paraIndent": {
+    "message": "Retrait"
+  },
+  "paraLeft": {
+    "message": "Gauche"
+  },
+  "paraRight": {
+    "message": "Droite"
+  },
+  "paraSpecial": {
+    "message": "Spécial"
+  },
+  "paraSpecial_none": {
+    "message": "(aucun)"
+  },
+  "paraSpecial_first": {
+    "message": "Première ligne"
+  },
+  "paraSpecial_hanging": {
+    "message": "Suspendu"
+  },
+  "paraBy": {
+    "message": "De"
+  },
+  "paraSpacing": {
+    "message": "Espacement"
+  },
+  "paraBefore": {
+    "message": "Avant"
+  },
+  "paraAfter": {
+    "message": "Après"
+  },
+  "paraLine": {
+    "message": "Interligne"
+  },
+  "paraLine_single": {
+    "message": "Simple"
+  },
+  "paraLine_1_15": {
+    "message": "1,15 ligne"
+  },
+  "paraLine_1_5": {
+    "message": "1,5 ligne"
+  },
+  "paraLine_2": {
+    "message": "Double"
+  },
+  "paraLine_multiple": {
+    "message": "Multiple"
+  },
+  "paraLine_exact": {
+    "message": "Exactement"
+  },
+  "paraAt": {
+    "message": "De"
+  },
+  "paraReset": {
+    "message": "Par défaut"
+  },
+  "fontSettings": {
+    "message": "Paramètres de police"
+  },
+  "fontTab": {
+    "message": "Police, style et attributs"
+  },
+  "fontAdvanced": {
+    "message": "Paramètres avancés"
+  },
+  "fontName": {
+    "message": "Police"
+  },
+  "fontStyle": {
+    "message": "Style de police"
+  },
+  "fontStyle_normal": {
+    "message": "Normal"
+  },
+  "fontStyle_italic": {
+    "message": "Italique"
+  },
+  "fontStyle_bold": {
+    "message": "Gras"
+  },
+  "fontStyle_bolditalic": {
+    "message": "Gras italique"
+  },
+  "fontSize": {
+    "message": "Taille"
+  },
+  "fontColor": {
+    "message": "Couleur de police"
+  },
+  "underline": {
+    "message": "Soulignement"
+  },
+  "underlineColor": {
+    "message": "Couleur de soulignement"
+  },
+  "underline_none": {
+    "message": "(aucun)"
+  },
+  "underline_single": {
+    "message": "Simple"
+  },
+  "underline_double": {
+    "message": "Double"
+  },
+  "underline_dotted": {
+    "message": "Pointillés"
+  },
+  "underline_dashed": {
+    "message": "Tirets"
+  },
+  "underline_wavy": {
+    "message": "Ondulé"
+  },
+  "fontEffects": {
+    "message": "Effets"
+  },
+  "smallCaps": {
+    "message": "Petites capitales"
+  },
+  "allCaps": {
+    "message": "Capitales"
+  },
+  "charSpacing": {
+    "message": "Espacement des caractères"
+  },
+  "spacingKind": {
+    "message": "Espacement"
+  },
+  "spacing_normal": {
+    "message": "Normal"
+  },
+  "spacing_wide": {
+    "message": "Étendu"
+  },
+  "spacing_narrow": {
+    "message": "Condensé"
+  },
+  "spacingBy": {
+    "message": "De"
+  },
+  "positionKind": {
+    "message": "Position"
+  },
+  "position_normal": {
+    "message": "Normale"
+  },
+  "position_raised": {
+    "message": "Décalage haut"
+  },
+  "position_lowered": {
+    "message": "Décalage bas"
+  },
+  "positionBy": {
+    "message": "De"
+  },
+  "preview": {
+    "message": "Aperçu"
+  },
+  "sampleText": {
+    "message": "Texte exemple"
+  },
+  "paraPrevious": {
+    "message": "Paragraphe précédent"
+  },
+  "paraNext": {
+    "message": "Paragraphe suivant"
+  },
+  "optReply": {
+    "message": "Réponses"
+  },
+  "optHeader": {
+    "message": "Placer un bloc De / Envoyé / À / Objet au-dessus du message cité, et écrire au-dessus"
+  },
+  "optDashes": {
+    "message": "Ne pas ajouter la ligne « -- » au-dessus de la signature"
+  },
+  "optNote": {
+    "message": "Ces deux réglages changent les messages que vous envoyez. Décochez-les pour retrouver les réponses de Thunderbird. Ils valent pour le prochain message ouvert."
+  },
+  "pictureNotLoaded": {
+    "message": "Cette image n’est pas affichée. Autorisez d’abord l’affichage du contenu distant, puis recommencez."
+  }
+}

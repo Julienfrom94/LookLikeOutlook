@@ -1,0 +1,546 @@
+{
+  "markRead": {
+    "message": "Mark as read or unread"
+  },
+  "flag": {
+    "message": "Add or remove the flag"
+  },
+  "archive": {
+    "message": "Archive"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "yesterday": {
+    "message": "Yesterday"
+  },
+  "thisWeek": {
+    "message": "This week"
+  },
+  "lastWeek": {
+    "message": "Last week"
+  },
+  "all": {
+    "message": "All"
+  },
+  "unread": {
+    "message": "Unread"
+  },
+  "leaveSearch": {
+    "message": "Close"
+  },
+  "leaveSearchTitle": {
+    "message": "Close the search and go back to the folder"
+  },
+  "searchResults": {
+    "message": "Search results"
+  },
+  "reply": {
+    "message": "Reply"
+  },
+  "replyAll": {
+    "message": "Reply all"
+  },
+  "forward": {
+    "message": "Forward"
+  },
+  "moreSend": {
+    "message": "More send options"
+  },
+  "sendNow": {
+    "message": "Send now"
+  },
+  "discard": {
+    "message": "Discard"
+  },
+  "discardTitle": {
+    "message": "Close this message (Thunderbird offers to keep a draft)"
+  },
+  "addSubject": {
+    "message": "Add a subject"
+  },
+  "name": {
+    "message": "LookLikeOutlook"
+  },
+  "description": {
+    "message": "Makes Thunderbird look like the new Outlook: ribbon, dark mode, sender avatars, compose window, calendar and contacts. Independent project, not affiliated with Microsoft."
+  },
+  "send": {
+    "message": "Send"
+  },
+  "sendLater": {
+    "message": "Send later"
+  },
+  "resultsFor": {
+    "message": "Results for “$TERM$”",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "to": {
+    "message": "To"
+  },
+  "cc": {
+    "message": "Cc"
+  },
+  "bcc": {
+    "message": "Bcc"
+  },
+  "grpClipboard": {
+    "message": "Clipboard"
+  },
+  "grpText": {
+    "message": "Basic text"
+  },
+  "grpParagraph": {
+    "message": "Paragraph"
+  },
+  "grpInsert": {
+    "message": "Insert"
+  },
+  "grpTags": {
+    "message": "Tags"
+  },
+  "grpPrint": {
+    "message": "Print"
+  },
+  "paste": {
+    "message": "Paste"
+  },
+  "cut": {
+    "message": "Cut"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "redo": {
+    "message": "Redo"
+  },
+  "strike": {
+    "message": "Strikethrough"
+  },
+  "sub": {
+    "message": "Subscript"
+  },
+  "sup": {
+    "message": "Superscript"
+  },
+  "attachFile": {
+    "message": "Attach file"
+  },
+  "picture": {
+    "message": "Pictures"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "table": {
+    "message": "Table"
+  },
+  "high": {
+    "message": "High importance"
+  },
+  "low": {
+    "message": "Low importance"
+  },
+  "print": {
+    "message": "Print"
+  },
+  "foldRibbon": {
+    "message": "Collapse or expand the ribbon"
+  },
+  "density": {
+    "message": "Density"
+  },
+  "roomy": {
+    "message": "Roomy"
+  },
+  "cozy": {
+    "message": "Cozy"
+  },
+  "compact": {
+    "message": "Compact"
+  },
+  "hFrom": {
+    "message": "From:"
+  },
+  "hSent": {
+    "message": "Sent:"
+  },
+  "hTo": {
+    "message": "To:"
+  },
+  "hCc": {
+    "message": "Cc:"
+  },
+  "hSubject": {
+    "message": "Subject:"
+  },
+  "autoColor": {
+    "message": "Automatic"
+  },
+  "themeColors": {
+    "message": "Theme colors"
+  },
+  "standardColors": {
+    "message": "Standard colors"
+  },
+  "moreColors": {
+    "message": "More colors…"
+  },
+  "noHighlight": {
+    "message": "No highlight"
+  },
+  "textColor": {
+    "message": "Text color"
+  },
+  "highlight": {
+    "message": "Highlight"
+  },
+  "insertTable": {
+    "message": "Insert table"
+  },
+  "moreTable": {
+    "message": "Table options…"
+  },
+  "colorNames": {
+    "message": "Dark red,Red,Orange,Yellow,Light green,Green,Light blue,Blue,Dark blue,Purple"
+  },
+  "fileOptions": {
+    "message": "File options"
+  },
+  "grpImgStyle": {
+    "message": "Picture styles"
+  },
+  "grpImgSize": {
+    "message": "Arrange and size"
+  },
+  "grpImgAdjust": {
+    "message": "Adjust"
+  },
+  "grpImgAlt": {
+    "message": "Accessibility"
+  },
+  "imgBorder": {
+    "message": "Border"
+  },
+  "imgShadow": {
+    "message": "Shadow"
+  },
+  "crop": {
+    "message": "Crop"
+  },
+  "imgSize": {
+    "message": "Size"
+  },
+  "imgRotate": {
+    "message": "Rotate"
+  },
+  "imgReplace": {
+    "message": "Change picture"
+  },
+  "altText": {
+    "message": "Alt text"
+  },
+  "altHelp": {
+    "message": "Describe the picture for people who can’t see it."
+  },
+  "noBorder": {
+    "message": "No border"
+  },
+  "thickness": {
+    "message": "Thickness"
+  },
+  "shadowNone": {
+    "message": "No shadow"
+  },
+  "shadowLight": {
+    "message": "Light"
+  },
+  "shadowMedium": {
+    "message": "Medium"
+  },
+  "shadowStrong": {
+    "message": "Strong"
+  },
+  "rotateRight": {
+    "message": "Rotate right 90°"
+  },
+  "rotateLeft": {
+    "message": "Rotate left 90°"
+  },
+  "flipVertical": {
+    "message": "Flip vertically"
+  },
+  "flipHorizontal": {
+    "message": "Flip horizontally"
+  },
+  "sizeSmall": {
+    "message": "Small"
+  },
+  "sizeMedium": {
+    "message": "Medium"
+  },
+  "sizeFit": {
+    "message": "Best fit"
+  },
+  "sizeOriginal": {
+    "message": "Original"
+  },
+  "widthPx": {
+    "message": "Width (px)"
+  },
+  "cropReset": {
+    "message": "Whole picture"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "linkText": {
+    "message": "Text to display"
+  },
+  "linkAddress": {
+    "message": "Address"
+  },
+  "linkRemove": {
+    "message": "Remove link"
+  },
+  "emojiSearch": {
+    "message": "Search emoji"
+  },
+  "emojiRecent": {
+    "message": "Recently used"
+  },
+  "emojiNone": {
+    "message": "No emoji found"
+  },
+  "emojiGroups": {
+    "message": "Smileys,People,,Animals and nature,Food,Travel and places,Activities,Objects,Symbols,Flags"
+  },
+  "badPicture": {
+    "message": "“$NAME$” can’t be read as a picture.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "paraSettings": {
+    "message": "Paragraph settings"
+  },
+  "paraAlign": {
+    "message": "Alignment"
+  },
+  "paraAlign_left": {
+    "message": "Left"
+  },
+  "paraAlign_center": {
+    "message": "Centered"
+  },
+  "paraAlign_right": {
+    "message": "Right"
+  },
+  "paraAlign_justify": {
+    "message": "Justified"
+  },
+  "paraIndent": {
+    "message": "Indentation"
+  },
+  "paraLeft": {
+    "message": "Left"
+  },
+  "paraRight": {
+    "message": "Right"
+  },
+  "paraSpecial": {
+    "message": "Special"
+  },
+  "paraSpecial_none": {
+    "message": "(none)"
+  },
+  "paraSpecial_first": {
+    "message": "First line"
+  },
+  "paraSpecial_hanging": {
+    "message": "Hanging"
+  },
+  "paraBy": {
+    "message": "By"
+  },
+  "paraSpacing": {
+    "message": "Spacing"
+  },
+  "paraBefore": {
+    "message": "Before"
+  },
+  "paraAfter": {
+    "message": "After"
+  },
+  "paraLine": {
+    "message": "Line spacing"
+  },
+  "paraLine_single": {
+    "message": "Single"
+  },
+  "paraLine_1_15": {
+    "message": "1.15 lines"
+  },
+  "paraLine_1_5": {
+    "message": "1.5 lines"
+  },
+  "paraLine_2": {
+    "message": "Double"
+  },
+  "paraLine_multiple": {
+    "message": "Multiple"
+  },
+  "paraLine_exact": {
+    "message": "Exactly"
+  },
+  "paraAt": {
+    "message": "At"
+  },
+  "paraReset": {
+    "message": "Reset"
+  },
+  "fontSettings": {
+    "message": "Font settings"
+  },
+  "fontTab": {
+    "message": "Font"
+  },
+  "fontAdvanced": {
+    "message": "Advanced"
+  },
+  "fontName": {
+    "message": "Font"
+  },
+  "fontStyle": {
+    "message": "Font style"
+  },
+  "fontStyle_normal": {
+    "message": "Regular"
+  },
+  "fontStyle_italic": {
+    "message": "Italic"
+  },
+  "fontStyle_bold": {
+    "message": "Bold"
+  },
+  "fontStyle_bolditalic": {
+    "message": "Bold Italic"
+  },
+  "fontSize": {
+    "message": "Size"
+  },
+  "fontColor": {
+    "message": "Font color"
+  },
+  "underline": {
+    "message": "Underline"
+  },
+  "underlineColor": {
+    "message": "Underline color"
+  },
+  "underline_none": {
+    "message": "(none)"
+  },
+  "underline_single": {
+    "message": "Single"
+  },
+  "underline_double": {
+    "message": "Double"
+  },
+  "underline_dotted": {
+    "message": "Dotted"
+  },
+  "underline_dashed": {
+    "message": "Dashed"
+  },
+  "underline_wavy": {
+    "message": "Wavy"
+  },
+  "fontEffects": {
+    "message": "Effects"
+  },
+  "smallCaps": {
+    "message": "Small caps"
+  },
+  "allCaps": {
+    "message": "All caps"
+  },
+  "charSpacing": {
+    "message": "Character spacing"
+  },
+  "spacingKind": {
+    "message": "Spacing"
+  },
+  "spacing_normal": {
+    "message": "Normal"
+  },
+  "spacing_wide": {
+    "message": "Expanded"
+  },
+  "spacing_narrow": {
+    "message": "Condensed"
+  },
+  "spacingBy": {
+    "message": "By"
+  },
+  "positionKind": {
+    "message": "Position"
+  },
+  "position_normal": {
+    "message": "Normal"
+  },
+  "position_raised": {
+    "message": "Raised"
+  },
+  "position_lowered": {
+    "message": "Lowered"
+  },
+  "positionBy": {
+    "message": "By"
+  },
+  "preview": {
+    "message": "Preview"
+  },
+  "sampleText": {
+    "message": "Sample text"
+  },
+  "paraPrevious": {
+    "message": "Previous paragraph"
+  },
+  "paraNext": {
+    "message": "Following paragraph"
+  },
+  "optReply": {
+    "message": "Replies"
+  },
+  "optHeader": {
+    "message": "Put a From / Sent / To / Subject block above the quoted message, and write above it"
+  },
+  "optDashes": {
+    "message": "Leave out the “-- ” line above the signature"
+  },
+  "optNote": {
+    "message": "These two settings change the messages you send. Turn them off to get Thunderbird’s own replies back. They apply to the next message you open."
+  },
+  "pictureNotLoaded": {
+    "message": "This picture isn’t loaded. Allow remote content first, then try again."
+  }
+}

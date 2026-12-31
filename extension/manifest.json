@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "__MSG_name__",
+  "version": "3.5.0",
+  "description": "__MSG_description__",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{d8e65d9c-6ffd-4b2f-a50a-6d0e471448e7}",
+      "strict_min_version": "162.0",
+      "strict_max_version": "165.*"
+    }
+  },
+  "experiment_apis": {
+    "modernRibbon": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "modernRibbon"
+          ]
+        ],
+        "script": "api/outlook.js",
+        "events": [
+          "startup"
+        ]
+      }
+    }
+  },
+  "default_locale": "en",
+  "options_ui": {
+    "page": "options/options.html",
+    "browser_style": false
+  },
+  "icons": {
+    "16": "icons/logo.svg",
+    "48": "icons/logo.svg",
+    "128": "icons/logo.svg"
+  }
+}

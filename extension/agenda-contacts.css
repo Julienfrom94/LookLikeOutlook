@@ -1,0 +1,247 @@
+/* LookLikeOutlook : fenêtres de l'agenda et des tâches, carnet d'adresses. Couleurs : outlook.css. */
+
+/* ---------- Champs communs aux fenêtres de l'agenda ---------- */
+:root:is([windowtype="Calendar:EventDialog"], #calendar-event-dialog-inner, #calendar-task-dialog-inner, #calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]) {
+  --field-border-color: var(--ol-bord) !important;
+  background: var(--ol-papier) !important;
+  color: var(--ol-encre) !important;
+
+  & menulist {
+    appearance: none !important;
+    box-sizing: border-box;
+    min-block-size: 32px !important;
+    margin-inline: 0 !important;
+    padding: 0 0 0 6px !important;
+    border: 1px solid var(--ol-bord) !important;
+    border-block-end-color: var(--ol-bord-fort) !important;
+    border-radius: 4px !important;
+    background: var(--ol-papier) !important;
+    color: var(--ol-encre) !important;
+    box-shadow: none !important;
+  }
+  & menulist:not([disabled]):hover { border-color: var(--ol-bord-fort) !important; border-block-end-color: var(--ol-gris) !important; }
+  & menulist[open] { border-block-end-color: var(--ol-bleu) !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
+  & menulist[disabled] { background: var(--ol-papier) !important; border-color: var(--ol-trait) !important; opacity: 0.6; }
+  & menulist::part(dropmarker) { background: none !important; border: 0 !important; margin-inline: 2px 6px !important; }
+  & menulist[is="menulist-editable"][editable="true"] { padding-inline-start: 0 !important; outline: 0 !important; }
+  & menulist[is="menulist-editable"][editable="true"]:focus-within { border-block-end-color: var(--ol-bleu) !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
+  & menulist::part(text-input) { margin: 0 !important; padding: 4px 0 4px 8px !important; border: 0 !important; outline: 0 !important; background: transparent !important; box-shadow: none !important; color: inherit !important; }
+
+  &:not([id*="attendees"]) input:not([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    box-sizing: border-box;
+    min-block-size: 32px;
+    padding: 4px 8px !important;
+    border: 1px solid var(--ol-bord) !important;
+    border-block-end-color: var(--ol-bord-fort) !important;
+    border-radius: 4px !important;
+    outline: 0 !important;
+    background: var(--ol-papier) !important;
+    color: var(--ol-encre) !important;
+  }
+  & input[type="number"] { appearance: auto; -moz-appearance: textfield; }
+  & input:not([type="checkbox"], [type="radio"]):focus { border-block-end-color: var(--ol-bleu) !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
+  & input:disabled { background: var(--ol-papier) !important; border-color: var(--ol-trait) !important; opacity: 0.6; }
+}
+
+/* ---------- Répétition, participants, rappel, consultation ---------- */
+:root:is(#calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]:not([id$="-inner"])) {
+  & > body, & dialog { background: var(--ol-papier) !important; }
+  & menulist:focus-visible { outline: 0 !important; border-block-end-color: var(--ol-bleu) !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
+  & menulist { margin-inline-start: 6px !important; }
+  & :is(groupbox, fieldset) { border-color: var(--ol-trait) !important; border-radius: 4px; }
+  & :is(legend, groupbox > label, .calendar-caption, .headline) { background: transparent !important; }
+  & .minimonth-week { background-color: transparent !important; }
+  /* Pas de couleur ici : d'où nous sommes, rien ne distingue le bouton OK des autres. */
+  & dialog::part(dialog-button) { min-block-size: 30px; padding-inline: 14px; border-radius: 4px; }
+  & #recurrencePreview calendar-minimonth { border-color: var(--ol-trait) !important; background-color: var(--ol-papier) !important; }
+  & button:not([disabled], .plain) { appearance: none; min-block-size: 30px; padding-inline: 14px !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; background-color: var(--ol-papier) !important; color: var(--ol-encre) !important; box-shadow: none !important; }
+  & button:not([disabled], .plain):hover { background-color: var(--ol-survol) !important; }
+  & button[default]:not([disabled]) { border-color: var(--ol-bouton) !important; background-color: var(--ol-bouton) !important; color: #ffffff !important; font-weight: 600; }
+  & button[default]:not([disabled]):hover { background-color: var(--ol-bouton-fonce) !important; }
+}
+
+/* ---------- Évènement et tâche : la fenêtre ---------- */
+:root[windowtype="Calendar:EventDialog"] {
+  min-inline-size: 660px !important;
+  min-block-size: 720px !important;
+
+  & dialog { background: var(--ol-papier) !important; }
+  & #event-toolbox { border: 0 !important; background: var(--ol-fond) !important; }
+  & #event-toolbar {
+    gap: 2px;
+    margin: 6px 8px 8px;
+    padding: 4px !important;
+    border: 0 !important;
+    border-radius: var(--ol-rayon);
+    background: var(--ol-papier) !important;
+    box-shadow: var(--ol-ombre) !important;
+  }
+  & #event-toolbar > toolbarbutton {
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    min-block-size: 32px;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background-color: transparent;
+    box-shadow: none !important;
+    color: var(--ol-encre) !important;
+    font-weight: 400 !important;
+    stroke: var(--ol-icone);
+  }
+  & #event-toolbar > toolbarbutton:not([disabled]):hover { background-color: var(--ol-fond) !important; }
+  & #event-toolbar > toolbarbutton .toolbarbutton-icon { margin-inline: 0 6px !important; }
+  & #event-toolbar > :is(#button-saveandclose, #button-save) { margin-inline-end: 6px !important; padding-inline: 12px 14px !important; background: var(--ol-bouton) !important; color: #ffffff !important; stroke: #ffffff !important; font-weight: 600 !important; }
+  & #event-toolbar > :is(#button-saveandclose, #button-save):not([disabled]):hover { background: var(--ol-bouton-fonce) !important; }
+  & #event-toolbar > :is(#button-saveandclose, #button-save)[disabled] { background: var(--ol-survol) !important; color: var(--ol-bord-fort) !important; stroke: var(--ol-eteint) !important; opacity: 1 !important; }
+  & #event-toolbar > toolbarbutton[type="menu"], & #event-toolbar > toolbarbutton[wantdropmarker] { padding-inline-end: 24px !important; }
+  & #button-delete { margin-inline-start: auto !important; }
+  & #calendar-item-panel-iframe { min-block-size: 0 !important; }
+  & #status-bar { font-size: 0.92em; }
+}
+
+/* ---------- Évènement et tâche : le formulaire ---------- */
+:root:is(#calendar-event-dialog-inner, #calendar-task-dialog-inner) {
+  /* Fenêtre trop basse : le formulaire défile au lieu d'être coupé. */
+  & > body { box-sizing: border-box; block-size: 100vh; overflow: auto; }
+  & #event-grid { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 14px 24px 4px; }
+  & #event-grid > tr { align-items: center; min-block-size: 32px; }
+  & #event-grid > tr:not([hidden], [collapsed], .todo-only, .separator) { display: grid; grid-template-columns: 148px minmax(0, 1fr); }
+  & #event-grid > tr.separator { display: none; }
+  & #event-grid :is(th, td) { min-inline-size: 0; padding: 0 !important; inline-size: auto !important; }
+  & #event-grid > tr > th { display: flex; align-items: center; gap: 12px; color: var(--ol-gris); font-weight: 400; }
+  & #event-grid > tr > th label { margin: 0 !important; }
+  & #event-grid > tr > th::before { content: ""; flex: none; inline-size: 20px; block-size: 20px; background: var(--ol-ligne) center / 20px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }
+  & #event-grid > tr:first-child { --ol-ligne: var(--ol-calendar-ltr); }
+  & #event-grid-location-row { --ol-ligne: var(--ol-location); }
+  & #event-grid-category-row { --ol-ligne: var(--ol-tag); }
+  & #event-grid-startdate-row { --ol-ligne: var(--ol-clock); }
+  & #event-grid-todo-status-row { --ol-ligne: var(--ol-clipboard-task); }
+  & #event-grid-recurrence-row { --ol-ligne: var(--ol-arrow-repeat-all); }
+  & #event-grid-alarm-row { --ol-ligne: var(--ol-alert); }
+
+  /* Le titre d'abord, en grand, sur toute la largeur */
+  & #event-grid > #event-grid-title-row { order: -1; grid-template-columns: minmax(0, 1fr) !important; margin-block-end: 6px; }
+  & #event-grid-title-row > th { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  & #event-grid #item-title { min-block-size: 42px; padding: 6px 2px !important; border-width: 0 0 1px !important; border-radius: 0 !important; font-size: 20px; font-weight: 600; }
+  & #item-title::placeholder { color: var(--ol-gris); font-weight: 400; opacity: 1; }
+
+  & #event-grid :is(#item-calendar, #item-categories, #item-location) { inline-size: 100%; margin: 0 !important; }
+  & #event-grid :is(#item-repeat, #item-alarm, #todo-status) { min-inline-size: 190px; margin: 0 8px 0 0 !important; }
+  & #event-grid checkbox { margin: 0 !important; padding: 0 !important; }
+  & #event-grid :is(datetimepicker, datepicker) menulist { margin: 0 8px 0 0 !important; }
+  & #completed-date-picker { margin: 0 !important; }
+  & #percent-complete-textbox { inline-size: 64px; margin: 0 6px 0 0 !important; text-align: end; }
+  & #event-grid :is(#todo-has-entrydate, #todo-has-duedate) { margin-inline-end: 8px !important; }
+
+  /* Garder la durée : un petit bouton au bout de la ligne, sans crochets */
+  & .keepduration-link-image { display: none !important; }
+  & #event-grid-startdate-picker-box, & #event-grid-enddate-picker-box { align-items: center; }
+  & #keepduration-button { margin: 0 !important; padding: 6px !important; min-inline-size: 0; border-radius: 4px !important; -moz-context-properties: stroke; stroke: var(--ol-gris); }
+  & #keepduration-button .toolbarbutton-icon { inline-size: 20px; block-size: 20px; }
+  & #keepduration-button[keep="true"] { background-color: var(--ol-bleu-clair) !important; stroke: var(--ol-bleu); }
+  & #event-grid .text-link { color: var(--ol-bleu) !important; }
+
+  /* Description, pièces jointes, participants */
+  & > body { display: flex; flex-direction: column; }
+  & #event-grid-tab-vbox { flex: 1 0 auto; padding: 6px 24px 14px !important; }
+  & #event-grid-tabbox { margin: 0 !important; background: transparent !important; }
+  & #event-grid-tabs { margin: 0 0 8px !important; border-block-end: 1px solid var(--ol-trait) !important; background: transparent !important; }
+  & #event-grid-tabs > tab { appearance: none; margin: 0 16px 0 0 !important; padding: 8px 2px !important; border: 0 !important; border-block-end: 2px solid transparent !important; background: transparent !important; color: var(--ol-gris) !important; box-shadow: none !important; }
+  & #event-grid-tabs > tab:hover { border-block-end-color: var(--ol-bord) !important; }
+  & #event-grid-tabs > tab[selected] { border-block-end-color: var(--ol-bleu) !important; color: var(--ol-encre) !important; font-weight: 600; }
+  & .event-grid-tabpanels, & .event-grid-tabpanels > tabpanel { padding: 0 !important; background: transparent !important; border: 0 !important; }
+  /* Les options d'invitation accompagnent les participants */
+  & #event-grid-tabbox:not(:has(#event-grid-tabs > tab:nth-of-type(3)[selected])) #notify-options { display: none; }
+  & #FormatToolbox { padding: 0 0 6px !important; background: transparent !important; border: 0 !important; }
+  & #FormatToolbar { padding: 0 !important; border: 0 !important; background: transparent !important; }
+  & .formatting-button { stroke: var(--ol-icone); -moz-context-properties: fill, stroke; border-radius: 4px !important; }
+  & .formatting-button:not([disabled]):hover { background-color: var(--ol-fond) !important; border-color: transparent !important; box-shadow: none !important; }
+  & #item-description { block-size: 0; min-block-size: 110px; margin: 0 !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; background: var(--ol-papier) !important; }
+  & :is(#attachment-link, .item-attendees-list-container) { min-block-size: 110px; margin: 0 !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; background: var(--ol-papier) !important; }
+}
+:root#calendar-task-dialog-inner #event-grid > #event-grid-todo-status-row { display: grid; grid-template-columns: 148px minmax(0, 1fr); }
+
+/* ---------- Carnet d'adresses ---------- */
+#booksPane { background: var(--ol-fond) !important; }
+#booksPaneHeaderBar { padding: 10px 12px !important; gap: 6px; }
+#booksPaneHeaderBar #booksPaneCreateContact { order: -1; margin: 0 auto 0 0 !important; min-block-size: 32px; border: 0 !important; border-radius: 4px !important; font-weight: 600; }
+#booksPaneHeaderBar .icon-only { margin: 0 !important; min-block-size: 32px; min-inline-size: 32px; border-color: transparent !important; background-color: transparent !important; }
+#booksPaneHeaderBar .icon-only:hover { background-color: var(--ol-survol-fond) !important; }
+#books {
+  font-size: 1rem !important;
+  & #allAddressBooks { margin-block-end: 4px !important; }
+  & .container { min-block-size: 34px !important; margin: 0 !important; padding-inline: 12px !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; stroke: var(--ol-icone) !important; fill: transparent !important; }
+  & li:not(.selected) > .container:hover { background: var(--ol-survol-fond) !important; }
+  & li.selected > .container { background: var(--ol-bleu-clair) !important; color: var(--ol-bleu) !important; stroke: var(--ol-bleu) !important; font-weight: 600; }
+  &:focus-visible li.selected > .container { box-shadow: inset 0 0 0 1px var(--ol-bleu) !important; }
+  & .listRow-container { padding-inline-start: 40px !important; }
+  & .twisty { min-inline-size: 0; }
+}
+.books-pane-bottom #booksPaneImport { border-color: transparent !important; background-color: transparent !important; color: var(--ol-gris) !important; }
+#cardCount { border: 0 !important; padding: 6px 14px 10px !important; color: var(--ol-gris) !important; font-weight: 400 !important; font-size: 0.92rem !important; }
+
+#cardsPane { background: var(--ol-papier) !important; }
+#cardsPaneHeader { margin: 0 !important; padding: 10px 12px !important; }
+#cards { border-color: var(--ol-trait) !important; --tree-view-bg: var(--ol-papier); background: var(--ol-papier) !important; }
+#cards[rows="ab-card-row"] {
+  padding-block: 0 !important;
+  & td { padding: 0 !important; }
+  & .card-container { margin: 0 !important; padding: 0 12px 0 8px !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; box-shadow: 0 1px 0 var(--ol-trait) !important; background: var(--ol-papier) !important; block-size: 100%; }
+  & .card-layout:not(.selected):hover .card-container { background: var(--ol-survol) !important; }
+  & .card-layout.selected .card-container { background: var(--ol-bleu-clair) !important; }
+  & .name { font-size: 1.05rem !important; font-weight: 600 !important; color: var(--ol-encre) !important; }
+  & .ab-card-second-line { color: var(--ol-gris) !important; }
+  & .ab-card-row-data { min-inline-size: 0; gap: 2px !important; }
+}
+:is(#cards, #selectedCards) contact-avatar { inline-size: 34px !important; block-size: 34px !important; margin-inline: 4px 10px !important; font-size: 12px; font-weight: 600; }
+:root[uidensity="compact"] :is(#cards, #selectedCards) contact-avatar { inline-size: 28px !important; block-size: 28px !important; font-size: 11px; }
+:is(#cards, #selectedCards) contact-avatar[ol-initiales] { box-shadow: none !important; }
+
+/* Fiche du contact */
+#viewContact {
+  --ab-detail-section-padding: 0 !important;
+  --ab-contact-photo-size: 72px !important;
+  padding: 28px 32px !important;
+
+  & .contact-header { gap: 18px !important; margin-block-end: 16px !important; }
+  & .contact-heading-name { font-size: 1.7rem !important; font-weight: 600 !important; }
+  & .contact-headings > * { margin-inline: 0 !important; }
+  & #detailsBody { display: flex !important; flex-direction: column; gap: 22px !important; }
+  & #detailsBody section { border: 0 !important; background: none !important; }
+  & #detailsActions { padding-block-end: 16px !important; border-block-end: 1px solid var(--ol-trait) !important; border-radius: 0 !important; }
+  & #detailsActions button { min-block-size: 32px; margin: 0 8px 0 0 !important; padding-inline-end: 14px !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; background-color: var(--ol-papier) !important; color: var(--ol-encre) !important; font-weight: 400 !important; }
+  & #detailsActions button:hover { background-color: var(--ol-survol) !important; }
+  & #detailsActions #detailsWriteButton { border-color: var(--ol-bleu) !important; background-color: var(--ol-bouton) !important; color: #ffffff !important; stroke: #ffffff !important; font-weight: 600 !important; }
+  & #detailsActions #detailsWriteButton:hover { background-color: var(--ol-bouton-fonce) !important; }
+  & #detailsActions #editButton { margin: 0 !important; padding-inline: 14px !important; }
+  & #detailsBody h2 { margin-block: 0 8px !important; font-size: 1.05rem !important; font-weight: 600 !important; }
+  & .entry-list { grid-template-columns: 150px minmax(0, 1fr) !important; gap: 8px 12px !important; margin-inline-start: 0 !important; }
+  & .entry-type { color: var(--ol-gris); font-size: 1rem !important; font-weight: 400 !important; text-transform: none !important; opacity: 1 !important; }
+  & .entry-type::first-letter { text-transform: uppercase; }
+  & .entry-type:empty { display: none; }
+  & .entry-type:empty + .entry-value { grid-column: 1 / -1; }
+  & .entry-value a { color: var(--ol-bleu) !important; text-decoration: none; }
+  & .entry-value a:hover { text-decoration: underline; }
+}
+.contact-photo[src^="chrome:"] { box-sizing: border-box; padding: 20px; background-color: var(--ol-cadre2) !important; stroke: var(--ol-gris) !important; }
+
+/* Plusieurs contacts choisis, puis formulaire de saisie */
+#viewContact #selectedCards { margin-inline: 0 !important; }
+#detailsPaneBackdrop { background-color: rgba(0, 0, 0, 0.25) !important; }
+#editContactForm {
+  & .contact-details-scroll { padding: 28px 32px !important; }
+  & #detailsFooter { padding: 14px 32px !important; border-block-start: 1px solid var(--ol-trait); }
+  & .contact-headings > * { margin-inline: 0 !important; }
+  & :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { box-sizing: border-box; border: 1px solid var(--ol-bord) !important; border-block-end-color: var(--ol-bord-fort) !important; border-radius: 4px !important; background-color: var(--ol-papier) !important; color: var(--ol-encre) !important; outline: 0 !important; box-shadow: none !important; }
+  & :is(input:not([type="checkbox"], [type="radio"]), select) { min-block-size: 32px !important; }
+  & :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus { border-block-end-color: var(--ol-bleu) !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
+  & :is(label, legend, th) { font-weight: 600; }
+}
+:is(#cancelEditButton, #saveEditButton) { min-block-size: 32px !important; padding-inline: 16px !important; border-radius: 4px !important; }
+#cancelEditButton { border: 1px solid var(--ol-bord) !important; background-color: var(--ol-papier) !important; color: var(--ol-encre) !important; font-weight: 400 !important; }
+#cancelEditButton:hover { background-color: var(--ol-survol) !important; }
+
+/* Boutons principaux : le même bleu partout */
+button:is(.button-primary, .primary):not(:disabled) { background-color: var(--ol-bouton) !important; border-color: var(--ol-bouton) !important; color: #ffffff !important; stroke: #ffffff !important; }
+button:is(.button-primary, .primary):not(:disabled):hover { background-color: var(--ol-bouton-fonce) !important; }

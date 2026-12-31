@@ -1,0 +1,1935 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* LookLikeOutlook : ce que le style seul ne sait pas faire.
+   Tout est annulé quand on désactive l'extension. */
+"use strict";
+
+/* global ExtensionCommon, Services, Ci, Cu, ChromeUtils */
+
+var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
+var { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+var { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
+var { MessageArchiver } = ChromeUtils.importESModule("resource:///modules/MessageArchiver.sys.mjs");
+var { DBViewWrapper } = ChromeUtils.importESModule("resource:///modules/DBViewWrapper.sys.mjs");
+var { GlodaSyntheticView } = ChromeUtils.importESModule("resource:///modules/gloda/GlodaSyntheticView.sys.mjs");
+
+// Textes : dossier _locales (anglais par défaut, français).
+let t = cle => cle;
+
+/** Défait une liste d'actions, de la dernière à la première ; une erreur n'arrête pas les autres. */
+const defaire = liste => {
+  for (const f of liste.splice(0).reverse()) {
+    try {
+      f();
+    } catch (e) {
+      console.error("LookLikeOutlook:", e);
+    }
+  }
+};
+
+let moi = null; // l'extension
+const charge = {}; // fonctions des autres fichiers du dossier api
+const PREF_DEBUT = "extensions.modernribbon.reglagesAvant";
+const DOC_PRINCIPAL = "chrome://messenger/content/messenger.xhtml";
+
+// Réglages changés le temps que l'extension est active (jamais enregistrés dans le profil).
+const PREF_CITATION = "extensions.modernribbon.reponseEnTete"; // false : citation d'origine de Thunderbird
+const RUBAN = ["write-message", "delete", "archive", "junk", "move-to", "reply", "reply-all", "forward-inline", "tag-message", "mark-as", "spacer", "get-messages", "search-bar"];
+const PREF_COMPACT = "extensions.modernribbon.rubanReduit";
+const PREF_TIRETS = "mail.identity.default.suppress_signature_separator";
+const PREF_SANS_TIRETS = "extensions.modernribbon.sansTirets"; // false : garder le « -- » de Thunderbird
+const PREF_CHOIX = "extensions.modernribbon.choixPerso"; // réglages ci-dessous que la personne avait choisis elle-même
+const lireNotes = pref => {
+  try {
+    return JSON.parse(Services.prefs.getStringPref(pref, "{}"));
+  } catch (e) {
+    return {};
+  }
+};
+const PREFS = [
+  ["mail.openMessageBehavior", 0], // double-clic : nouvelle fenêtre
+  [PREF_TIRETS, true], // pas de « -- » au-dessus de la signature
+  ["mail.fixed_width_messages", false], // texte brut dans la police normale
+  // Police d'affichage des mails qui n'en imposent pas ; rien n'est écrit dans les mails envoyés.
+  ...["x-western", "x-unicode"].map(l => [`font.name.sans-serif.${l}`, Services.appinfo.OS == "WINNT" ? "Segoe UI" : Services.appinfo.OS == "Darwin" ? "Helvetica Neue" : "sans-serif"]),
+  ["calendar.dialogs.new.enabled", true], // fiche de l'évènement
+  ["calendar.view.showLocation", true, false], // lieu sous le titre ; false : valeur quand le réglage n'existe pas
+  ["calendar.view-minimonth.showWeekNumber", false],
+  ["browser.display.background_color.dark", "#292929"], // rédaction, en mode sombre
+];
+
+// Paires fond / texte des pastilles, dans l'esprit de celles d'Outlook.
+const COULEURS = [
+  ["#f9dcd1", "#8f2d0c"], ["#fdcfb4", "#7a3300"], ["#f9e2ae", "#6b4a00"], ["#c9e7ca", "#0e5a13"],
+  ["#bfe5e6", "#00494d"], ["#c4e3f6", "#004377"], ["#cfd9f7", "#1c3a94"], ["#dcd3f5", "#44289a"],
+  ["#efd0f0", "#711c77"], ["#f7d0e0", "#8a1246"], ["#dfdcd6", "#4c463b"], ["#d0d9dc", "#2b434a"],
+];
+
+/** « Nom <adresse> » → « Nom ». L'adresse reste visible si le nom se fait lui-même passer pour une adresse. */
+const nomSeul = texte => {
+  const nom = texte.replace(/\s*<[^>]*>/g, "").replaceAll('"', "").trim().replace(/^'(.*)'$/, "$1");
+  const adresse = texte.match(/<([^>]*)>/)?.[1] ?? "";
+  return nom.includes("@") && adresse && !nom.toLowerCase().includes(adresse.toLowerCase()) ? texte : nom;
+};
+
+function initiales(nom) {
+  const mots = nom.split(/[,;]/)[0].replace(/@.*/, "").match(/[\p{L}\p{N}]+/gu) || ["?"];
+  const lettres = [...mots[0]][0] + (mots.length > 1 ? [...mots.at(-1)][0] : "");
+  return lettres.toUpperCase();
+}
+
+function couleur(nom) {
+  let h = 0;
+  for (const c of nom.toLowerCase()) {
+    h = (h * 31 + c.codePointAt(0)) >>> 0;
+  }
+  return COULEURS[h % COULEURS.length];
+}
+
+/** Pastille d'un expéditeur : pastel en clair, fond soutenu en sombre. */
+function peindre(e, nom) {
+  const [clair, fonce] = couleur(nom);
+  e.style.colorScheme = "light dark";
+  e.style.backgroundColor = `light-dark(${clair}, ${fonce})`;
+  e.style.color = `light-dark(${fonce}, ${clair})`;
+}
+
+function dateCourte(date) {
+  const langue = Services.locale.appLocaleAsBCP47;
+  const jour = new Date();
+  jour.setHours(0, 0, 0, 0);
+  const ecart = (jour - new Date(date).setHours(0, 0, 0, 0)) / 86400000;
+  const heure = { hour: "numeric", minute: "2-digit" };
+  if (ecart < 0.5 && ecart > -0.5) {
+    return date.toLocaleTimeString(langue, heure);
+  }
+  if (ecart > 0 && ecart < 6.5) {
+    return date.toLocaleString(langue, { weekday: "short", ...heure });
+  }
+  if (date.getFullYear() == jour.getFullYear()) {
+    return date.toLocaleDateString(langue, { weekday: "short", day: "2-digit", month: "2-digit" });
+  }
+  return date.toLocaleDateString(langue);
+}
+
+function periode(date) {
+  const langue = Services.locale.appLocaleAsBCP47;
+  const jour = new Date();
+  jour.setHours(0, 0, 0, 0);
+  const ecart = Math.round((jour - new Date(date).setHours(0, 0, 0, 0)) / 86400000);
+  const premier = new Intl.Locale(langue).getWeekInfo?.().firstDay ?? 1; // lundi en France, dimanche aux États-Unis
+  const lundi = (jour.getDay() - premier + 7) % 7;
+  if (ecart == 0) {
+    return t("today");
+  }
+  if (ecart == 1) {
+    return t("yesterday");
+  }
+  if (ecart > 0 && ecart <= lundi) {
+    return t("thisWeek");
+  }
+  if (ecart > 0 && ecart <= lundi + 7) {
+    return t("lastWeek");
+  }
+  const mois = date.toLocaleDateString(langue, { month: "long", year: "numeric" });
+  return mois[0].toUpperCase() + mois.slice(1);
+}
+
+/** Remplace une méthode ; renvoie de quoi la remettre. */
+function envelopper(objet, nom, fabrique) {
+  const avant = objet[nom];
+  const propre = Object.hasOwn(objet, nom);
+  objet[nom] = fabrique(avant);
+  return () => {
+    if (propre) {
+      objet[nom] = avant;
+    } else {
+      delete objet[nom];
+    }
+  };
+}
+
+// ---------------------------------------------------------------- Liste des messages
+
+function habillerListe(win, annuler) {
+  const doc = win.document;
+  const creer = (nom, classe) => {
+    const e = doc.createElement(nom);
+    e.className = classe;
+    return e;
+  };
+
+  // 1. Modèle d'une ligne : pastille, actions au survol, aperçu, date sur la 2e ligne.
+  const modele = doc.getElementById("threadPaneCardTemplate");
+  const original = modele.content.cloneNode(true);
+  const contenu = modele.content;
+  contenu.querySelector(".read-status-column").append(contenu.querySelector(".twisty"), creer("div", "ol-pastille"));
+  const actions = creer("div", "ol-actions");
+  for (const [classe, titre] of [
+    ["tree-button-unread ol-lu", t("markRead")],
+    ["tree-button-flag ol-drapeau", t("flag")],
+    ["ol-archiver", t("archive")],
+    ["tree-button-request-delete ol-supprimer", t("delete")],
+  ]) {
+    const b = creer("button", `ol-action ${classe}`);
+    const seul = classe.includes("ol-supprimer"); // la corbeille a sa propre colonne, comme dans Outlook
+    b.type = "button";
+    b.tabIndex = -1;
+    b.title = titre;
+    b.setAttribute("aria-hidden", "true");
+    (seul ? contenu.querySelector(".card-container") : actions).append(b);
+  }
+  const ligne1 = contenu.querySelector(".thread-card-row");
+  const ligne2 = contenu.querySelector(".thread-card-dynamic-row");
+  contenu.querySelector(".sender").after(creer("span", "ol-nombre"));
+  ligne1.append(contenu.querySelector(".thread-card-icon-info"), actions);
+  ligne2.append(contenu.querySelector(".date"));
+  const ligne3 = creer("div", "ol-ligne3");
+  ligne3.append(creer("span", "ol-apercu"), creer("span", "ol-dossier"));
+  ligne2.after(ligne3);
+  annuler.push(() => modele.content.replaceChildren(original));
+
+  // 2. Aperçu du texte : demandé à Thunderbird par petits paquets, pour les lignes visibles.
+  const attente = new Map();
+  const demandes = new Set();
+  let minuteur = 0;
+  const lireApercus = () => {
+    minuteur = 0;
+    const parDossier = Map.groupBy(attente.values(), h => h.folder);
+    attente.clear();
+    for (const [dossier, messages] of parDossier) {
+      const fini = () => win.setTimeout(rafraichirApercus, 50);
+      try {
+        dossier.fetchMsgPreviewText(messages.map(h => h.messageKey), {
+          OnStartRunningUrl() {},
+          OnStopRunningUrl: fini,
+        });
+        fini();
+      } catch (e) {
+        // Pas d'aperçu disponible pour ce type de dossier : la ligne reste vide.
+      }
+    }
+  };
+  const rafraichirApercus = () => {
+    for (const ligne of doc.querySelectorAll("#threadTree tr.card-layout")) {
+      if (ligne.dataset.properties?.split(" ").includes("dummy")) {
+        continue; // titre de groupe
+      }
+      const message = messageDe(ligne);
+      const zone = ligne.querySelector(".ol-apercu");
+      if (message && zone && !zone.textContent) {
+        zone.textContent = message.getStringProperty("preview");
+      }
+    }
+  };
+  const messageDe = ligne => {
+    try {
+      return win.gDBView.getMsgHdrAt(ligne.index);
+    } catch (e) {
+      return null;
+    }
+  };
+
+  // Bandeau de date au-dessus de la liste : la période du premier message visible.
+  const groupe = creer("div", "ol-groupe");
+  groupe.hidden = true;
+  win.threadTree.before(groupe);
+  let groupePrevu = 0;
+  const majGroupe = () => {
+    groupePrevu ||= win.setTimeout(() => {
+      groupePrevu = 0;
+      let texte = "";
+      try {
+        const parDate = win.gViewWrapper?.primarySortType == Ci.nsMsgViewSortType.byDate;
+        const i = win.threadTree.getFirstVisibleIndex();
+        if (parDate && !win.gViewWrapper.showGroupedBySort && win.gDBView.rowCount) {
+          texte = periode(new Date(win.gDBView.getMsgHdrAt(Math.max(i, 0)).date / 1000));
+        }
+      } catch (e) {
+        // Vue en cours de construction.
+      }
+      groupe.textContent = texte;
+      groupe.hidden = !texte;
+    }, 30);
+  };
+  win.threadTree.addEventListener("scroll", majGroupe);
+  win.addEventListener("folderURIChanged", majGroupe);
+  annuler.push(() => {
+    groupe.remove();
+    win.threadTree.removeEventListener("scroll", majGroupe);
+    win.removeEventListener("folderURIChanged", majGroupe);
+  });
+
+  // « Tous » / « Non lus » : raccourci vers le filtre rapide de Thunderbird.
+  const debut = doc.querySelector("#threadPaneHeaderBar .list-header-bar-container-start");
+  const choix = creer("div", "ol-choix");
+  const boutons = [[t("all"), null], [t("unread"), true]].map(([texte, valeur]) => {
+    const b = creer("button", "ol-onglet");
+    b.type = "button";
+    b.textContent = texte;
+    b.addEventListener("click", () => {
+      const barre = win.quickFilterBar;
+      barre.filterer.setFilterValue("unread", valeur);
+      barre.updateSearch();
+      barre.reflectFiltererState();
+      win.threadTree.table.body.focus();
+    });
+    choix.append(b);
+    return b;
+  });
+  debut.prepend(choix);
+  const majChoix = () => {
+    const nonLus = win.quickFilterBar.filterer?.filterValues?.unread === true;
+    boutons[0].setAttribute("aria-pressed", !nonLus);
+    boutons[1].setAttribute("aria-pressed", nonLus);
+  };
+  annuler.push(
+    envelopper(win.quickFilterBar, "reflectFiltererState", avant => function (...args) {
+      avant.apply(this, args);
+      majChoix();
+    }),
+    () => choix.remove()
+  );
+  majChoix();
+
+  // 3. Remplissage d'une ligne.
+  const Carte = win.customElements.get("thread-card");
+  annuler.push(
+    envelopper(Carte.prototype, "fillRow", avant => function () {
+      avant.call(this);
+      majGroupe();
+      const pastille = this.querySelector(".ol-pastille");
+      if (!pastille || this.dataset.properties.split(" ").includes("dummy")) {
+        return;
+      }
+      const message = messageDe(this);
+      if (!message) {
+        return;
+      }
+      const nom = nomSeul(this.senderLine.textContent) || this.senderLine.textContent;
+      this.senderLine.textContent = nom;
+      pastille.textContent = initiales(nom);
+      peindre(pastille, nom);
+      const date = new Date(message.date / 1000);
+      this.dateLine.textContent = dateCourte(date);
+      this.dateLine.title = date.toLocaleString(Services.locale.appLocaleAsBCP47);
+      let nombre = 0;
+      if (this.classList.contains("children")) {
+        try {
+          nombre = this.view.getThreadContainingIndex(this.index).numChildren;
+        } catch (e) {
+          // Vue sans conversations.
+        }
+      }
+      this.querySelector(".ol-nombre").textContent = nombre > 1 ? nombre : "";
+      this.querySelector(".ol-lu").classList.toggle("est-lu", message.isRead);
+      this.querySelector(".ol-archiver").hidden = !MessageArchiver.canArchive([message], true);
+      this.querySelector(".ol-dossier").textContent = win.gViewWrapper?.isSynthetic ? message.folder.localizedName : "";
+      const apercu = message.getStringProperty("preview");
+      this.querySelector(".ol-apercu").textContent = apercu;
+      const cle = `${message.folder.URI}#${message.messageKey}`;
+      if (!apercu && !demandes.has(cle)) {
+        demandes.add(cle);
+        attente.set(cle, message);
+        minuteur ||= win.setTimeout(lireApercus, 200);
+      }
+    })
+  );
+
+  // 4. Archiver au survol (les autres actions sont celles de Thunderbird).
+  const surClic = event => {
+    const bouton = event.target.closest?.(".ol-archiver");
+    if (!bouton || event.button) {
+      return;
+    }
+    event.stopPropagation();
+    event.preventDefault();
+    const messages = win.gDBView.getCollapsedMsgHdrsAt(bouton.closest("tr").index);
+    if (messages.length && MessageArchiver.canArchive(messages)) {
+      const archiveur = new MessageArchiver();
+      archiveur.msgWindow = win.msgWindow ?? win.top.msgWindow;
+      archiveur.archiveMessages(messages);
+    }
+  };
+  win.threadTree.addEventListener("click", surClic, true);
+  annuler.push(() => win.threadTree.removeEventListener("click", surClic, true));
+  // Deux clics rapides sur une action ne doivent pas ouvrir le message.
+  const surDouble = event => {
+    if (event.target.closest?.(".ol-action")) {
+      event.stopPropagation();
+    }
+  };
+  win.threadTree.addEventListener("dblclick", surDouble, true);
+  annuler.push(() => win.threadTree.removeEventListener("dblclick", surDouble, true));
+
+  // 5. Hauteur de ligne : trois lignes de texte.
+  annuler.push(
+    envelopper(win.threadPane, "densityChange", avant => async function (...args) {
+      await avant.apply(this, args);
+      const taille = parseFloat(win.getComputedStyle(doc.body).fontSize) || 13;
+      // Compact : deux lignes, sans aperçu. Confortable et Spacieux : trois lignes.
+      Carte.ROW_HEIGHT = Math.round([taille * 2.9 + 10, taille * 4.35 + 16, taille * 4.35 + 32][Services.prefs.getIntPref("mail.uidensity", 1)] ?? taille * 4.35 + 16);
+    })
+  );
+
+  // Densité : le réglage de Thunderbird, à portée de main.
+  const densite = creer("button", "ol-densite button button-flat icon-button icon-only");
+  densite.type = "button";
+  densite.title = t("density");
+  densite.setAttribute("aria-label", t("density"));
+  densite.setAttribute("aria-haspopup", "menu");
+  const menuDensite = doc.createXULElement("menupopup");
+  menuDensite.id = "ol-menu-densite";
+  for (const [cle, valeur] of [["roomy", 2], ["cozy", 1], ["compact", 0]]) {
+    const m = doc.createXULElement("menuitem");
+    m.setAttribute("type", "radio");
+    m.setAttribute("name", "ol-densite");
+    m.setAttribute("label", t(cle));
+    m.setAttribute("value", valeur);
+    m.addEventListener("command", () => Services.prefs.setIntPref("mail.uidensity", valeur));
+    menuDensite.append(m);
+  }
+  menuDensite.addEventListener("popupshowing", () => {
+    for (const m of menuDensite.children) {
+      m.toggleAttribute("checked", Number(m.getAttribute("value")) == Services.prefs.getIntPref("mail.uidensity", 1));
+    }
+  });
+  (doc.querySelector("popupset") ?? doc.body).append(menuDensite);
+  densite.addEventListener("click", () => menuDensite.openPopup(densite, "after_end"));
+  doc.getElementById("threadPaneDisplayButton").before(densite);
+  annuler.push(() => densite.remove(), () => menuDensite.remove());
+  const refaire = async () => {
+    await win.threadPane.densityChange();
+    win.threadTree.setAttribute("rows", "thread-row");
+    win.threadPane.updateThreadView();
+  };
+
+  // 6. Recherche : les résultats prennent la place de la liste.
+  const quitter = creer("button", "ol-quitter");
+  quitter.type = "button";
+  quitter.hidden = true;
+  quitter.textContent = t("leaveSearch");
+  quitter.title = t("leaveSearchTitle");
+  debut.append(quitter);
+  let dossierAvant = null;
+  const fermerVue = () => {
+    win.gViewWrapper?.close();
+    win.gViewWrapper = null;
+    win.threadTree.view = null;
+    quitter.hidden = true;
+    doc.body.classList.remove("ol-recherche");
+    const retour = dossierAvant;
+    dossierAvant = null;
+    win.top.document.dispatchEvent(new win.top.CustomEvent("ol-fin-recherche"));
+    return retour;
+  };
+  const quitterRecherche = () => {
+    if (!dossierAvant) {
+      return;
+    }
+    fermerVue();
+    win.folderTree.dispatchEvent(new win.CustomEvent("select"));
+  };
+  quitter.addEventListener("click", quitterRecherche);
+  annuler.push(() => {
+    quitterRecherche();
+    quitter.remove();
+  });
+  const surDossier = () => dossierAvant && fermerVue();
+  const surClicDossier = event => {
+    // Clic sur le dossier déjà choisi : il n'y a pas de changement de sélection.
+    if (dossierAvant && event.target.closest("li") == win.folderTree.selectedRow) {
+      quitterRecherche();
+    }
+  };
+  // En phase de capture sur le document : avant le code de Thunderbird.
+  const surChoix = event => event.target == win.folderTree && surDossier();
+  doc.addEventListener("select", surChoix, true);
+  win.folderTree.addEventListener("click", surClicDossier);
+  annuler.push(() => {
+    doc.removeEventListener("select", surChoix, true);
+    win.folderTree.removeEventListener("click", surClicDossier);
+  });
+
+  win.olRechercher = (requete, texte) => {
+    dossierAvant ??= win.gFolder?.URI ?? win.folderTree.selectedRow?.uri;
+    win.threadPane.saveSelection();
+    win.messagePane.clearAll();
+    win.gViewWrapper?.close({ leavingFolder: true });
+    win.gFolder = null;
+    const vue = new GlodaSyntheticView({ query: requete });
+    win.threadPane.restoreDefaultColumns();
+    doc.title = texte ? t("resultsFor", texte) : t("searchResults");
+    doc.body.classList.remove("account-central");
+    doc.getElementById("accountCentralBrowser").hidden = true;
+    doc.body.classList.add("ol-recherche");
+    win.gViewWrapper = new DBViewWrapper(win.dbViewWrapperListener);
+    win.gViewWrapper.openSynthetic(vue);
+    win.threadPane.restoreSortIndicator();
+    win.threadPaneHeader.onFolderSelected();
+    quitter.hidden = false;
+    win.dispatchEvent(new win.CustomEvent("folderURIChanged", { bubbles: true }));
+  };
+  win.olQuitterRecherche = quitterRecherche;
+  annuler.push(() => {
+    delete win.olRechercher;
+    delete win.olQuitterRecherche;
+  });
+
+  return { annuler, refaire };
+}
+
+// ---------------------------------------------------------------- Message ouvert
+
+function habillerMessage(win) {
+  const entete = win.document.getElementById("messageHeader");
+  const colorer = () => {
+    for (const p of entete.querySelectorAll(".recipient-avatar")) {
+      const lettre = p.querySelector("span");
+      const parent = p.parentNode;
+      const nom = nomSeul(parent.querySelector(".recipient-multi-line-name")?.textContent || parent.textContent);
+      if (!lettre || !nom || p.dataset.olNom == nom) {
+        continue;
+      }
+      p.dataset.olNom = nom;
+      lettre.textContent = initiales(nom);
+      peindre(p, nom);
+    }
+  };
+  // Répondre / Rép. à tous / Transférer sous le message.
+  const doc = win.document;
+  const pied = doc.createElementNS("http://www.w3.org/1999/xhtml", "div");
+  pied.className = "ol-pied";
+  const ajouter = (classe, texte, action) => {
+    const b = doc.createElementNS("http://www.w3.org/1999/xhtml", "button");
+    b.type = "button";
+    b.className = `ol-reponse ${classe}`;
+    b.textContent = texte;
+    b.addEventListener("click", event => win[action](event));
+    pied.append(b);
+    return b;
+  };
+  ajouter("ol-repondre", t("reply"), "MsgReplySender");
+  const aTous = ajouter("ol-repondre-tous", t("replyAll"), "MsgReplyToAllMessage");
+  ajouter("ol-transferer", t("forward"), "MsgForwardMessage");
+  doc.getElementById("messagepane").after(pied);
+  const boutonTous = doc.getElementById("hdrReplyAllButton");
+  const maj = () => {
+    colorer();
+    aTous.hidden = boutonTous.hidden || !!boutonTous.closest("[hidden]");
+    pied.hidden = entete.hidden || !win.gMessage;
+  };
+  const guetteur = new win.MutationObserver(maj);
+  guetteur.observe(entete, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  win.addEventListener("MsgLoaded", maj);
+  maj();
+  doc.documentElement.toggleAttribute("ol-dans-liste", win.parent != win && win.parent.location.href.startsWith("about:3pane"));
+  return {
+    annuler: [
+      () => guetteur.disconnect(),
+      () => win.removeEventListener("MsgLoaded", maj),
+      () => pied.remove(),
+      () => {
+        for (const p of entete.querySelectorAll("[data-ol-nom]")) {
+          delete p.dataset.olNom;
+          p.removeAttribute("style");
+        }
+      },
+      () => doc.documentElement.removeAttribute("ol-dans-liste"),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Fenêtre principale
+
+function habillerFenetre(win, annuler) {
+  const doc = win.document;
+  const tabmail = doc.getElementById("tabmail");
+
+  // Pas d'onglets, sauf quand il y a autre chose que les espaces de la colonne de gauche.
+  const ESPACES = ["calendar", "tasks", "addressBookTab", "chat", "preferencesTab"];
+  const majOnglets = () => {
+    let autres = 0;
+    tabmail.tabInfo.forEach((info, i) => {
+      const espace = ESPACES.includes(info.mode.name);
+      info.tabNode?.toggleAttribute("ol-espace", espace);
+      autres += !espace && i > 0;
+    });
+    doc.documentElement.toggleAttribute("ol-sans-onglets", !autres);
+  };
+  const plusTard = () => win.setTimeout(majOnglets, 0);
+  for (const type of ["TabOpen", "TabClose", "TabSelect"]) {
+    tabmail.tabContainer.addEventListener(type, plusTard);
+    annuler.push(() => tabmail.tabContainer.removeEventListener(type, plusTard));
+  }
+  annuler.push(() => {
+    doc.documentElement.removeAttribute("ol-sans-onglets");
+    tabmail.tabInfo.forEach(info => info.tabNode?.removeAttribute("ol-espace"));
+  });
+  majOnglets();
+
+  // Barre de recherche : garde le texte pendant la recherche, l'efface à la sortie.
+  const barre = () => doc.querySelector("#unifiedToolbarContent global-search-bar");
+  const champ = () => barre()?.shadowRoot?.querySelector("input");
+  const styler = () => {
+    const racine = barre()?.shadowRoot;
+    if (!racine || racine.getElementById("ol-style")) {
+      return;
+    }
+    const style = doc.createElementNS("http://www.w3.org/1999/xhtml", "style");
+    style.id = "ol-style";
+    style.textContent = `input, form > div { padding-inline-start: 34px !important; }
+      input { border-radius: 4px !important; border-color: var(--ol-bord) !important; }
+      #search-button { display: none !important; }
+      form::before { content: ""; position: absolute; z-index: 1; inset-block: 0; inset-inline-start: 10px; inline-size: 16px; pointer-events: none;
+        background: url("resource://modern-ribbon/icons/search_16_regular.svg") center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }`;
+    racine.append(style);
+  };
+  styler();
+  const guetteurBarre = new win.MutationObserver(styler);
+  guetteurBarre.observe(doc.querySelector("unified-toolbar"), { childList: true, subtree: true });
+  for (const attente of [100, 500, 2000]) {
+    win.setTimeout(styler, attente);
+  }
+  annuler.push(() => {
+    guetteurBarre.disconnect();
+    barre()?.shadowRoot?.getElementById("ol-style")?.remove();
+  });
+  const surFin = () => {
+    const c = champ();
+    if (c) {
+      c.value = "";
+    }
+  };
+  doc.addEventListener("ol-fin-recherche", surFin);
+  annuler.push(() => doc.removeEventListener("ol-fin-recherche", surFin));
+  const surTouche = event => {
+    if (event.key == "Escape" && event.target == barre()) {
+      tabmail.currentAbout3Pane?.olQuitterRecherche?.();
+    }
+  };
+  doc.addEventListener("keydown", surTouche, true);
+  annuler.push(() => doc.removeEventListener("keydown", surTouche, true));
+
+  annuler.push(
+    envelopper(tabmail, "openTab", avant => function (mode, args = {}, ...reste) {
+      const requete = args.searcher?.buildFulltextQuery?.() ?? args.query;
+      if (!["glodaFacet", "glodaTableList"].includes(mode) || !requete) {
+        return avant.call(this, mode, args, ...reste);
+      }
+      if (!tabmail.currentAbout3Pane) {
+        const courrier = tabmail.tabInfo.find(t => t.mode.name == "mail3PaneTab");
+        courrier && tabmail.switchToTab(courrier);
+      }
+      const liste = tabmail.currentAbout3Pane;
+      if (!liste?.olRechercher) {
+        return avant.call(this, mode, args, ...reste);
+      }
+      const texte = args.searcher?.searchString ?? "";
+      liste.olRechercher(requete, texte);
+      win.setTimeout(() => {
+        const c = champ();
+        if (c) {
+          c.value = texte;
+        }
+      }, 0);
+      return tabmail.currentTabInfo;
+    })
+  );
+  try {
+    annuler.push(...charge.creerAgenda(win, t, envelopper));
+  } catch (e) {
+    console.error("LookLikeOutlook:", e); // l'agenda garde alors son aspect d'origine
+  }
+  return { annuler };
+}
+
+// ---------------------------------------------------------------- Rédaction
+
+/**
+ * Range les boutons de mise en forme de Thunderbird en groupes titrés et ajoute
+ * les commandes qui n'étaient que dans les menus. Tout revient à sa place à l'arrêt.
+ */
+function faireRuban(win, lance, menus) {
+  const doc = win.document;
+  const barre = doc.getElementById("FormatToolbar");
+  const origine = [...barre.childNodes];
+  const e = (nom, classe) => {
+    const x = doc.createXULElement(nom);
+    x.className = classe;
+    return x;
+  };
+  /** Un bouton à nous. « guette » : commande de Thunderbird dont on suit l'état actif ou non. */
+  const bouton = (id, cle, agir, { texte = false, grand = false, guette = "" } = {}) => {
+    const b = e("toolbarbutton", `formatting-button ol-r${texte ? " ol-r-texte" : ""}${grand ? " ol-r-grand" : ""}`);
+    b.id = `ol-r-${id}`;
+    b.setAttribute("tooltiptext", t(cle));
+    b.setAttribute("aria-label", t(cle));
+    if (texte || grand) {
+      b.setAttribute("label", t(cle));
+    }
+    if (guette) {
+      b.setAttribute("observes", guette);
+    }
+    b.addEventListener("command", event => event.target == b && agir(b));
+    return b;
+  };
+  const natif = id => doc.getElementById(id);
+  const HTML = "cmd_renderedHTMLEnabler";
+
+  const choisir = valeur => {
+    const champs = win.gMsgCompose?.compFields;
+    if (champs) {
+      const x = doc.createXULElement("menuitem");
+      x.setAttribute("value", champs.priority == valeur ? "Normal" : valeur);
+      win.PriorityMenuSelect(x);
+      // Sans cela, un brouillon où seule l'importance change ne serait pas proposé à l'enregistrement.
+      win.gContentChanged = true;
+      etatPriorite();
+    }
+  };
+  const haute = bouton("high", "high", () => choisir("High"), { texte: true });
+  const basse = bouton("low", "low", () => choisir("Low"), { texte: true });
+  const etatPriorite = () => {
+    const p = win.gMsgCompose?.compFields?.priority ?? "";
+    haute.toggleAttribute("checked", /^High/.test(p));
+    basse.toggleAttribute("checked", /^Low/.test(p));
+  };
+
+  const joindre = bouton("attach", "attachFile", () => lance("cmd_attachFile"), { texte: true });
+  const plus = bouton("attach-plus", "attachFile", b => natif("button-attachPopup")?.openPopup(b, "after_end"));
+  const style = c => () => win.doStyleUICommand(c);
+
+  const groupes = [
+    ["grpClipboard", [bouton("paste", "paste", () => lance("cmd_paste"), { grand: true })], [
+      [bouton("cut", "cut", () => lance("cmd_cut")), bouton("undo", "undo", () => lance("cmd_undo"))],
+      [bouton("copy", "copy", () => lance("cmd_copy")), bouton("redo", "redo", () => lance("cmd_redo"))],
+    ]],
+    ["grpText", [], [
+      ["FontFaceSelect", "AbsoluteFontSizeButton", "DecreaseFontSizeButton", "IncreaseFontSizeButton", "removeStylingButton"].map(natif),
+      [...["boldButton", "italicButton", "underlineButton"].map(natif), bouton("strike", "strike", style("cmd_strikethrough"), { guette: HTML }), natif("color-buttons-container"),
+        bouton("sub", "sub", style("cmd_subscript"), { guette: HTML }), bouton("sup", "sup", style("cmd_superscript"), { guette: HTML })],
+    ]],
+    ["grpParagraph", [], [
+      ["ParagraphSelect", "ulButton", "olButton"].map(natif),
+      [...["left", "center", "right", "justify"].map(a => bouton(`al-${a}`, `paraAlign_${a}`, () => win.doStatefulCommand("cmd_align", a), { guette: "cmd_align" })), natif("outdentButton"), natif("indentButton")],
+    ]],
+    ["grpInsert", [], [
+      [joindre, plus, bouton("image", "picture", () => menus.images.inserer(), { texte: true, guette: HTML }), natif("smileButtonMenu")],
+      [bouton("link", "link", b => menus.ouvrirLien(b), { texte: true, guette: HTML }), bouton("table", "table", b => menus.ouvrirTableau(b), { texte: true, guette: HTML }), natif("InsertPopupButton")],
+    ]],
+    ...menus.images.groupes(bouton),
+    ["grpTags", [], [[haute], [basse]]],
+    ["grpPrint", [bouton("print", "print", () => lance("cmd_print"), { grand: true })], []],
+  ];
+  const neufs = groupes.map(([titre, grands, rangees]) => {
+    const g = e("hbox", "ol-r-groupe");
+    g.id = `ol-${titre}`;
+    const corps = e("hbox", "ol-r-corps");
+    corps.append(...grands);
+    if (rangees.length) {
+      const colonne = e("vbox", "ol-r-colonne");
+      for (const boutons of rangees) {
+        const r = e("hbox", "ol-r-rangee");
+        r.append(...boutons.filter(Boolean));
+        colonne.append(r);
+      }
+      corps.append(colonne);
+    }
+    const nom = e("label", "ol-r-titre");
+    nom.setAttribute("value", t(titre));
+    g.append(corps, nom);
+    // La petite flèche au coin du groupe ouvre la fenêtre complète.
+    if (titre == "grpText") {
+      g.append(bouton("police", "fontSettings", b => menus.police.ouvrir(b), { guette: HTML }));
+    } else if (titre == "grpParagraph") {
+      g.append(bouton("para", "paraSettings", b => menus.paragraphe.ouvrir(b), { guette: HTML }));
+    }
+    return g;
+  });
+  const racine = doc.documentElement;
+  const plier = bouton("fold", "foldRibbon", () => {
+    const reduit = racine.toggleAttribute("ol-ruban-reduit");
+    Services.prefs.setBoolPref(PREF_COMPACT, reduit);
+  });
+  racine.toggleAttribute("ol-ruban-reduit", Services.prefs.getBoolPref(PREF_COMPACT, false));
+  barre.prepend(...neufs, plier);
+
+  // On mesure au lieu de compter en pixels : la langue et la taille de police changent tout.
+  const droite = x => x.getBoundingClientRect().right;
+  const ajuster = () => {
+    const libre = barre.getBoundingClientRect();
+    if (!libre.width) {
+      return;
+    }
+    const rtl = win.getComputedStyle(barre).direction == "rtl";
+    racine.removeAttribute("ol-etroit");
+    for (let palier = 1; palier <= 6; palier++) {
+      const vus = neufs.filter(g => g.getBoundingClientRect().width);
+      const pris = rtl ? libre.right - Math.min(...vus.map(g => g.getBoundingClientRect().left)) : Math.max(...vus.map(droite)) - libre.left;
+      if (pris + plier.getBoundingClientRect().width + 8 <= libre.width) {
+        break;
+      }
+      racine.setAttribute("ol-etroit", [1, 2, 3, 4, 5, 6].slice(0, palier).join(" "));
+    }
+  };
+  const mesure = new win.ResizeObserver(ajuster);
+  mesure.observe(barre);
+  const guetteurRuban = new win.MutationObserver(ajuster);
+  guetteurRuban.observe(racine, { attributes: true, attributeFilter: ["ol-ruban-reduit", "ol-image", "style", "uidensity", "lang"] });
+
+  const surMenu = () => etatPriorite();
+  doc.getElementById("priorityMenu")?.addEventListener("command", surMenu);
+  const premier = win.setTimeout(etatPriorite, 1500);
+  return [() => {
+    win.clearTimeout(premier);
+    doc.getElementById("priorityMenu")?.removeEventListener("command", surMenu);
+    barre.append(...origine);
+    neufs.forEach(g => g.remove());
+    plier.remove();
+    mesure.disconnect();
+    guetteurRuban.disconnect();
+    racine.removeAttribute("ol-ruban-reduit");
+    racine.removeAttribute("ol-etroit");
+  }];
+}
+
+const COULEURS_THEME = ["#ffffff", "#000000", "#e8e8e8", "#0e2841", "#156082", "#e97132", "#196b24", "#0f9ed5", "#a02b93", "#4ea72e"];
+const NUANCES_GRISES = [
+  ["#f2f2f2", "#d9d9d9", "#bfbfbf", "#a6a6a6", "#7f7f7f"],
+  ["#7f7f7f", "#595959", "#404040", "#262626", "#0d0d0d"],
+  ["#d1d1d1", "#aeaeae", "#747474", "#3a3a3a", "#171717"],
+];
+const COULEURS_STANDARD = ["#c00000", "#ff0000", "#ffc000", "#ffff00", "#92d050", "#00b050", "#00b0f0", "#0070c0", "#002060", "#7030a0"];
+const SURLIGNAGES = ["#ffff00", "#00ff00", "#00ffff", "#ff00ff", "#0000ff", "#ff0000", "#000080", "#008080", "#008000", "#800080", "#800000", "#808000", "#808080", "#c0c0c0", "#000000"];
+const PREF_EMOJI = "extensions.modernribbon.emojiRecents";
+
+/** Cinq variantes d'une couleur : trois plus claires, deux plus foncées. */
+function nuances(hexa, rang) {
+  if (NUANCES_GRISES[rang]) {
+    return NUANCES_GRISES[rang];
+  }
+  const rvb = [1, 3, 5].map(i => parseInt(hexa.slice(i, i + 2), 16));
+  const vers = (cible, part) => "#" + rvb.map(c => Math.round(c + (cible - c) * part).toString(16).padStart(2, "0")).join("");
+  return [vers(255, 0.8), vers(255, 0.6), vers(255, 0.4), vers(0, 0.25), vers(0, 0.5)];
+}
+
+/** Palettes sous les boutons, à la place des boîtes de dialogue : couleurs, emoji, tableau. */
+function faireMenus(win) {
+  const doc = win.document;
+  const $ = id => doc.getElementById(id);
+  const annuler = [];
+  const html = (nom, classe, texte = "") => {
+    const x = doc.createElementNS("http://www.w3.org/1999/xhtml", nom);
+    x.className = classe;
+    x.textContent = texte;
+    if (nom == "button") {
+      x.type = "button";
+    }
+    return x;
+  };
+  const ecouter = (cible, type, f, capture = false) => {
+    cible.addEventListener(type, f, capture);
+    annuler.push(() => cible.removeEventListener(type, f, capture));
+  };
+  const palette = (id, ...contenu) => {
+    const p = doc.createXULElement("panel");
+    p.id = id;
+    p.className = "ol-palette";
+    p.setAttribute("type", "arrow");
+    p.setAttribute("noautofocus", "true"); // le texte sélectionné dans le mail le reste
+    const boite = html("div", "ol-palette-boite");
+    boite.append(...contenu);
+    boite.addEventListener("mousedown", event => !event.target.closest("input, textarea, menulist") && event.preventDefault());
+    p.append(boite);
+    $("mainPopupSet").append(p);
+    annuler.push(() => p.remove());
+    return p;
+  };
+  const fermerPuis = (p, agir) => {
+    p.hidePopup();
+    $("messageEditor").focus();
+    agir();
+  };
+  const executer = (commande, valeur) => win.GetCurrentEditor().document.execCommand(commande, false, valeur);
+  const carre = (couleur, titre = couleur) => {
+    const b = html("button", "ol-couleur");
+    b.style.setProperty("--couleur", couleur);
+    b.dataset.couleur = couleur;
+    b.title = titre;
+    b.setAttribute("aria-label", titre);
+    return b;
+  };
+  const ligne = (classe, texte) => html("button", `ol-palette-ligne ${classe}`, texte);
+
+  // Couleur du texte
+  const grillesCouleurs = () => {
+    const theme = html("div", "ol-couleurs ol-couleurs-theme");
+    const colonnes = COULEURS_THEME.map((c, i) => [c, ...nuances(c, i)]);
+    for (let r = 0; r < 6; r++) {
+      theme.append(...colonnes.map(col => carre(col[r])));
+    }
+    const standard = html("div", "ol-couleurs");
+    const noms = t("colorNames").split(",");
+    standard.append(...COULEURS_STANDARD.map((c, i) => carre(c, noms[i])));
+    return [html("div", "ol-palette-titre", t("themeColors")), theme, html("div", "ol-palette-titre", t("standardColors")), standard];
+  };
+  const auto = ligne("ol-auto", t("autoColor"));
+  const plusTexte = ligne("ol-plus", t("moreColors"));
+  const pTexte = palette("ol-palette-texte", auto, ...grillesCouleurs(), plusTexte);
+  const colorer = couleur => {
+    if (couleur) {
+      executer("foreColor", couleur);
+    } else {
+      win.EditorRemoveTextProperty("font", "color");
+    }
+    win.goUpdateCommandState("cmd_fontColor");
+  };
+  pTexte.addEventListener("click", event => {
+    const c = event.target.dataset?.couleur;
+    if (c || event.target == auto) {
+      fermerPuis(pTexte, () => colorer(c));
+    } else if (event.target == plusTexte) {
+      fermerPuis(pTexte, () => win.EditorSelectColor("Text", null));
+    }
+  });
+
+  // Surlignage : la barre sous l'icône garde la dernière couleur choisie
+  const grille = html("div", "ol-couleurs ol-surlignages");
+  grille.append(...SURLIGNAGES.map(c => carre(c)));
+  const aucun = ligne("ol-aucun", t("noHighlight"));
+  const plusFond = ligne("ol-plus", t("moreColors"));
+  const pFond = palette("ol-palette-fond", html("div", "ol-palette-titre", t("highlight")), grille, aucun, plusFond);
+  pFond.addEventListener("click", event => {
+    const c = event.target.dataset?.couleur;
+    if (c) {
+      $("ColorButtons").style.setProperty("--ol-surlignage", c);
+      fermerPuis(pFond, () => executer("hiliteColor", c));
+    } else if (event.target == aucun) {
+      fermerPuis(pFond, () => {
+        if (win.GetCurrentEditor().selection.isCollapsed) {
+          win.EditorRemoveTextProperty("font", "bgcolor"); // la suite de la frappe, sans surlignage
+        } else {
+          executer("hiliteColor", "transparent");
+        }
+      });
+    } else if (event.target == plusFond) {
+      fermerPuis(pFond, () => win.EditorSelectColor("Highlight", null));
+    }
+  });
+  annuler.push(() => $("ColorButtons").style.removeProperty("--ol-surlignage"));
+
+  for (const [id, p, titre] of [["TextColorButton", pTexte, "textColor"], ["BackgroundColorButton", pFond, "highlight"]]) {
+    const b = $(id);
+    const infobulle = b.getAttribute("tooltiptext");
+    b.setAttribute("tooltiptext", t(titre));
+    annuler.push(() => b.setAttribute("tooltiptext", infobulle));
+  }
+  ecouter($("ColorButtons"), "click", event => {
+    const b = event.target.closest?.(".color-button");
+    if (!b || event.button) {
+      return;
+    }
+    event.stopPropagation(); // la boîte de dialogue d'origine ne s'ouvre pas
+    if (!b.hasAttribute("disabled")) {
+      (b.id == "TextColorButton" ? pTexte : pFond).openPopup(b, "after_start");
+    }
+  }, true);
+
+  // Emoji : tous, par catégories, avec recherche. La liste n'est lue qu'à la première ouverture.
+  const cherche = html("input", "ol-champ");
+  cherche.type = "search";
+  cherche.placeholder = t("emojiSearch");
+  cherche.setAttribute("aria-label", t("emojiSearch"));
+  const onglets = html("div", "ol-emoji-onglets");
+  const defile = html("div", "ol-emoji-liste");
+  const pEmoji = palette("ol-palette-emoji", cherche, onglets, defile);
+  pEmoji.removeAttribute("noautofocus");
+  const recents = () => {
+    try {
+      return JSON.parse(Services.prefs.getStringPref(PREF_EMOJI, "[]"));
+    } catch (e) {
+      return [];
+    }
+  };
+  const bloc = (titre, liste) => {
+    const g = html("div", "ol-emoji");
+    for (const [e, nom] of liste) {
+      const b = html("button", "ol-e", e);
+      b.title = nom;
+      b.setAttribute("aria-label", nom);
+      g.append(b);
+    }
+    const s = html("section", "ol-emoji-bloc");
+    s.append(html("div", "ol-palette-titre", titre), g);
+    return s;
+  };
+  const sansAccent = x => x.toLowerCase().replaceAll("œ", "oe").replaceAll("æ", "ae").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("’", "'").replaceAll("-", " ");
+  let emojis = null;
+  let blocs = [];
+  let resultats = null;
+  let lecture = null; // une seule, même si on clique deux fois
+  const preparerEmojis = async () => {
+    const langue = Services.locale.appLocaleAsBCP47.startsWith("fr") ? "fr" : "en";
+    const lus = await (lecture ??= moi.readJSON(`emoji/${langue}.json`));
+    if (!emojis) {
+      emojis = lus;
+      for (const e of emojis) {
+        e.push(sansAccent(`${e[1]} ${e[2]}`));
+      }
+      const groupesEmoji = t("emojiGroups").split(",");
+      for (const g of [0, 1, 3, 4, 5, 6, 7, 8, 9]) {
+        const liste = emojis.filter(e => e[3] == g);
+        const s = bloc(groupesEmoji[g], liste);
+        const o = html("button", "ol-emoji-onglet", liste[0][0]);
+        o.title = groupesEmoji[g];
+        o.addEventListener("click", () => {
+          chercher("");
+          defile.scrollTop += s.getBoundingClientRect().top - defile.getBoundingClientRect().top;
+        });
+        onglets.append(o);
+        blocs.push(s);
+      }
+      defile.append(...blocs);
+    }
+    blocs[-1]?.remove();
+    const derniers = recents().map(x => emojis.find(e => e[0] == x)).filter(Boolean);
+    if (derniers.length) {
+      blocs[-1] = bloc(t("emojiRecent"), derniers);
+      defile.prepend(blocs[-1]);
+    }
+    chercher("");
+    defile.scrollTop = 0;
+  };
+  const chercher = texte => {
+    if (cherche.value != texte) {
+      cherche.value = texte;
+    }
+    resultats?.remove();
+    resultats = null;
+    const mots = sansAccent(texte).split(/\s+/).filter(Boolean);
+    defile.toggleAttribute("recherche", !!mots.length);
+    if (mots.length) {
+      // Un mot doit commencer comme celui tapé ; les noms passent avant les mots-clés.
+      const trouve = emojis.filter(e => mots.every(m => ` ${e[4]}`.includes(` ${m}`)));
+      const rang = e => (mots.every(m => ` ${sansAccent(e[1])}`.includes(` ${m}`)) ? 0 : 1);
+      resultats = trouve.length ? bloc("", trouve.sort((x, y) => rang(x) - rang(y))) : html("div", "ol-aide", t("emojiNone"));
+      resultats.classList.add("ol-resultats");
+      defile.append(resultats);
+      defile.scrollTop = 0;
+    }
+  };
+  const choisirEmoji = e => {
+    Services.prefs.setStringPref(PREF_EMOJI, JSON.stringify([e, ...recents().filter(x => x != e)].slice(0, 18)));
+    fermerPuis(pEmoji, () => win.GetCurrentEditor().insertText(e));
+  };
+  cherche.addEventListener("input", () => chercher(cherche.value));
+  cherche.addEventListener("keydown", event => {
+    const premier = resultats?.querySelector(".ol-e");
+    if (event.key == "Enter" && premier) {
+      event.preventDefault();
+      choisirEmoji(premier.textContent);
+    }
+  });
+  defile.addEventListener("click", event => event.target.classList.contains("ol-e") && choisirEmoji(event.target.textContent));
+  pEmoji.addEventListener("popupshown", () => cherche.focus());
+  ecouter($("smileyPopup"), "popupshowing", event => {
+    if (event.target == $("smileyPopup")) {
+      event.preventDefault();
+      preparerEmojis()
+        .then(() => pEmoji.openPopup($("smileButtonMenu"), "after_start"))
+        .catch(e => console.error("LookLikeOutlook:", e));
+    }
+  });
+
+  // Tableau : on choisit la taille en survolant la grille
+  const LARGEUR = 10;
+  const HAUTEUR = 8;
+  const taille = html("div", "ol-palette-titre", t("insertTable"));
+  const cases = html("div", "ol-cases");
+  for (let i = 0; i < LARGEUR * HAUTEUR; i++) {
+    const b = html("button", "");
+    b.setAttribute("aria-label", `${(i % LARGEUR) + 1} × ${Math.floor(i / LARGEUR) + 1}`);
+    cases.append(b);
+  }
+  const plusTableau = ligne("ol-plus", t("moreTable"));
+  const pTableau = palette("ol-palette-tableau", taille, cases, plusTableau);
+  const place = b => {
+    const i = [...cases.children].indexOf(b);
+    return i < 0 ? [0, 0] : [(i % LARGEUR) + 1, Math.floor(i / LARGEUR) + 1];
+  };
+  const montrer = (c, l) => {
+    [...cases.children].forEach((b, i) => b.toggleAttribute("choisi", i % LARGEUR < c && Math.floor(i / LARGEUR) < l));
+    taille.textContent = c ? `${t("table")} ${c} × ${l}` : t("insertTable");
+  };
+  cases.addEventListener("mouseover", event => montrer(...place(event.target)));
+  pTableau.addEventListener("popupshowing", () => montrer(0, 0));
+  pTableau.addEventListener("click", event => {
+    const [c, l] = place(event.target);
+    if (c) {
+      const rangee = `<tr>${"<td><br></td>".repeat(c)}</tr>`;
+      fermerPuis(pTableau, () => {
+        const e = win.GetCurrentEditor();
+        const deja = new Set(e.document.querySelectorAll("table"));
+        e.insertHTML(`<table border="1" cellpadding="6" cellspacing="0" width="100%" style="border-collapse: collapse;"><tbody>${rangee.repeat(l)}</tbody></table>`);
+        const case1 = [...e.document.querySelectorAll("table")].find(x => !deja.has(x))?.querySelector("td");
+        case1 && e.selection.collapse(case1, 0);
+      });
+    } else if (event.target == plusTableau) {
+      fermerPuis(pTableau, () => win.goDoCommand("cmd_table"));
+    }
+  });
+
+  // Lien : texte et adresse, sous le bouton
+  const champ = cle => {
+    const l = html("label", "ol-champ-bloc", t(cle));
+    const x = html("input", "ol-champ");
+    x.type = "text";
+    l.append(x);
+    return [l, x];
+  };
+  const [lTexte, texteLien] = champ("linkText");
+  const [lAdresse, adresse] = champ("linkAddress");
+  adresse.placeholder = "https://";
+  const poserLien = html("button", "ol-valider", t("ok"));
+  const oterLien = html("button", "ol-secondaire", t("linkRemove"));
+  const bas = html("div", "ol-palette-bas");
+  bas.append(poserLien, oterLien);
+  const pLien = palette("ol-palette-lien", lTexte, lAdresse, bas);
+  pLien.removeAttribute("noautofocus");
+  let lien = null;
+  let texteAvant = "";
+  let texteMontre = "";
+  const ouvrirLien = b => {
+    const e = win.GetCurrentEditor();
+    lien = e.getElementOrParentByTagName("href", null) ?? e.getSelectedElement("href");
+    texteAvant = lien ? lien.textContent : String(e.document.defaultView.getSelection());
+    lTexte.hidden = !!(e.getSelectedElement("img") || lien?.querySelector("img"));
+    texteLien.value = texteAvant;
+    texteMontre = texteLien.value; // le champ a retiré les retours à la ligne
+    adresse.removeAttribute("ol-faux");
+    adresse.value = lien?.getAttribute("href") ?? (/^(https?:\/\/|www\.)\S+$/i.test(texteAvant.trim()) ? texteAvant.trim() : "");
+    oterLien.hidden = !lien;
+    pLien.openPopup(b, "after_start");
+  };
+  pLien.addEventListener("popupshown", () => (texteAvant || lTexte.hidden ? adresse : texteLien).focus());
+  adresse.addEventListener("input", () => adresse.removeAttribute("ol-faux"));
+  /** « exemple.fr » devient https://exemple.fr, « a@b.fr » devient mailto:a@b.fr, un chemin devient file:… */
+  const completer = x => {
+    const genre = x.match(/^([a-z][a-z0-9+.-]*):/i)?.[1].toLowerCase();
+    if (/^(javascript|data|vbscript|blob|chrome|resource|about|view-source)$/.test(genre)) {
+      return ""; // rien à faire dans un mail
+    }
+    if (/^[a-z]:[\\/]/i.test(x)) {
+      return `file:///${x.replaceAll("\\", "/")}`;
+    }
+    if (x.startsWith("\\\\")) {
+      return `file:${x.replaceAll("\\", "/")}`;
+    }
+    if (x.startsWith("//")) {
+      return `https:${x}`;
+    }
+    // « exemple.fr:8080 » est un site et son port, « sms:0612 » une adresse complète.
+    const port = /^[^/]+:\d{1,5}(\/|$)/.test(x) && !/^(sms|tel|callto|sip|skype|facetime|whatsapp)$/.test(genre);
+    if (x.startsWith("#") || (genre && !port)) {
+      return x;
+    }
+    return /^[^\s/]+@[^\s/]+$/.test(x) ? `mailto:${x}` : `https://${x}`;
+  };
+  const appliquerLien = () => {
+    const url = adresse.value.trim() && completer(adresse.value.trim());
+    if (!url) {
+      adresse.toggleAttribute("ol-faux", true);
+      adresse.focus();
+      return;
+    }
+    fermerPuis(pLien, () => {
+      const e = win.GetCurrentEditor();
+      const texte = texteLien.value.trim();
+      const change = !lTexte.hidden && texte && texte != texteMontre.trim();
+      e.beginTransaction();
+      try {
+        if (lien?.isConnected) {
+          e.setAttribute(lien, "href", url);
+          if (change) {
+            e.selectElement(lien);
+          }
+        }
+        if (change || (!lien && !texteAvant && !lTexte.hidden)) {
+          const a = e.createElementWithDefaults("a");
+          a.setAttribute("href", url);
+          a.textContent = texte || adresse.value.trim();
+          e.insertElementAtSelection(a, true);
+        } else if (!lien) {
+          executer("createLink", url);
+        }
+      } finally {
+        e.endTransaction();
+      }
+    });
+  };
+  poserLien.addEventListener("click", appliquerLien);
+  oterLien.addEventListener("click", () =>
+    fermerPuis(pLien, () => {
+      win.GetCurrentEditor().selectElement(lien);
+      executer("unlink");
+    })
+  );
+  pLien.addEventListener("keydown", event => {
+    if (event.key == "Enter" && event.target.localName == "input") {
+      event.preventDefault();
+      appliquerLien();
+    }
+  });
+
+  // Chaque police s'affiche avec son propre dessin
+  ecouter($("FontFacePopup"), "popupshowing", () => {
+    for (const m of $("FontFacePopup").children) {
+      if (m.value && !m.style.fontFamily) {
+        m.style.fontFamily = m.value;
+      }
+    }
+  });
+  annuler.push(() => [...$("FontFacePopup").children].forEach(m => m.style.removeProperty("font-family")));
+  const images = charge.creerImages(win, t, { annuler, palette, html, ligne, grillesCouleurs, ecouter, lier: ouvrirLien });
+  const paragraphe = charge.creerParagraphe(win, t, { palette, html });
+  const police = charge.creerPolice(win, t, { palette, html, grillesCouleurs });
+  return { annuler, images, paragraphe, police, ouvrirLien, ouvrirTableau: b => pTableau.openPopup(b, "after_start") };
+}
+
+/**
+ * Réponse façon Outlook : on écrit en haut (signature comprise), puis un trait,
+ * De / Envoyé / À / Objet, et le mail d'origine en dessous.
+ * Les repères de Thunderbird (moz-cite-prefix, blockquote cite) sont gardés : la
+ * vérification d'orthographe et le rappel de pièce jointe continuent d'ignorer la citation,
+ * et l'en-tête avec elle puisqu'il est posé dedans.
+ */
+function citerEnDessous(win) {
+  const c = win.gMsgCompose;
+  const T = Ci.nsIMsgCompType;
+  const reponses = [T.Reply, T.ReplyAll, T.ReplyToSender, T.ReplyToGroup, T.ReplyToSenderAndGroup, T.ReplyToList];
+  if (!c?.composeHTML || !reponses.includes(c.type) || !Services.prefs.getBoolPref(PREF_CITATION, true)) {
+    return;
+  }
+  const editeur = win.GetCurrentEditor();
+  const page = editeur.document;
+  const corps = page.body;
+  const entete = corps.querySelector(":scope > .moz-cite-prefix");
+  const citations = corps.querySelectorAll(":scope > blockquote[type=cite]");
+  const uri = c.originalMsgURI;
+  const mail = uri && MailServices.messageServiceFromURI(uri).messageURIToMsgHdr(uri);
+  if (!entete || citations.length != 1 || !mail) {
+    return;
+  }
+  const [citation] = citations;
+  const decoder = x => MailServices.mimeConverter.decodeMimeHeader(x, null, false, true);
+  const lignes = [
+    ["hFrom", mail.mime2DecodedAuthor],
+    ["hSent", new Date(mail.date / 1000).toLocaleString(Services.locale.appLocaleAsBCP47, { dateStyle: "full", timeStyle: "short" })],
+    ["hTo", mail.mime2DecodedRecipients],
+    ["hCc", mail.ccList && decoder(mail.ccList)],
+    ["hSubject", (mail.flags & Ci.nsMsgMessageFlags.HasRe ? "Re: " : "") + mail.mime2DecodedSubject],
+  ].filter(l => l[1]);
+
+  // Traduit par nous en français et en anglais, sinon avec les mots de Thunderbird.
+  const mots = /^(fr|en)\b/.test(Services.locale.appLocaleAsBCP47) ? null : Services.strings.createBundle("chrome://messenger/locale/mime.properties");
+  const NUMEROS = { hFrom: 1009, hSent: 1007, hTo: 1012, hCc: 1013, hSubject: 1000 };
+  const libelle = cle => {
+    try {
+      return mots ? `${mots.GetStringFromID(NUMEROS[cle]).trim()}:` : t(cle);
+    } catch (e) {
+      return t(cle);
+    }
+  };
+
+  editeur.enableUndo(false);
+  try {
+    // Dans la citation, l'orthographe et le rappel de pièce jointe ne regardent pas ce bloc.
+    citation.prepend(entete);
+    entete.replaceChildren();
+    entete.setAttribute("style", "border-top: 1px solid #b5b5b5; margin-top: 28px; padding-top: 10px; margin-bottom: 16px;");
+    lignes.forEach(([cle, valeur], i) => {
+      const titre = page.createElement("b");
+      titre.textContent = libelle(cle);
+      entete.append(...(i ? [page.createElement("br")] : []), titre, ` ${valeur}`);
+    });
+    citation.setAttribute("style", "border: none; margin: 0; padding: 0;");
+    for (const pre of citation.querySelectorAll("pre.moz-quote-pre")) {
+      pre.setAttribute("style", "font-family: inherit; white-space: pre-wrap; margin: 0;");
+    }
+
+    // Lignes vides et signature placées après la citation : on remonte la signature, on ôte le vide.
+    const signature = corps.querySelector(":scope > .moz-signature");
+    const vide = n => !n.textContent.trim() && !n.querySelector?.("img, table, hr") && n.nodeName != "IMG";
+    for (const n of [...corps.childNodes]) {
+      if (n != signature && n != citation && vide(n)) {
+        n.remove();
+      }
+    }
+    if (signature && citation.compareDocumentPosition(signature) & page.DOCUMENT_POSITION_FOLLOWING) {
+      citation.before(signature);
+    }
+    win.olCitation = citation;
+    const paragraphe = Services.prefs.getBoolPref("mail.compose.default_to_paragraph", true);
+    const debut = editeur.createElementWithDefaults(paragraphe ? "p" : "div");
+    debut.append(editeur.createElementWithDefaults("br"));
+    corps.prepend(debut);
+    editeur.selection.collapse(debut, 0);
+  } finally {
+    editeur.enableUndo(true);
+    editeur.resetModificationCount();
+  }
+  win.document.getElementById("messageEditor").contentWindow.scrollTo(0, 0);
+}
+
+// Thunderbird entoure de pointillés rouges tout tableau sans bordure pendant la rédaction.
+// Ici : rien dans une signature, un gris discret ailleurs. Feuille « utilisateur » : elle passe
+// devant le style d'édition de Thunderbird, mais derrière toute vraie bordure du mail.
+const REPERES = "data:text/css," + encodeURIComponent(`
+  table:is([empty-cells], [border="0"], :not([border])),
+  table:is([border="0"], :not([border])) > tr > :is(td, th),
+  table:is([border="0"], :not([border])) > :is(thead, tbody, tfoot) > tr > :is(td, th) { border: 1px dotted #c8c8c8; }
+  .moz-signature table:is([empty-cells], [border="0"], :not([border])),
+  .moz-signature table:is([border="0"], :not([border])) > tr > :is(td, th),
+  .moz-signature table:is([border="0"], :not([border])) > :is(thead, tbody, tfoot) > tr > :is(td, th) { border: none; }
+`);
+
+// En mode sombre, Thunderbird peint les mails plus foncés que le volet qui les entoure : même gris partout.
+// Seuls les mails sont visés, pas les pages de Thunderbird ni du web.
+const FOND_MAILS = Services.io.newURI("data:text/css," + encodeURIComponent(`
+  @-moz-document regexp("(?!(chrome|about|resource|moz-extension|https?|data|blob):).*") {
+    :root { --color-gray-90: #292929 !important; }
+  }
+`));
+
+function adoucirReperes(win) {
+  const u = win.GetCurrentEditor()?.document?.defaultView?.windowUtils;
+  if (!u) {
+    return () => {};
+  }
+  u.loadSheetUsingURIString(REPERES, u.USER_SHEET);
+  return () => u.removeSheetUsingURIString(REPERES, u.USER_SHEET);
+}
+
+/** Textes où un caractère invisible accompagne d'autres caractères : seul, il tient une ligne vide ouverte. */
+function noeudsReperes(corps) {
+  const marche = corps.ownerDocument.createTreeWalker(corps, 4);
+  const liste = [];
+  while (marche.nextNode()) {
+    if (/\u200b/.test(marche.currentNode.data) && marche.currentNode.data.replaceAll("\u200b", "")) {
+      liste.push(marche.currentNode);
+    }
+  }
+  return liste;
+}
+
+function habillerRedaction(win, annuler) {
+  const doc = win.document;
+  const html = (nom, classe, texte = "") => {
+    const e = doc.createElementNS("http://www.w3.org/1999/xhtml", nom);
+    e.className = classe;
+    e.textContent = texte;
+    if (nom == "button") {
+      e.type = "button";
+    }
+    return e;
+  };
+  const lance = commande => win.goDoCommand(commande);
+
+  // Envoyer + flèche, à gauche de l'expéditeur. Ce sont les commandes de Thunderbird.
+  const boite = html("div", "ol-envoi");
+  const envoyer = html("button", "ol-envoyer", t("send"));
+  const fleche = html("button", "ol-envoyer-plus");
+  fleche.title = t("moreSend");
+  boite.append(envoyer, fleche);
+  envoyer.addEventListener("click", () => lance("cmd_sendButton"));
+  const menu = doc.createXULElement("menupopup");
+  for (const [texte, commande] of [[t("sendNow"), "cmd_sendNow"], [t("sendLater"), "cmd_sendLater"]]) {
+    const m = doc.createXULElement("menuitem");
+    m.setAttribute("label", texte);
+    m.addEventListener("command", () => lance(commande));
+    menu.append(m);
+  }
+  menu.addEventListener("popupshowing", () => {
+    menu.firstChild.disabled = Services.io.offline; // rien ne part tout de suite sans connexion
+  });
+  doc.getElementById("mainPopupSet").append(menu);
+  fleche.addEventListener("click", () => menu.openPopup(fleche, "after_start"));
+
+  const ligne = doc.getElementById("top-gradient-box");
+  ligne.prepend(boite);
+  const ignorer = html("button", "ol-ignorer", t("discard"));
+  ignorer.title = t("discardTitle");
+  ignorer.addEventListener("click", () => lance("cmd_close"));
+  ligne.append(ignorer);
+  annuler.push(() => boite.remove(), () => menu.remove(), () => ignorer.remove());
+
+  // Le bouton suit l'état de celui de Thunderbird (destinataire manquant, hors ligne…).
+  const source = doc.getElementById("cmd_sendButton");
+  const maj = () => {
+    envoyer.disabled = fleche.disabled = source.hasAttribute("disabled") && source.getAttribute("disabled") != "false";
+    envoyer.textContent = Services.io.offline ? t("sendLater") : t("send");
+  };
+  const guetteur = new win.MutationObserver(maj);
+  guetteur.observe(source, { attributes: true });
+  Services.obs.addObserver(maj, "network:offline-status-changed");
+  annuler.push(() => Services.obs.removeObserver(maj, "network:offline-status-changed"));
+  annuler.push(() => guetteur.disconnect());
+  maj();
+
+  // « Pour », « Copie à »… ouvrent les contacts, comme dans Outlook.
+  const surClic = event => {
+    if (event.target.closest?.(".address-label-container") && !event.button) {
+      win.toggleContactsSidebar();
+    }
+  };
+  const zone = doc.getElementById("recipientsContainer");
+  zone.addEventListener("click", surClic);
+  annuler.push(() => zone.removeEventListener("click", surClic));
+
+  // Une croix dans chaque destinataire. Le retrait passe par Thunderbird, comme un clic du milieu.
+  const croix = () => {
+    for (const pill of zone.querySelectorAll("mail-address-pill")) {
+      if (!pill.querySelector(".ol-croix")) {
+        const x = html("button", "ol-croix");
+        x.tabIndex = -1;
+        x.title = t("remove");
+        pill.append(x);
+      }
+    }
+  };
+  const surCroix = event => {
+    const pill = event.target.classList?.contains("ol-croix") && event.target.closest("mail-address-pill");
+    if (!pill) {
+      return;
+    }
+    event.stopPropagation();
+    event.preventDefault();
+    if (event.type == "click" && !event.button) {
+      zone.deselectAllPills();
+      pill.toggleAttribute("selected", true);
+      zone.removeSelectedPills();
+    }
+  };
+  const suivi = new win.MutationObserver(croix);
+  suivi.observe(zone, { childList: true, subtree: true });
+  croix();
+  for (const type of ["mousedown", "click", "dblclick"]) {
+    zone.addEventListener(type, surCroix, true);
+    annuler.push(() => zone.removeEventListener(type, surCroix, true));
+  }
+  annuler.push(() => suivi.disconnect(), () => zone.querySelectorAll(".ol-croix").forEach(x => x.remove()));
+
+  // En français, les étiquettes courtes d'usage : À, Cc, Cci.
+  if (Services.locale.appLocaleAsBCP47.startsWith("fr")) {
+    const poser = () => {
+      for (const [id, cle] of [["toAddrLabel", "to"], ["ccAddrLabel", "cc"], ["bccAddrLabel", "bcc"]]) {
+        const e = doc.getElementById(id);
+        if (e && e.getAttribute("value") != t(cle)) {
+          e.setAttribute("ol-avant", e.getAttribute("value") ?? "");
+          e.setAttribute("value", t(cle));
+        }
+      }
+      for (const [id, cle] of [["addr_toShowAddressRowButton", "to"], ["addr_ccShowAddressRowButton", "cc"], ["addr_bccShowAddressRowButton", "bcc"]]) {
+        const e = doc.getElementById(id);
+        if (e && e.textContent != t(cle)) {
+          e.setAttribute("ol-avant", e.textContent);
+          e.textContent = t(cle);
+        }
+      }
+    };
+    const veille = new win.MutationObserver(poser);
+    veille.observe(doc.getElementById("MsgHeadersToolbar"), { subtree: true, childList: true, attributes: true, attributeFilter: ["value"] });
+    poser();
+    annuler.push(() => {
+      veille.disconnect();
+      for (const e of doc.querySelectorAll("[ol-avant]")) {
+        if (e.localName == "button") {
+          e.textContent = e.getAttribute("ol-avant");
+        } else {
+          e.setAttribute("value", e.getAttribute("ol-avant"));
+        }
+        e.removeAttribute("ol-avant");
+      }
+    });
+  }
+
+  // Pièces jointes : une flèche sur chaque fichier ouvre le menu de Thunderbird (ouvrir, renommer, retirer…).
+  const pieces = doc.getElementById("attachmentBucket");
+  const fleches = () => {
+    for (const piece of pieces.querySelectorAll(".attachmentItem")) {
+      if (!piece.querySelector(".ol-piece-menu")) {
+        const b = html("button", "ol-piece-menu");
+        b.tabIndex = -1;
+        b.title = t("fileOptions");
+        piece.append(b);
+      }
+    }
+  };
+  const surFleche = event => {
+    const b = event.target.closest?.(".ol-piece-menu");
+    if (!b || event.button) {
+      return;
+    }
+    event.stopPropagation();
+    event.preventDefault();
+    if (event.type == "click") {
+      pieces.focus();
+      pieces.selectItem(b.closest(".attachmentItem"));
+      doc.getElementById("msgComposeAttachmentItemContext").openPopup(b, "after_end");
+    }
+  };
+  const suiviPieces = new win.MutationObserver(fleches);
+  suiviPieces.observe(pieces, { childList: true, subtree: true });
+  fleches();
+  for (const type of ["mousedown", "click", "dblclick"]) {
+    pieces.addEventListener(type, surFleche, true);
+    annuler.push(() => pieces.removeEventListener(type, surFleche, true));
+  }
+  annuler.push(() => suiviPieces.disconnect(), () => pieces.querySelectorAll(".ol-piece-menu").forEach(b => b.remove()));
+
+  const menus = faireMenus(win);
+  annuler.push(() => defaire(menus.annuler), ...faireRuban(win, lance, menus));
+  const surCorps = () => {
+    annuler.push(adoucirReperes(win));
+    if (win.gMsgCompose.composeHTML) {
+      menus.images.brancher();
+    }
+  };
+  annuler.push(
+    envelopper(win.stateListener, "NotifyComposeBodyReady", avant => function (...args) {
+      avant.apply(this, args);
+      try {
+        surCorps();
+        citerEnDessous(win);
+      } catch (e) {
+        console.error("LookLikeOutlook:", e); // la citation d'origine reste en place
+      }
+    })
+  );
+
+  // Un autre expéditeur : Thunderbird range sa signature tout en bas, on la remonte sous le texte.
+  const surExpediteur = () => {
+    const e = win.GetCurrentEditor();
+    const citation = win.olCitation;
+    const s = citation?.isConnected && [...e.document.body.querySelectorAll(":scope > .moz-signature")].at(-1);
+    if (s && citation.compareDocumentPosition(s) & 4 /* après */) {
+      const avant = s.previousSibling;
+      e.beginTransaction();
+      try {
+        e.insertNode(s.cloneNode(true), citation.parentNode, [...citation.parentNode.childNodes].indexOf(citation));
+        e.deleteNode(s);
+        if (avant?.nodeName == "BR" && avant != citation) {
+          e.deleteNode(avant);
+        }
+      } finally {
+        e.endTransaction();
+      }
+    }
+  };
+  win.addEventListener("compose-from-changed", surExpediteur);
+  annuler.push(() => win.removeEventListener("compose-from-changed", surExpediteur), () => delete win.olCitation);
+
+  // Le repère invisible de la fenêtre « Police » ne part pas avec le message.
+  const surEnvoi = () => {
+    for (const n of noeudsReperes(win.GetCurrentEditor().document.body)) {
+      n.data = n.data.replaceAll("\u200b", "");
+    }
+  };
+  win.addEventListener("compose-send-message", surEnvoi);
+  annuler.push(() => win.removeEventListener("compose-send-message", surEnvoi));
+
+  // Message déjà ouvert quand l'extension arrive : le signal ci-dessus est passé.
+  if (win.gMsgCompose?.editor && win.GetCurrentEditor()?.document?.body?.isContentEditable !== undefined && doc.readyState == "complete") {
+    try {
+      surCorps();
+    } catch (e) {
+      console.error("LookLikeOutlook:", e);
+    }
+  }
+
+  const objet = doc.getElementById("msgSubject");
+  objet.setAttribute("placeholder", t("addSubject"));
+  annuler.push(() => objet.removeAttribute("placeholder"));
+  doc.documentElement.toggleAttribute("ol-redaction", true);
+  annuler.push(() => doc.documentElement.removeAttribute("ol-redaction"));
+  return { annuler };
+}
+
+// ---------------------------------------------------------------- Agenda et contacts
+
+/** Évènement ou tâche : les intitulés perdent leur « : » final, comme dans Outlook. */
+function habillerEvenement(win, annuler) {
+  for (const e of win.document.querySelectorAll("#event-grid th label, #event-grid-tabs > tab")) {
+    const nom = e.localName == "tab" ? "label" : "value";
+    const avant = e.getAttribute(nom);
+    if (/\s*:$/.test(avant ?? "")) {
+      e.setAttribute(nom, avant.replace(/\s*:$/, ""));
+      annuler.push(() => e.setAttribute(nom, avant));
+    }
+  }
+  return { annuler };
+}
+
+/** Contacts sans photo : leurs initiales sur la même couleur que dans la liste des messages. */
+function habillerContacts(win) {
+  const doc = win.document;
+  const avatars = () => doc.querySelectorAll("contact-avatar");
+  const annuler = [
+    envelopper(win.customElements.get("contact-avatar").prototype, "setData", avant => function (donnees = {}) {
+      avant.call(this, donnees);
+      const lettres = this.shadowRoot?.querySelector("span:not([hidden])");
+      const nom = donnees.recipient || donnees.card?.displayName || donnees.card?.primaryEmail;
+      this.toggleAttribute("ol-initiales", !!(lettres && nom));
+      if (lettres && nom) {
+        lettres.textContent = initiales(nom);
+        peindre(this, nom);
+      } else {
+        this.removeAttribute("style");
+      }
+    }),
+    envelopper(win.detailsPane, "fillContactDetails", avant => function (element, card) {
+      avant.call(this, element, card);
+      const nom = element.querySelector(".contact-heading-name").textContent || card.primaryEmail;
+      if (!card.photoURL && nom) {
+        const [fond, encre] = couleur(nom);
+        const texte = initiales(nom).replace(/[&<]/g, "");
+        element.querySelector(".contact-photo").src =
+          "data:image/svg+xml," +
+          encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><style>rect{fill:${fond}}text{fill:${encre}}@media (prefers-color-scheme:dark){rect{fill:${encre}}text{fill:${fond}}}</style><rect width="96" height="96"/><text x="48" y="60" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, sans-serif" font-size="34" font-weight="600">${texte}</text></svg>`
+          );
+      }
+    }),
+  ];
+  const refaire = () => {
+    win.cardsPane.cardsList?.invalidate?.();
+    if (win.detailsPane.currentCard && !win.detailsPane.isEditing) {
+      win.detailsPane.displayContact(win.detailsPane.currentCard);
+    }
+  };
+  annuler.push(() =>
+    avatars().forEach(a => {
+      a.removeAttribute("style");
+      a.removeAttribute("ol-initiales");
+    })
+  );
+  return { annuler, refaire };
+}
+
+// ---------------------------------------------------------------- Mise en place
+
+const HABILLAGES = {
+  "about:3pane": habillerListe,
+  "about:message": habillerMessage,
+  [DOC_PRINCIPAL]: habillerFenetre,
+  "chrome://messenger/content/messengercompose/messengercompose.xhtml": habillerRedaction,
+  "chrome://calendar/content/calendar-item-iframe.xhtml": habillerEvenement,
+  "about:addressbook": habillerContacts,
+};
+
+var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
+  onStartup() {
+    const { extension } = this;
+    t = (cle, ...valeurs) => extension.localizeMessage(cle, valeurs);
+    moi = extension;
+    this.fenetres = new Map();
+    this.prefsAvant = [];
+    this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
+    this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
+    for (const f of ["images.js", "paragraphe.js", "police.js", "theme.js", "agenda.js"]) {
+      Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
+    }
+    this.enleverTheme = charge.poserTheme(extension);
+    this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
+    const defauts = Services.prefs.getDefaultBranch("");
+    const choix = lireNotes(PREF_CHOIX);
+    for (const [nom, valeur, absent] of PREFS) {
+      try {
+        // getPrefType voit aussi la valeur choisie par la personne : seul ce test-ci regarde celle d'origine.
+        if (!defauts.prefHasDefaultValue(nom)) {
+          if (absent === undefined) {
+            continue; // réglage disparu d'une version future de Thunderbird
+          }
+          defauts.setBoolPref(nom, absent);
+        }
+        const type = { boolean: "Bool", number: "Int", string: "String" }[typeof valeur];
+        const avant = defauts[`get${type}Pref`](nom);
+        this.prefsAvant.push([nom, type, avant]);
+        // Thunderbird n'enregistre pas un choix égal à la valeur d'origine : sans cette note,
+        // celui de la personne disparaîtrait au redémarrage puisque nous changeons cette valeur.
+        if (Services.prefs.prefHasUserValue(nom) && Services.prefs[`get${type}Pref`](nom) === valeur) {
+          choix[nom] = valeur;
+        }
+        if (nom != PREF_TIRETS || Services.prefs.getBoolPref(PREF_SANS_TIRETS, true)) {
+          defauts[`set${type}Pref`](nom, valeur);
+        }
+      } catch (e) {
+        console.error("LookLikeOutlook:", nom, e); // un réglage de moins ne doit pas empêcher le reste
+      }
+    }
+    if (Object.keys(choix).length) {
+      Services.prefs.setStringPref(PREF_CHOIX, JSON.stringify(choix));
+    }
+    this.premiereFois();
+    // Une mise à jour arrête aussi l'extension : seuls ces deux cas remettent les réglages d'avant.
+    const siMoi = module => {
+      if (module.id == extension.id) {
+        this.aRemettre = true;
+      }
+    };
+    const siRetrait = module => {
+      siMoi(module);
+      this.retrait ||= module.id == extension.id;
+    };
+    this.veilleur = { onDisabling: siMoi, onUninstalling: siRetrait };
+    AddonManager.addAddonListener(this.veilleur);
+
+    const feuilles = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
+    if (!feuilles.sheetRegistered(FOND_MAILS, feuilles.USER_SHEET)) {
+      feuilles.loadAndRegisterSheet(FOND_MAILS, feuilles.USER_SHEET);
+    }
+    this.enleverFond = () => feuilles.unregisterSheet(FOND_MAILS, feuilles.USER_SHEET);
+
+    Services.obs.addObserver(this, "document-element-inserted");
+    for (const w of Services.wm.getEnumerator(null)) {
+      this.parcourir(w);
+    }
+  }
+
+  /**
+   * Réglages posés à la première installation, que l'utilisateur peut ensuite changer.
+   * On note pour chacun la valeur d'avant et la nôtre : à la désinstallation,
+   * seuls ceux qui n'ont pas été modifiés depuis reviennent en arrière.
+   */
+  premiereFois() {
+    if (Services.prefs.prefHasUserValue(PREF_DEBUT)) {
+      return;
+    }
+    const xul = Services.xulStore;
+    const notes = {};
+    const poser = (id, attribut, valeur) => {
+      notes[`${id}/${attribut}`] = [xul.hasValue(DOC_PRINCIPAL, id, attribut) ? xul.getValue(DOC_PRINCIPAL, id, attribut) : null, valeur];
+      xul.setValue(DOC_PRINCIPAL, id, attribut, valeur);
+    };
+    notes.boutons = [Services.prefs.getIntPref("toolbar.unifiedtoolbar.buttonstyle", 0), 0];
+    Services.prefs.setIntPref("toolbar.unifiedtoolbar.buttonstyle", 0);
+    poser("quickFilterBar", "visible", "false");
+    this.replierFiltre = true;
+
+    // Thunderbird n'a au départ que la recherche dans sa barre : on y met un ruban,
+    // sauf si l'utilisateur a déjà composé la sienne.
+    let etat = {};
+    try {
+      etat = JSON.parse(xul.getValue(DOC_PRINCIPAL, "unifiedToolbar", "state") || "{}");
+    } catch (e) {
+      // Valeur illisible : on repart de rien.
+    }
+    if (!etat.mail) {
+      poser("unifiedToolbar", "state", JSON.stringify({ ...etat, mail: RUBAN }));
+      poser("folderPaneHeaderBar", "hidden", "true");
+      this.masquerEntete = true;
+      Services.obs.notifyObservers(null, "unified-toolbar-state-change");
+    }
+    Services.prefs.setStringPref(PREF_DEBUT, JSON.stringify(notes));
+  }
+
+  remettre() {
+    let notes = {};
+    try {
+      notes = JSON.parse(Services.prefs.getStringPref(PREF_DEBUT));
+    } catch (e) {
+      return;
+    }
+    const xul = Services.xulStore;
+    for (const [cle, note] of Object.entries(notes)) {
+      if (!Array.isArray(note)) {
+        continue; // Notes d'une version d'essai.
+      }
+      const [avant, notre] = note;
+      if (cle == "boutons") {
+        if (Services.prefs.getIntPref("toolbar.unifiedtoolbar.buttonstyle", 0) == notre) {
+          Services.prefs.setIntPref("toolbar.unifiedtoolbar.buttonstyle", avant);
+        }
+        continue;
+      }
+      const [id, attribut] = cle.split("/");
+      if (xul.getValue(DOC_PRINCIPAL, id, attribut) != notre) {
+        continue;
+      }
+      if (avant === null) {
+        xul.removeValue(DOC_PRINCIPAL, id, attribut);
+      } else {
+        xul.setValue(DOC_PRINCIPAL, id, attribut, avant);
+      }
+      if (id == "quickFilterBar" && avant == "true") {
+        [...this.fenetres.keys()].forEach(w => w.quickFilterBar?._showFilterBar(true));
+      }
+      if (id == "folderPaneHeaderBar") {
+        for (const w of this.fenetres.keys()) {
+          const entete = w.document.getElementById(id);
+          if (entete) {
+            entete.hidden = avant == "true";
+          }
+        }
+      }
+    }
+    Services.obs.notifyObservers(null, "unified-toolbar-state-change");
+    Services.prefs.clearUserPref(PREF_DEBUT);
+  }
+
+  parcourir(win) {
+    const voir = bc => {
+      const w = bc.docShell?.domWindow;
+      if (w?.document?.nodePrincipal?.isSystemPrincipal) {
+        this.traiter(w, true);
+      }
+      bc.children.forEach(voir);
+    };
+    voir(win.browsingContext);
+  }
+
+  observe(doc) {
+    if (doc.defaultView && doc.nodePrincipal?.isSystemPrincipal) {
+      this.traiter(doc.defaultView, false);
+    }
+  }
+
+  traiter(win, dejaOuverte) {
+    const doc = win.document;
+    if (!doc.documentElement?.hasAttribute("lightweightthemes") || this.fenetres.has(win)) {
+      return;
+    }
+    const annuler = [];
+    this.fenetres.set(win, annuler);
+    for (const style of this.styles) {
+      win.windowUtils.loadSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET);
+      annuler.push(() => win.windowUtils.removeSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET));
+    }
+    win.addEventListener("unload", event => event.target == doc && this.fenetres.delete(win));
+    const habiller = HABILLAGES[doc.documentURI.split("?")[0]];
+    if (!habiller) {
+      return;
+    }
+    const agir = () => {
+      if (this.fenetres.get(win) !== annuler) {
+        return; // fenêtre fermée ou extension arrêtée entre-temps
+      }
+      const actions = [];
+      try {
+        const r = habiller(win, actions);
+        if (r.annuler && r.annuler != actions) {
+          actions.push(...r.annuler);
+        }
+        annuler.push(() => defaire(actions));
+        if (r.refaire) {
+          annuler.unshift(r.refaire); // tout à la fin, une fois le reste défait
+          r.refaire();
+          if (dejaOuverte && this.replierFiltre) {
+            win.quickFilterBar?._showFilterBar(false);
+          }
+          if (dejaOuverte && this.masquerEntete && doc.getElementById("folderPaneHeaderBar")) {
+            doc.getElementById("folderPaneHeaderBar").hidden = true;
+          }
+        }
+      } catch (e) {
+        console.error("LookLikeOutlook:", e);
+        defaire(actions); // rien plutôt qu'un habillage à moitié posé
+      }
+    };
+    if (habiller == habillerListe || habiller == habillerContacts) {
+      // Ces pages se préparent en plusieurs temps : on attend que tout existe.
+      const prete =
+        habiller == habillerListe
+          ? () => win.threadTree?.table && win.threadPane?.treeTable && win.folderTree && win.customElements.get("thread-card")
+          : () => win.cardsPane?.cardsList && win.detailsPane?.node && win.customElements.get("contact-avatar");
+      let essais = 0;
+      const attendre = () => {
+        if (!this.fenetres.has(win)) {
+          return;
+        }
+        if (prete()) {
+          agir();
+        } else if (++essais < 400) {
+          win.setTimeout(attendre, 25);
+        }
+      };
+      attendre();
+    } else if (doc.documentURI.startsWith(DOC_PRINCIPAL)) {
+      // La fenêtre principale prépare ses onglets au chargement.
+      if (doc.readyState == "complete") {
+        agir();
+      } else {
+        win.addEventListener("load", () => win.setTimeout(agir, 0), { once: true });
+      }
+    } else if (doc.readyState == "loading" || doc.readyState == "uninitialized") {
+      // Les sous-pages vides envoient aussi ce signal : on attend celui de la bonne page.
+      const surPret = event => {
+        if (event.target == doc) {
+          win.removeEventListener("DOMContentLoaded", surPret, true);
+          agir();
+        }
+      };
+      win.addEventListener("DOMContentLoaded", surPret, true);
+    } else {
+      agir();
+    }
+  }
+
+  onShutdown(arretDeThunderbird) {
+    if (arretDeThunderbird) {
+      return;
+    }
+    const defauts = Services.prefs.getDefaultBranch("");
+    const fenetres = [...this.fenetres.values()];
+    // Chaque étape est indépendante : même si le démarrage s'était mal passé, tout le reste est défait.
+    [
+      () => Services.obs.removeObserver(this, "document-element-inserted"),
+      ...fenetres.map(liste => () => defaire(liste)),
+      // Une mise à jour garde les réglages ; un arrêt les remet comme avant.
+      () => AddonManager.removeAddonListener(this.veilleur),
+      () => this.aRemettre && this.remettre(),
+      () => this.aRemettre && [...this.fenetres.keys()].filter(w => w.document.documentURI == DOC_PRINCIPAL).forEach(charge.rouvrirVolets),
+      () => this.aRemettre && ["agendaVolets", "agendaAllege"].forEach(n => Services.prefs.clearUserPref(`extensions.modernribbon.${n}`)),
+      () => this.retrait && [PREF_EMOJI, PREF_COMPACT].forEach(n => Services.prefs.clearUserPref(n)),
+      () => this.fenetres.clear(),
+      () => this.enleverTheme(),
+      () => this.enleverFond(),
+      ...this.prefsAvant.map(([nom, type, valeur]) => () => defauts[`set${type}Pref`](nom, valeur)),
+      () => {
+        const types = Object.fromEntries(this.prefsAvant);
+        for (const [nom, valeur] of Object.entries(lireNotes(PREF_CHOIX))) {
+          if (types[nom] && !Services.prefs.prefHasUserValue(nom)) {
+            Services.prefs[`set${types[nom]}Pref`](nom, valeur);
+          }
+        }
+        Services.prefs.clearUserPref(PREF_CHOIX);
+      },
+      () => this.ressources.setSubstitution("modern-ribbon", null),
+      () => Services.obs.notifyObservers(null, "startupcache-invalidate"),
+    ].forEach(f => {
+      try {
+        f();
+      } catch (e) {
+        console.error("LookLikeOutlook:", e);
+      }
+    });
+  }
+
+  getAPI() {
+    const cles = { citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS };
+    return {
+      modernRibbon: {
+        lire: async () => Object.fromEntries(Object.entries(cles).map(([nom, pref]) => [nom, Services.prefs.getBoolPref(pref, true)])),
+        ecrire: async (nom, valeur) => {
+          Services.prefs.setBoolPref(cles[nom], valeur);
+          if (nom == "sansTirets") {
+            Services.prefs.getDefaultBranch("").setBoolPref(PREF_TIRETS, valeur);
+          }
+        },
+      },
+    };
+  }
+};
