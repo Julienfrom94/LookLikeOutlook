@@ -43,13 +43,17 @@ DUO={
 }
 GRAND={"ol-r-paste":"clipboard_paste_32_duo","ol-r-print":"print_32_light","ol-r-para":"launcher_16_duo","ol-r-police":"launcher_16_duo","ulButton":"text_bullet_list_ltr_20_duo","olButton":"text_number_list_ltr_20_duo","outdentButton":"text_indent_decrease_ltr_20_duo","indentButton":"text_indent_increase_ltr_20_duo","IncreaseFontSizeButton":"font_increase_20_duo","DecreaseFontSizeButton":"font_decrease_20_duo","removeStylingButton":"text_clear_formatting_20_duo","ol-r-image":"image_20_duo","ol-r-table":"table_20_duo","ol-r-img-bordure":"image_border_32_duo","ol-r-img-ombre":"image_shadow_32_duo","ol-r-img-rogner":"crop_32_duo","ol-r-img-taille":"resize_image_32_duo","ol-r-img-pivoter":"rotate_32_duo","ol-r-img-changer":"image_add_32_duo","ol-r-img-alt":"image_alt_text_32_duo","ol-r-img-lien":"link_32_light"}
 G="mail calendar_ltr people clipboard_task chat settings delete archive arrow_reply arrow_reply_all arrow_forward folder_arrow_right tag mail_read arrow_sync compose text_color highlight text_density location clock arrow_repeat_all alert text_align_left text_align_center text_align_right text_align_justify".split()
-W={(n,16,"regular") for n in VARS.values() if n!="text_grammar_checkmark"}|{("text_grammar_checkmark",20,"regular")}|{(n,20,"regular") for n in E.values()}|{(n,20,"regular") for n in G}|{("print",32,"light"),("link",32,"light")}|{(n,20,"filled") for n in "mail calendar_ltr people clipboard_task chat settings".split()}|{("flag",16,"filled"),("send",20,"regular"),("mail_inbox",16,"filled"),("dismiss",16,"regular"),("mail_read",16,"regular")}
+W={(n,16,"regular") for n in VARS.values() if n!="text_grammar_checkmark"}|{("text_grammar_checkmark",20,"regular")}|{(n,20,"regular") for n in E.values()}|{(n,20,"regular") for n in G}|{("print",32,"light"),("link",32,"light")}|{(n,20,"filled") for n in "mail calendar_ltr people clipboard_task chat settings".split()}|{("flag",16,"filled"),("important",16,"filled"),("arrow_down",16,"filled"),("checkmark",16,"filled"),("send",20,"regular"),("mail_inbox",16,"filled"),("dismiss",16,"regular"),("mail_read",16,"regular")}
 def get(t):
     n,s,k=t; f=f"{n}_{s}_{k}"
     x=urllib.request.urlopen(f"https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@{V}/icons/{f}.svg",timeout=20).read().decode()
     p=re.findall(r'<path d="([MmLlHhVvCcSsQqTtAaZz0-9 .,\-]+)"',x); assert p,f
     (D/"icons"/f"{f}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s} {s}" width="{s}" height="{s}" fill="context-stroke">'+"".join(f'<path d="{q}"/>' for q in p)+"</svg>\n")
     return f
+# Dessins maison, 16 px : carré d'une catégorie, drapeau d'une échéance, « Classer ».
+MAISON={'carre_16': ' fill="context-fill" stroke="context-stroke"><rect x="1.5" y="1.5" width="13" height="13" rx="1"/>', 'drapeau_16_duo': ' fill="context-fill" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2.5H13L10.5 6 13 9.5H3.5z"/><path fill="none" d="M3.5 2.5v11"/>', 'categories_16': '><g stroke-width="1"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="#6cb0ea" stroke="#0f6cbd"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="#9a9a9a" stroke="#5c5c5c"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="#f4b266" stroke="#c4650b"/><rect x="9" y="9" width="5.5" height="5.5" fill="#6fc48c" stroke="#107c41"/></g>'}
+for f,corps in MAISON.items():
+    (D/"icons"/f"{f}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"{corps}</svg>')
 for f,corps in DUO.items():
     t=f.split("_")[-2]; (D/"icons"/f"{f}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {t} {t}" width="{t}" height="{t}">{corps}</svg>\n')
 with cf.ThreadPoolExecutor(12) as e: r=list(e.map(get,sorted(W)))

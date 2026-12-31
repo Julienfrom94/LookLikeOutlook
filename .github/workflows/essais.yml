@@ -1,0 +1,53 @@
+name: Windows and Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [essai-systemes]
+permissions:
+  contents: read
+jobs:
+  essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: windows, os: windows-latest, echelle: "" }
+          - { nom: windows-150, os: windows-latest, echelle: "1.5" }
+          - { nom: linux, os: ubuntu-latest, echelle: "" }
+    name: ${{ matrix.nom }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      VERSION: "162.0"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        shell: bash
+        run: python -c "import shutil; shutil.make_archive('llo','zip','extension')" && mv llo.zip looklikeoutlook.xpi
+      - name: Thunderbird (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $u = "https://archive.mozilla.org/pub/thunderbird/releases/$env:VERSION/win64/en-US/Thunderbird%20Setup%20$env:VERSION.exe"
+          Invoke-WebRequest $u -OutFile tb.exe
+          Start-Process .\tb.exe -ArgumentList "/S","/InstallDirectoryPath=C:\tb" -Wait
+          "TB=C:\tb\thunderbird.exe" >> $env:GITHUB_ENV
+      - name: Thunderbird (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL "https://archive.mozilla.org/pub/thunderbird/releases/$VERSION/linux-x86_64/en-US/thunderbird-$VERSION.tar.xz" | tar xJ -C "$HOME"
+          sudo apt-get update -q && sudo apt-get install -yq xvfb libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 fonts-noto-core
+          echo "TB=$HOME/thunderbird/thunderbird" >> "$GITHUB_ENV"
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: python essais/systeme.py "$TB" looklikeoutlook.xpi photos ${{ matrix.echelle }}
+      - name: Test (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -s "-screen 0 1600x1000x24" python essais/systeme.py "$TB" looklikeoutlook.xpi photos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: photos-${{ matrix.nom }}
+          path: photos

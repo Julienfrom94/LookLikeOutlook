@@ -1,0 +1,926 @@
+{
+  "markRead": {
+    "message": "Als gelesen oder ungelesen markieren"
+  },
+  "flag": {
+    "message": "Kennzeichnung hinzufügen oder entfernen"
+  },
+  "archive": {
+    "message": "Archivieren"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "today": {
+    "message": "Heute"
+  },
+  "yesterday": {
+    "message": "Gestern"
+  },
+  "thisWeek": {
+    "message": "Diese Woche"
+  },
+  "lastWeek": {
+    "message": "Letzte Woche"
+  },
+  "all": {
+    "message": "Alle"
+  },
+  "unread": {
+    "message": "Ungelesen"
+  },
+  "leaveSearch": {
+    "message": "Schließen"
+  },
+  "leaveSearchTitle": {
+    "message": "Suche schließen und zum Ordner zurückkehren"
+  },
+  "searchResults": {
+    "message": "Suchergebnisse"
+  },
+  "reply": {
+    "message": "Antworten"
+  },
+  "replyAll": {
+    "message": "Allen antworten"
+  },
+  "forward": {
+    "message": "Weiterleiten"
+  },
+  "moreSend": {
+    "message": "Weitere Sendeoptionen"
+  },
+  "sendNow": {
+    "message": "Jetzt senden"
+  },
+  "discard": {
+    "message": "Verwerfen"
+  },
+  "discardTitle": {
+    "message": "Diese Nachricht schließen (Thunderbird bietet an, einen Entwurf zu behalten)"
+  },
+  "addSubject": {
+    "message": "Betreff hinzufügen"
+  },
+  "name": {
+    "message": "LookLikeOutlook"
+  },
+  "description": {
+    "message": "Lässt Thunderbird wie das neue Outlook aussehen: Menüband, dunkler Modus, Absenderbilder, Verfassen-Fenster, Kalender und Kontakte. Unabhängiges Projekt, nicht mit Microsoft verbunden."
+  },
+  "send": {
+    "message": "Senden"
+  },
+  "sendLater": {
+    "message": "Später senden"
+  },
+  "resultsFor": {
+    "message": "Ergebnisse für „$TERM$“",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "to": {
+    "message": "An"
+  },
+  "cc": {
+    "message": "Cc"
+  },
+  "bcc": {
+    "message": "Bcc"
+  },
+  "grpClipboard": {
+    "message": "Zwischenablage"
+  },
+  "grpText": {
+    "message": "Text"
+  },
+  "grpParagraph": {
+    "message": "Absatz"
+  },
+  "grpInsert": {
+    "message": "Einfügen"
+  },
+  "grpTags": {
+    "message": "Kategorien"
+  },
+  "grpPrint": {
+    "message": "Drucken"
+  },
+  "paste": {
+    "message": "Einfügen"
+  },
+  "cut": {
+    "message": "Ausschneiden"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "redo": {
+    "message": "Wiederholen"
+  },
+  "strike": {
+    "message": "Durchgestrichen"
+  },
+  "sub": {
+    "message": "Tiefgestellt"
+  },
+  "sup": {
+    "message": "Hochgestellt"
+  },
+  "attachFile": {
+    "message": "Datei anfügen"
+  },
+  "picture": {
+    "message": "Bilder"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "table": {
+    "message": "Tabelle"
+  },
+  "high": {
+    "message": "Hohe Wichtigkeit"
+  },
+  "low": {
+    "message": "Niedrige Wichtigkeit"
+  },
+  "print": {
+    "message": "Drucken"
+  },
+  "foldRibbon": {
+    "message": "Menüband reduzieren oder erweitern"
+  },
+  "density": {
+    "message": "Dichte"
+  },
+  "roomy": {
+    "message": "Geräumig"
+  },
+  "cozy": {
+    "message": "Gemütlich"
+  },
+  "compact": {
+    "message": "Kompakt"
+  },
+  "hFrom": {
+    "message": "Von:"
+  },
+  "hSent": {
+    "message": "Gesendet:"
+  },
+  "hTo": {
+    "message": "An:"
+  },
+  "hCc": {
+    "message": "Cc:"
+  },
+  "hSubject": {
+    "message": "Betreff:"
+  },
+  "autoColor": {
+    "message": "Automatisch"
+  },
+  "themeColors": {
+    "message": "Designfarben"
+  },
+  "standardColors": {
+    "message": "Standardfarben"
+  },
+  "moreColors": {
+    "message": "Weitere Farben…"
+  },
+  "noHighlight": {
+    "message": "Keine Hervorhebung"
+  },
+  "textColor": {
+    "message": "Textfarbe"
+  },
+  "highlight": {
+    "message": "Hervorheben"
+  },
+  "insertTable": {
+    "message": "Tabelle einfügen"
+  },
+  "moreTable": {
+    "message": "Tabellenoptionen…"
+  },
+  "colorNames": {
+    "message": "Dunkelrot,Rot,Orange,Gelb,Hellgrün,Grün,Hellblau,Blau,Dunkelblau,Lila"
+  },
+  "fileOptions": {
+    "message": "Dateioptionen"
+  },
+  "grpImgStyle": {
+    "message": "Bildformate"
+  },
+  "grpImgSize": {
+    "message": "Anordnen und Größe"
+  },
+  "grpImgAdjust": {
+    "message": "Anpassen"
+  },
+  "grpImgAlt": {
+    "message": "Barrierefreiheit"
+  },
+  "imgBorder": {
+    "message": "Rahmen"
+  },
+  "imgShadow": {
+    "message": "Schatten"
+  },
+  "crop": {
+    "message": "Zuschneiden"
+  },
+  "imgSize": {
+    "message": "Größe"
+  },
+  "imgRotate": {
+    "message": "Drehen"
+  },
+  "imgReplace": {
+    "message": "Bild ändern"
+  },
+  "altText": {
+    "message": "Alternativtext"
+  },
+  "altHelp": {
+    "message": "Beschreiben Sie das Bild für Menschen, die es nicht sehen können."
+  },
+  "noBorder": {
+    "message": "Kein Rahmen"
+  },
+  "thickness": {
+    "message": "Stärke"
+  },
+  "shadowNone": {
+    "message": "Kein Schatten"
+  },
+  "shadowLight": {
+    "message": "Leicht"
+  },
+  "shadowMedium": {
+    "message": "Mittel"
+  },
+  "shadowStrong": {
+    "message": "Stark"
+  },
+  "rotateRight": {
+    "message": "90° nach rechts drehen"
+  },
+  "rotateLeft": {
+    "message": "90° nach links drehen"
+  },
+  "flipVertical": {
+    "message": "Vertikal spiegeln"
+  },
+  "flipHorizontal": {
+    "message": "Horizontal spiegeln"
+  },
+  "sizeSmall": {
+    "message": "Klein"
+  },
+  "sizeMedium": {
+    "message": "Mittel"
+  },
+  "sizeFit": {
+    "message": "Einpassen"
+  },
+  "sizeOriginal": {
+    "message": "Original"
+  },
+  "widthPx": {
+    "message": "Breite (px)"
+  },
+  "cropReset": {
+    "message": "Ganzes Bild"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "linkText": {
+    "message": "Anzuzeigender Text"
+  },
+  "linkAddress": {
+    "message": "Adresse"
+  },
+  "linkRemove": {
+    "message": "Link entfernen"
+  },
+  "emojiSearch": {
+    "message": "Emoji suchen"
+  },
+  "emojiRecent": {
+    "message": "Zuletzt verwendet"
+  },
+  "emojiNone": {
+    "message": "Kein Emoji gefunden"
+  },
+  "emojiGroups": {
+    "message": "Smileys,Personen,,Tiere und Natur,Essen,Reisen und Orte,Aktivitäten,Objekte,Symbole,Flaggen"
+  },
+  "badPicture": {
+    "message": "„$NAME$“ kann nicht als Bild gelesen werden.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "paraSettings": {
+    "message": "Absatzeinstellungen"
+  },
+  "paraAlign": {
+    "message": "Ausrichtung"
+  },
+  "paraAlign_left": {
+    "message": "Links"
+  },
+  "paraAlign_center": {
+    "message": "Zentriert"
+  },
+  "paraAlign_right": {
+    "message": "Rechts"
+  },
+  "paraAlign_justify": {
+    "message": "Blocksatz"
+  },
+  "paraIndent": {
+    "message": "Einzug"
+  },
+  "paraLeft": {
+    "message": "Links"
+  },
+  "paraRight": {
+    "message": "Rechts"
+  },
+  "paraSpecial": {
+    "message": "Sondereinzug"
+  },
+  "paraSpecial_none": {
+    "message": "(ohne)"
+  },
+  "paraSpecial_first": {
+    "message": "Erste Zeile"
+  },
+  "paraSpecial_hanging": {
+    "message": "Hängend"
+  },
+  "paraBy": {
+    "message": "Um"
+  },
+  "paraSpacing": {
+    "message": "Abstand"
+  },
+  "paraBefore": {
+    "message": "Vor"
+  },
+  "paraAfter": {
+    "message": "Nach"
+  },
+  "paraLine": {
+    "message": "Zeilenabstand"
+  },
+  "paraLine_single": {
+    "message": "Einfach"
+  },
+  "paraLine_1_15": {
+    "message": "1,15 Zeilen"
+  },
+  "paraLine_1_5": {
+    "message": "1,5 Zeilen"
+  },
+  "paraLine_2": {
+    "message": "Doppelt"
+  },
+  "paraLine_multiple": {
+    "message": "Mehrfach"
+  },
+  "paraLine_exact": {
+    "message": "Genau"
+  },
+  "paraAt": {
+    "message": "Von"
+  },
+  "paraReset": {
+    "message": "Zurücksetzen"
+  },
+  "fontSettings": {
+    "message": "Schriftarteinstellungen"
+  },
+  "fontTab": {
+    "message": "Schriftart"
+  },
+  "fontAdvanced": {
+    "message": "Erweitert"
+  },
+  "fontName": {
+    "message": "Schriftart"
+  },
+  "fontStyle": {
+    "message": "Schriftschnitt"
+  },
+  "fontStyle_normal": {
+    "message": "Standard"
+  },
+  "fontStyle_italic": {
+    "message": "Kursiv"
+  },
+  "fontStyle_bold": {
+    "message": "Fett"
+  },
+  "fontStyle_bolditalic": {
+    "message": "Fett Kursiv"
+  },
+  "fontSize": {
+    "message": "Größe"
+  },
+  "fontColor": {
+    "message": "Schriftfarbe"
+  },
+  "underline": {
+    "message": "Unterstreichung"
+  },
+  "underlineColor": {
+    "message": "Farbe der Unterstreichung"
+  },
+  "underline_none": {
+    "message": "(ohne)"
+  },
+  "underline_single": {
+    "message": "Einfach"
+  },
+  "underline_double": {
+    "message": "Doppelt"
+  },
+  "underline_dotted": {
+    "message": "Gepunktet"
+  },
+  "underline_dashed": {
+    "message": "Gestrichelt"
+  },
+  "underline_wavy": {
+    "message": "Gewellt"
+  },
+  "fontEffects": {
+    "message": "Effekte"
+  },
+  "smallCaps": {
+    "message": "Kapitälchen"
+  },
+  "allCaps": {
+    "message": "Großbuchstaben"
+  },
+  "charSpacing": {
+    "message": "Zeichenabstand"
+  },
+  "spacingKind": {
+    "message": "Abstand"
+  },
+  "spacing_normal": {
+    "message": "Standard"
+  },
+  "spacing_wide": {
+    "message": "Erweitert"
+  },
+  "spacing_narrow": {
+    "message": "Schmal"
+  },
+  "spacingBy": {
+    "message": "Um"
+  },
+  "positionKind": {
+    "message": "Position"
+  },
+  "position_normal": {
+    "message": "Standard"
+  },
+  "position_raised": {
+    "message": "Höhergestellt"
+  },
+  "position_lowered": {
+    "message": "Tiefergestellt"
+  },
+  "positionBy": {
+    "message": "Um"
+  },
+  "preview": {
+    "message": "Vorschau"
+  },
+  "sampleText": {
+    "message": "Beispieltext"
+  },
+  "paraPrevious": {
+    "message": "Vorheriger Absatz"
+  },
+  "paraNext": {
+    "message": "Nachfolgender Absatz"
+  },
+  "optReply": {
+    "message": "Antworten"
+  },
+  "optHeader": {
+    "message": "Einen Block „Von / Gesendet / An / Betreff“ über die zitierte Nachricht setzen und darüber schreiben"
+  },
+  "optDashes": {
+    "message": "Die Zeile „-- “ über der Signatur weglassen"
+  },
+  "optNote": {
+    "message": "Diese beiden Einstellungen ändern die Nachrichten, die Sie senden. Schalten Sie sie aus, um die Antworten von Thunderbird zurückzubekommen. Sie gelten ab der nächsten geöffneten Nachricht."
+  },
+  "pictureNotLoaded": {
+    "message": "Dieses Bild ist nicht geladen. Erlauben Sie zuerst externe Inhalte und versuchen Sie es dann erneut."
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "convList": {
+    "message": "Nachrichtenliste"
+  },
+  "convGroup": {
+    "message": "Nach Unterhaltung gruppieren"
+  },
+  "convSingle": {
+    "message": "Einzelne Nachrichten"
+  },
+  "convPane": {
+    "message": "Unterhaltungen im Lesebereich"
+  },
+  "convNewestTop": {
+    "message": "Neueste oben"
+  },
+  "convNewestBottom": {
+    "message": "Neueste unten"
+  },
+  "convSeparate": {
+    "message": "Jede Nachricht einzeln anzeigen"
+  },
+  "showAs": {
+    "message": "Anzeigen als"
+  },
+  "free": {
+    "message": "Frei"
+  },
+  "elsewhere": {
+    "message": "An einem anderen Ort tätig"
+  },
+  "tentative": {
+    "message": "Mit Vorbehalt"
+  },
+  "busy": {
+    "message": "Beschäftigt"
+  },
+  "away": {
+    "message": "Abwesend"
+  },
+  "meeting": {
+    "message": "Besprechung"
+  },
+  "appointment": {
+    "message": "Termin"
+  },
+  "scheduling": {
+    "message": "Terminplanungs-Assistent"
+  },
+  "tracking": {
+    "message": "Status"
+  },
+  "actions": {
+    "message": "Aktionen"
+  },
+  "attendees": {
+    "message": "Teilnehmer"
+  },
+  "options": {
+    "message": "Optionen"
+  },
+  "flags": {
+    "message": "Kategorien"
+  },
+  "insert": {
+    "message": "Einfügen"
+  },
+  "planning": {
+    "message": "Terminplanung"
+  },
+  "export": {
+    "message": "Exportieren"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "invite": {
+    "message": "Teilnehmer einladen"
+  },
+  "contact": {
+    "message": "Teilnehmer kontaktieren"
+  },
+  "responses": {
+    "message": "Antwortoptionen"
+  },
+  "recurrence": {
+    "message": "Serientyp"
+  },
+  "private": {
+    "message": "Privat"
+  },
+  "highImportance": {
+    "message": "Hohe Wichtigkeit"
+  },
+  "lowImportance": {
+    "message": "Niedrige Wichtigkeit"
+  },
+  "attach": {
+    "message": "Anfügen"
+  },
+  "reminder": {
+    "message": "Erinnerung"
+  },
+  "category": {
+    "message": "Kategorie"
+  },
+  "emailAll": {
+    "message": "Allen Teilnehmern schreiben"
+  },
+  "emailPending": {
+    "message": "Teilnehmern ohne Antwort schreiben"
+  },
+  "emailPerson": {
+    "message": "$1 schreiben"
+  },
+  "required": {
+    "message": "Erforderlich"
+  },
+  "optional": {
+    "message": "Optional"
+  },
+  "resource": {
+    "message": "Raum oder Ausstattung"
+  },
+  "badAddress": {
+    "message": "Prüfen Sie diese Adresse"
+  },
+  "accepted": {
+    "message": "Zugesagt"
+  },
+  "declined": {
+    "message": "Abgelehnt"
+  },
+  "delegated": {
+    "message": "Delegiert"
+  },
+  "noResponse": {
+    "message": "Noch keine Antwort"
+  },
+  "none": {
+    "message": "Keine"
+  },
+  "timeZones": {
+    "message": "Zeitzonen"
+  },
+  "makeRecurring": {
+    "message": "Als Serie festlegen"
+  },
+  "recurring": {
+    "message": "Terminserie"
+  },
+  "saveClose": {
+    "message": "Speichern und schließen"
+  },
+  "sendUpdate": {
+    "message": "Update senden"
+  },
+  "noResponses": {
+    "message": "Für diese Besprechung sind keine Antworten eingegangen."
+  },
+  "responsesReceived": {
+    "message": "Für diese Besprechung sind folgende Antworten eingegangen:"
+  },
+  "responseCount": {
+    "message": "Zugesagt: $1. Mit Vorbehalt: $2. Abgelehnt: $3."
+  },
+  "refreshAvail": {
+    "message": "Verfügbarkeit aktualisieren"
+  },
+  "autoPick": {
+    "message": "Automatische Auswahl"
+  },
+  "nextSlot": {
+    "message": "Nächster freier Termin"
+  },
+  "prevSlot": {
+    "message": "Vorheriger freier Termin"
+  },
+  "requiredOnly": {
+    "message": "Nur erforderliche Teilnehmer"
+  },
+  "noSlot": {
+    "message": "In den angezeigten Tagen ist nichts frei."
+  },
+  "addPeople": {
+    "message": "Teilnehmer hinzufügen"
+  },
+  "addRooms": {
+    "message": "Räume hinzufügen"
+  },
+  "allAttendees": {
+    "message": "Alle Teilnehmer"
+  },
+  "requiredAttendee": {
+    "message": "Erforderlicher Teilnehmer"
+  },
+  "optionalAttendee": {
+    "message": "Optionaler Teilnehmer"
+  },
+  "resourceRoom": {
+    "message": "Ressource (Raum oder Ausstattung)"
+  },
+  "addRequired": {
+    "message": "Erforderlichen Teilnehmer hinzufügen"
+  },
+  "addOptional": {
+    "message": "Optionalen Teilnehmer hinzufügen"
+  },
+  "addResource": {
+    "message": "Ressource hinzufügen"
+  },
+  "addName": {
+    "message": "Hier Namen hinzufügen"
+  },
+  "you": {
+    "message": "Sie"
+  },
+  "noInfo": {
+    "message": "Keine Informationen"
+  },
+  "noInfoTip": {
+    "message": "Der Kalenderserver dieser Person hat keine Informationen geliefert. Sie kann frei oder beschäftigt sein."
+  },
+  "offHours": {
+    "message": "Außerhalb der Arbeitszeiten"
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "organizer": {
+    "message": "Besprechungsorganisator"
+  },
+  "attendance": {
+    "message": "Teilnahme"
+  },
+  "response": {
+    "message": "Antwort"
+  },
+  "copyStatus": {
+    "message": "Status in Zwischenablage kopieren"
+  },
+  "statusCopied": {
+    "message": "Status in die Zwischenablage kopiert."
+  },
+  "personName": {
+    "message": "Name"
+  },
+  "startTime": {
+    "message": "Beginn"
+  },
+  "endTime": {
+    "message": "Ende"
+  },
+  "place": {
+    "message": "Ort"
+  },
+  "appointmentTime": {
+    "message": "Uhrzeit des Termins"
+  },
+  "start": {
+    "message": "Beginn"
+  },
+  "end": {
+    "message": "Ende"
+  },
+  "duration": {
+    "message": "Dauer"
+  },
+  "daily": {
+    "message": "Täglich"
+  },
+  "weekly": {
+    "message": "Wöchentlich"
+  },
+  "monthly": {
+    "message": "Monatlich"
+  },
+  "yearly": {
+    "message": "Jährlich"
+  },
+  "removeRecurrence": {
+    "message": "Serie entfernen"
+  },
+  "recurrenceTitle": {
+    "message": "Terminserie"
+  },
+  "recurrenceRange": {
+    "message": "Seriendauer"
+  },
+  "sentHigh": {
+    "message": "Diese Nachricht wurde mit hoher Wichtigkeit gesendet."
+  },
+  "sentLow": {
+    "message": "Diese Nachricht wurde mit niedriger Wichtigkeit gesendet."
+  },
+  "removeTag": {
+    "message": "Dieses Schlagwort entfernen"
+  },
+  "clearCategories": {
+    "message": "Alle Kategorien löschen"
+  },
+  "allCategories": {
+    "message": "Alle Kategorien…"
+  },
+  "followUp": {
+    "message": "Zur Nachverfolgung"
+  },
+  "tomorrow": {
+    "message": "Morgen"
+  },
+  "nextWeek": {
+    "message": "Nächste Woche"
+  },
+  "noDate": {
+    "message": "Kein Datum"
+  },
+  "customDate": {
+    "message": "Benutzerdefiniert…"
+  },
+  "addReminder": {
+    "message": "Erinnerung hinzufügen…"
+  },
+  "markComplete": {
+    "message": "Als erledigt markieren"
+  },
+  "clearFlag": {
+    "message": "Kennzeichnung löschen"
+  },
+  "followUpDue": {
+    "message": "Zur Nachverfolgung. Fällig: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "followUpDone": {
+    "message": "Nachverfolgung erledigt"
+  },
+  "findRelated": {
+    "message": "Verwandtes suchen"
+  },
+  "inConversation": {
+    "message": "Nachrichten in dieser Unterhaltung"
+  },
+  "fromSender": {
+    "message": "Nachrichten vom Absender"
+  },
+  "rules": {
+    "message": "Regeln"
+  },
+  "createRule": {
+    "message": "Regel erstellen…"
+  },
+  "manageRules": {
+    "message": "Regeln verwalten…"
+  },
+  "otherActions": {
+    "message": "Weitere Aktionen"
+  },
+  "replyAllLong": {
+    "message": "Allen antworten"
+  },
+  "markAsRead": {
+    "message": "Als gelesen markieren"
+  },
+  "markAsUnread": {
+    "message": "Als ungelesen markieren"
+  },
+  "ignore": {
+    "message": "Unterhaltung ignorieren"
+  },
+  "markJunk": {
+    "message": "Als Junk melden"
+  },
+  "markNotJunk": {
+    "message": "Kein Junk"
+  }
+}

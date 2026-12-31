@@ -1,0 +1,926 @@
+{
+  "markRead": {
+    "message": "Отметить как прочитанное или непрочитанное"
+  },
+  "flag": {
+    "message": "Поставить или снять флажок"
+  },
+  "archive": {
+    "message": "Архивировать"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "today": {
+    "message": "Сегодня"
+  },
+  "yesterday": {
+    "message": "Вчера"
+  },
+  "thisWeek": {
+    "message": "Эта неделя"
+  },
+  "lastWeek": {
+    "message": "На прошлой неделе"
+  },
+  "all": {
+    "message": "Все"
+  },
+  "unread": {
+    "message": "Непрочитанные"
+  },
+  "leaveSearch": {
+    "message": "Закрыть"
+  },
+  "leaveSearchTitle": {
+    "message": "Закрыть поиск и вернуться в папку"
+  },
+  "searchResults": {
+    "message": "Результаты поиска"
+  },
+  "reply": {
+    "message": "Ответить"
+  },
+  "replyAll": {
+    "message": "Ответить всем"
+  },
+  "forward": {
+    "message": "Переслать"
+  },
+  "moreSend": {
+    "message": "Другие варианты отправки"
+  },
+  "sendNow": {
+    "message": "Отправить сейчас"
+  },
+  "discard": {
+    "message": "Удалить"
+  },
+  "discardTitle": {
+    "message": "Закрыть это письмо (Thunderbird предложит сохранить черновик)"
+  },
+  "addSubject": {
+    "message": "Добавьте тему"
+  },
+  "name": {
+    "message": "LookLikeOutlook"
+  },
+  "description": {
+    "message": "Делает Thunderbird похожим на новый Outlook: лента, тёмный режим, аватары отправителей, окно письма, календарь и контакты. Независимый проект, не связанный с Microsoft."
+  },
+  "send": {
+    "message": "Отправить"
+  },
+  "sendLater": {
+    "message": "Отправить позже"
+  },
+  "resultsFor": {
+    "message": "Результаты по запросу «$TERM$»",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove": {
+    "message": "Удалить"
+  },
+  "to": {
+    "message": "Кому"
+  },
+  "cc": {
+    "message": "Копия"
+  },
+  "bcc": {
+    "message": "СК"
+  },
+  "grpClipboard": {
+    "message": "Буфер обмена"
+  },
+  "grpText": {
+    "message": "Текст"
+  },
+  "grpParagraph": {
+    "message": "Абзац"
+  },
+  "grpInsert": {
+    "message": "Вставка"
+  },
+  "grpTags": {
+    "message": "Теги"
+  },
+  "grpPrint": {
+    "message": "Печать"
+  },
+  "paste": {
+    "message": "Вставить"
+  },
+  "cut": {
+    "message": "Вырезать"
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "undo": {
+    "message": "Отменить"
+  },
+  "redo": {
+    "message": "Повторить"
+  },
+  "strike": {
+    "message": "Зачёркнутый"
+  },
+  "sub": {
+    "message": "Подстрочный"
+  },
+  "sup": {
+    "message": "Надстрочный"
+  },
+  "attachFile": {
+    "message": "Вложить файл"
+  },
+  "picture": {
+    "message": "Рисунки"
+  },
+  "link": {
+    "message": "Ссылка"
+  },
+  "table": {
+    "message": "Таблица"
+  },
+  "high": {
+    "message": "Высокая важность"
+  },
+  "low": {
+    "message": "Низкая важность"
+  },
+  "print": {
+    "message": "Печать"
+  },
+  "foldRibbon": {
+    "message": "Свернуть или развернуть ленту"
+  },
+  "density": {
+    "message": "Плотность"
+  },
+  "roomy": {
+    "message": "Просторная"
+  },
+  "cozy": {
+    "message": "Средняя"
+  },
+  "compact": {
+    "message": "Компактная"
+  },
+  "hFrom": {
+    "message": "От:"
+  },
+  "hSent": {
+    "message": "Отправлено:"
+  },
+  "hTo": {
+    "message": "Кому:"
+  },
+  "hCc": {
+    "message": "Копия:"
+  },
+  "hSubject": {
+    "message": "Тема:"
+  },
+  "autoColor": {
+    "message": "Авто"
+  },
+  "themeColors": {
+    "message": "Цвета темы"
+  },
+  "standardColors": {
+    "message": "Стандартные цвета"
+  },
+  "moreColors": {
+    "message": "Другие цвета…"
+  },
+  "noHighlight": {
+    "message": "Без выделения"
+  },
+  "textColor": {
+    "message": "Цвет текста"
+  },
+  "highlight": {
+    "message": "Выделение"
+  },
+  "insertTable": {
+    "message": "Вставить таблицу"
+  },
+  "moreTable": {
+    "message": "Параметры таблицы…"
+  },
+  "colorNames": {
+    "message": "Тёмно-красный,Красный,Оранжевый,Жёлтый,Светло-зелёный,Зелёный,Голубой,Синий,Тёмно-синий,Фиолетовый"
+  },
+  "fileOptions": {
+    "message": "Параметры файла"
+  },
+  "grpImgStyle": {
+    "message": "Стили рисунков"
+  },
+  "grpImgSize": {
+    "message": "Расположение и размер"
+  },
+  "grpImgAdjust": {
+    "message": "Изменение"
+  },
+  "grpImgAlt": {
+    "message": "Доступность"
+  },
+  "imgBorder": {
+    "message": "Граница"
+  },
+  "imgShadow": {
+    "message": "Тень"
+  },
+  "crop": {
+    "message": "Обрезать"
+  },
+  "imgSize": {
+    "message": "Размер"
+  },
+  "imgRotate": {
+    "message": "Повернуть"
+  },
+  "imgReplace": {
+    "message": "Заменить рисунок"
+  },
+  "altText": {
+    "message": "Замещающий текст"
+  },
+  "altHelp": {
+    "message": "Опишите рисунок для тех, кто его не видит."
+  },
+  "noBorder": {
+    "message": "Без границы"
+  },
+  "thickness": {
+    "message": "Толщина"
+  },
+  "shadowNone": {
+    "message": "Без тени"
+  },
+  "shadowLight": {
+    "message": "Лёгкая"
+  },
+  "shadowMedium": {
+    "message": "Средняя"
+  },
+  "shadowStrong": {
+    "message": "Сильная"
+  },
+  "rotateRight": {
+    "message": "Повернуть вправо на 90°"
+  },
+  "rotateLeft": {
+    "message": "Повернуть влево на 90°"
+  },
+  "flipVertical": {
+    "message": "Отразить сверху вниз"
+  },
+  "flipHorizontal": {
+    "message": "Отразить слева направо"
+  },
+  "sizeSmall": {
+    "message": "Маленький"
+  },
+  "sizeMedium": {
+    "message": "Средний"
+  },
+  "sizeFit": {
+    "message": "По ширине"
+  },
+  "sizeOriginal": {
+    "message": "Исходный"
+  },
+  "widthPx": {
+    "message": "Ширина (пикс.)"
+  },
+  "cropReset": {
+    "message": "Весь рисунок"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "ok": {
+    "message": "ОК"
+  },
+  "linkText": {
+    "message": "Текст"
+  },
+  "linkAddress": {
+    "message": "Адрес"
+  },
+  "linkRemove": {
+    "message": "Удалить ссылку"
+  },
+  "emojiSearch": {
+    "message": "Поиск эмодзи"
+  },
+  "emojiRecent": {
+    "message": "Недавние"
+  },
+  "emojiNone": {
+    "message": "Эмодзи не найдены"
+  },
+  "emojiGroups": {
+    "message": "Смайлики,Люди,,Животные и природа,Еда,Путешествия и места,Занятия,Предметы,Символы,Флаги"
+  },
+  "badPicture": {
+    "message": "Не удаётся прочитать «$NAME$» как рисунок.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "paraSettings": {
+    "message": "Параметры абзаца"
+  },
+  "paraAlign": {
+    "message": "Выравнивание"
+  },
+  "paraAlign_left": {
+    "message": "По левому краю"
+  },
+  "paraAlign_center": {
+    "message": "По центру"
+  },
+  "paraAlign_right": {
+    "message": "По правому краю"
+  },
+  "paraAlign_justify": {
+    "message": "По ширине"
+  },
+  "paraIndent": {
+    "message": "Отступ"
+  },
+  "paraLeft": {
+    "message": "Слева"
+  },
+  "paraRight": {
+    "message": "Справа"
+  },
+  "paraSpecial": {
+    "message": "Первая строка"
+  },
+  "paraSpecial_none": {
+    "message": "(нет)"
+  },
+  "paraSpecial_first": {
+    "message": "Отступ"
+  },
+  "paraSpecial_hanging": {
+    "message": "Выступ"
+  },
+  "paraBy": {
+    "message": "На"
+  },
+  "paraSpacing": {
+    "message": "Интервал"
+  },
+  "paraBefore": {
+    "message": "Перед"
+  },
+  "paraAfter": {
+    "message": "После"
+  },
+  "paraLine": {
+    "message": "Междустрочный"
+  },
+  "paraLine_single": {
+    "message": "Одинарный"
+  },
+  "paraLine_1_15": {
+    "message": "1,15 строки"
+  },
+  "paraLine_1_5": {
+    "message": "1,5 строки"
+  },
+  "paraLine_2": {
+    "message": "Двойной"
+  },
+  "paraLine_multiple": {
+    "message": "Множитель"
+  },
+  "paraLine_exact": {
+    "message": "Точно"
+  },
+  "paraAt": {
+    "message": "Значение"
+  },
+  "paraReset": {
+    "message": "Сбросить"
+  },
+  "fontSettings": {
+    "message": "Параметры шрифта"
+  },
+  "fontTab": {
+    "message": "Шрифт"
+  },
+  "fontAdvanced": {
+    "message": "Дополнительно"
+  },
+  "fontName": {
+    "message": "Шрифт"
+  },
+  "fontStyle": {
+    "message": "Начертание"
+  },
+  "fontStyle_normal": {
+    "message": "Обычный"
+  },
+  "fontStyle_italic": {
+    "message": "Курсив"
+  },
+  "fontStyle_bold": {
+    "message": "Полужирный"
+  },
+  "fontStyle_bolditalic": {
+    "message": "Полужирный курсив"
+  },
+  "fontSize": {
+    "message": "Размер"
+  },
+  "fontColor": {
+    "message": "Цвет текста"
+  },
+  "underline": {
+    "message": "Подчёркивание"
+  },
+  "underlineColor": {
+    "message": "Цвет подчёркивания"
+  },
+  "underline_none": {
+    "message": "(нет)"
+  },
+  "underline_single": {
+    "message": "Одинарное"
+  },
+  "underline_double": {
+    "message": "Двойное"
+  },
+  "underline_dotted": {
+    "message": "Точками"
+  },
+  "underline_dashed": {
+    "message": "Пунктиром"
+  },
+  "underline_wavy": {
+    "message": "Волнистое"
+  },
+  "fontEffects": {
+    "message": "Видоизменение"
+  },
+  "smallCaps": {
+    "message": "Малые прописные"
+  },
+  "allCaps": {
+    "message": "Все прописные"
+  },
+  "charSpacing": {
+    "message": "Межзнаковый интервал"
+  },
+  "spacingKind": {
+    "message": "Интервал"
+  },
+  "spacing_normal": {
+    "message": "Обычный"
+  },
+  "spacing_wide": {
+    "message": "Разреженный"
+  },
+  "spacing_narrow": {
+    "message": "Уплотнённый"
+  },
+  "spacingBy": {
+    "message": "На"
+  },
+  "positionKind": {
+    "message": "Смещение"
+  },
+  "position_normal": {
+    "message": "Нет"
+  },
+  "position_raised": {
+    "message": "Вверх"
+  },
+  "position_lowered": {
+    "message": "Вниз"
+  },
+  "positionBy": {
+    "message": "На"
+  },
+  "preview": {
+    "message": "Образец"
+  },
+  "sampleText": {
+    "message": "Пример текста"
+  },
+  "paraPrevious": {
+    "message": "Предыдущий абзац"
+  },
+  "paraNext": {
+    "message": "Следующий абзац"
+  },
+  "optReply": {
+    "message": "Ответы"
+  },
+  "optHeader": {
+    "message": "Вставлять блок «От / Отправлено / Кому / Тема» над цитатой и писать над ним"
+  },
+  "optDashes": {
+    "message": "Не ставить строку «-- » над подписью"
+  },
+  "optNote": {
+    "message": "Эти два параметра меняют письма, которые вы отправляете. Отключите их, чтобы вернуть обычные ответы Thunderbird. Они действуют со следующего открытого письма."
+  },
+  "pictureNotLoaded": {
+    "message": "Этот рисунок не загружен. Сначала разрешите внешнее содержимое, затем повторите."
+  },
+  "layout": {
+    "message": "Макет"
+  },
+  "convList": {
+    "message": "Список писем"
+  },
+  "convGroup": {
+    "message": "Группировать по беседам"
+  },
+  "convSingle": {
+    "message": "Отдельные письма"
+  },
+  "convPane": {
+    "message": "Беседы в области чтения"
+  },
+  "convNewestTop": {
+    "message": "Новые сверху"
+  },
+  "convNewestBottom": {
+    "message": "Новые снизу"
+  },
+  "convSeparate": {
+    "message": "Показывать каждое письмо отдельно"
+  },
+  "showAs": {
+    "message": "Показать как"
+  },
+  "free": {
+    "message": "Свободен"
+  },
+  "elsewhere": {
+    "message": "Работает в другом месте"
+  },
+  "tentative": {
+    "message": "Под вопросом"
+  },
+  "busy": {
+    "message": "Занят"
+  },
+  "away": {
+    "message": "Нет на работе"
+  },
+  "meeting": {
+    "message": "Собрание"
+  },
+  "appointment": {
+    "message": "Встреча"
+  },
+  "scheduling": {
+    "message": "Помощник по планированию"
+  },
+  "tracking": {
+    "message": "Отслеживание"
+  },
+  "actions": {
+    "message": "Действия"
+  },
+  "attendees": {
+    "message": "Участники"
+  },
+  "options": {
+    "message": "Параметры"
+  },
+  "flags": {
+    "message": "Теги"
+  },
+  "insert": {
+    "message": "Вставка"
+  },
+  "planning": {
+    "message": "Планирование"
+  },
+  "export": {
+    "message": "Экспорт"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "invite": {
+    "message": "Пригласить участников"
+  },
+  "contact": {
+    "message": "Связаться с участниками"
+  },
+  "responses": {
+    "message": "Варианты ответа"
+  },
+  "recurrence": {
+    "message": "Повторение"
+  },
+  "private": {
+    "message": "Частное"
+  },
+  "highImportance": {
+    "message": "Высокая важность"
+  },
+  "lowImportance": {
+    "message": "Низкая важность"
+  },
+  "attach": {
+    "message": "Вложить"
+  },
+  "reminder": {
+    "message": "Напоминание"
+  },
+  "category": {
+    "message": "Категория"
+  },
+  "emailAll": {
+    "message": "Написать всем участникам"
+  },
+  "emailPending": {
+    "message": "Написать тем, кто не ответил"
+  },
+  "emailPerson": {
+    "message": "Написать: $1"
+  },
+  "required": {
+    "message": "Обязательно"
+  },
+  "optional": {
+    "message": "Необязательно"
+  },
+  "resource": {
+    "message": "Помещение или оборудование"
+  },
+  "badAddress": {
+    "message": "Проверьте этот адрес"
+  },
+  "accepted": {
+    "message": "Принято"
+  },
+  "declined": {
+    "message": "Отклонено"
+  },
+  "delegated": {
+    "message": "Передано"
+  },
+  "noResponse": {
+    "message": "Ответа пока нет"
+  },
+  "none": {
+    "message": "Нет"
+  },
+  "timeZones": {
+    "message": "Часовые пояса"
+  },
+  "makeRecurring": {
+    "message": "Сделать повторяющимся"
+  },
+  "recurring": {
+    "message": "Повторяется"
+  },
+  "saveClose": {
+    "message": "Сохранить и закрыть"
+  },
+  "sendUpdate": {
+    "message": "Отправить обновление"
+  },
+  "noResponses": {
+    "message": "Ответов на это приглашение пока нет."
+  },
+  "responsesReceived": {
+    "message": "Получены следующие ответы на это приглашение:"
+  },
+  "responseCount": {
+    "message": "Принято: $1. Под вопросом: $2. Отклонено: $3."
+  },
+  "refreshAvail": {
+    "message": "Обновить сведения о занятости"
+  },
+  "autoPick": {
+    "message": "Автовыбор"
+  },
+  "nextSlot": {
+    "message": "Следующее свободное время"
+  },
+  "prevSlot": {
+    "message": "Предыдущее свободное время"
+  },
+  "requiredOnly": {
+    "message": "Только обязательные участники"
+  },
+  "noSlot": {
+    "message": "В показанные дни нет свободного времени."
+  },
+  "addPeople": {
+    "message": "Добавить участников"
+  },
+  "addRooms": {
+    "message": "Добавить помещения"
+  },
+  "allAttendees": {
+    "message": "Все участники"
+  },
+  "requiredAttendee": {
+    "message": "Обязательный участник"
+  },
+  "optionalAttendee": {
+    "message": "Необязательный участник"
+  },
+  "resourceRoom": {
+    "message": "Ресурс (помещение или оборудование)"
+  },
+  "addRequired": {
+    "message": "Добавить обязательного участника"
+  },
+  "addOptional": {
+    "message": "Добавить необязательного участника"
+  },
+  "addResource": {
+    "message": "Добавить ресурс"
+  },
+  "addName": {
+    "message": "Добавить имя"
+  },
+  "you": {
+    "message": "Вы"
+  },
+  "noInfo": {
+    "message": "Нет сведений"
+  },
+  "noInfoTip": {
+    "message": "Сервер календаря этого человека не дал сведений. Он может быть свободен или занят."
+  },
+  "offHours": {
+    "message": "Нерабочее время"
+  },
+  "zoom": {
+    "message": "Масштаб"
+  },
+  "organizer": {
+    "message": "Организатор собрания"
+  },
+  "attendance": {
+    "message": "Участие"
+  },
+  "response": {
+    "message": "Ответ"
+  },
+  "copyStatus": {
+    "message": "Копировать состояние в буфер обмена"
+  },
+  "statusCopied": {
+    "message": "Состояние скопировано в буфер обмена."
+  },
+  "personName": {
+    "message": "Имя"
+  },
+  "startTime": {
+    "message": "Время начала"
+  },
+  "endTime": {
+    "message": "Время окончания"
+  },
+  "place": {
+    "message": "Место"
+  },
+  "appointmentTime": {
+    "message": "Время встречи"
+  },
+  "start": {
+    "message": "Начало"
+  },
+  "end": {
+    "message": "Конец"
+  },
+  "duration": {
+    "message": "Длительность"
+  },
+  "daily": {
+    "message": "Ежедневно"
+  },
+  "weekly": {
+    "message": "Еженедельно"
+  },
+  "monthly": {
+    "message": "Ежемесячно"
+  },
+  "yearly": {
+    "message": "Ежегодно"
+  },
+  "removeRecurrence": {
+    "message": "Удалить повторение"
+  },
+  "recurrenceTitle": {
+    "message": "Повторение встречи"
+  },
+  "recurrenceRange": {
+    "message": "Пределы повторения"
+  },
+  "sentHigh": {
+    "message": "Это сообщение отправлено с высокой важностью."
+  },
+  "sentLow": {
+    "message": "Это сообщение отправлено с низкой важностью."
+  },
+  "removeTag": {
+    "message": "Удалить эту метку"
+  },
+  "clearCategories": {
+    "message": "Очистить все категории"
+  },
+  "allCategories": {
+    "message": "Все категории…"
+  },
+  "followUp": {
+    "message": "К исполнению"
+  },
+  "tomorrow": {
+    "message": "Завтра"
+  },
+  "nextWeek": {
+    "message": "Следующая неделя"
+  },
+  "noDate": {
+    "message": "Без даты"
+  },
+  "customDate": {
+    "message": "Настроить…"
+  },
+  "addReminder": {
+    "message": "Добавить напоминание…"
+  },
+  "markComplete": {
+    "message": "Пометить как завершённое"
+  },
+  "clearFlag": {
+    "message": "Снять флажок"
+  },
+  "followUpDue": {
+    "message": "К исполнению. Срок: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "followUpDone": {
+    "message": "Выполнено"
+  },
+  "findRelated": {
+    "message": "Найти связанные"
+  },
+  "inConversation": {
+    "message": "Сообщения в этой беседе"
+  },
+  "fromSender": {
+    "message": "Сообщения от отправителя"
+  },
+  "rules": {
+    "message": "Правила"
+  },
+  "createRule": {
+    "message": "Создать правило…"
+  },
+  "manageRules": {
+    "message": "Управление правилами…"
+  },
+  "otherActions": {
+    "message": "Другие действия"
+  },
+  "replyAllLong": {
+    "message": "Ответить всем"
+  },
+  "markAsRead": {
+    "message": "Пометить как прочитанное"
+  },
+  "markAsUnread": {
+    "message": "Пометить как непрочитанное"
+  },
+  "ignore": {
+    "message": "Пропустить беседу"
+  },
+  "markJunk": {
+    "message": "Сообщить о спаме"
+  },
+  "markNotJunk": {
+    "message": "Не спам"
+  }
+}

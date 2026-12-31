@@ -542,5 +542,385 @@
   },
   "pictureNotLoaded": {
     "message": "Cette image n’est pas affichée. Autorisez d’abord l’affichage du contenu distant, puis recommencez."
+  },
+  "layout": {
+    "message": "Affichage"
+  },
+  "convList": {
+    "message": "Liste des messages"
+  },
+  "convGroup": {
+    "message": "Grouper par conversation"
+  },
+  "convSingle": {
+    "message": "Messages un par un"
+  },
+  "convPane": {
+    "message": "Conversations dans le volet de lecture"
+  },
+  "convNewestTop": {
+    "message": "Le plus récent en haut"
+  },
+  "convNewestBottom": {
+    "message": "Le plus récent en bas"
+  },
+  "convSeparate": {
+    "message": "Chaque message séparément"
+  },
+  "showAs": {
+    "message": "Afficher comme"
+  },
+  "free": {
+    "message": "Disponible"
+  },
+  "elsewhere": {
+    "message": "Travail ailleurs"
+  },
+  "tentative": {
+    "message": "Provisoire"
+  },
+  "busy": {
+    "message": "Occupé"
+  },
+  "away": {
+    "message": "Absent"
+  },
+  "meeting": {
+    "message": "Réunion"
+  },
+  "appointment": {
+    "message": "Rendez-vous"
+  },
+  "scheduling": {
+    "message": "Assistant Planification"
+  },
+  "tracking": {
+    "message": "Suivi"
+  },
+  "actions": {
+    "message": "Actions"
+  },
+  "attendees": {
+    "message": "Participants"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "flags": {
+    "message": "Indicateurs"
+  },
+  "insert": {
+    "message": "Insertion"
+  },
+  "planning": {
+    "message": "Planification"
+  },
+  "export": {
+    "message": "Exporter"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "invite": {
+    "message": "Inviter des participants"
+  },
+  "contact": {
+    "message": "Contacter les participants"
+  },
+  "responses": {
+    "message": "Options de réponse"
+  },
+  "recurrence": {
+    "message": "Périodicité"
+  },
+  "private": {
+    "message": "Privé"
+  },
+  "highImportance": {
+    "message": "Importance haute"
+  },
+  "lowImportance": {
+    "message": "Importance faible"
+  },
+  "attach": {
+    "message": "Joindre"
+  },
+  "reminder": {
+    "message": "Rappel"
+  },
+  "category": {
+    "message": "Catégorie"
+  },
+  "emailAll": {
+    "message": "Écrire à tous les participants"
+  },
+  "emailPending": {
+    "message": "Écrire à ceux qui n’ont pas répondu"
+  },
+  "emailPerson": {
+    "message": "Écrire à $1"
+  },
+  "required": {
+    "message": "Obligatoire"
+  },
+  "optional": {
+    "message": "Facultatif"
+  },
+  "resource": {
+    "message": "Salle ou matériel"
+  },
+  "badAddress": {
+    "message": "Vérifiez cette adresse"
+  },
+  "accepted": {
+    "message": "Accepté"
+  },
+  "declined": {
+    "message": "Refusé"
+  },
+  "delegated": {
+    "message": "Délégué"
+  },
+  "noResponse": {
+    "message": "Pas encore de réponse"
+  },
+  "none": {
+    "message": "Néant"
+  },
+  "timeZones": {
+    "message": "Fuseaux horaires"
+  },
+  "makeRecurring": {
+    "message": "Rendre périodique"
+  },
+  "recurring": {
+    "message": "Périodique"
+  },
+  "saveClose": {
+    "message": "Enregistrer et fermer"
+  },
+  "sendUpdate": {
+    "message": "Envoyer la mise à jour"
+  },
+  "noResponses": {
+    "message": "Aucune réponse n’a été reçue pour cette réunion."
+  },
+  "responsesReceived": {
+    "message": "Les réponses suivantes à cette réunion ont été reçues :"
+  },
+  "responseCount": {
+    "message": "Acceptations : $1. Provisoires : $2. Refus : $3."
+  },
+  "refreshAvail": {
+    "message": "Actualiser la disponibilité"
+  },
+  "autoPick": {
+    "message": "Sélection automatique"
+  },
+  "nextSlot": {
+    "message": "Prochain créneau libre"
+  },
+  "prevSlot": {
+    "message": "Créneau libre précédent"
+  },
+  "requiredOnly": {
+    "message": "Participants obligatoires seulement"
+  },
+  "noSlot": {
+    "message": "Aucun créneau libre dans les jours affichés."
+  },
+  "addPeople": {
+    "message": "Ajouter des participants"
+  },
+  "addRooms": {
+    "message": "Ajouter des salles"
+  },
+  "allAttendees": {
+    "message": "Tous les participants"
+  },
+  "requiredAttendee": {
+    "message": "Participant obligatoire"
+  },
+  "optionalAttendee": {
+    "message": "Participant facultatif"
+  },
+  "resourceRoom": {
+    "message": "Ressource (salle ou matériel)"
+  },
+  "addRequired": {
+    "message": "Ajouter un participant obligatoire"
+  },
+  "addOptional": {
+    "message": "Ajouter un participant facultatif"
+  },
+  "addResource": {
+    "message": "Ajouter une ressource"
+  },
+  "addName": {
+    "message": "Ajouter un nom ici"
+  },
+  "you": {
+    "message": "Vous"
+  },
+  "noInfo": {
+    "message": "Aucune information"
+  },
+  "noInfoTip": {
+    "message": "Le serveur d’agenda de cette personne n’a rien répondu. Elle est peut-être libre, peut-être occupée."
+  },
+  "offHours": {
+    "message": "En dehors des heures de travail"
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "organizer": {
+    "message": "Organisateur de la réunion"
+  },
+  "attendance": {
+    "message": "Présence"
+  },
+  "response": {
+    "message": "Réponse"
+  },
+  "copyStatus": {
+    "message": "Copier l’état dans le Presse-papiers"
+  },
+  "statusCopied": {
+    "message": "État copié dans le Presse-papiers."
+  },
+  "personName": {
+    "message": "Nom"
+  },
+  "startTime": {
+    "message": "Heure de début"
+  },
+  "endTime": {
+    "message": "Heure de fin"
+  },
+  "place": {
+    "message": "Emplacement"
+  },
+  "appointmentTime": {
+    "message": "Heure du rendez-vous"
+  },
+  "start": {
+    "message": "Début"
+  },
+  "end": {
+    "message": "Fin"
+  },
+  "duration": {
+    "message": "Durée"
+  },
+  "daily": {
+    "message": "Quotidienne"
+  },
+  "weekly": {
+    "message": "Hebdomadaire"
+  },
+  "monthly": {
+    "message": "Mensuelle"
+  },
+  "yearly": {
+    "message": "Annuelle"
+  },
+  "removeRecurrence": {
+    "message": "Supprimer la périodicité"
+  },
+  "recurrenceTitle": {
+    "message": "Périodicité du rendez-vous"
+  },
+  "recurrenceRange": {
+    "message": "Plage de périodicité"
+  },
+  "sentHigh": {
+    "message": "Ce message a été envoyé avec une importance haute."
+  },
+  "sentLow": {
+    "message": "Ce message a été envoyé avec une importance faible."
+  },
+  "removeTag": {
+    "message": "Retirer cette étiquette"
+  },
+  "clearCategories": {
+    "message": "Effacer toutes les catégories"
+  },
+  "allCategories": {
+    "message": "Toutes les catégories…"
+  },
+  "followUp": {
+    "message": "Assurer un suivi"
+  },
+  "tomorrow": {
+    "message": "Demain"
+  },
+  "nextWeek": {
+    "message": "Semaine prochaine"
+  },
+  "noDate": {
+    "message": "Aucune date"
+  },
+  "customDate": {
+    "message": "Personnalisé…"
+  },
+  "addReminder": {
+    "message": "Ajouter un rappel…"
+  },
+  "markComplete": {
+    "message": "Marquer comme terminé"
+  },
+  "clearFlag": {
+    "message": "Effacer l’indicateur"
+  },
+  "followUpDue": {
+    "message": "Assurer un suivi. Échéance : $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "followUpDone": {
+    "message": "Suivi terminé"
+  },
+  "findRelated": {
+    "message": "Rechercher un élément du même type"
+  },
+  "inConversation": {
+    "message": "Messages de cette conversation"
+  },
+  "fromSender": {
+    "message": "Messages de l’expéditeur"
+  },
+  "rules": {
+    "message": "Règles"
+  },
+  "createRule": {
+    "message": "Créer une règle…"
+  },
+  "manageRules": {
+    "message": "Gérer les règles…"
+  },
+  "otherActions": {
+    "message": "Autres actions"
+  },
+  "replyAllLong": {
+    "message": "Répondre à tous"
+  },
+  "markAsRead": {
+    "message": "Marquer comme lu"
+  },
+  "markAsUnread": {
+    "message": "Marquer comme non lu"
+  },
+  "ignore": {
+    "message": "Ignorer la conversation"
+  },
+  "markJunk": {
+    "message": "Signaler comme indésirable"
+  },
+  "markNotJunk": {
+    "message": "Courrier légitime"
   }
 }

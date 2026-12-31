@@ -12,6 +12,7 @@ var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServi
 var { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
 var { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
 var { MessageArchiver } = ChromeUtils.importESModule("resource:///modules/MessageArchiver.sys.mjs");
+var { DisplayNameUtils } = ChromeUtils.importESModule("resource:///modules/DisplayNameUtils.sys.mjs");
 var { DBViewWrapper } = ChromeUtils.importESModule("resource:///modules/DBViewWrapper.sys.mjs");
 var { GlodaSyntheticView } = ChromeUtils.importESModule("resource:///modules/gloda/GlodaSyntheticView.sys.mjs");
 
@@ -29,6 +30,9 @@ const defaire = liste => {
   }
 };
 
+// Langues traduites par nous. Ailleurs, l'anglais, et les mots de Thunderbird dans les messages envoyés.
+const LANGUES = ["en", "fr", "it", "de", "es", "ru", "zh"];
+const notreLangue = () => LANGUES.find(l => l == Services.locale.appLocaleAsBCP47.split("-")[0]);
 let moi = null; // l'extension
 const charge = {}; // fonctions des autres fichiers du dossier api
 const PREF_DEBUT = "extensions.modernribbon.reglagesAvant";
@@ -48,6 +52,7 @@ const lireNotes = pref => {
     return {};
   }
 };
+const DOSSIERS_ENVOI = Ci.nsMsgFolderFlags.SentMail | Ci.nsMsgFolderFlags.Drafts | Ci.nsMsgFolderFlags.Queue | Ci.nsMsgFolderFlags.Templates;
 const PREFS = [
   ["mail.openMessageBehavior", 0], // double-clic : nouvelle fenêtre
   [PREF_TIRETS, true], // pas de « -- » au-dessus de la signature
@@ -57,6 +62,7 @@ const PREFS = [
   ["calendar.dialogs.new.enabled", true], // fiche de l'évènement
   ["calendar.view.showLocation", true, false], // lieu sous le titre ; false : valeur quand le réglage n'existe pas
   ["calendar.view-minimonth.showWeekNumber", false],
+  ["widget.macos.native-context-menus", false, true], // clic droit dessiné par Thunderbird : icônes et couleurs, comme sous Windows
   ["browser.display.background_color.dark", "#292929"], // rédaction, en mode sombre
 ];
 
@@ -184,7 +190,11 @@ function habillerListe(win, annuler) {
   const ligne1 = contenu.querySelector(".thread-card-row");
   const ligne2 = contenu.querySelector(".thread-card-dynamic-row");
   contenu.querySelector(".sender").after(creer("span", "ol-nombre"));
-  ligne1.append(contenu.querySelector(".thread-card-icon-info"), actions);
+  const infos = contenu.querySelector(".thread-card-icon-info");
+  const termine = creer("span", "ol-fait");
+  termine.hidden = true;
+  infos.prepend(creer("span", "ol-importance"), creer("span", "ol-categories"), termine);
+  ligne1.append(infos, actions);
   ligne2.append(contenu.querySelector(".date"));
   const ligne3 = creer("div", "ol-ligne3");
   ligne3.append(creer("span", "ol-apercu"), creer("span", "ol-dossier"));
@@ -217,7 +227,7 @@ function habillerListe(win, annuler) {
       if (ligne.dataset.properties?.split(" ").includes("dummy")) {
         continue; // titre de groupe
       }
-      const message = messageDe(ligne);
+      const message = messageMontre(ligne);
       const zone = ligne.querySelector(".ol-apercu");
       if (message && zone && !zone.textContent) {
         zone.textContent = message.getStringProperty("preview");
@@ -232,6 +242,9 @@ function habillerListe(win, annuler) {
     }
   };
 
+  // Une conversation repliée est présentée par son message le plus récent, comme dans Outlook.
+  const messageMontre = ligne => charge.conversationRepliee(win.gDBView, ligne.index).at(-1) ?? messageDe(ligne);
+
   // Bandeau de date au-dessus de la liste : la période du premier message visible.
   const groupe = creer("div", "ol-groupe");
   groupe.hidden = true;
@@ -245,7 +258,9 @@ function habillerListe(win, annuler) {
         const parDate = win.gViewWrapper?.primarySortType == Ci.nsMsgViewSortType.byDate;
         const i = win.threadTree.getFirstVisibleIndex();
         if (parDate && !win.gViewWrapper.showGroupedBySort && win.gDBView.rowCount) {
-          texte = periode(new Date(win.gDBView.getMsgHdrAt(Math.max(i, 0)).date / 1000));
+          const ligne = Math.max(i, 0);
+          const message = charge.conversationRepliee(win.gDBView, ligne).at(-1) ?? win.gDBView.getMsgHdrAt(ligne);
+          texte = periode(new Date(message.date / 1000));
         }
       } catch (e) {
         // Vue en cours de construction.
@@ -304,12 +319,19 @@ function habillerListe(win, annuler) {
       if (!pastille || this.dataset.properties.split(" ").includes("dummy")) {
         return;
       }
-      const message = messageDe(this);
+      const suite = charge.conversationRepliee(this.view, this.index);
+      const message = suite.at(-1) ?? messageDe(this);
       if (!message) {
         return;
       }
-      const nom = nomSeul(this.senderLine.textContent) || this.senderLine.textContent;
-      this.senderLine.textContent = nom;
+      let nom = nomSeul(this.senderLine.textContent) || this.senderLine.textContent;
+      let noms = nom;
+      if (suite.length > 1 && !message.folder.isSpecialFolder(DOSSIERS_ENVOI, true)) {
+        const tous = [...new Set(suite.toReversed().map(m => nomSeul(DisplayNameUtils.formatDisplayNameList(m.mime2DecodedAuthor, "from"))))].filter(Boolean);
+        nom = tous[0] ?? nom;
+        noms = tous.slice(0, 4).join(", ") || nom;
+      }
+      this.senderLine.textContent = noms;
       pastille.textContent = initiales(nom);
       peindre(pastille, nom);
       const date = new Date(message.date / 1000);
@@ -327,6 +349,10 @@ function habillerListe(win, annuler) {
       this.querySelector(".ol-lu").classList.toggle("est-lu", message.isRead);
       this.querySelector(".ol-archiver").hidden = !MessageArchiver.canArchive([message], true);
       this.querySelector(".ol-dossier").textContent = win.gViewWrapper?.isSynthetic ? message.folder.localizedName : "";
+      const signes = charge.signesDe(suite.length ? suite : [message]);
+      this.setAttribute("aria-description", charge.poserSignes(this, signes, t));
+      this.classList.toggle("ol-suivi", signes.suivi);
+      this.starButton.title = signes.echeance ? t("followUpDue", charge.dateLongue(signes.echeance)) : "";
       const apercu = message.getStringProperty("preview");
       this.querySelector(".ol-apercu").textContent = apercu;
       const cle = `${message.folder.URI}#${message.messageKey}`;
@@ -337,6 +363,22 @@ function habillerListe(win, annuler) {
       }
     })
   );
+
+  // Drapeau d'une conversation repliée : s'il est posé sur un seul de ses mails, le clic le retire, au lieu de le poser partout.
+  const surDrapeau = event => {
+    const messages = win.gDBView.getCollapsedMsgHdrsAt(event.detail.index);
+    if (messages.length < 2 || messages[0].isFlagged || !messages.some(m => m.isFlagged)) {
+      return;
+    }
+    event.stopImmediatePropagation();
+    for (const [dossier, liste] of Map.groupBy(messages.filter(m => m.isFlagged), m => m.folder)) {
+      dossier.markMessagesFlagged(liste, false);
+    }
+  };
+  win.threadTree.addEventListener("toggle-flag", surDrapeau, true);
+  annuler.push(() => win.threadTree?.removeEventListener("toggle-flag", surDrapeau, true));
+  charge.observerSuivi(annuler, () => win.threadTree?.invalidate());
+  charge.creerMenuMessage(win, t, { annuler, envelopper });
 
   // 4. Archiver au survol (les autres actions sont celles de Thunderbird).
   const surClic = event => {
@@ -377,24 +419,35 @@ function habillerListe(win, annuler) {
   // Densité : le réglage de Thunderbird, à portée de main.
   const densite = creer("button", "ol-densite button button-flat icon-button icon-only");
   densite.type = "button";
-  densite.title = t("density");
-  densite.setAttribute("aria-label", t("density"));
+  densite.title = t("layout");
+  densite.setAttribute("aria-label", t("layout"));
   densite.setAttribute("aria-haspopup", "menu");
   const menuDensite = doc.createXULElement("menupopup");
   menuDensite.id = "ol-menu-densite";
-  for (const [cle, valeur] of [["roomy", 2], ["cozy", 1], ["compact", 0]]) {
-    const m = doc.createXULElement("menuitem");
-    m.setAttribute("type", "radio");
-    m.setAttribute("name", "ol-densite");
-    m.setAttribute("label", t(cle));
-    m.setAttribute("value", valeur);
-    m.addEventListener("command", () => Services.prefs.setIntPref("mail.uidensity", valeur));
-    menuDensite.append(m);
-  }
+  const conversations = charge.creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, peindre, dateCourte });
   menuDensite.addEventListener("popupshowing", () => {
-    for (const m of menuDensite.children) {
-      m.toggleAttribute("checked", Number(m.getAttribute("value")) == Services.prefs.getIntPref("mail.uidensity", 1));
-    }
+    menuDensite.replaceChildren();
+    const actuelle = Services.prefs.getIntPref("mail.uidensity", 1);
+    const densites = [["roomy", 2], ["cozy", 1], ["compact", 0]].map(([cle, valeur]) => [t(cle), actuelle == valeur, () => Services.prefs.setIntPref("mail.uidensity", valeur)]);
+    [[t("density"), densites], ...conversations.menus()].forEach(([titre, lignes], i) => {
+      if (i) {
+        menuDensite.append(doc.createXULElement("menuseparator"));
+      }
+      const m = doc.createXULElement("menuitem");
+      m.className = "ol-menu-titre";
+      m.setAttribute("label", titre);
+      m.setAttribute("disabled", "true");
+      menuDensite.append(m);
+      for (const [texte, coche, action] of lignes) {
+        const l = doc.createXULElement("menuitem");
+        l.setAttribute("type", "radio");
+        l.setAttribute("name", `ol-menu-${i}`);
+        l.setAttribute("label", texte);
+        l.toggleAttribute("checked", coche);
+        l.addEventListener("command", action);
+        menuDensite.append(l);
+      }
+    });
   });
   (doc.querySelector("popupset") ?? doc.body).append(menuDensite);
   densite.addEventListener("click", () => menuDensite.openPopup(densite, "after_end"));
@@ -516,8 +569,59 @@ function habillerMessage(win) {
   ajouter("ol-transferer", t("forward"), "MsgForwardMessage");
   doc.getElementById("messagepane").after(pied);
   const boutonTous = doc.getElementById("hdrReplyAllButton");
+  // « Ce message a été envoyé avec une importance haute », l'échéance du suivi, et une croix pour retirer une catégorie.
+  const bandeau = doc.createElementNS("http://www.w3.org/1999/xhtml", "div");
+  bandeau.className = "ol-bandeaux";
+  entete.append(bandeau);
+  let affiche = "";
+  const majSignes = () => {
+    const message = win.gMessage;
+    const lignes = [];
+    if (message) {
+      const { haute, basse, fait, echeance } = charge.signesDe([message]);
+      const ecrit = message.priority > 1 ? "" : win.currentHeaderData?.importance?.headerValue?.trim().toLowerCase();
+      if (haute || ecrit == "high") {
+        lignes.push(["haute", t("sentHigh")]);
+      } else if (basse || ecrit == "low") {
+        lignes.push(["basse", t("sentLow")]);
+      }
+      if (echeance) {
+        lignes.push([echeance < new Date().setHours(0, 0, 0, 0) ? "retard" : "suivi", t("followUpDue", charge.dateLongue(echeance))]);
+      } else if (fait) {
+        lignes.push(["fait", t("followUpDone")]);
+      }
+    }
+    if (affiche != JSON.stringify(lignes)) { // toute écriture réveille le guetteur ci-dessous
+      affiche = JSON.stringify(lignes);
+      bandeau.replaceChildren(
+        ...lignes.map(([genre, texte]) => {
+          const e = doc.createElementNS("http://www.w3.org/1999/xhtml", "div");
+          e.className = `ol-bandeau ${genre}`;
+          e.textContent = texte;
+          return e;
+        })
+      );
+    }
+    for (const li of entete.querySelectorAll("#expandedtagsBox li.tag:not(:has(> .ol-retirer))")) {
+      const cle = MailServices.tags.getAllTags().find(e => e.tag == li.textContent)?.key;
+      if (!cle || !message?.folder) {
+        continue;
+      }
+      const croix = doc.createElementNS("http://www.w3.org/1999/xhtml", "button");
+      croix.type = "button";
+      croix.className = "ol-retirer";
+      croix.title = t("removeTag");
+      croix.setAttribute("aria-label", `${t("removeTag")} : ${li.textContent}`);
+      croix.addEventListener("click", event => {
+        event.stopPropagation();
+        message.folder.removeKeywordsFromMessages([message], cle);
+      });
+      li.append(croix);
+    }
+  };
   const maj = () => {
     colorer();
+    majSignes();
     aTous.hidden = boutonTous.hidden || !!boutonTous.closest("[hidden]");
     pied.hidden = entete.hidden || !win.gMessage;
   };
@@ -525,12 +629,18 @@ function habillerMessage(win) {
   guetteur.observe(entete, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   win.addEventListener("MsgLoaded", maj);
   maj();
+  const actions = [];
+  charge.observerSuivi(actions, maj);
+  charge.creerMenuMessage(win, t, { annuler: actions, envelopper });
   doc.documentElement.toggleAttribute("ol-dans-liste", win.parent != win && win.parent.location.href.startsWith("about:3pane"));
   return {
     annuler: [
+      ...actions,
       () => guetteur.disconnect(),
       () => win.removeEventListener("MsgLoaded", maj),
       () => pied.remove(),
+      () => bandeau.remove(),
+      () => entete.querySelectorAll(".ol-retirer").forEach(e => e.remove()),
       () => {
         for (const p of entete.querySelectorAll("[data-ol-nom]")) {
           delete p.dataset.olNom;
@@ -640,6 +750,8 @@ function habillerFenetre(win, annuler) {
   );
   try {
     annuler.push(...charge.creerAgenda(win, t, envelopper));
+    charge.creerClasserAgenda(win, t, { annuler });
+    charge.creerMenuBarre(win, { annuler, envelopper });
   } catch (e) {
     console.error("LookLikeOutlook:", e); // l'agenda garde alors son aspect d'origine
   }
@@ -972,8 +1084,7 @@ function faireMenus(win) {
   let resultats = null;
   let lecture = null; // une seule, même si on clique deux fois
   const preparerEmojis = async () => {
-    const langue = Services.locale.appLocaleAsBCP47.startsWith("fr") ? "fr" : "en";
-    const lus = await (lecture ??= moi.readJSON(`emoji/${langue}.json`));
+    const lus = await (lecture ??= moi.readJSON(`emoji/${notreLangue() ?? "en"}.json`));
     if (!emojis) {
       emojis = lus;
       for (const e of emojis) {
@@ -1233,8 +1344,8 @@ function citerEnDessous(win) {
     ["hSubject", (mail.flags & Ci.nsMsgMessageFlags.HasRe ? "Re: " : "") + mail.mime2DecodedSubject],
   ].filter(l => l[1]);
 
-  // Traduit par nous en français et en anglais, sinon avec les mots de Thunderbird.
-  const mots = /^(fr|en)\b/.test(Services.locale.appLocaleAsBCP47) ? null : Services.strings.createBundle("chrome://messenger/locale/mime.properties");
+  // Traduit par nous, sinon avec les mots de Thunderbird.
+  const mots = notreLangue() ? null : Services.strings.createBundle("chrome://messenger/locale/mime.properties");
   const NUMEROS = { hFrom: 1009, hSent: 1007, hTo: 1012, hCc: 1013, hSubject: 1000 };
   const libelle = cle => {
     try {
@@ -1422,8 +1533,8 @@ function habillerRedaction(win, annuler) {
   }
   annuler.push(() => suivi.disconnect(), () => zone.querySelectorAll(".ol-croix").forEach(x => x.remove()));
 
-  // En français, les étiquettes courtes d'usage : À, Cc, Cci.
-  if (Services.locale.appLocaleAsBCP47.startsWith("fr")) {
+  // Les étiquettes courtes d'Outlook : À, Cc, Cci.
+  if (notreLangue()) {
     const poser = () => {
       for (const [id, cle] of [["toAddrLabel", "to"], ["ccAddrLabel", "cc"], ["bccAddrLabel", "bcc"]]) {
         const e = doc.getElementById(id);
@@ -1570,6 +1681,9 @@ function habillerEvenement(win, annuler) {
       annuler.push(() => e.setAttribute(nom, avant));
     }
   }
+  charge.creerDisponibilite(win, t, { annuler, envelopper });
+  charge.completerCategories(win, { annuler, envelopper });
+  charge.creerEvenement(win, t, { annuler, envelopper });
   return { annuler };
 }
 
@@ -1627,6 +1741,10 @@ const HABILLAGES = {
   [DOC_PRINCIPAL]: habillerFenetre,
   "chrome://messenger/content/messengercompose/messengercompose.xhtml": habillerRedaction,
   "chrome://calendar/content/calendar-item-iframe.xhtml": habillerEvenement,
+  "chrome://calendar/content/calendar-event-dialog-recurrence.xhtml": (win, annuler) => {
+    charge.creerPeriodicite(win, { annuler });
+    return { annuler };
+  },
   "about:addressbook": habillerContacts,
 };
 
@@ -1639,10 +1757,12 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "police.js", "theme.js", "agenda.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "police.js", "theme.js", "agenda.js", "signes.js", "conversations.js", "evenement.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);
+    this.suivi = [];
+    charge.guetterSuivi(this.suivi);
     this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
     const defauts = Services.prefs.getDefaultBranch("");
     const choix = lireNotes(PREF_CHOIX);
@@ -1896,6 +2016,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       () => this.retrait && [PREF_EMOJI, PREF_COMPACT].forEach(n => Services.prefs.clearUserPref(n)),
       () => this.fenetres.clear(),
       () => this.enleverTheme(),
+      () => defaire(this.suivi),
       () => this.enleverFond(),
       ...this.prefsAvant.map(([nom, type, valeur]) => () => defauts[`set${type}Pref`](nom, valeur)),
       () => {

@@ -542,5 +542,385 @@
   },
   "pictureNotLoaded": {
     "message": "This picture isn’t loaded. Allow remote content first, then try again."
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "convList": {
+    "message": "Message list"
+  },
+  "convGroup": {
+    "message": "Group by conversation"
+  },
+  "convSingle": {
+    "message": "Individual messages"
+  },
+  "convPane": {
+    "message": "Conversations in the reading pane"
+  },
+  "convNewestTop": {
+    "message": "Newest on top"
+  },
+  "convNewestBottom": {
+    "message": "Newest on bottom"
+  },
+  "convSeparate": {
+    "message": "Show each message separately"
+  },
+  "showAs": {
+    "message": "Show as"
+  },
+  "free": {
+    "message": "Free"
+  },
+  "elsewhere": {
+    "message": "Working elsewhere"
+  },
+  "tentative": {
+    "message": "Tentative"
+  },
+  "busy": {
+    "message": "Busy"
+  },
+  "away": {
+    "message": "Away"
+  },
+  "meeting": {
+    "message": "Meeting"
+  },
+  "appointment": {
+    "message": "Appointment"
+  },
+  "scheduling": {
+    "message": "Scheduling Assistant"
+  },
+  "tracking": {
+    "message": "Tracking"
+  },
+  "actions": {
+    "message": "Actions"
+  },
+  "attendees": {
+    "message": "Attendees"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "flags": {
+    "message": "Tags"
+  },
+  "insert": {
+    "message": "Insert"
+  },
+  "planning": {
+    "message": "Scheduling"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "invite": {
+    "message": "Invite attendees"
+  },
+  "contact": {
+    "message": "Contact attendees"
+  },
+  "responses": {
+    "message": "Response options"
+  },
+  "recurrence": {
+    "message": "Recurrence"
+  },
+  "private": {
+    "message": "Private"
+  },
+  "highImportance": {
+    "message": "High importance"
+  },
+  "lowImportance": {
+    "message": "Low importance"
+  },
+  "attach": {
+    "message": "Attach"
+  },
+  "reminder": {
+    "message": "Reminder"
+  },
+  "category": {
+    "message": "Category"
+  },
+  "emailAll": {
+    "message": "Email all attendees"
+  },
+  "emailPending": {
+    "message": "Email those who haven’t answered"
+  },
+  "emailPerson": {
+    "message": "Email $1"
+  },
+  "required": {
+    "message": "Required"
+  },
+  "optional": {
+    "message": "Optional"
+  },
+  "resource": {
+    "message": "Room or equipment"
+  },
+  "badAddress": {
+    "message": "Check this address"
+  },
+  "accepted": {
+    "message": "Accepted"
+  },
+  "declined": {
+    "message": "Declined"
+  },
+  "delegated": {
+    "message": "Delegated"
+  },
+  "noResponse": {
+    "message": "No response yet"
+  },
+  "none": {
+    "message": "None"
+  },
+  "timeZones": {
+    "message": "Time zones"
+  },
+  "makeRecurring": {
+    "message": "Make recurring"
+  },
+  "recurring": {
+    "message": "Recurring"
+  },
+  "saveClose": {
+    "message": "Save and close"
+  },
+  "sendUpdate": {
+    "message": "Send update"
+  },
+  "noResponses": {
+    "message": "No responses have been received for this meeting."
+  },
+  "responsesReceived": {
+    "message": "The following responses to this meeting have been received:"
+  },
+  "responseCount": {
+    "message": "$1 accepted, $2 tentatively accepted, $3 declined."
+  },
+  "refreshAvail": {
+    "message": "Refresh availability"
+  },
+  "autoPick": {
+    "message": "AutoPick"
+  },
+  "nextSlot": {
+    "message": "Next free time"
+  },
+  "prevSlot": {
+    "message": "Previous free time"
+  },
+  "requiredOnly": {
+    "message": "Required attendees only"
+  },
+  "noSlot": {
+    "message": "No free time was found in the days shown."
+  },
+  "addPeople": {
+    "message": "Add attendees"
+  },
+  "addRooms": {
+    "message": "Add rooms"
+  },
+  "allAttendees": {
+    "message": "All attendees"
+  },
+  "requiredAttendee": {
+    "message": "Required attendee"
+  },
+  "optionalAttendee": {
+    "message": "Optional attendee"
+  },
+  "resourceRoom": {
+    "message": "Resource (room or equipment)"
+  },
+  "addRequired": {
+    "message": "Add a required attendee"
+  },
+  "addOptional": {
+    "message": "Add an optional attendee"
+  },
+  "addResource": {
+    "message": "Add a resource"
+  },
+  "addName": {
+    "message": "Add a name here"
+  },
+  "you": {
+    "message": "You"
+  },
+  "noInfo": {
+    "message": "No information"
+  },
+  "noInfoTip": {
+    "message": "This person’s calendar server gave no information. They may be free or busy."
+  },
+  "offHours": {
+    "message": "Outside working hours"
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "organizer": {
+    "message": "Meeting organizer"
+  },
+  "attendance": {
+    "message": "Attendance"
+  },
+  "response": {
+    "message": "Response"
+  },
+  "copyStatus": {
+    "message": "Copy status to clipboard"
+  },
+  "statusCopied": {
+    "message": "Status copied to the clipboard."
+  },
+  "personName": {
+    "message": "Name"
+  },
+  "startTime": {
+    "message": "Start time"
+  },
+  "endTime": {
+    "message": "End time"
+  },
+  "place": {
+    "message": "Location"
+  },
+  "appointmentTime": {
+    "message": "Appointment time"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "end": {
+    "message": "End"
+  },
+  "duration": {
+    "message": "Duration"
+  },
+  "daily": {
+    "message": "Daily"
+  },
+  "weekly": {
+    "message": "Weekly"
+  },
+  "monthly": {
+    "message": "Monthly"
+  },
+  "yearly": {
+    "message": "Yearly"
+  },
+  "removeRecurrence": {
+    "message": "Remove recurrence"
+  },
+  "recurrenceTitle": {
+    "message": "Appointment recurrence"
+  },
+  "recurrenceRange": {
+    "message": "Range of recurrence"
+  },
+  "sentHigh": {
+    "message": "This message was sent with high importance."
+  },
+  "sentLow": {
+    "message": "This message was sent with low importance."
+  },
+  "removeTag": {
+    "message": "Remove this tag"
+  },
+  "clearCategories": {
+    "message": "Clear all categories"
+  },
+  "allCategories": {
+    "message": "All categories…"
+  },
+  "followUp": {
+    "message": "Follow up"
+  },
+  "tomorrow": {
+    "message": "Tomorrow"
+  },
+  "nextWeek": {
+    "message": "Next week"
+  },
+  "noDate": {
+    "message": "No date"
+  },
+  "customDate": {
+    "message": "Custom…"
+  },
+  "addReminder": {
+    "message": "Add reminder…"
+  },
+  "markComplete": {
+    "message": "Mark complete"
+  },
+  "clearFlag": {
+    "message": "Clear flag"
+  },
+  "followUpDue": {
+    "message": "Follow up. Due: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "followUpDone": {
+    "message": "Follow-up completed"
+  },
+  "findRelated": {
+    "message": "Find related"
+  },
+  "inConversation": {
+    "message": "Messages in this conversation"
+  },
+  "fromSender": {
+    "message": "Messages from sender"
+  },
+  "rules": {
+    "message": "Rules"
+  },
+  "createRule": {
+    "message": "Create rule…"
+  },
+  "manageRules": {
+    "message": "Manage rules…"
+  },
+  "otherActions": {
+    "message": "Other actions"
+  },
+  "replyAllLong": {
+    "message": "Reply all"
+  },
+  "markAsRead": {
+    "message": "Mark as read"
+  },
+  "markAsUnread": {
+    "message": "Mark as unread"
+  },
+  "ignore": {
+    "message": "Ignore conversation"
+  },
+  "markJunk": {
+    "message": "Report as junk"
+  },
+  "markNotJunk": {
+    "message": "Not junk"
   }
 }

@@ -1,0 +1,926 @@
+{
+  "markRead": {
+    "message": "标记为已读或未读"
+  },
+  "flag": {
+    "message": "添加或移除标志"
+  },
+  "archive": {
+    "message": "存档"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "today": {
+    "message": "今天"
+  },
+  "yesterday": {
+    "message": "昨天"
+  },
+  "thisWeek": {
+    "message": "本周"
+  },
+  "lastWeek": {
+    "message": "上周"
+  },
+  "all": {
+    "message": "全部"
+  },
+  "unread": {
+    "message": "未读"
+  },
+  "leaveSearch": {
+    "message": "关闭"
+  },
+  "leaveSearchTitle": {
+    "message": "关闭搜索并返回文件夹"
+  },
+  "searchResults": {
+    "message": "搜索结果"
+  },
+  "reply": {
+    "message": "答复"
+  },
+  "replyAll": {
+    "message": "全部答复"
+  },
+  "forward": {
+    "message": "转发"
+  },
+  "moreSend": {
+    "message": "更多发送选项"
+  },
+  "sendNow": {
+    "message": "立即发送"
+  },
+  "discard": {
+    "message": "放弃"
+  },
+  "discardTitle": {
+    "message": "关闭此邮件（Thunderbird 会询问是否保留草稿）"
+  },
+  "addSubject": {
+    "message": "添加主题"
+  },
+  "name": {
+    "message": "LookLikeOutlook"
+  },
+  "description": {
+    "message": "让 Thunderbird 看起来像新版 Outlook：功能区、深色模式、发件人头像、撰写窗口、日历和联系人。独立项目，与 Microsoft 无关。"
+  },
+  "send": {
+    "message": "发送"
+  },
+  "sendLater": {
+    "message": "稍后发送"
+  },
+  "resultsFor": {
+    "message": "“$TERM$”的搜索结果",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "to": {
+    "message": "收件人"
+  },
+  "cc": {
+    "message": "抄送"
+  },
+  "bcc": {
+    "message": "密件抄送"
+  },
+  "grpClipboard": {
+    "message": "剪贴板"
+  },
+  "grpText": {
+    "message": "普通文本"
+  },
+  "grpParagraph": {
+    "message": "段落"
+  },
+  "grpInsert": {
+    "message": "插入"
+  },
+  "grpTags": {
+    "message": "标记"
+  },
+  "grpPrint": {
+    "message": "打印"
+  },
+  "paste": {
+    "message": "粘贴"
+  },
+  "cut": {
+    "message": "剪切"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "undo": {
+    "message": "撤消"
+  },
+  "redo": {
+    "message": "恢复"
+  },
+  "strike": {
+    "message": "删除线"
+  },
+  "sub": {
+    "message": "下标"
+  },
+  "sup": {
+    "message": "上标"
+  },
+  "attachFile": {
+    "message": "附加文件"
+  },
+  "picture": {
+    "message": "图片"
+  },
+  "link": {
+    "message": "链接"
+  },
+  "table": {
+    "message": "表格"
+  },
+  "high": {
+    "message": "重要性 - 高"
+  },
+  "low": {
+    "message": "重要性 - 低"
+  },
+  "print": {
+    "message": "打印"
+  },
+  "foldRibbon": {
+    "message": "折叠或展开功能区"
+  },
+  "density": {
+    "message": "密度"
+  },
+  "roomy": {
+    "message": "宽松"
+  },
+  "cozy": {
+    "message": "适中"
+  },
+  "compact": {
+    "message": "紧凑"
+  },
+  "hFrom": {
+    "message": "发件人:"
+  },
+  "hSent": {
+    "message": "发送时间:"
+  },
+  "hTo": {
+    "message": "收件人:"
+  },
+  "hCc": {
+    "message": "抄送:"
+  },
+  "hSubject": {
+    "message": "主题:"
+  },
+  "autoColor": {
+    "message": "自动"
+  },
+  "themeColors": {
+    "message": "主题颜色"
+  },
+  "standardColors": {
+    "message": "标准色"
+  },
+  "moreColors": {
+    "message": "其他颜色…"
+  },
+  "noHighlight": {
+    "message": "无突出显示"
+  },
+  "textColor": {
+    "message": "字体颜色"
+  },
+  "highlight": {
+    "message": "突出显示"
+  },
+  "insertTable": {
+    "message": "插入表格"
+  },
+  "moreTable": {
+    "message": "表格选项…"
+  },
+  "colorNames": {
+    "message": "深红,红色,橙色,黄色,浅绿,绿色,浅蓝,蓝色,深蓝,紫色"
+  },
+  "fileOptions": {
+    "message": "文件选项"
+  },
+  "grpImgStyle": {
+    "message": "图片样式"
+  },
+  "grpImgSize": {
+    "message": "排列和大小"
+  },
+  "grpImgAdjust": {
+    "message": "调整"
+  },
+  "grpImgAlt": {
+    "message": "辅助功能"
+  },
+  "imgBorder": {
+    "message": "边框"
+  },
+  "imgShadow": {
+    "message": "阴影"
+  },
+  "crop": {
+    "message": "裁剪"
+  },
+  "imgSize": {
+    "message": "大小"
+  },
+  "imgRotate": {
+    "message": "旋转"
+  },
+  "imgReplace": {
+    "message": "更改图片"
+  },
+  "altText": {
+    "message": "替代文字"
+  },
+  "altHelp": {
+    "message": "为看不到图片的人描述图片。"
+  },
+  "noBorder": {
+    "message": "无边框"
+  },
+  "thickness": {
+    "message": "粗细"
+  },
+  "shadowNone": {
+    "message": "无阴影"
+  },
+  "shadowLight": {
+    "message": "浅"
+  },
+  "shadowMedium": {
+    "message": "中"
+  },
+  "shadowStrong": {
+    "message": "深"
+  },
+  "rotateRight": {
+    "message": "向右旋转 90°"
+  },
+  "rotateLeft": {
+    "message": "向左旋转 90°"
+  },
+  "flipVertical": {
+    "message": "垂直翻转"
+  },
+  "flipHorizontal": {
+    "message": "水平翻转"
+  },
+  "sizeSmall": {
+    "message": "小"
+  },
+  "sizeMedium": {
+    "message": "中"
+  },
+  "sizeFit": {
+    "message": "最佳匹配"
+  },
+  "sizeOriginal": {
+    "message": "原始"
+  },
+  "widthPx": {
+    "message": "宽度（像素）"
+  },
+  "cropReset": {
+    "message": "整张图片"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "ok": {
+    "message": "确定"
+  },
+  "linkText": {
+    "message": "要显示的文字"
+  },
+  "linkAddress": {
+    "message": "地址"
+  },
+  "linkRemove": {
+    "message": "删除链接"
+  },
+  "emojiSearch": {
+    "message": "搜索表情符号"
+  },
+  "emojiRecent": {
+    "message": "最近使用"
+  },
+  "emojiNone": {
+    "message": "未找到表情符号"
+  },
+  "emojiGroups": {
+    "message": "笑脸,人物,,动物和自然,食物,旅行和地点,活动,物品,符号,旗帜"
+  },
+  "badPicture": {
+    "message": "无法将“$NAME$”作为图片读取。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "paraSettings": {
+    "message": "段落设置"
+  },
+  "paraAlign": {
+    "message": "对齐方式"
+  },
+  "paraAlign_left": {
+    "message": "左对齐"
+  },
+  "paraAlign_center": {
+    "message": "居中"
+  },
+  "paraAlign_right": {
+    "message": "右对齐"
+  },
+  "paraAlign_justify": {
+    "message": "两端对齐"
+  },
+  "paraIndent": {
+    "message": "缩进"
+  },
+  "paraLeft": {
+    "message": "左侧"
+  },
+  "paraRight": {
+    "message": "右侧"
+  },
+  "paraSpecial": {
+    "message": "特殊"
+  },
+  "paraSpecial_none": {
+    "message": "(无)"
+  },
+  "paraSpecial_first": {
+    "message": "首行"
+  },
+  "paraSpecial_hanging": {
+    "message": "悬挂"
+  },
+  "paraBy": {
+    "message": "缩进值"
+  },
+  "paraSpacing": {
+    "message": "间距"
+  },
+  "paraBefore": {
+    "message": "段前"
+  },
+  "paraAfter": {
+    "message": "段后"
+  },
+  "paraLine": {
+    "message": "行距"
+  },
+  "paraLine_single": {
+    "message": "单倍行距"
+  },
+  "paraLine_1_15": {
+    "message": "1.15 倍行距"
+  },
+  "paraLine_1_5": {
+    "message": "1.5 倍行距"
+  },
+  "paraLine_2": {
+    "message": "2 倍行距"
+  },
+  "paraLine_multiple": {
+    "message": "多倍行距"
+  },
+  "paraLine_exact": {
+    "message": "固定值"
+  },
+  "paraAt": {
+    "message": "设置值"
+  },
+  "paraReset": {
+    "message": "重置"
+  },
+  "fontSettings": {
+    "message": "字体设置"
+  },
+  "fontTab": {
+    "message": "字体"
+  },
+  "fontAdvanced": {
+    "message": "高级"
+  },
+  "fontName": {
+    "message": "字体"
+  },
+  "fontStyle": {
+    "message": "字形"
+  },
+  "fontStyle_normal": {
+    "message": "常规"
+  },
+  "fontStyle_italic": {
+    "message": "倾斜"
+  },
+  "fontStyle_bold": {
+    "message": "加粗"
+  },
+  "fontStyle_bolditalic": {
+    "message": "加粗倾斜"
+  },
+  "fontSize": {
+    "message": "字号"
+  },
+  "fontColor": {
+    "message": "字体颜色"
+  },
+  "underline": {
+    "message": "下划线"
+  },
+  "underlineColor": {
+    "message": "下划线颜色"
+  },
+  "underline_none": {
+    "message": "(无)"
+  },
+  "underline_single": {
+    "message": "单线"
+  },
+  "underline_double": {
+    "message": "双线"
+  },
+  "underline_dotted": {
+    "message": "点线"
+  },
+  "underline_dashed": {
+    "message": "虚线"
+  },
+  "underline_wavy": {
+    "message": "波浪线"
+  },
+  "fontEffects": {
+    "message": "效果"
+  },
+  "smallCaps": {
+    "message": "小型大写字母"
+  },
+  "allCaps": {
+    "message": "全部大写字母"
+  },
+  "charSpacing": {
+    "message": "字符间距"
+  },
+  "spacingKind": {
+    "message": "间距"
+  },
+  "spacing_normal": {
+    "message": "标准"
+  },
+  "spacing_wide": {
+    "message": "加宽"
+  },
+  "spacing_narrow": {
+    "message": "紧缩"
+  },
+  "spacingBy": {
+    "message": "磅值"
+  },
+  "positionKind": {
+    "message": "位置"
+  },
+  "position_normal": {
+    "message": "标准"
+  },
+  "position_raised": {
+    "message": "提升"
+  },
+  "position_lowered": {
+    "message": "降低"
+  },
+  "positionBy": {
+    "message": "磅值"
+  },
+  "preview": {
+    "message": "预览"
+  },
+  "sampleText": {
+    "message": "示例文字"
+  },
+  "paraPrevious": {
+    "message": "上一段落"
+  },
+  "paraNext": {
+    "message": "下一段落"
+  },
+  "optReply": {
+    "message": "答复"
+  },
+  "optHeader": {
+    "message": "在引用的邮件上方放置“发件人 / 发送时间 / 收件人 / 主题”，并在其上方书写"
+  },
+  "optDashes": {
+    "message": "去掉签名上方的“-- ”行"
+  },
+  "optNote": {
+    "message": "这两项设置会改变您发送的邮件。关闭它们即可恢复 Thunderbird 原来的答复方式。从您打开的下一封邮件开始生效。"
+  },
+  "pictureNotLoaded": {
+    "message": "此图片未加载。请先允许远程内容，然后重试。"
+  },
+  "layout": {
+    "message": "布局"
+  },
+  "convList": {
+    "message": "邮件列表"
+  },
+  "convGroup": {
+    "message": "按对话分组"
+  },
+  "convSingle": {
+    "message": "单个邮件"
+  },
+  "convPane": {
+    "message": "阅读窗格中的对话"
+  },
+  "convNewestTop": {
+    "message": "最新的在顶部"
+  },
+  "convNewestBottom": {
+    "message": "最新的在底部"
+  },
+  "convSeparate": {
+    "message": "单独显示每封邮件"
+  },
+  "showAs": {
+    "message": "显示为"
+  },
+  "free": {
+    "message": "闲"
+  },
+  "elsewhere": {
+    "message": "在其他地方工作"
+  },
+  "tentative": {
+    "message": "暂定"
+  },
+  "busy": {
+    "message": "忙"
+  },
+  "away": {
+    "message": "外出"
+  },
+  "meeting": {
+    "message": "会议"
+  },
+  "appointment": {
+    "message": "约会"
+  },
+  "scheduling": {
+    "message": "日程安排助理"
+  },
+  "tracking": {
+    "message": "跟踪"
+  },
+  "actions": {
+    "message": "动作"
+  },
+  "attendees": {
+    "message": "与会者"
+  },
+  "options": {
+    "message": "选项"
+  },
+  "flags": {
+    "message": "标记"
+  },
+  "insert": {
+    "message": "插入"
+  },
+  "planning": {
+    "message": "日程安排"
+  },
+  "export": {
+    "message": "导出"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "invite": {
+    "message": "邀请与会者"
+  },
+  "contact": {
+    "message": "联系与会者"
+  },
+  "responses": {
+    "message": "答复选项"
+  },
+  "recurrence": {
+    "message": "重复周期"
+  },
+  "private": {
+    "message": "私密"
+  },
+  "highImportance": {
+    "message": "重要性 - 高"
+  },
+  "lowImportance": {
+    "message": "重要性 - 低"
+  },
+  "attach": {
+    "message": "附加"
+  },
+  "reminder": {
+    "message": "提醒"
+  },
+  "category": {
+    "message": "类别"
+  },
+  "emailAll": {
+    "message": "给所有与会者写邮件"
+  },
+  "emailPending": {
+    "message": "给未答复者写邮件"
+  },
+  "emailPerson": {
+    "message": "给 $1 写邮件"
+  },
+  "required": {
+    "message": "必选"
+  },
+  "optional": {
+    "message": "可选"
+  },
+  "resource": {
+    "message": "会议室或设备"
+  },
+  "badAddress": {
+    "message": "请检查此地址"
+  },
+  "accepted": {
+    "message": "已接受"
+  },
+  "declined": {
+    "message": "已拒绝"
+  },
+  "delegated": {
+    "message": "已委派"
+  },
+  "noResponse": {
+    "message": "尚未答复"
+  },
+  "none": {
+    "message": "无"
+  },
+  "timeZones": {
+    "message": "时区"
+  },
+  "makeRecurring": {
+    "message": "设为定期"
+  },
+  "recurring": {
+    "message": "定期"
+  },
+  "saveClose": {
+    "message": "保存并关闭"
+  },
+  "sendUpdate": {
+    "message": "发送更新"
+  },
+  "noResponses": {
+    "message": "尚未收到此会议的答复。"
+  },
+  "responsesReceived": {
+    "message": "已收到此会议的下列答复："
+  },
+  "responseCount": {
+    "message": "已接受：$1。暂定：$2。已拒绝：$3。"
+  },
+  "refreshAvail": {
+    "message": "刷新忙/闲状态"
+  },
+  "autoPick": {
+    "message": "自动选择"
+  },
+  "nextSlot": {
+    "message": "下一个空闲时间"
+  },
+  "prevSlot": {
+    "message": "上一个空闲时间"
+  },
+  "requiredOnly": {
+    "message": "仅必选与会者"
+  },
+  "noSlot": {
+    "message": "显示的日期内没有空闲时间。"
+  },
+  "addPeople": {
+    "message": "添加与会者"
+  },
+  "addRooms": {
+    "message": "添加会议室"
+  },
+  "allAttendees": {
+    "message": "所有与会者"
+  },
+  "requiredAttendee": {
+    "message": "必选与会者"
+  },
+  "optionalAttendee": {
+    "message": "可选与会者"
+  },
+  "resourceRoom": {
+    "message": "资源（会议室或设备）"
+  },
+  "addRequired": {
+    "message": "添加必选与会者"
+  },
+  "addOptional": {
+    "message": "添加可选与会者"
+  },
+  "addResource": {
+    "message": "添加资源"
+  },
+  "addName": {
+    "message": "在此添加姓名"
+  },
+  "you": {
+    "message": "您"
+  },
+  "noInfo": {
+    "message": "无信息"
+  },
+  "noInfoTip": {
+    "message": "此人的日历服务器未提供信息。对方可能有空，也可能忙碌。"
+  },
+  "offHours": {
+    "message": "非工作时间"
+  },
+  "zoom": {
+    "message": "缩放"
+  },
+  "organizer": {
+    "message": "会议组织者"
+  },
+  "attendance": {
+    "message": "出席情况"
+  },
+  "response": {
+    "message": "答复"
+  },
+  "copyStatus": {
+    "message": "将状态复制到剪贴板"
+  },
+  "statusCopied": {
+    "message": "状态已复制到剪贴板。"
+  },
+  "personName": {
+    "message": "姓名"
+  },
+  "startTime": {
+    "message": "开始时间"
+  },
+  "endTime": {
+    "message": "结束时间"
+  },
+  "place": {
+    "message": "地点"
+  },
+  "appointmentTime": {
+    "message": "约会时间"
+  },
+  "start": {
+    "message": "开始"
+  },
+  "end": {
+    "message": "结束"
+  },
+  "duration": {
+    "message": "持续时间"
+  },
+  "daily": {
+    "message": "每天"
+  },
+  "weekly": {
+    "message": "每周"
+  },
+  "monthly": {
+    "message": "每月"
+  },
+  "yearly": {
+    "message": "每年"
+  },
+  "removeRecurrence": {
+    "message": "删除周期"
+  },
+  "recurrenceTitle": {
+    "message": "约会周期"
+  },
+  "recurrenceRange": {
+    "message": "重复范围"
+  },
+  "sentHigh": {
+    "message": "此邮件的重要性为高。"
+  },
+  "sentLow": {
+    "message": "此邮件的重要性为低。"
+  },
+  "removeTag": {
+    "message": "移除此标签"
+  },
+  "clearCategories": {
+    "message": "清除所有类别"
+  },
+  "allCategories": {
+    "message": "所有类别…"
+  },
+  "followUp": {
+    "message": "后续标志"
+  },
+  "tomorrow": {
+    "message": "明天"
+  },
+  "nextWeek": {
+    "message": "下周"
+  },
+  "noDate": {
+    "message": "无日期"
+  },
+  "customDate": {
+    "message": "自定义…"
+  },
+  "addReminder": {
+    "message": "添加提醒…"
+  },
+  "markComplete": {
+    "message": "标记为完成"
+  },
+  "clearFlag": {
+    "message": "清除标志"
+  },
+  "followUpDue": {
+    "message": "需后续工作。截止日期：$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "followUpDone": {
+    "message": "后续工作已完成"
+  },
+  "findRelated": {
+    "message": "查找相关项目"
+  },
+  "inConversation": {
+    "message": "此对话中的邮件"
+  },
+  "fromSender": {
+    "message": "来自此发件人的邮件"
+  },
+  "rules": {
+    "message": "规则"
+  },
+  "createRule": {
+    "message": "创建规则…"
+  },
+  "manageRules": {
+    "message": "管理规则…"
+  },
+  "otherActions": {
+    "message": "其他操作"
+  },
+  "replyAllLong": {
+    "message": "全部答复"
+  },
+  "markAsRead": {
+    "message": "标记为已读"
+  },
+  "markAsUnread": {
+    "message": "标记为未读"
+  },
+  "ignore": {
+    "message": "忽略对话"
+  },
+  "markJunk": {
+    "message": "举报为垃圾邮件"
+  },
+  "markNotJunk": {
+    "message": "非垃圾邮件"
+  }
+}

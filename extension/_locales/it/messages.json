@@ -1,0 +1,926 @@
+{
+  "markRead": {
+    "message": "Segna come letto o da leggere"
+  },
+  "flag": {
+    "message": "Aggiungi o rimuovi il contrassegno"
+  },
+  "archive": {
+    "message": "Archivia"
+  },
+  "delete": {
+    "message": "Elimina"
+  },
+  "today": {
+    "message": "Oggi"
+  },
+  "yesterday": {
+    "message": "Ieri"
+  },
+  "thisWeek": {
+    "message": "Questa settimana"
+  },
+  "lastWeek": {
+    "message": "Settimana scorsa"
+  },
+  "all": {
+    "message": "Tutti"
+  },
+  "unread": {
+    "message": "Da leggere"
+  },
+  "leaveSearch": {
+    "message": "Chiudi"
+  },
+  "leaveSearchTitle": {
+    "message": "Chiudi la ricerca e torna alla cartella"
+  },
+  "searchResults": {
+    "message": "Risultati della ricerca"
+  },
+  "reply": {
+    "message": "Rispondi"
+  },
+  "replyAll": {
+    "message": "Rispondi a tutti"
+  },
+  "forward": {
+    "message": "Inoltra"
+  },
+  "moreSend": {
+    "message": "Altre opzioni di invio"
+  },
+  "sendNow": {
+    "message": "Invia ora"
+  },
+  "discard": {
+    "message": "Rimuovi"
+  },
+  "discardTitle": {
+    "message": "Chiudi questo messaggio (Thunderbird propone di conservare una bozza)"
+  },
+  "addSubject": {
+    "message": "Aggiungi un oggetto"
+  },
+  "name": {
+    "message": "LookLikeOutlook"
+  },
+  "description": {
+    "message": "Dà a Thunderbird l’aspetto del nuovo Outlook: barra multifunzione, tema scuro, avatar dei mittenti, finestra di composizione, calendario e contatti. Progetto indipendente, non affiliato a Microsoft."
+  },
+  "send": {
+    "message": "Invia"
+  },
+  "sendLater": {
+    "message": "Invia più tardi"
+  },
+  "resultsFor": {
+    "message": "Risultati per “$TERM$”",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove": {
+    "message": "Rimuovi"
+  },
+  "to": {
+    "message": "A"
+  },
+  "cc": {
+    "message": "Cc"
+  },
+  "bcc": {
+    "message": "Ccn"
+  },
+  "grpClipboard": {
+    "message": "Appunti"
+  },
+  "grpText": {
+    "message": "Testo di base"
+  },
+  "grpParagraph": {
+    "message": "Paragrafo"
+  },
+  "grpInsert": {
+    "message": "Inserisci"
+  },
+  "grpTags": {
+    "message": "Categorie"
+  },
+  "grpPrint": {
+    "message": "Stampa"
+  },
+  "paste": {
+    "message": "Incolla"
+  },
+  "cut": {
+    "message": "Taglia"
+  },
+  "copy": {
+    "message": "Copia"
+  },
+  "undo": {
+    "message": "Annulla"
+  },
+  "redo": {
+    "message": "Ripeti"
+  },
+  "strike": {
+    "message": "Barrato"
+  },
+  "sub": {
+    "message": "Pedice"
+  },
+  "sup": {
+    "message": "Apice"
+  },
+  "attachFile": {
+    "message": "Allega file"
+  },
+  "picture": {
+    "message": "Immagini"
+  },
+  "link": {
+    "message": "Collegamento"
+  },
+  "table": {
+    "message": "Tabella"
+  },
+  "high": {
+    "message": "Priorità alta"
+  },
+  "low": {
+    "message": "Priorità bassa"
+  },
+  "print": {
+    "message": "Stampa"
+  },
+  "foldRibbon": {
+    "message": "Comprimi o espandi la barra multifunzione"
+  },
+  "density": {
+    "message": "Densità"
+  },
+  "roomy": {
+    "message": "Spaziosa"
+  },
+  "cozy": {
+    "message": "Media"
+  },
+  "compact": {
+    "message": "Compatta"
+  },
+  "hFrom": {
+    "message": "Da:"
+  },
+  "hSent": {
+    "message": "Inviato:"
+  },
+  "hTo": {
+    "message": "A:"
+  },
+  "hCc": {
+    "message": "Cc:"
+  },
+  "hSubject": {
+    "message": "Oggetto:"
+  },
+  "autoColor": {
+    "message": "Automatico"
+  },
+  "themeColors": {
+    "message": "Colori del tema"
+  },
+  "standardColors": {
+    "message": "Colori standard"
+  },
+  "moreColors": {
+    "message": "Altri colori…"
+  },
+  "noHighlight": {
+    "message": "Nessuna evidenziazione"
+  },
+  "textColor": {
+    "message": "Colore del testo"
+  },
+  "highlight": {
+    "message": "Evidenziazione"
+  },
+  "insertTable": {
+    "message": "Inserisci tabella"
+  },
+  "moreTable": {
+    "message": "Opzioni tabella…"
+  },
+  "colorNames": {
+    "message": "Rosso scuro,Rosso,Arancione,Giallo,Verde chiaro,Verde,Azzurro,Blu,Blu scuro,Viola"
+  },
+  "fileOptions": {
+    "message": "Opzioni file"
+  },
+  "grpImgStyle": {
+    "message": "Stili immagine"
+  },
+  "grpImgSize": {
+    "message": "Disponi e dimensioni"
+  },
+  "grpImgAdjust": {
+    "message": "Regola"
+  },
+  "grpImgAlt": {
+    "message": "Accessibilità"
+  },
+  "imgBorder": {
+    "message": "Bordo"
+  },
+  "imgShadow": {
+    "message": "Ombreggiatura"
+  },
+  "crop": {
+    "message": "Ritaglia"
+  },
+  "imgSize": {
+    "message": "Dimensioni"
+  },
+  "imgRotate": {
+    "message": "Ruota"
+  },
+  "imgReplace": {
+    "message": "Cambia immagine"
+  },
+  "altText": {
+    "message": "Testo alternativo"
+  },
+  "altHelp": {
+    "message": "Descrivi l’immagine per chi non può vederla."
+  },
+  "noBorder": {
+    "message": "Nessun bordo"
+  },
+  "thickness": {
+    "message": "Spessore"
+  },
+  "shadowNone": {
+    "message": "Nessuna ombra"
+  },
+  "shadowLight": {
+    "message": "Leggera"
+  },
+  "shadowMedium": {
+    "message": "Media"
+  },
+  "shadowStrong": {
+    "message": "Forte"
+  },
+  "rotateRight": {
+    "message": "Ruota a destra di 90°"
+  },
+  "rotateLeft": {
+    "message": "Ruota a sinistra di 90°"
+  },
+  "flipVertical": {
+    "message": "Capovolgi verticalmente"
+  },
+  "flipHorizontal": {
+    "message": "Capovolgi orizzontalmente"
+  },
+  "sizeSmall": {
+    "message": "Piccola"
+  },
+  "sizeMedium": {
+    "message": "Media"
+  },
+  "sizeFit": {
+    "message": "Adatta"
+  },
+  "sizeOriginal": {
+    "message": "Originale"
+  },
+  "widthPx": {
+    "message": "Larghezza (px)"
+  },
+  "cropReset": {
+    "message": "Immagine intera"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "linkText": {
+    "message": "Testo da visualizzare"
+  },
+  "linkAddress": {
+    "message": "Indirizzo"
+  },
+  "linkRemove": {
+    "message": "Rimuovi collegamento"
+  },
+  "emojiSearch": {
+    "message": "Cerca emoji"
+  },
+  "emojiRecent": {
+    "message": "Usate di recente"
+  },
+  "emojiNone": {
+    "message": "Nessuna emoji trovata"
+  },
+  "emojiGroups": {
+    "message": "Faccine,Persone,,Animali e natura,Cibo,Viaggi e luoghi,Attività,Oggetti,Simboli,Bandiere"
+  },
+  "badPicture": {
+    "message": "“$NAME$” non può essere letto come immagine.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "paraSettings": {
+    "message": "Impostazioni paragrafo"
+  },
+  "paraAlign": {
+    "message": "Allineamento"
+  },
+  "paraAlign_left": {
+    "message": "A sinistra"
+  },
+  "paraAlign_center": {
+    "message": "Centrato"
+  },
+  "paraAlign_right": {
+    "message": "A destra"
+  },
+  "paraAlign_justify": {
+    "message": "Giustificato"
+  },
+  "paraIndent": {
+    "message": "Rientro"
+  },
+  "paraLeft": {
+    "message": "Sinistra"
+  },
+  "paraRight": {
+    "message": "Destra"
+  },
+  "paraSpecial": {
+    "message": "Speciale"
+  },
+  "paraSpecial_none": {
+    "message": "(nessuno)"
+  },
+  "paraSpecial_first": {
+    "message": "Prima riga"
+  },
+  "paraSpecial_hanging": {
+    "message": "Sporgente"
+  },
+  "paraBy": {
+    "message": "Di"
+  },
+  "paraSpacing": {
+    "message": "Spaziatura"
+  },
+  "paraBefore": {
+    "message": "Prima"
+  },
+  "paraAfter": {
+    "message": "Dopo"
+  },
+  "paraLine": {
+    "message": "Interlinea"
+  },
+  "paraLine_single": {
+    "message": "Singola"
+  },
+  "paraLine_1_15": {
+    "message": "1,15 righe"
+  },
+  "paraLine_1_5": {
+    "message": "1,5 righe"
+  },
+  "paraLine_2": {
+    "message": "Doppia"
+  },
+  "paraLine_multiple": {
+    "message": "Multipla"
+  },
+  "paraLine_exact": {
+    "message": "Esatta"
+  },
+  "paraAt": {
+    "message": "Valore"
+  },
+  "paraReset": {
+    "message": "Reimposta"
+  },
+  "fontSettings": {
+    "message": "Impostazioni carattere"
+  },
+  "fontTab": {
+    "message": "Carattere"
+  },
+  "fontAdvanced": {
+    "message": "Avanzate"
+  },
+  "fontName": {
+    "message": "Tipo di carattere"
+  },
+  "fontStyle": {
+    "message": "Stile"
+  },
+  "fontStyle_normal": {
+    "message": "Normale"
+  },
+  "fontStyle_italic": {
+    "message": "Corsivo"
+  },
+  "fontStyle_bold": {
+    "message": "Grassetto"
+  },
+  "fontStyle_bolditalic": {
+    "message": "Grassetto corsivo"
+  },
+  "fontSize": {
+    "message": "Dimensione"
+  },
+  "fontColor": {
+    "message": "Colore carattere"
+  },
+  "underline": {
+    "message": "Sottolineatura"
+  },
+  "underlineColor": {
+    "message": "Colore sottolineatura"
+  },
+  "underline_none": {
+    "message": "(nessuna)"
+  },
+  "underline_single": {
+    "message": "Singola"
+  },
+  "underline_double": {
+    "message": "Doppia"
+  },
+  "underline_dotted": {
+    "message": "Punteggiata"
+  },
+  "underline_dashed": {
+    "message": "Tratteggiata"
+  },
+  "underline_wavy": {
+    "message": "Ondulata"
+  },
+  "fontEffects": {
+    "message": "Effetti"
+  },
+  "smallCaps": {
+    "message": "Maiuscoletto"
+  },
+  "allCaps": {
+    "message": "Tutto maiuscole"
+  },
+  "charSpacing": {
+    "message": "Spaziatura caratteri"
+  },
+  "spacingKind": {
+    "message": "Spaziatura"
+  },
+  "spacing_normal": {
+    "message": "Normale"
+  },
+  "spacing_wide": {
+    "message": "Espansa"
+  },
+  "spacing_narrow": {
+    "message": "Ridotta"
+  },
+  "spacingBy": {
+    "message": "Di"
+  },
+  "positionKind": {
+    "message": "Posizione"
+  },
+  "position_normal": {
+    "message": "Normale"
+  },
+  "position_raised": {
+    "message": "Alzata"
+  },
+  "position_lowered": {
+    "message": "Abbassata"
+  },
+  "positionBy": {
+    "message": "Di"
+  },
+  "preview": {
+    "message": "Anteprima"
+  },
+  "sampleText": {
+    "message": "Testo di esempio"
+  },
+  "paraPrevious": {
+    "message": "Paragrafo precedente"
+  },
+  "paraNext": {
+    "message": "Paragrafo successivo"
+  },
+  "optReply": {
+    "message": "Risposte"
+  },
+  "optHeader": {
+    "message": "Metti un blocco Da / Inviato / A / Oggetto sopra il messaggio citato e scrivi sopra"
+  },
+  "optDashes": {
+    "message": "Togli la riga “-- ” sopra la firma"
+  },
+  "optNote": {
+    "message": "Queste due impostazioni cambiano i messaggi che invii. Disattivale per ritrovare le risposte originali di Thunderbird. Valgono dal prossimo messaggio che apri."
+  },
+  "pictureNotLoaded": {
+    "message": "Questa immagine non è caricata. Consenti prima i contenuti remoti, poi riprova."
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "convList": {
+    "message": "Elenco messaggi"
+  },
+  "convGroup": {
+    "message": "Raggruppa per conversazione"
+  },
+  "convSingle": {
+    "message": "Messaggi singoli"
+  },
+  "convPane": {
+    "message": "Conversazioni nel riquadro di lettura"
+  },
+  "convNewestTop": {
+    "message": "Più recenti in alto"
+  },
+  "convNewestBottom": {
+    "message": "Più recenti in basso"
+  },
+  "convSeparate": {
+    "message": "Mostra ogni messaggio separatamente"
+  },
+  "showAs": {
+    "message": "Mostra come"
+  },
+  "free": {
+    "message": "Disponibile"
+  },
+  "elsewhere": {
+    "message": "Lavora altrove"
+  },
+  "tentative": {
+    "message": "Provvisorio"
+  },
+  "busy": {
+    "message": "Occupato"
+  },
+  "away": {
+    "message": "Fuori sede"
+  },
+  "meeting": {
+    "message": "Riunione"
+  },
+  "appointment": {
+    "message": "Appuntamento"
+  },
+  "scheduling": {
+    "message": "Assistente Pianificazione"
+  },
+  "tracking": {
+    "message": "Verifica"
+  },
+  "actions": {
+    "message": "Azioni"
+  },
+  "attendees": {
+    "message": "Partecipanti"
+  },
+  "options": {
+    "message": "Opzioni"
+  },
+  "flags": {
+    "message": "Categorie"
+  },
+  "insert": {
+    "message": "Inserisci"
+  },
+  "planning": {
+    "message": "Pianificazione"
+  },
+  "export": {
+    "message": "Esporta"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "invite": {
+    "message": "Invita partecipanti"
+  },
+  "contact": {
+    "message": "Contatta i partecipanti"
+  },
+  "responses": {
+    "message": "Opzioni di risposta"
+  },
+  "recurrence": {
+    "message": "Ricorrenza"
+  },
+  "private": {
+    "message": "Privato"
+  },
+  "highImportance": {
+    "message": "Priorità alta"
+  },
+  "lowImportance": {
+    "message": "Priorità bassa"
+  },
+  "attach": {
+    "message": "Allega"
+  },
+  "reminder": {
+    "message": "Promemoria"
+  },
+  "category": {
+    "message": "Categoria"
+  },
+  "emailAll": {
+    "message": "Scrivi a tutti i partecipanti"
+  },
+  "emailPending": {
+    "message": "Scrivi a chi non ha risposto"
+  },
+  "emailPerson": {
+    "message": "Scrivi a $1"
+  },
+  "required": {
+    "message": "Obbligatorio"
+  },
+  "optional": {
+    "message": "Facoltativo"
+  },
+  "resource": {
+    "message": "Sala o attrezzatura"
+  },
+  "badAddress": {
+    "message": "Controlla questo indirizzo"
+  },
+  "accepted": {
+    "message": "Accettato"
+  },
+  "declined": {
+    "message": "Rifiutato"
+  },
+  "delegated": {
+    "message": "Delegato"
+  },
+  "noResponse": {
+    "message": "Ancora nessuna risposta"
+  },
+  "none": {
+    "message": "Nessuna"
+  },
+  "timeZones": {
+    "message": "Fusi orari"
+  },
+  "makeRecurring": {
+    "message": "Rendi ricorrente"
+  },
+  "recurring": {
+    "message": "Ricorrente"
+  },
+  "saveClose": {
+    "message": "Salva e chiudi"
+  },
+  "sendUpdate": {
+    "message": "Invia aggiornamento"
+  },
+  "noResponses": {
+    "message": "Non è stata ricevuta alcuna risposta per questa riunione."
+  },
+  "responsesReceived": {
+    "message": "Sono state ricevute le seguenti risposte per questa riunione:"
+  },
+  "responseCount": {
+    "message": "Accettati: $1. Provvisori: $2. Rifiutati: $3."
+  },
+  "refreshAvail": {
+    "message": "Aggiorna disponibilità"
+  },
+  "autoPick": {
+    "message": "Selezione automatica"
+  },
+  "nextSlot": {
+    "message": "Prossimo orario libero"
+  },
+  "prevSlot": {
+    "message": "Orario libero precedente"
+  },
+  "requiredOnly": {
+    "message": "Solo partecipanti obbligatori"
+  },
+  "noSlot": {
+    "message": "Nessun orario libero nei giorni visualizzati."
+  },
+  "addPeople": {
+    "message": "Aggiungi partecipanti"
+  },
+  "addRooms": {
+    "message": "Aggiungi sale"
+  },
+  "allAttendees": {
+    "message": "Tutti i partecipanti"
+  },
+  "requiredAttendee": {
+    "message": "Partecipante obbligatorio"
+  },
+  "optionalAttendee": {
+    "message": "Partecipante facoltativo"
+  },
+  "resourceRoom": {
+    "message": "Risorsa (sala o attrezzatura)"
+  },
+  "addRequired": {
+    "message": "Aggiungi un partecipante obbligatorio"
+  },
+  "addOptional": {
+    "message": "Aggiungi un partecipante facoltativo"
+  },
+  "addResource": {
+    "message": "Aggiungi una risorsa"
+  },
+  "addName": {
+    "message": "Aggiungi un nome qui"
+  },
+  "you": {
+    "message": "Tu"
+  },
+  "noInfo": {
+    "message": "Nessuna informazione"
+  },
+  "noInfoTip": {
+    "message": "Il server del calendario di questa persona non ha dato informazioni. Potrebbe essere libera o occupata."
+  },
+  "offHours": {
+    "message": "Fuori dall’orario di lavoro"
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "organizer": {
+    "message": "Organizzatore della riunione"
+  },
+  "attendance": {
+    "message": "Partecipazione"
+  },
+  "response": {
+    "message": "Risposta"
+  },
+  "copyStatus": {
+    "message": "Copia stato negli Appunti"
+  },
+  "statusCopied": {
+    "message": "Stato copiato negli Appunti."
+  },
+  "personName": {
+    "message": "Nome"
+  },
+  "startTime": {
+    "message": "Ora inizio"
+  },
+  "endTime": {
+    "message": "Ora fine"
+  },
+  "place": {
+    "message": "Luogo"
+  },
+  "appointmentTime": {
+    "message": "Orario dell’appuntamento"
+  },
+  "start": {
+    "message": "Inizio"
+  },
+  "end": {
+    "message": "Fine"
+  },
+  "duration": {
+    "message": "Durata"
+  },
+  "daily": {
+    "message": "Giornaliera"
+  },
+  "weekly": {
+    "message": "Settimanale"
+  },
+  "monthly": {
+    "message": "Mensile"
+  },
+  "yearly": {
+    "message": "Annuale"
+  },
+  "removeRecurrence": {
+    "message": "Rimuovi ricorrenza"
+  },
+  "recurrenceTitle": {
+    "message": "Ricorrenza appuntamento"
+  },
+  "recurrenceRange": {
+    "message": "Intervallo di ricorrenza"
+  },
+  "sentHigh": {
+    "message": "Questo messaggio è stato inviato con importanza alta."
+  },
+  "sentLow": {
+    "message": "Questo messaggio è stato inviato con importanza bassa."
+  },
+  "removeTag": {
+    "message": "Rimuovi questa etichetta"
+  },
+  "clearCategories": {
+    "message": "Cancella tutte le categorie"
+  },
+  "allCategories": {
+    "message": "Tutte le categorie…"
+  },
+  "followUp": {
+    "message": "Completa"
+  },
+  "tomorrow": {
+    "message": "Domani"
+  },
+  "nextWeek": {
+    "message": "Settimana prossima"
+  },
+  "noDate": {
+    "message": "Nessuna data"
+  },
+  "customDate": {
+    "message": "Personalizzato…"
+  },
+  "addReminder": {
+    "message": "Aggiungi promemoria…"
+  },
+  "markComplete": {
+    "message": "Segna come completato"
+  },
+  "clearFlag": {
+    "message": "Cancella contrassegno"
+  },
+  "followUpDue": {
+    "message": "Da completare. Scadenza: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "followUpDone": {
+    "message": "Completato"
+  },
+  "findRelated": {
+    "message": "Trova elementi correlati"
+  },
+  "inConversation": {
+    "message": "Messaggi di questa conversazione"
+  },
+  "fromSender": {
+    "message": "Messaggi del mittente"
+  },
+  "rules": {
+    "message": "Regole"
+  },
+  "createRule": {
+    "message": "Crea regola…"
+  },
+  "manageRules": {
+    "message": "Gestisci regole…"
+  },
+  "otherActions": {
+    "message": "Altre azioni"
+  },
+  "replyAllLong": {
+    "message": "Rispondi a tutti"
+  },
+  "markAsRead": {
+    "message": "Segna come letto"
+  },
+  "markAsUnread": {
+    "message": "Segna come da leggere"
+  },
+  "ignore": {
+    "message": "Ignora conversazione"
+  },
+  "markJunk": {
+    "message": "Segnala come indesiderata"
+  },
+  "markNotJunk": {
+    "message": "Posta attendibile"
+  }
+}

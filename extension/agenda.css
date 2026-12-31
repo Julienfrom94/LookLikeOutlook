@@ -1,5 +1,6 @@
 /* LookLikeOutlook : l'agenda de la fenêtre principale. Couleurs : outlook.css. */
 :root {
+  --ol-absent: #9b3fc4; /* violet d'Outlook pour « absent » */
   --viewBorderColor: var(--ol-trait) !important;
   --viewWeekendBackground: var(--ol-weekend) !important;
   --viewTodayBackground: var(--ol-papier) !important;
@@ -117,11 +118,15 @@
   box-shadow: none !important;
 }
 .calendar-color-box::before { content: ""; position: absolute; z-index: 1; inset-block: 0; inset-inline-start: 0; inline-size: 4px; background: var(--ol-teinte); pointer-events: none; }
+.calendar-color-box .calendar-category-box { display: none !important; } /* toute la réunion porte déjà la couleur */
 .calendar-color-box .calendar-item-flex { padding-block: 4px 1px !important; padding-inline: 10px 5px !important; }
 .calendar-color-box .event-name-label { font-weight: 600 !important; }
 .calendar-color-box .location-desc { margin-block: 0 2px !important; margin-inline: 10px 5px !important; overflow: hidden; color: var(--ol-gris); font-size: 0.92em; opacity: 1 !important; }
 :is(calendar-month-day-box-item, calendar-event-box, calendar-editable-item)[selected].calendar-color-box.calendar-color-box { background-color: color-mix(in srgb, var(--ol-teinte) var(--ol-dose-forte), var(--ol-papier)) !important; color: var(--ol-encre) !important; box-shadow: inset 0 0 0 1px var(--ol-teinte) !important; }
 .calendar-color-box:is([status="TENTATIVE"], [invitation-status="TENTATIVE"], [invitation-status="NEEDS-ACTION"])::before { background: repeating-linear-gradient(-45deg, var(--ol-teinte) 0 3px, var(--ol-papier) 3px 6px); }
+.calendar-color-box[ol-dispo="FREE"]::before { background: var(--ol-papier); border: 1px solid var(--ol-teinte); box-sizing: border-box; }
+.calendar-color-box[ol-dispo="WORKINGELSEWHERE"]::before { background: radial-gradient(circle, var(--ol-teinte) 1.2px, var(--ol-papier) 1.6px) center top / 4px 5px; }
+.calendar-color-box[ol-dispo="OOF"]::before { background: var(--ol-absent); }
 .calendar-color-box[invitation-status="NEEDS-ACTION"] { outline: 1px dashed var(--ol-teinte) !important; outline-offset: -1px; opacity: 0.9 !important; }
 calendar-month-day-box-item.calendar-color-box { padding-block: 3px !important; padding-inline: 10px 5px !important; }
 calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weight: 400 !important; }
@@ -183,6 +188,8 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
 #calendar-task-details-container, #calendar-task-details, #calendar-task-details-box, #calendar-task-details-description-wrapper { border-color: var(--ol-trait) !important; background: var(--ol-papier) !important; color: var(--ol-encre) !important; }
 #calendar-task-details { padding: 8px 12px !important; }
 #calendar-task-details-grid th { color: var(--ol-gris) !important; font-weight: 400 !important; padding-inline-end: 12px !important; }
+
+calendar-month-day-box[ol-choisi] { background-color: var(--ol-bleu-clair) !important; }
 
 /* ---------- Mois : le jour choisi ---------- */
 .calendar-month-day-box-current-month[selected],

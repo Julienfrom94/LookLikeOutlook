@@ -5,7 +5,7 @@ import json, urllib.request
 from pathlib import Path
 V="16.0.3"; D=Path(__file__).resolve().parent.parent/"extension"/"emoji"; D.mkdir(exist_ok=True)
 lire=lambda c: urllib.request.urlopen(f"https://cdn.jsdelivr.net/npm/emojibase-data@{V}/{c}",timeout=30).read().decode()
-for l in ("en","fr"):
+for l in ("en","fr","it","de","es","ru","zh"):
     r=[]
     for e in sorted(json.loads(lire(f"{l}/data.json")),key=lambda e:e.get("order",9**9)):
         if e.get("group") in (None,2) or e["version"]>15.1: continue
