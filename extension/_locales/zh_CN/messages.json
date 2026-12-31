@@ -157,9 +157,6 @@
   "print": {
     "message": "打印"
   },
-  "foldRibbon": {
-    "message": "折叠或展开功能区"
-  },
   "density": {
     "message": "密度"
   },
@@ -553,7 +550,7 @@
     "message": "按对话分组"
   },
   "convSingle": {
-    "message": "单个邮件"
+    "message": "分开显示邮件"
   },
   "convPane": {
     "message": "阅读窗格中的对话"
@@ -922,5 +919,323 @@
   },
   "markNotJunk": {
     "message": "非垃圾邮件"
+  },
+  "tabHome": {
+    "message": "开始"
+  },
+  "tabSendReceive": {
+    "message": "发送/接收"
+  },
+  "tabFolder": {
+    "message": "文件夹"
+  },
+  "tabView": {
+    "message": "视图"
+  },
+  "grpNew": {
+    "message": "新建"
+  },
+  "grpDelete": {
+    "message": "删除"
+  },
+  "grpReport": {
+    "message": "报告"
+  },
+  "grpRespond": {
+    "message": "答复"
+  },
+  "grpMove": {
+    "message": "移动"
+  },
+  "grpFlags": {
+    "message": "标记"
+  },
+  "grpFind": {
+    "message": "查找"
+  },
+  "grpSendReceive": {
+    "message": "发送和接收"
+  },
+  "grpConnection": {
+    "message": "连接"
+  },
+  "grpActions": {
+    "message": "操作"
+  },
+  "grpProperties": {
+    "message": "属性"
+  },
+  "grpMessages": {
+    "message": "邮件"
+  },
+  "grpArrange": {
+    "message": "排列"
+  },
+  "grpLayout": {
+    "message": "布局"
+  },
+  "grpZoom": {
+    "message": "缩放"
+  },
+  "newMail": {
+    "message": "新建邮件"
+  },
+  "newItems": {
+    "message": "新建项目"
+  },
+  "newEvent": {
+    "message": "约会或会议"
+  },
+  "newTask": {
+    "message": "任务"
+  },
+  "newContact": {
+    "message": "联系人"
+  },
+  "clearFolder": {
+    "message": "清空已删除邮件"
+  },
+  "junk": {
+    "message": "垃圾邮件"
+  },
+  "replyMeeting": {
+    "message": "答复并安排会议"
+  },
+  "forwardAttached": {
+    "message": "作为附件转发"
+  },
+  "redirect": {
+    "message": "重定向"
+  },
+  "move": {
+    "message": "移动"
+  },
+  "moveAgain": {
+    "message": "再次移动"
+  },
+  "readUnread": {
+    "message": "未读/已读"
+  },
+  "markMenu": {
+    "message": "标记为"
+  },
+  "filterMail": {
+    "message": "筛选邮件"
+  },
+  "addressBook": {
+    "message": "通讯簿"
+  },
+  "getAll": {
+    "message": "全部发送/接收"
+  },
+  "getAccount": {
+    "message": "仅此帐户"
+  },
+  "sendUnsent": {
+    "message": "发送未发邮件"
+  },
+  "markAllRead": {
+    "message": "全部标为已读"
+  },
+  "workOffline": {
+    "message": "脱机工作"
+  },
+  "newFolder": {
+    "message": "新建文件夹"
+  },
+  "newSearchFolder": {
+    "message": "新建搜索文件夹"
+  },
+  "renameFolder": {
+    "message": "重命名文件夹"
+  },
+  "deleteFolder": {
+    "message": "删除文件夹"
+  },
+  "compactFolder": {
+    "message": "压缩文件夹"
+  },
+  "folderProperties": {
+    "message": "文件夹属性"
+  },
+  "showConversations": {
+    "message": "显示为对话"
+  },
+  "conversationSettings": {
+    "message": "对话设置"
+  },
+  "byDate": {
+    "message": "日期"
+  },
+  "bySender": {
+    "message": "发件人"
+  },
+  "bySubject": {
+    "message": "主题"
+  },
+  "byCategory": {
+    "message": "标签"
+  },
+  "bySize": {
+    "message": "大小"
+  },
+  "byFlag": {
+    "message": "标志"
+  },
+  "reverseSort": {
+    "message": "反向排序"
+  },
+  "expandAll": {
+    "message": "全部展开"
+  },
+  "collapseAll": {
+    "message": "全部折叠"
+  },
+  "tighter": {
+    "message": "使用更紧凑的间距"
+  },
+  "folderPane": {
+    "message": "文件夹窗格"
+  },
+  "readingPane": {
+    "message": "阅读窗格"
+  },
+  "todayPane": {
+    "message": "今日窗格"
+  },
+  "paneRight": {
+    "message": "靠右"
+  },
+  "paneBottom": {
+    "message": "底部"
+  },
+  "paneOff": {
+    "message": "关闭"
+  },
+  "zoomIn": {
+    "message": "放大"
+  },
+  "zoomOut": {
+    "message": "缩小"
+  },
+  "zoomReset": {
+    "message": "实际大小"
+  },
+  "ribbonOptions": {
+    "message": "功能区显示选项"
+  },
+  "ribbonLayout": {
+    "message": "功能区布局"
+  },
+  "ribbonClassic": {
+    "message": "经典功能区"
+  },
+  "ribbonSimplified": {
+    "message": "简化功能区"
+  },
+  "ribbonShow": {
+    "message": "显示功能区"
+  },
+  "ribbonFullScreen": {
+    "message": "全屏模式"
+  },
+  "ribbonTabsOnly": {
+    "message": "仅显示选项卡"
+  },
+  "ribbonAlways": {
+    "message": "始终显示功能区"
+  },
+  "meetingOccurrence": {
+    "message": "会议实例"
+  },
+  "meetingSeries": {
+    "message": "会议系列"
+  },
+  "appointmentOccurrence": {
+    "message": "约会实例"
+  },
+  "appointmentSeries": {
+    "message": "约会系列"
+  },
+  "pickTitle": {
+    "message": "选择与会者和会议室"
+  },
+  "pickSearch": {
+    "message": "搜索姓名或地址"
+  },
+  "pickEmpty": {
+    "message": "未找到联系人。您可以在下方输入地址。"
+  },
+  "macContact": {
+    "message": "此联系人来自 Mac 通讯录。Thunderbird 可以读取，但无法修改。"
+  },
+  "readOnlyContact": {
+    "message": "通讯簿“$1”为只读：无法在其中修改此联系人。"
+  },
+  "editInContacts": {
+    "message": "在“通讯录”中编辑"
+  },
+  "copyToEdit": {
+    "message": "复制到 Thunderbird 并编辑"
+  },
+  "invAccepted": {
+    "message": "$1 已接受邀请"
+  },
+  "invTentative": {
+    "message": "$1 已答复“暂定”"
+  },
+  "invDeclined": {
+    "message": "$1 已拒绝邀请"
+  },
+  "invDelegated": {
+    "message": "$1 已委派邀请"
+  },
+  "invCounter": {
+    "message": "$1 建议新时间"
+  },
+  "invCounterRefused": {
+    "message": "$1 已拒绝建议的时间"
+  },
+  "invCancelled": {
+    "message": "此会议已取消"
+  },
+  "invRequest": {
+    "message": "来自 $1 的邀请"
+  },
+  "joinMeeting": {
+    "message": "加入会议"
+  },
+  "convBySort": {
+    "message": "按排序方式分组"
+  },
+  "formatText": {
+    "message": "设置文本格式"
+  },
+  "cancelInvite": {
+    "message": "取消邀请"
+  },
+  "grpCategorize": {
+    "message": "分类"
+  },
+  "calendar": {
+    "message": "日历"
+  },
+  "badAddressClose": {
+    "message": "“$1”不是已知地址：不会邀请此人。仍要关闭吗？"
+  },
+  "accept": {
+    "message": "接受"
+  },
+  "decline": {
+    "message": "拒绝"
+  },
+  "edit": {
+    "message": "编辑"
+  },
+  "open": {
+    "message": "打开"
+  },
+  "close": {
+    "message": "关闭"
   }
 }

@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Ajoute ou met à jour les textes du ruban et des réunions périodiques dans les 7 langues."""
+import json
+from pathlib import Path
+D=Path(__file__).resolve().parent.parent/"extension/_locales"
+L=["fr","en","it","de","es","ru","zh_CN"]
+T="""
+tabHome|Accueil|Home|Home|Start|Inicio|Главная|开始
+tabSendReceive|Envoi/réception|Send / Receive|Invia/Ricevi|Senden/Empfangen|Enviar y recibir|Отправка и получение|发送/接收
+tabFolder|Dossier|Folder|Cartella|Ordner|Carpeta|Папка|文件夹
+tabView|Affichage|View|Visualizza|Ansicht|Vista|Вид|视图
+grpNew|Nouveau|New|Nuovo|Neu|Nuevo|Создать|新建
+grpDelete|Supprimer|Delete|Elimina|Löschen|Eliminar|Удалить|删除
+grpReport|Signaler|Report|Segnala|Melden|Informar|Сообщить|报告
+grpRespond|Répondre|Respond|Rispondi|Antworten|Responder|Ответить|答复
+grpMove|Déplacer|Move|Sposta|Verschieben|Mover|Переместить|移动
+grpFlags|Indicateurs|Tags|Contrassegni|Kategorien|Etiquetas|Теги|标记
+grpFind|Rechercher|Find|Trova|Suchen|Buscar|Найти|查找
+grpSendReceive|Envoyer et recevoir|Send & Receive|Invia e ricevi|Senden und Empfangen|Enviar y recibir|Отправка и получение|发送和接收
+grpConnection|Connexion|Connection|Connessione|Verbindung|Conexión|Подключение|连接
+grpActions|Actions|Actions|Azioni|Aktionen|Acciones|Действия|操作
+grpProperties|Propriétés|Properties|Proprietà|Eigenschaften|Propiedades|Свойства|属性
+grpMessages|Messages|Messages|Messaggi|Nachrichten|Mensajes|Сообщения|邮件
+grpArrange|Réorganisation|Arrangement|Disposizione|Anordnung|Organización|Упорядочение|排列
+grpLayout|Disposition|Layout|Layout|Layout|Diseño|Макет|布局
+grpZoom|Zoom|Zoom|Zoom|Zoom|Zoom|Масштаб|缩放
+newMail|Nouveau courrier|New email|Nuovo messaggio|Neue E-Mail|Nuevo correo|Новое сообщение|新建邮件
+newItems|Nouveaux éléments|New items|Nuovi elementi|Neue Elemente|Nuevos elementos|Новые элементы|新建项目
+newEvent|Rendez-vous ou réunion|Appointment or meeting|Appuntamento o riunione|Termin oder Besprechung|Cita o reunión|Встреча или собрание|约会或会议
+newTask|Tâche|Task|Attività|Aufgabe|Tarea|Задача|任务
+newContact|Contact|Contact|Contatto|Kontakt|Contacto|Контакт|联系人
+clearFolder|Vider la corbeille|Empty trash|Svuota cestino|Papierkorb leeren|Vaciar papelera|Очистить корзину|清空已删除邮件
+junk|Indésirable|Junk|Indesiderata|Junk|No deseado|Спам|垃圾邮件
+replyMeeting|Répondre par une réunion|Reply with meeting|Rispondi con riunione|Mit Besprechung antworten|Responder con una reunión|Ответить собранием|答复并安排会议
+forwardAttached|Transférer en pièce jointe|Forward as attachment|Inoltra come allegato|Als Anlage weiterleiten|Reenviar como datos adjuntos|Переслать как вложение|作为附件转发
+redirect|Rediriger|Redirect|Reindirizza|Umleiten|Redirigir|Перенаправить|重定向
+move|Déplacer|Move|Sposta|Verschieben|Mover|Переместить|移动
+moveAgain|Déplacer à nouveau|Move again|Sposta di nuovo|Erneut verschieben|Mover otra vez|Переместить ещё раз|再次移动
+readUnread|Non lu/Lu|Unread/Read|Da leggere/Letto|Ungelesen/Gelesen|No leído/Leído|Не прочитано/Прочитано|未读/已读
+markMenu|Marquer|Mark|Segna|Markieren|Marcar|Пометить|标记为
+filterMail|Filtrer le courrier|Filter email|Filtra posta|E-Mail filtern|Filtrar correo|Фильтр почты|筛选邮件
+addressBook|Carnet d’adresses|Address book|Rubrica|Adressbuch|Libreta de direcciones|Адресная книга|通讯簿
+getAll|Tout envoyer et recevoir|Send/Receive all|Invia/Ricevi tutto|Alle senden/empfangen|Enviar y recibir todo|Все папки|全部发送/接收
+getAccount|Ce compte seulement|This account only|Solo questo account|Nur dieses Konto|Solo esta cuenta|Только эта учётная запись|仅此帐户
+sendUnsent|Envoyer les messages en attente|Send unsent messages|Invia messaggi in attesa|Nicht gesendete senden|Enviar mensajes pendientes|Отправить неотправленные|发送未发邮件
+markAllRead|Tout marquer comme lu|Mark all as read|Segna tutto come letto|Alle als gelesen markieren|Marcar todo como leído|Пометить все как прочитанные|全部标为已读
+workOffline|Travailler hors connexion|Work offline|Lavora offline|Offline arbeiten|Trabajar sin conexión|Автономная работа|脱机工作
+newFolder|Nouveau dossier|New folder|Nuova cartella|Neuer Ordner|Nueva carpeta|Новая папка|新建文件夹
+newSearchFolder|Nouveau dossier de recherche|New search folder|Nuova cartella ricerche|Neuer Suchordner|Nueva carpeta de búsqueda|Новая папка поиска|新建搜索文件夹
+renameFolder|Renommer le dossier|Rename folder|Rinomina cartella|Ordner umbenennen|Cambiar nombre de carpeta|Переименовать папку|重命名文件夹
+deleteFolder|Supprimer le dossier|Delete folder|Elimina cartella|Ordner löschen|Eliminar carpeta|Удалить папку|删除文件夹
+compactFolder|Compacter le dossier|Compact folder|Compatta cartella|Ordner komprimieren|Compactar carpeta|Сжать папку|压缩文件夹
+folderProperties|Propriétés du dossier|Folder properties|Proprietà cartella|Ordnereigenschaften|Propiedades de la carpeta|Свойства папки|文件夹属性
+showConversations|Afficher en tant que conversations|Show as conversations|Mostra come conversazioni|Als Unterhaltungen anzeigen|Mostrar como conversaciones|Показать как беседы|显示为对话
+conversationSettings|Paramètres de conversation|Conversation settings|Impostazioni conversazione|Unterhaltungseinstellungen|Configuración de la conversación|Параметры беседы|对话设置
+byDate|Date|Date|Data|Datum|Fecha|Дата|日期
+bySender|De|From|Da|Von|De|От|发件人
+bySubject|Objet|Subject|Oggetto|Betreff|Asunto|Тема|主题
+byCategory|Étiquettes|Tags|Etichette|Schlagwörter|Etiquetas|Метки|标签
+bySize|Taille|Size|Dimensione|Größe|Tamaño|Размер|大小
+byFlag|Indicateur|Flag|Contrassegno|Kennzeichnung|Marca|Флажок|标志
+reverseSort|Inverser le tri|Reverse sort|Inverti ordinamento|Umgekehrte Sortierung|Orden inverso|Обратный порядок|反向排序
+expandAll|Tout développer|Expand all|Espandi tutto|Alle erweitern|Expandir todo|Развернуть все|全部展开
+collapseAll|Tout réduire|Collapse all|Comprimi tutto|Alle reduzieren|Contraer todo|Свернуть все|全部折叠
+tighter|Espacement plus étroit|Use tighter spacing|Spaziatura ridotta|Engerer Abstand|Espaciado más estrecho|Уменьшить интервалы|使用更紧凑的间距
+folderPane|Volet Dossiers|Folder pane|Riquadro cartelle|Ordnerbereich|Panel de carpetas|Область папок|文件夹窗格
+readingPane|Volet de lecture|Reading pane|Riquadro di lettura|Lesebereich|Panel de lectura|Область чтения|阅读窗格
+todayPane|Volet Aujourd’hui|Today pane|Riquadro Oggi|Tagesplan|Panel de hoy|Панель «Сегодня»|今日窗格
+paneRight|À droite|Right|A destra|Rechts|Derecha|Справа|靠右
+paneBottom|En bas|Bottom|In basso|Unten|Abajo|Снизу|底部
+paneOff|Désactivé|Off|Disattivato|Aus|Desactivado|Отключить|关闭
+zoomIn|Agrandir|Zoom in|Ingrandisci|Vergrößern|Acercar|Увеличить|放大
+zoomOut|Réduire|Zoom out|Riduci|Verkleinern|Alejar|Уменьшить|缩小
+zoomReset|Taille normale|Actual size|Dimensioni reali|Originalgröße|Tamaño real|Обычный размер|实际大小
+ribbonOptions|Options d’affichage du ruban|Ribbon display options|Opzioni di visualizzazione barra multifunzione|Menüband-Anzeigeoptionen|Opciones de presentación de la cinta|Параметры отображения ленты|功能区显示选项
+ribbonLayout|Disposition du ruban|Ribbon layout|Layout barra multifunzione|Menübandlayout|Diseño de la cinta|Макет ленты|功能区布局
+ribbonClassic|Ruban classique|Classic ribbon|Barra multifunzione classica|Klassisches Menüband|Cinta clásica|Классическая лента|经典功能区
+ribbonSimplified|Ruban simplifié|Simplified ribbon|Barra multifunzione semplificata|Vereinfachtes Menüband|Cinta simplificada|Упрощённая лента|简化功能区
+ribbonShow|Afficher le ruban|Show ribbon|Mostra barra multifunzione|Menüband anzeigen|Mostrar la cinta|Показывать ленту|显示功能区
+ribbonFullScreen|Mode plein écran|Full-screen mode|Modalità schermo intero|Vollbildmodus|Modo de pantalla completa|Полноэкранный режим|全屏模式
+ribbonTabsOnly|Afficher les onglets uniquement|Show tabs only|Mostra solo schede|Nur Registerkarten anzeigen|Mostrar solo pestañas|Показывать только вкладки|仅显示选项卡
+ribbonAlways|Toujours afficher le ruban|Always show ribbon|Mostra sempre barra multifunzione|Menüband immer anzeigen|Mostrar siempre la cinta|Всегда показывать ленту|始终显示功能区
+meetingOccurrence|Occurrence de réunion|Meeting occurrence|Occorrenza riunione|Besprechungsinstanz|Instancia de reunión|Экземпляр собрания|会议实例
+meetingSeries|Série de réunions|Meeting series|Serie di riunioni|Besprechungsserie|Serie de reuniones|Ряд собраний|会议系列
+appointmentOccurrence|Occurrence de rendez-vous|Appointment occurrence|Occorrenza appuntamento|Termininstanz|Instancia de cita|Экземпляр встречи|约会实例
+appointmentSeries|Série de rendez-vous|Appointment series|Serie di appuntamenti|Terminserie|Serie de citas|Ряд встреч|约会系列
+invAccepted|$1 a accepté l’invitation|$1 accepted the invitation|$1 ha accettato l’invito|$1 hat die Einladung angenommen|$1 ha aceptado la invitación|$1: приглашение принято|$1 已接受邀请
+invTentative|$1 a répondu « Provisoire »|$1 replied “Tentative”|$1 ha risposto “Provvisorio”|$1 hat mit „Mit Vorbehalt“ geantwortet|$1 ha respondido «Provisional»|$1: ответ «Под вопросом»|$1 已答复“暂定”
+invDeclined|$1 a refusé l’invitation|$1 declined the invitation|$1 ha rifiutato l’invito|$1 hat die Einladung abgelehnt|$1 ha rechazado la invitación|$1: приглашение отклонено|$1 已拒绝邀请
+invDelegated|$1 a délégué l’invitation|$1 delegated the invitation|$1 ha delegato l’invito|$1 hat die Einladung delegiert|$1 ha delegado la invitación|$1: приглашение передано другому участнику|$1 已委派邀请
+invCounter|$1 propose un autre horaire|$1 proposes a new time|$1 propone un nuovo orario|$1 schlägt eine andere Zeit vor|$1 propone otra hora|$1 предлагает другое время|$1 建议新时间
+invCounterRefused|$1 n’a pas retenu l’horaire proposé|$1 declined the proposed time|$1 ha rifiutato l’orario proposto|$1 hat die vorgeschlagene Zeit abgelehnt|$1 ha rechazado la hora propuesta|$1: предложенное время отклонено|$1 已拒绝建议的时间
+invCancelled|Cette réunion a été annulée|This meeting has been cancelled|Questa riunione è stata annullata|Diese Besprechung wurde abgesagt|Esta reunión se ha cancelado|Это собрание отменено|此会议已取消
+invRequest|Invitation de $1|Invitation from $1|Invito da $1|Einladung von $1|Invitación de $1|Приглашение: $1|来自 $1 的邀请
+joinMeeting|Rejoindre la réunion|Join the meeting|Partecipa alla riunione|An Besprechung teilnehmen|Unirse a la reunión|Присоединиться к собранию|加入会议
+macContact|Ce contact vient du carnet d’adresses du Mac. Thunderbird peut le lire, pas le modifier.|This contact comes from the Mac address book. Thunderbird can read it but not change it.|Questo contatto proviene dalla rubrica del Mac. Thunderbird può leggerlo, non modificarlo.|Dieser Kontakt stammt aus dem Mac-Adressbuch. Thunderbird kann ihn lesen, aber nicht ändern.|Este contacto procede de la libreta de direcciones del Mac. Thunderbird puede leerlo, pero no modificarlo.|Этот контакт взят из адресной книги Mac. Thunderbird может его читать, но не изменять.|此联系人来自 Mac 通讯录。Thunderbird 可以读取，但无法修改。
+readOnlyContact|Le carnet « $1 » est en lecture seule : ce contact ne peut pas y être modifié.|The address book “$1” is read-only: this contact cannot be changed there.|La rubrica “$1” è di sola lettura: questo contatto non può essere modificato.|Das Adressbuch „$1“ ist schreibgeschützt: Dieser Kontakt kann dort nicht geändert werden.|La libreta «$1» es de solo lectura: este contacto no se puede modificar en ella.|Адресная книга «$1» доступна только для чтения: изменить этот контакт в ней нельзя.|通讯簿“$1”为只读：无法在其中修改此联系人。
+editInContacts|Modifier dans Contacts|Edit in Contacts|Modifica in Contatti|In „Kontakte“ bearbeiten|Editar en Contactos|Изменить в «Контактах»|在“通讯录”中编辑
+copyToEdit|Copier dans Thunderbird et modifier|Copy to Thunderbird and edit|Copia in Thunderbird e modifica|In Thunderbird kopieren und bearbeiten|Copiar en Thunderbird y editar|Скопировать в Thunderbird и изменить|复制到 Thunderbird 并编辑
+pickTitle|Choisir les participants et les salles|Select attendees and rooms|Seleziona partecipanti e sale|Teilnehmer und Räume auswählen|Seleccionar asistentes y salas|Выбор участников и помещений|选择与会者和会议室
+pickSearch|Rechercher un nom ou une adresse|Search a name or address|Cerca un nome o un indirizzo|Name oder Adresse suchen|Buscar un nombre o una dirección|Поиск имени или адреса|搜索姓名或地址
+pickEmpty|Aucun contact trouvé. Vous pouvez écrire l’adresse ci-dessous.|No contact found. You can type the address below.|Nessun contatto trovato. Puoi scrivere l’indirizzo qui sotto.|Kein Kontakt gefunden. Sie können die Adresse unten eingeben.|No se encontró ningún contacto. Puede escribir la dirección abajo.|Контакты не найдены. Адрес можно ввести ниже.|未找到联系人。您可以在下方输入地址。
+convBySort|Grouper par critère de tri|Group by sort|Raggruppa per criterio di ordinamento|Nach Sortierung gruppieren|Agrupar por criterio de orden|Группировать по критерию сортировки|按排序方式分组
+convSingle|Messages séparés|Separate messages|Messaggi separati|Getrennte Nachrichten|Mensajes separados|Отдельные письма|分开显示邮件
+badAddressClose|« $1 » n’est pas une adresse connue : cette personne ne sera pas invitée. Fermer quand même ?|“$1” is not a known address: this person will not be invited. Close anyway?|“$1” non è un indirizzo conosciuto: questa persona non sarà invitata. Chiudere comunque?|„$1“ ist keine bekannte Adresse: Diese Person wird nicht eingeladen. Trotzdem schließen?|«$1» no es una dirección conocida: no se invitará a esta persona. ¿Cerrar de todos modos?|«$1» не является известным адресом: этот участник не будет приглашён. Всё равно закрыть?|“$1”不是已知地址：不会邀请此人。仍要关闭吗？
+formatText|Format du texte|Format Text|Formato testo|Text formatieren|Formato de texto|Формат текста|设置文本格式
+cancelInvite|Annuler l’invitation|Cancel invitation|Annulla invito|Einladung abbrechen|Cancelar invitación|Отменить приглашение|取消邀请
+grpCategorize|Classer|Categorize|Categorizza|Kategorisieren|Clasificar|Категория|分类
+accept|Accepter|Accept|Accetta|Zusagen|Aceptar|Принять|接受
+decline|Refuser|Decline|Rifiuta|Ablehnen|Rechazar|Отклонить|拒绝
+edit|Modifier|Edit|Modifica|Bearbeiten|Editar|Изменить|编辑
+open|Ouvrir|Open|Apri|Öffnen|Abrir|Открыть|打开
+close|Fermer|Close|Chiudi|Schließen|Cerrar|Закрыть|关闭
+calendar|Agenda|Calendar|Calendario|Kalender|Calendario|Календарь|日历
+"""
+for i,l in enumerate(L):
+    f=D/l/"messages.json"; d=json.loads(f.read_text())
+    for ligne in T.strip().splitlines():
+        c=ligne.split("|"); assert len(c)==8,ligne
+        d[c[0]]={"message":c[i+1]}
+    f.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n")
+    print(l,len(d))

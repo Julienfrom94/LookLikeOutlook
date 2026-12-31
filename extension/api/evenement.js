@@ -14,6 +14,7 @@ const JOURS_AVANT = 3;
 const JOURS_GRILLE = 21;
 const HEURE = 3600000;
 const PAS = HEURE / 2; // un clic dans la grille tombe sur la demi-heure
+var PREF_RUBAN_REUNION = "extensions.modernribbon.rubanReunion"; // true : simplifié
 const PREF_ZOOM = "extensions.modernribbon.planningZoom";
 const ETATS_REPONSE = { ACCEPTED: "accepted", DECLINED: "declined", TENTATIVE: "tentative", DELEGATED: "delegated" };
 const ROLES = ["req", "opt", "res"];
@@ -78,6 +79,14 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       if (!win.organizer?.id) {
         const agenda = win.getCurrentCalendar();
         const id = agenda.getProperty("organizerId");
+        const moi = id && cal.email.removeMailTo(id).toLowerCase();
+        if (moi && liste.every(p => adresse(p) == moi)) {
+          win.attendees = []; // soi-même seul : ce n'est pas une réunion
+          win.updateAttendeeInterface();
+          win.updateAccept();
+          actualiser();
+          return;
+        }
         if (id) {
           const organisateur = new CalAttendee();
           organisateur.id = cal.email.removeMailTo(id);
@@ -105,7 +114,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     const trouves = new Map();
     const refuses = [];
     const ranger = (a, vues) => {
-      const liste = MailUtils.findListInAddressBooks(a.name);
+      const liste = MailUtils.findListInAddressBooks(a.name || a.email);
       if (liste) {
         if (!vues.has(liste.UID)) {
           vues.add(liste.UID);
@@ -126,8 +135,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       [...trouves.values()].map(a => {
         const p = new CalAttendee();
         p.id = cal.email.prependMailTo(a.email);
-        if (a.name && a.name != a.email) {
-          p.commonName = a.name;
+        // Le nom complété dans le champ garde les minuscules tapées : celui du carnet est le bon.
+        const nom = a.name?.replace(/^"(.*)"$/, "$1");
+        const connu = MailServices.ab.cardForEmailAddress(a.email)?.displayName;
+        if (nom && nom != a.email) {
+          p.commonName = connu?.toLowerCase() == nom.toLowerCase() ? connu : nom;
         }
         p.userType = "INDIVIDUAL";
         p.participationStatus = "NEEDS-ACTION";
@@ -185,6 +197,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       completedefaultindex: "true",
       completeselectedindex: "true",
       minresultsforpopup: "1",
+      notifylegacyevents: "true", // prévient quand une proposition est choisie
       "disable-on-readonly": "true",
     })) {
       e.setAttribute(cle, valeur);
@@ -205,9 +218,13 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       e.title = reste ? t("badAddress") : "";
     };
     e.addEventListener("change", () => e.valider());
+    // Une proposition choisie, au clavier ou à la souris : la personne est ajoutée aussitôt.
+    e.addEventListener("textEntered", () => win.setTimeout(() => e.valider(), 0));
     e.addEventListener("input", () => e.removeAttribute("ol-faux"));
     e.addEventListener("keydown", event => {
-      if (event.key == "Enter" && e.value.trim() && !event.isComposing) {
+      if (event.key == "Enter" && (event.ctrlKey || event.metaKey)) {
+        e.valider(); // et le raccourci enregistre
+      } else if (event.key == "Enter" && e.value.trim() && !event.isComposing) {
         // Entrée ne doit pas enregistrer l'évènement ; la proposition choisie est posée avant nous.
         event.preventDefault();
         event.stopPropagation();
@@ -226,6 +243,125 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     champs.push(e);
     return e;
   }
+
+  /** « Ajouter des participants » : le carnet d'adresses, puis Obligatoire, Facultatif ou Salle. « role » : le choix d'office. */
+  function choisirGens(role) {
+    $("ol-ev-choix")?.remove();
+    const d = creer("dialog");
+    d.id = "ol-ev-choix";
+    const titre = creer("h2", "", t("pickTitle"));
+    titre.id = "ol-ev-choix-titre";
+    d.setAttribute("aria-labelledby", titre.id);
+
+    const fiches = [];
+    for (const carnet of MailServices.ab.directories) {
+      try {
+        for (const c of carnet.childCards) {
+          if (c.isMailList) {
+            fiches.push({ nom: c.displayName, adresse: "", texte: c.displayName });
+          }
+          for (const a of c.isMailList ? [] : c.emailAddresses) {
+            fiches.push({ nom: c.displayName || a, adresse: a, texte: MailServices.headerParser.makeMimeAddress(c.displayName, a) });
+          }
+        }
+      } catch (e) {
+        // Annuaire distant : il ne se parcourt pas, mais ses adresses sont proposées pendant la saisie.
+      }
+    }
+    fiches.sort((a, b) => a.nom.localeCompare(b.nom));
+    const coches = new Set();
+    const cherche = creer("input");
+    cherche.type = "search";
+    cherche.placeholder = t("pickSearch");
+    cherche.setAttribute("aria-label", t("pickSearch"));
+    const liste = creer("div", "ol-ev-fiches");
+    const simple = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const remplir = () => {
+      const mots = simple(cherche.value).split(/\s+/).filter(Boolean);
+      const vues = fiches.filter(f => mots.every(m => simple(`${f.nom} ${f.adresse}`).includes(m))).slice(0, 300);
+      liste.replaceChildren(
+        ...vues.map(f => {
+          const l = creer("label", "ol-ev-fiche");
+          const c = creer("input");
+          c.type = "checkbox";
+          c.checked = coches.has(f);
+          c.addEventListener("change", () => (c.checked ? coches.add(f) : coches.delete(f)));
+          l.append(c, creer("span", "", f.nom), creer("span", "", f.adresse));
+          l.title = f.adresse;
+          return l;
+        })
+      );
+      if (!vues.length) {
+        liste.append(creer("p", "ol-ev-vide", t("pickEmpty")));
+      }
+    };
+    cherche.addEventListener("input", remplir);
+    remplir();
+
+    const roles = creer("div", "ol-ev-roles");
+    const lignes = {};
+    const verser = r => {
+      lignes[r].value = [lignes[r].value.trim().replace(/[,;]$/, ""), ...[...coches].map(f => f.texte)].filter(Boolean).join(", ");
+      lignes[r].removeAttribute("ol-faux");
+      coches.clear();
+      remplir();
+    };
+    for (const [r, cle] of [["req", "required"], ["opt", "optional"], ["res", "resource"]]) {
+      const b = creer("button", "", t(cle));
+      b.type = "button";
+      b.addEventListener("click", () => {
+        verser(r);
+        lignes[r].focus();
+      });
+      lignes[r] = creer("input");
+      lignes[r].type = "text";
+      lignes[r].setAttribute("aria-label", t(cle));
+      lignes[r].addEventListener("input", () => lignes[r].removeAttribute("ol-faux"));
+      roles.append(b, lignes[r]);
+    }
+
+    const valider = () => {
+      if (coches.size) {
+        verser(role); // cochés sans avoir choisi de rôle
+      }
+      let fautive = null;
+      for (const r of ROLES) {
+        const reste = lignes[r].value.trim() ? ajouter(lignes[r].value, r) : "";
+        lignes[r].value = reste;
+        lignes[r].toggleAttribute("ol-faux", !!reste);
+        lignes[r].title = reste ? t("badAddress") : "";
+        fautive ??= reste ? lignes[r] : null;
+      }
+      if (fautive) {
+        fautive.focus();
+      } else {
+        d.close();
+      }
+    };
+    const fin = creer("div", "ol-ev-fin");
+    const ok = creer("button", "ol-ev-ok", t("ok"));
+    const non = creer("button", "", t("cancel"));
+    ok.type = non.type = "button";
+    ok.addEventListener("click", valider);
+    non.addEventListener("click", () => d.close());
+    fin.append(ok, non);
+    d.addEventListener("keydown", event => {
+      event.stopPropagation(); // Entrée et Échap ne concernent que ce choix, pas l'évènement
+      if (event.key == "Enter" && event.target.localName == "input" && !event.isComposing) {
+        event.preventDefault();
+        event.target == cherche ? liste.querySelector("input")?.focus() : valider();
+      } else if (event.key == "Escape") {
+        event.preventDefault();
+        d.close();
+      }
+    });
+    d.addEventListener("close", () => d.remove());
+    d.append(titre, cherche, liste, roles, fin);
+    doc.body.append(d);
+    d.showModal();
+    cherche.focus();
+  }
+  annuler.push(() => $("ol-ev-choix")?.remove());
 
   // Menu d'une personne : le même dans les champs, la grille et le suivi.
   let menuPersonne = null;
@@ -279,9 +415,27 @@ function creerEvenement(win, t, { annuler, envelopper }) {
 
   // -------------------------------------------------------------- Dates
 
-  const debut = () => $("event-starttime").value;
-  const fin = () => $("event-endtime").value;
+  const champDebut = () => $("event-starttime").value;
+  const champFin = () => $("event-endtime").value;
   const entiere = () => $("event-all-day").checked;
+  // « Fuseaux horaires » coché, les champs sont à l'heure du fuseau de l'évènement ; la grille est toujours à l'heure d'ici.
+  const ailleurs = fuseau => (win.gTimezonesEnabled && !entiere() && fuseau ? fuseau : null);
+  const versIci = (d, fuseau) => (ailleurs(fuseau) ? jsDate(cal.dtz.jsDateToDateTime(d, fuseau)) : d);
+  const versLaBas = (d, fuseau) => {
+    if (!ailleurs(fuseau)) {
+      return d;
+    }
+    const l = versCal(d).getInTimezone(fuseau);
+    return new win.Date(l.year, l.month, l.day, l.hour, l.minute, l.second);
+  };
+  const debut = () => versIci(champDebut(), win.gStartTimezone);
+  const fin = () => versIci(champFin(), win.gEndTimezone);
+  const plusJours = (d, n) => {
+    const r = new win.Date(d);
+    r.setDate(r.getDate() + n);
+    return r;
+  };
+  const enJours = (de, a) => Math.round((a - de) / (24 * HEURE)); // les jours de 23 ou 25 heures comptent pour un
 
   /** Change l'horaire par les champs de Thunderbird, sans passer par un état où la fin précède le début. */
   function poserHoraire(de, a) {
@@ -291,11 +445,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     const garder = $("keepduration-button").getAttribute("keep");
     $("keepduration-button").setAttribute("keep", "false");
     win.gIgnoreUpdate = true;
-    $("event-starttime").value = de;
+    $("event-starttime").value = versLaBas(de, win.gStartTimezone);
     win.gIgnoreUpdate = false;
     win.dateTimeControls2State(true);
     win.gIgnoreUpdate = true;
-    $("event-endtime").value = a;
+    $("event-endtime").value = versLaBas(a, win.gEndTimezone);
     win.gIgnoreUpdate = false;
     win.dateTimeControls2State(false);
     $("keepduration-button").setAttribute("keep", garder);
@@ -415,6 +569,20 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       const o = occupations.get(cleDe(p));
       return Array.isArray(o) ? o.filter(x => x.type != "WORKINGELSEWHERE") : [];
     });
+    if (entiere()) {
+      const [de0, a0] = bornes();
+      const duree = enJours(de0, a0);
+      for (let de = plusJours(de0, sens); sens > 0 ? plusJours(de, duree) <= finGrille() : de >= origine && de >= Date.now() - 24 * HEURE; de = plusJours(de, sens)) {
+        const a = plusJours(de, duree);
+        if (!jourChome(de) && !pris.some(x => x.de < a && x.a > de)) {
+          poserHoraire(de, plusJours(a, -1));
+          montrerPlage();
+          return true;
+        }
+      }
+      dire(t("noSlot"));
+      return false;
+    }
     const limite = sens > 0 ? finGrille() : Math.max(origine, Date.now());
     let d = Math.floor(debut() / PAS) * PAS + sens * PAS;
     for (; sens > 0 ? d + duree <= limite : d >= limite; d += sens * PAS) {
@@ -457,11 +625,14 @@ function creerEvenement(win, t, { annuler, envelopper }) {
 
   const boutons = {};
   /** Bouton du ruban : grande icône au-dessus du texte, ou petite ligne. */
-  function bouton(id, cle, icone, action, { menu = false, bascule = false, petit = false } = {}) {
+  function bouton(id, cle, icone, action, { menu = false, bascule = false, petit = false, muet = false } = {}) {
     const b = creer("button", petit ? "ol-ev-petit" : "ol-ev-grand");
     b.type = "button";
     b.id = `ol-ev-${id}`;
     b.style.setProperty("--ol-ev-icone", `url("resource://modern-ribbon/icons/${icone}.svg")`);
+    b.title = t(cle);
+    b.setAttribute("aria-label", t(cle));
+    b.classList.toggle("ol-ev-muet", muet);
     const texte = creer("span", "ol-ev-texte", t(cle));
     b.append(creer("span", "ol-ev-icone"), texte);
     if (menu) {
@@ -484,6 +655,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     g.setAttribute("aria-label", t(cle));
     return g;
   }
+  const empiler = (...contenu) => {
+    const c = creer("div", "ol-ev-colonne");
+    c.append(...contenu);
+    return c;
+  };
   function menuBouton(ancre, lignes) {
     menuPersonne?.remove();
     menuPersonne = xul("menupopup", { id: "ol-ev-menu" });
@@ -517,7 +693,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     win.updateConfigState(config);
   };
 
-  let haut, onglets, envoi, info, grille, suivi, periode, alerte;
+  let haut, onglets, envoi, etiquettes, info, grille, suivi, periode, alerte;
   const rubans = {};
   const zones = { req: null, opt: null };
 
@@ -527,7 +703,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     onglets = creer("div");
     onglets.id = "ol-ev-onglets";
     onglets.setAttribute("role", "tablist");
-    for (const [id, cle] of [["reunion", "meeting"], ["planning", "scheduling"], ["suivi", "tracking"]]) {
+    for (const [id, cle] of [["reunion", "meeting"], ["planning", "scheduling"], ["suivi", "tracking"], ["format", "formatText"]]) {
       const b = creer("button", "ol-ev-onglet", t(cle));
       b.type = "button";
       b.id = `ol-ev-o-${id}`;
@@ -543,8 +719,8 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       if (pas) {
         const liste = [...onglets.children].filter(o => !o.hidden);
         const suivant = liste[(liste.indexOf(doc.activeElement) + pas + liste.length) % liste.length];
-        suivant.focus();
         suivant.click();
+        suivant.focus();
       }
     });
 
@@ -554,23 +730,37 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       if (e) {
         const l = creer("label", "", t(cle));
         const place = creer("div", "ol-ev-reglage");
+        l.dataset.reglage = place.dataset.reglage = cle;
+        place.title = t(cle);
         reglages.append(l, place);
         deplacer(e, place);
-        l.addEventListener("click", () => place.querySelector("menulist")?.focus());
+        const liste = place.querySelector("menulist");
+        liste?.setAttribute("aria-label", t(cle));
+        annuler.push(() => liste?.removeAttribute("aria-label"));
+        l.addEventListener("click", () => liste?.focus());
       }
     };
     regler("showAs", $("ol-dispo"));
     regler("reminder", $("event-grid-alarm-picker-box"));
-    regler("category", $("item-categories"));
+    regler("calendar", $("item-calendar"));
+    // Classer : le menu de Thunderbird, invisible, est posé sur le bouton. Il s'ouvre comme d'habitude.
+    const classement = creer("div", "ol-ev-grand");
+    classement.id = "ol-ev-classer";
+    classement.title = t("grpCategorize");
+    classement.style.setProperty("--ol-ev-icone", 'url("resource://modern-ribbon/icons/categories_16.svg")');
+    const nomClasser = creer("span", "ol-ev-texte", t("grpCategorize"));
+    nomClasser.append(creer("span", "ol-ev-chevron"));
+    classement.append(creer("span", "ol-ev-icone"), nomClasser);
+    deplacer($("item-categories"), classement);
     rubans.reunion.append(
       groupe(
         "actions",
         bouton("supprimer", "delete", "delete_20_regular", () => agir("cmd_item_delete")),
-        bouton("enregistrer", "save", "save_20_regular", () => agir("cmd_save"))
+        empiler(bouton("enregistrer", "save", "save_20_duo", () => agir("cmd_save"), { petit: true, muet: true }))
       ),
       groupe(
         "attendees",
-        bouton("inviter", "invite", "person_add_20_regular", () => zones.req.champ.focus()),
+        bouton("inviter", "invite", "person_add_20_duo", inviter),
         bouton("contacter", "contact", "mail_20_regular", b =>
           menuBouton(b, [
             { nom: t("emailAll"), action: () => win.sendMailToAttendees(invites()) },
@@ -593,9 +783,12 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       groupe("options", reglages, bouton("periodique", "recurrence", "arrow_repeat_all_20_regular", periodicite)),
       groupe(
         "flags",
-        bouton("prive", "private", "lock_closed_20_regular", () => changer({ privacy: win.gConfig.privacy == "PRIVATE" ? "PUBLIC" : "PRIVATE" }), { petit: true, bascule: true }),
-        bouton("haute", "highImportance", "important_20_regular", () => changer({ priority: estHaute() ? 0 : 1 }), { petit: true, bascule: true }),
-        bouton("faible", "lowImportance", "arrow_down_20_regular", () => changer({ priority: win.gConfig.priority > 5 ? 0 : 9 }), { petit: true, bascule: true })
+        classement,
+        empiler(
+        bouton("prive", "private", "lock_closed_20_regular", () => changer({ privacy: win.gConfig.privacy == "PRIVATE" ? "PUBLIC" : "PRIVATE" }), { petit: true, bascule: true, muet: true }),
+        bouton("haute", "highImportance", "important_20_regular", () => changer({ priority: estHaute() ? 0 : 1 }), { petit: true, bascule: true, muet: true }),
+        bouton("faible", "lowImportance", "arrow_down_20_regular", () => changer({ priority: win.gConfig.priority > 5 ? 0 : 9 }), { petit: true, bascule: true, muet: true })
+        )
       ),
       groupe("insert", bouton("joindre", "attach", "attach_20_regular", b => {
         // Le menu des pièces jointes appartient à la fenêtre extérieure, qui y ajoute les services en ligne.
@@ -608,7 +801,6 @@ function creerEvenement(win, t, { annuler, envelopper }) {
         }
       }))
     );
-    rubans.reunion.querySelector("#ol-ev-prive").parentNode.classList.add("ol-ev-colonne");
 
     // Ruban Assistant Planification
     let obligatoires = false;
@@ -626,15 +818,39 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       ),
       groupe(
         "attendees",
-        bouton("ajoutgens", "addPeople", "person_add_20_regular", () => grille.querySelector(".ol-ev-saisie").focus()),
-        bouton("ajoutsalle", "addRooms", "location_20_regular", () => [...grille.querySelectorAll(".ol-ev-saisie")].at(-1).focus())
+        bouton("ajoutgens", "addPeople", "person_add_20_duo", () => choisirGens("req")),
+        bouton("ajoutsalle", "addRooms", "location_20_regular", () => choisirGens("res"))
       )
     );
 
     // Ruban Suivi
     rubans.suivi.append(groupe("export", bouton("copier", "copyStatus", "copy_20_regular", copierEtat)));
 
-    haut.append(onglets, ...Object.values(rubans));
+    // Ruban Format du texte : la barre de Thunderbird
+    const mise = groupe("formatText");
+    mise.id = "ol-ev-format";
+    deplacer($("FormatToolbox"), mise.firstChild);
+    rubans.format.append(mise);
+
+    // Ruban classique ou simplifié, comme dans les autres fenêtres
+    const fleche = creer("button", "ol-ruban-fleche");
+    fleche.type = "button";
+    fleche.id = "ol-ev-fleche";
+    fleche.title = t("ribbonOptions");
+    fleche.setAttribute("aria-label", t("ribbonOptions"));
+    fleche.setAttribute("aria-haspopup", "menu");
+    const disposer = () => racine.toggleAttribute("ol-simple", Services.prefs.getBoolPref(PREF_RUBAN_REUNION, false));
+    fleche.addEventListener("click", () =>
+      ouvrirMenuRuban(fleche, [
+        choixDisposition(t, !racine.hasAttribute("ol-simple"), classique => {
+          Services.prefs.setBoolPref(PREF_RUBAN_REUNION, !classique);
+          disposer();
+        }),
+      ])
+    );
+    disposer();
+
+    haut.append(onglets, ...Object.values(rubans), fleche);
     doc.body.prepend(haut);
 
     // Bandeau d'information, bouton Envoyer
@@ -668,8 +884,13 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       const boite = creer("div", "ol-ev-boite");
       const saisie = champ(role);
       saisie.id = `ol-ev-champ-${role}`;
-      const nom = creer("label", "", t(cle));
-      nom.htmlFor = saisie.id;
+      // Comme dans Outlook, le nom du champ est un bouton qui ouvre le carnet d'adresses.
+      const nom = creer("button", "ol-ev-carnet", t(cle));
+      nom.type = "button";
+      nom.id = `ol-ev-carnet-${role}`;
+      nom.title = t("pickTitle");
+      nom.addEventListener("click", () => choisirGens(role));
+      saisie.setAttribute("aria-label", t(cle));
       th.append(nom);
       boite.append(saisie);
       boite.addEventListener("mousedown", event => {
@@ -684,6 +905,16 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       apres = rang;
       zones[role] = { boite, champ: saisie, rang };
     }
+
+    // Catégories choisies, au-dessus du titre
+    etiquettes = creer("div");
+    etiquettes.id = "ol-ev-categories";
+    table.before(etiquettes);
+    // Changer le début déplace la fin ; changer la fin change la durée. C'est ce que fait Outlook.
+    const garder = $("keepduration-button");
+    const gardait = garder.getAttribute("keep");
+    garder.setAttribute("keep", "false");
+    annuler.push(() => garder.setAttribute("keep", gardait));
 
     // Journée entière et périodicité au bout des lignes de dates
     deplacer($("event-all-day"), $("event-grid-startdate-picker-box"));
@@ -716,10 +947,22 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     suivi.id = "ol-ev-suivi";
     table.after(grille, suivi);
     annuler.push(() => {
-      for (const e of [haut, info, alerte, envoi, grille, suivi, periode, fuseaux, zones.req.rang, zones.opt.rang, menuPersonne]) {
+      for (const e of [haut, info, alerte, etiquettes, envoi, grille, suivi, periode, fuseaux, zones.req.rang, zones.opt.rang, menuPersonne]) {
         e?.remove();
       }
     });
+  }
+
+  /** Montre les champs des participants, comme « Inviter les participants » d'Outlook ; un second clic les cache. */
+  function inviter() {
+    if (invites().length) {
+      zones.req.champ.focus();
+      return;
+    }
+    valider();
+    racine.toggleAttribute("ol-invite", invites().length || !racine.hasAttribute("ol-invite"));
+    actualiser();
+    (racine.hasAttribute("ol-invite") ? zones.req.champ : $("item-title")).focus();
   }
 
   const estHaute = () => win.gConfig.priority > 0 && win.gConfig.priority < 5;
@@ -750,7 +993,8 @@ function creerEvenement(win, t, { annuler, envelopper }) {
   }
 
   function ouvrir(id) {
-    racine.setAttribute("ol-onglet", id);
+    // « Format du texte » ne change que le ruban : la page reste celle du rendez-vous.
+    racine.setAttribute("ol-onglet", id == "format" ? "reunion" : id);
     dire("");
     for (const o of onglets.children) {
       const choisi = o.id == `ol-ev-o-${id}`;
@@ -767,6 +1011,9 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       chercher(false);
     } else if (id == "suivi") {
       dessinerSuivi();
+    } else if (id == "format" && !fige()) {
+      $("item-description").focus();
+      win.goUpdateComposerMenuItems($("styleMenuItems")); // les boutons n'attendent pas la première frappe
     }
   }
 
@@ -990,6 +1237,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     const debutVisible = entiere() ? x(d) : x(d) - 2 * heurePx;
     defile.scrollLeft = Math.max(0, debutVisible);
   }
+  function plageVisible() {
+    const [d, a] = bornes();
+    const large = defile.clientWidth - corps.querySelector(".ol-ev-tete").offsetWidth;
+    return x(a) > defile.scrollLeft && x(d) < defile.scrollLeft + large;
+  }
 
   /** Clic : déplace la réunion. Glisser : choisit la durée. Un bord bleu se tire. */
   function saisirPlage(event) {
@@ -999,8 +1251,12 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     }
     event.preventDefault();
     const gauche = () => corps.getBoundingClientRect().left + corps.querySelector(".ol-ev-tete").offsetWidth;
-    const pas = entiere() ? 24 * HEURE : PAS;
-    const instant = (e, arrondi) => new win.Date(+origine + arrondi(((e.clientX - gauche()) / heurePx) * HEURE / pas) * pas);
+    const jours = entiere();
+    const instant = (e, arrondi) => {
+      const heures = (e.clientX - gauche()) / heurePx;
+      return jours ? plusJours(origine, arrondi(heures / 24)) : new win.Date(+origine + arrondi((heures * HEURE) / PAS) * PAS);
+    };
+    const decaler = (d, n) => (jours ? plusJours(d, n) : new win.Date(+d + n * PAS));
     const [de, a] = bornes();
     const duree = a - de;
     const bord = cible.classList.contains("ol-ev-bord-de") ? "de" : cible.classList.contains("ol-ev-bord-a") ? "a" : null;
@@ -1014,10 +1270,10 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       glisse = true;
       if (bord) {
         const ici = instant(e, Math.round);
-        nouveau = bord == "de" ? [new win.Date(Math.min(ici, a - pas)), a] : [de, new win.Date(Math.max(ici, +de + pas))];
+        nouveau = bord == "de" ? [new win.Date(Math.min(ici, decaler(a, -1))), a] : [de, new win.Date(Math.max(ici, decaler(de, 1)))];
       } else {
         const ici = instant(e, Math.floor);
-        nouveau = ici < premier ? [ici, new win.Date(+premier + pas)] : [premier, new win.Date(+ici + pas)];
+        nouveau = ici < premier ? [ici, decaler(premier, 1)] : [premier, decaler(ici, 1)];
       }
       placerPlage(...nouveau);
     };
@@ -1030,10 +1286,10 @@ function creerEvenement(win, t, { annuler, envelopper }) {
         return;
       }
       if (!glisse && !bord) {
-        nouveau = [premier, new win.Date(+premier + Math.max(duree, pas))];
+        nouveau = [premier, jours ? plusJours(premier, Math.max(enJours(de, a), 1)) : new win.Date(+premier + Math.max(duree, PAS))];
       }
       if (nouveau) {
-        if (entiere()) {
+        if (jours) {
           nouveau[1] = new win.Date(nouveau[1] - HEURE); // la fin d'une journée entière est son dernier jour
         }
         poserHoraire(...nouveau);
@@ -1055,6 +1311,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     return liste;
   };
   function dessinerSuivi() {
+    const actif = doc.activeElement;
     const table = creer("table");
     const tete = creer("tr");
     for (const cle of ["personName", "attendance", "response"]) {
@@ -1078,7 +1335,6 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       tr.append(td);
       table.append(tr);
     }
-    const actif = doc.activeElement;
     suivi.replaceChildren(creer("p", "", t(compter().total ? "responsesReceived" : "noResponses")), table);
     if (actif == suivi.saisie) {
       actif.focus();
@@ -1101,16 +1357,41 @@ function creerEvenement(win, t, { annuler, envelopper }) {
 
   // -------------------------------------------------------------- Tout remettre à jour
 
+  /** « Réunion », ou « Occurrence de réunion », « Série de réunions » pour un évènement périodique. */
+  function genre() {
+    const base = invites().length || racine.hasAttribute("ol-invite") ? "meeting" : "appointment";
+    return t(win.calendarItem.recurrenceId ? `${base}Occurrence` : win.recurrenceInfo ? `${base}Series` : base);
+  }
+  /** Titre de la fenêtre comme dans Outlook : « Point hebdo - Série de réunions ». */
+  function titrer() {
+    if (!dehors.gTabmail) {
+      dehors.document.title = [$("item-title").value.trim(), genre()].filter(Boolean).join(" - ");
+    }
+  }
+
+  let pageDescription = null;
+  /** En sombre, Thunderbird peint la description d'un gris à peine différent du nôtre. */
+  function unirFond() {
+    const page = $("item-description").contentWindow;
+    if (page && page.document != pageDescription) {
+      pageDescription = page.document;
+      const { USER_SHEET } = Ci.nsIDOMWindowUtils;
+      page.windowUtils.loadSheetUsingURIString("data:text/css,body{background-color:transparent !important}", USER_SHEET);
+    }
+  }
+
   function actualiser() {
     if (!monte) {
       return;
     }
+    unirFond();
     const gens = invites();
     const reunion = gens.length > 0;
     const nouveau = !win.calendarItem.id;
-    racine.toggleAttribute("ol-reunion", reunion);
-    onglets.firstChild.textContent = t(reunion ? "meeting" : "appointment");
-    onglets.lastChild.hidden = !reunion;
+    racine.toggleAttribute("ol-reunion", reunion || racine.hasAttribute("ol-invite"));
+    onglets.firstChild.textContent = genre();
+    titrer();
+    $("ol-ev-o-suivi").hidden = !reunion;
     for (const [role, z] of Object.entries(zones)) {
       // Le champ ne bouge pas : retiré puis remis, il perdrait le curseur au milieu de la saisie.
       z.boite.querySelectorAll(".ol-ev-personne").forEach(e => e.remove());
@@ -1128,7 +1409,14 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     envoi.disabled = fige() || !!accepter?.hasAttribute("disabled");
     boutons.supprimer.disabled = nouveau || !!commande("cmd_item_delete")?.hasAttribute("disabled");
     boutons.enregistrer.disabled = envoi.disabled;
-    boutons.contacter.disabled = boutons.reponses.disabled = !reunion;
+    boutons.contacter.hidden = boutons.reponses.hidden = !reunion;
+    const annulable = !reunion && racine.hasAttribute("ol-invite");
+    const nomInviter = t(annulable ? "cancelInvite" : "invite");
+    boutons.inviter.lastChild.textContent = boutons.inviter.title = nomInviter;
+    boutons.inviter.setAttribute("aria-label", nomInviter);
+    boutons.inviter.style.setProperty("--ol-ev-icone", `url("resource://modern-ribbon/icons/${annulable ? "person_delete" : "person_add"}_20_duo.svg")`);
+    boutons.inviter.toggleAttribute("ol-annule", annulable);
+    zones.req.rang.querySelector("button").disabled = zones.opt.rang.querySelector("button").disabled = fige();
     for (const id of ["inviter", "joindre", "prive", "haute", "faible", "auto", "ajoutgens", "ajoutsalle"]) {
       boutons[id].disabled = fige();
     }
@@ -1142,8 +1430,8 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     let phrase = "";
     if (repete) {
       try {
-        const d = cal.dtz.jsDateToDateTime(debut(), cal.dtz.defaultTimezone);
-        const f = cal.dtz.jsDateToDateTime(fin(), cal.dtz.defaultTimezone);
+        const d = cal.dtz.jsDateToDateTime(champDebut(), cal.dtz.defaultTimezone);
+        const f = cal.dtz.jsDateToDateTime(champFin(), cal.dtz.defaultTimezone);
         phrase = win.recurrenceRule2String(repete, d, f, entiere())?.replace(/\n/g, " ") || t("recurring");
       } catch (e) {
         phrase = t("recurring");
@@ -1154,8 +1442,24 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     periode.disabled = boutons.periodique.disabled = $("item-repeat").disabled || fige();
     boutons.periodique.setAttribute("aria-pressed", !!repete);
 
-    // Un seul agenda : la ligne n'apprend rien
-    $("item-calendar").closest("tr").toggleAttribute("ol-seul", $("item-calendar").itemCount < 2);
+    // Un seul agenda : le réglage n'apprend rien
+    for (const e of haut.querySelectorAll('[data-reglage="calendar"]')) {
+      e.hidden = $("item-calendar").itemCount < 2;
+    }
+    $("ol-dispo")?.setAttribute("ol-type", $("ol-dispo").value);
+    const jourCourt = new Services.intl.DateTimeFormat(undefined, { weekday: "short" });
+    for (const [id, d] of [["event-starttime", champDebut()], ["event-endtime", champFin()]]) {
+      $(id).querySelector(".datepicker-menulist")?.setAttribute("ol-jour", jourCourt.format(d));
+    }
+    const choisies = [...$("item-categories-popup").querySelectorAll(".calendar-category[checked]")].map(e => e.getAttribute("value"));
+    etiquettes.replaceChildren(
+      ...choisies.map(nom => {
+        const e = creer("span", "ol-ev-categorie", nom);
+        e.style.setProperty("--ol-ev-couleur", couleurAgenda(nom) || "var(--ol-gris)");
+        return e;
+      })
+    );
+    etiquettes.hidden = !choisies.length;
     racine.toggleAttribute("ol-pieces", $("attachment-link").childElementCount > 0);
 
     const onglet = racine.getAttribute("ol-onglet");
@@ -1164,8 +1468,11 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     } else if (onglet == "suivi") {
       dessinerSuivi();
     } else if (onglet == "planning") {
-      caler();
+      const refaite = caler();
       dessinerGrille();
+      if (refaite || !plageVisible()) {
+        montrerPlage();
+      }
       chercher(false);
     }
   }
@@ -1184,6 +1491,9 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     }
     monte = true;
     racine.setAttribute("ol-evenement", "");
+    // En onglet (réglage de Thunderbird), notre ruban remplace aussi la barre de la fenêtre principale.
+    win.frameElement?.setAttribute("ol-evenement", "");
+    annuler.push(() => win.frameElement?.removeAttribute("ol-evenement"));
     const fenetre = dehors.document.documentElement;
     if (fenetre.getAttribute("windowtype") == "Calendar:EventDialog") {
       fenetre.setAttribute("ol-evenement", "");
@@ -1195,13 +1505,22 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     }
     // Défait en dernier : les éléments déplacés reviennent avant que les nôtres soient ôtés.
     construire();
+    // Thunderbird pose son titre dans la fenêtre extérieure, par un message ; le nôtre vient juste après.
+    const surMessage = event => event.data?.command == "updateTitle" && titrer();
+    dehors.addEventListener("message", surMessage);
+    annuler.push(() => dehors.removeEventListener("message", surMessage));
     annuler.push(() => {
       for (const [e, repere] of deplaces.reverse()) {
         repere.replaceWith(e);
       }
       win.updateCategoryMenulist();
+      win.updateTitle();
       racine.removeAttribute("ol-evenement");
       racine.removeAttribute("ol-reunion");
+      racine.removeAttribute("ol-invite");
+      doc.querySelectorAll("[ol-jour]").forEach(e => e.removeAttribute("ol-jour"));
+      racine.removeAttribute("ol-simple");
+      $("ol-menu-ruban")?.remove();
       racine.removeAttribute("ol-onglet");
       racine.removeAttribute("ol-pieces");
       win.clearTimeout(prevu);
@@ -1224,7 +1543,20 @@ function creerEvenement(win, t, { annuler, envelopper }) {
   }
 
   const valider = () => champs.filter(c => c.isConnected && c.value.trim()).forEach(c => c.valider());
-  for (const nom of ["updateConfigState", "updateParentSaveControls", "updateRepeatDetails", "updateDateTime", "updateCalendar", "updateTimezone"]) {
+  /** Ce qui reste dans les champs après validation n'est pas une adresse : le dire plutôt que d'oublier la personne. */
+  const refusees = () => {
+    valider();
+    return champs.filter(c => c.isConnected && c.value.trim());
+  };
+  const arreter = () => {
+    const [premiere] = refusees();
+    if (premiere) {
+      dire(t("badAddress"));
+      premiere.focus();
+    }
+    return !!premiere;
+  };
+  for (const nom of ["updateConfigState", "updateParentSaveControls", "updateRepeatDetails", "updateDateTime", "updateCalendar", "updateTimezone", "updateCategoryMenulist"]) {
     annuler.push(
       envelopper(win, nom, avant => function (...args) {
         const r = avant.apply(this, args);
@@ -1234,8 +1566,25 @@ function creerEvenement(win, t, { annuler, envelopper }) {
     );
   }
   annuler.push(
-    envelopper(win, "onCommandSave", avant => function (...args) {
+    envelopper(win, "onAccept", avant => function (...args) {
+      return monte && arreter() ? false : avant.apply(this, args);
+    }),
+    envelopper(win, "onCommandSave", avant => function (fermer) {
+      if (monte && !fermer && arreter()) {
+        return undefined;
+      }
       valider();
+      const r = avant.call(this, fermer);
+      win.setTimeout(bientot, 500); // l'agenda a répondu : « Supprimer » devient possible
+      return r;
+    }),
+    envelopper(win, "onCommandCancel", avant => function (...args) {
+      const restes = monte ? refusees() : [];
+      if (restes.length && !Services.prompt.confirm(win, genre(), t("badAddressClose", restes.map(c => c.value).join(", ")))) {
+        restes[0].focus();
+        return false;
+      }
+      restes.forEach(c => (c.value = ""));
       return avant.apply(this, args);
     }),
     envelopper(win, "loadDialog", avant => function (...args) {

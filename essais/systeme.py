@@ -100,7 +100,7 @@ for i, (nom, objet, heures, parent) in enumerate(MAILS, 1):
 
 def lancer():
     env = {**os.environ, "MOZ_REMOTE_ALLOW_SYSTEM_ACCESS": "1"}
-    p = subprocess.Popen([TB, "--no-remote", "--profile", str(profil), "--marionette", "--remote-allow-system-access"], env=env)
+    p = subprocess.Popen([TB, *(["--headless"] if os.environ.get("SANS_ECRAN") else []), "--no-remote", "--profile", str(profil), "--marionette", "--remote-allow-system-access"], env=env)
     m = Marionette()
     m.js("await attendre(()=>tm.currentAbout3Pane?.document.readyState=='complete');await z(2500)")
     return p, m
@@ -152,7 +152,7 @@ v = json.loads(r) if not r.startswith("ERR") else {"o": [[0, -99]], "cite": Fals
 controle("rédaction : ruban sans chevauchement", all(x[1] >= -1 for x in v["o"]), r)
 controle("rédaction : bloc De / Envoyé / À", v["cite"])
 photo(m, "4-redaction", "messengercompose.xhtml")
-r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');await attendre(()=>p.state=='open');await z(600);const s=p.state;p.hidePopup();c.gContentChanged=false;c.close();return s""")
+r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');for(let i=0;i<60&&p.state!='open';i++)await z(100);const s=p.state;p.hidePopup();c.gContentChanged=false;c.close();return s""")
 controle("fenêtre Police", r == "open", r)
 
 r = m.js("""const A=tm.currentAbout3Pane;A.gViewWrapper.showThreaded=false;await z(500);A.threadTree.selectedIndex=1;await z(1200);const M=A.document.getElementById('mailContext');
@@ -187,6 +187,24 @@ photo(m, "7-periodicite", "dialog-recurrence")
 m.js("[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('dialog-recurrence')).document.querySelector('dialog').cancelDialog();await z(600);")
 m.js(G + "g.gConfirmCancel=false;c.close();await z(500)")
 photo(m, "8-agenda", "messenger.xhtml")
+
+# Série privée, écrite sans passer par nos écrans : la fiche dit la bonne heure, l'enregistrement ne perd rien.
+r = m.js("""const {cal}=w,{CalEvent}=ChromeUtils.importESModule('resource:///modules/CalEvent.sys.mjs');const c=cal.manager.getCalendars()[0];
+  const d=cal.dtz.now();d.hour=10;d.minute=0;d.second=0;const f=x=>x.getInTimezone(cal.dtz.UTC).icalString;const v=d.clone();v.day-=7;const h=v.clone();h.minute=90;
+  const e=new CalEvent('BEGIN:VCALENDAR\\nVERSION:2.0\\nBEGIN:VEVENT\\nUID:serie-essai\\nSUMMARY:Weekly sync\\nLOCATION:https://meet.google.com/abc-defg-hij\\nCLASS:PRIVATE\\nPRIORITY:1\\nRRULE:FREQ=WEEKLY;COUNT=5\\nDTSTART:'+f(v)+'\\nDTEND:'+f(h)+'\\nEND:VEVENT\\nEND:VCALENDAR');
+  await c.addItem(e);w.goToDate(d);const b=await attendre(()=>[...w.document.querySelectorAll('#view-box calendar-event-box')].find(x=>x.mOccurrence?.title=='Weekly sync'&&x.getClientRects().length));await z(500);
+  const q=b.getBoundingClientRect();for(const t of ['mousedown','mouseup','click'])b.dispatchEvent(new w.MouseEvent(t,{bubbles:true,cancelable:true,composed:true,view:w,button:0,detail:1,clientX:q.left+9,clientY:q.top+6}));
+  const F=await attendre(()=>w.document.getElementById('ol-fiche'));return JSON.stringify([F.querySelector('.ol-fi-ligne').innerText.split('\\n')[0],!!F.querySelector('.ol-fi-plein')])""")
+controle("fiche de l'évènement", not r.startswith("ERR") and "11:30" in json.loads(r)[0] and json.loads(r)[1], r)
+photo(m, "9-fiche", "messenger.xhtml")
+r = m.js("""w.document.querySelector('#ol-fiche .ol-fi-tete').lastElementChild.click();const {cal}=w,c=cal.manager.getCalendars()[0];w.setTimeout(async()=>w.modifyEventWithDialog(await c.getItem('serie-essai'),false),0);
+  const g=await attendre(()=>{const g=Services.wm.getMostRecentWindow('Calendar:EventDialog')?.document.getElementById('calendar-item-panel-iframe')?.contentWindow;return g?.document.documentElement.hasAttribute('ol-onglet')&&g});await z(1200);
+  g.document.getElementById('item-title').value='Weekly sync 2';g.updateTitle();g.document.getElementById('ol-ev-envoi').click();const e=await attendre(async()=>{const e=await c.getItem('serie-essai');return e.title=='Weekly sync 2'&&e});
+  return [e.getProperty('CLASS'),e.getProperty('PRIORITY'),/COUNT=5/.test(e.icalString)].join()""")
+controle("évènement : une série garde ses données", r == "PRIVATE,1,true", r)
+
+r = m.js("""tm.switchToTab(0);const o=[];const P=Services.prefs;for(const n of [1,64,0]){P.setIntPref('mailnews.default_view_flags',n);await z(700);o.push(P.getStringPref('extensions.modernribbon.conversations','').split(':')[0])}P.clearUserPref('mailnews.default_view_flags');await z(400);return o.join()""")
+controle("regroupement accordé au réglage de Thunderbird", len(set(str(r).split(","))) == 3, r)
 
 r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const x=await A.getAddonByID('%s');await x.disable();await z(2000);const n=w.document.querySelectorAll('[id^=ol-],[class^=ol-]').length;await x.enable();await z(2500);return n""" % ID)
 controle("désactivation sans trace", r == 0, r)

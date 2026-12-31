@@ -59,7 +59,6 @@ const PREFS = [
   ["mail.fixed_width_messages", false], // texte brut dans la police normale
   // Police d'affichage des mails qui n'en imposent pas ; rien n'est écrit dans les mails envoyés.
   ...["x-western", "x-unicode"].map(l => [`font.name.sans-serif.${l}`, Services.appinfo.OS == "WINNT" ? "Segoe UI" : Services.appinfo.OS == "Darwin" ? "Helvetica Neue" : "sans-serif"]),
-  ["calendar.dialogs.new.enabled", true], // fiche de l'évènement
   ["calendar.view.showLocation", true, false], // lieu sous le titre ; false : valeur quand le réglage n'existe pas
   ["calendar.view-minimonth.showWeekNumber", false],
   ["widget.macos.native-context-menus", false, true], // clic droit dessiné par Thunderbird : icônes et couleurs, comme sous Windows
@@ -102,8 +101,11 @@ function peindre(e, nom) {
   e.style.color = `light-dark(${fonce}, ${clair})`;
 }
 
+/** Paramètres > Langue : dates selon la langue de Thunderbird, ou selon les réglages du système. */
+const langueDates = () => Services.locale.regionalPrefsLocales[0] ?? Services.locale.appLocaleAsBCP47;
+
 function dateCourte(date) {
-  const langue = Services.locale.appLocaleAsBCP47;
+  const langue = langueDates();
   const jour = new Date();
   jour.setHours(0, 0, 0, 0);
   const ecart = (jour - new Date(date).setHours(0, 0, 0, 0)) / 86400000;
@@ -121,7 +123,7 @@ function dateCourte(date) {
 }
 
 function periode(date) {
-  const langue = Services.locale.appLocaleAsBCP47;
+  const langue = langueDates();
   const jour = new Date();
   jour.setHours(0, 0, 0, 0);
   const ecart = Math.round((jour - new Date(date).setHours(0, 0, 0, 0)) / 86400000);
@@ -139,7 +141,7 @@ function periode(date) {
   if (ecart > 0 && ecart <= lundi + 7) {
     return t("lastWeek");
   }
-  const mois = date.toLocaleDateString(langue, { month: "long", year: "numeric" });
+  const mois = date.toLocaleDateString(Services.locale.appLocaleAsBCP47, { month: "long", year: "numeric" });
   return mois[0].toUpperCase() + mois.slice(1);
 }
 
@@ -147,7 +149,11 @@ function periode(date) {
 function envelopper(objet, nom, fabrique) {
   const avant = objet[nom];
   const propre = Object.hasOwn(objet, nom);
-  objet[nom] = fabrique(avant);
+  const neuf = fabrique(avant);
+  // Thunderbird appelle ses fonctions globales sans objet, et certaines comptent sur « this ».
+  objet[nom] = function (...args) {
+    return neuf.apply(this ?? objet, args);
+  };
   return () => {
     if (propre) {
       objet[nom] = avant;
@@ -230,7 +236,7 @@ function habillerListe(win, annuler) {
       const message = messageMontre(ligne);
       const zone = ligne.querySelector(".ol-apercu");
       if (message && zone && !zone.textContent) {
-        zone.textContent = message.getStringProperty("preview");
+        zone.textContent = charge.apercuDe(message);
       }
     }
   };
@@ -336,7 +342,7 @@ function habillerListe(win, annuler) {
       peindre(pastille, nom);
       const date = new Date(message.date / 1000);
       this.dateLine.textContent = dateCourte(date);
-      this.dateLine.title = date.toLocaleString(Services.locale.appLocaleAsBCP47);
+      this.dateLine.title = date.toLocaleString(langueDates());
       let nombre = 0;
       if (this.classList.contains("children")) {
         try {
@@ -353,7 +359,7 @@ function habillerListe(win, annuler) {
       this.setAttribute("aria-description", charge.poserSignes(this, signes, t));
       this.classList.toggle("ol-suivi", signes.suivi);
       this.starButton.title = signes.echeance ? t("followUpDue", charge.dateLongue(signes.echeance)) : "";
-      const apercu = message.getStringProperty("preview");
+      const apercu = charge.apercuDe(message);
       this.querySelector(".ol-apercu").textContent = apercu;
       const cle = `${message.folder.URI}#${message.messageKey}`;
       if (!apercu && !demandes.has(cle)) {
@@ -425,6 +431,16 @@ function habillerListe(win, annuler) {
   const menuDensite = doc.createXULElement("menupopup");
   menuDensite.id = "ol-menu-densite";
   const conversations = charge.creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, peindre, dateCourte });
+  // Le ruban de la fenêtre propose les mêmes réglages et suit l'état de cette liste.
+  win.olAffichage = { conversations: conversations.menus, lecture: conversations.lecture };
+  const direRuban = () => win.top.olRubanMaj?.();
+  win.addEventListener("folderURIChanged", direRuban);
+  doc.addEventListener("select", direRuban, true);
+  annuler.push(() => {
+    delete win.olAffichage;
+    win.removeEventListener("folderURIChanged", direRuban);
+    doc.removeEventListener("select", direRuban, true);
+  });
   menuDensite.addEventListener("popupshowing", () => {
     menuDensite.replaceChildren();
     const actuelle = Services.prefs.getIntPref("mail.uidensity", 1);
@@ -632,6 +648,7 @@ function habillerMessage(win) {
   const actions = [];
   charge.observerSuivi(actions, maj);
   charge.creerMenuMessage(win, t, { annuler: actions, envelopper });
+  charge.creerInvitation(win, t, { annuler: actions, envelopper });
   doc.documentElement.toggleAttribute("ol-dans-liste", win.parent != win && win.parent.location.href.startsWith("about:3pane"));
   return {
     annuler: [
@@ -752,6 +769,9 @@ function habillerFenetre(win, annuler) {
     annuler.push(...charge.creerAgenda(win, t, envelopper));
     charge.creerClasserAgenda(win, t, { annuler });
     charge.creerMenuBarre(win, { annuler, envelopper });
+    charge.creerRuban(win, t, { annuler });
+    // Dans une conversation, Thunderbird ne sait pas quel mail est affiché : zoom sans effet, au clavier aussi.
+    annuler.push(envelopper(win, "getBrowser", avant => () => avant() ?? tabmail.currentAbout3Pane?.olAffichage?.lecture() ?? null));
   } catch (e) {
     console.error("LookLikeOutlook:", e); // l'agenda garde alors son aspect d'origine
   }
@@ -862,10 +882,14 @@ function faireRuban(win, lance, menus) {
     return g;
   });
   const racine = doc.documentElement;
-  const plier = bouton("fold", "foldRibbon", () => {
-    const reduit = racine.toggleAttribute("ol-ruban-reduit");
-    Services.prefs.setBoolPref(PREF_COMPACT, reduit);
-  });
+  const plier = bouton("fold", "ribbonOptions", b =>
+    charge.ouvrirMenuRuban(b, [
+      charge.choixDisposition(t, !racine.hasAttribute("ol-ruban-reduit"), classique => {
+        racine.toggleAttribute("ol-ruban-reduit", !classique);
+        Services.prefs.setBoolPref(PREF_COMPACT, !classique);
+      }),
+    ])
+  );
   racine.toggleAttribute("ol-ruban-reduit", Services.prefs.getBoolPref(PREF_COMPACT, false));
   barre.prepend(...neufs, plier);
 
@@ -1718,6 +1742,85 @@ function habillerContacts(win) {
       }
     }),
   ];
+  // Carnet du Mac ou annuaire en lecture seule : Thunderbird cache « Modifier » sans rien dire.
+  const note = doc.createElement("section");
+  note.id = "ol-lecture-seule";
+  const phrase = doc.createElement("p");
+  const boutonNote = (cle, agir) => {
+    const b = doc.createElement("button");
+    b.type = "button";
+    b.textContent = t(cle);
+    b.addEventListener("click", agir);
+    return b;
+  };
+  const ouvrirContacts = () => {
+    // Par « open » : Thunderbird refuse cette adresse (le « : » y passe pour un port) et demanderait d'abord une autorisation.
+    const id = encodeURIComponent(`${win.detailsPane.currentCard.UID.toUpperCase()}:ABPerson`);
+    const open = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
+    open.initWithPath("/usr/bin/open");
+    const processus = Cc["@mozilla.org/process/util;1"].createInstance(Ci.nsIProcess);
+    processus.init(open);
+    processus.runAsync([`addressbook://${id}`], 1);
+  };
+  const dansContacts = boutonNote("editInContacts", ouvrirContacts);
+  dansContacts.id = "ol-dans-contacts";
+  const copier = boutonNote("copyToEdit", () => {
+    // La copie s'ouvre dans le formulaire d'un nouveau contact : rien n'est créé si on annule.
+    const { VCardProperties, VCardPropertyEntry } = ChromeUtils.importESModule("resource:///modules/VCardUtils.sys.mjs");
+    const SOURCE = "x-looklikeoutlook-source";
+    const { booksList, cardsPane, detailsPane } = win;
+    const fiche = detailsPane.currentCard;
+    booksList.selectedIndex = 0; // tous les carnets : la copie y sera visible
+    for (const carnet of MailServices.ab.directories.filter(d => !d.readOnly && d.childCardCount)) {
+      const deja = carnet.childCards.find(c => c.supportsVCard && c.vCardProperties.getFirstValue(SOURCE) == fiche.UID);
+      if (deja) {
+        cardsPane.cardsList.selectedIndex = cardsPane.cardsList.view.getIndexForUID(deja.UID);
+        detailsPane.displayContact(deja);
+        detailsPane.editCurrentContact();
+        return;
+      }
+    }
+    const vCard = fiche.supportsVCard
+      ? VCardProperties.fromVCard(fiche.vCardProperties.toVCard())
+      : VCardProperties.fromPropertyMap(new Map(Array.from(fiche.properties, p => [p.name, p.value])));
+    vCard.clearValues("uid");
+    vCard.clearValues(SOURCE);
+    vCard.addEntry(new VCardPropertyEntry(SOURCE, {}, "text", fiche.UID)); // une seconde fois : la même copie, pas un doublon
+    detailsPane.editNewContact(vCard.toVCard());
+  });
+  copier.id = "ol-copier-contact";
+  note.append(phrase, dansContacts, copier);
+  doc.getElementById("detailsActions").after(note);
+  const estMac = carnet => carnet?.URI.startsWith("moz-abosxdirectory:");
+  const noter = card => {
+    const carnet = card && !card.isMailList ? MailServices.ab.getDirectoryFromUID(card.directoryUID) : null;
+    note.hidden = !carnet?.readOnly || win.detailsPane.isEditing;
+    if (!note.hidden) {
+      phrase.textContent = t(estMac(carnet) ? "macContact" : "readOnlyContact", carnet.dirName);
+      dansContacts.hidden = !estMac(carnet);
+    }
+  };
+  annuler.push(
+    envelopper(win.detailsPane, "displayContact", avant => function (card) {
+      const r = avant.call(this, card);
+      noter(this.currentCard);
+      return r;
+    }),
+    envelopper(win.detailsPane, "displayCards", avant => function (...args) {
+      const r = avant.apply(this, args);
+      noter(this.currentCard);
+      return r;
+    }),
+    envelopper(win.detailsPane, "editCurrent", avant => function (...args) {
+      if (this.currentCard && !note.hidden) {
+        return dansContacts.hidden ? copier.focus() : ouvrirContacts(); // double-clic, Entrée
+      }
+      return avant.apply(this, args);
+    }),
+    () => note.remove()
+  );
+  noter(win.detailsPane.currentCard);
+
   const refaire = () => {
     win.cardsPane.cardsList?.invalidate?.();
     if (win.detailsPane.currentCard && !win.detailsPane.isEditing) {
@@ -1757,12 +1860,13 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "police.js", "theme.js", "agenda.js", "signes.js", "conversations.js", "evenement.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "conversations.js", "evenement.js", "invitation.js", "ruban.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);
     this.suivi = [];
     charge.guetterSuivi(this.suivi);
+    charge.guetterGroupement(this.suivi);
     this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
     const defauts = Services.prefs.getDefaultBranch("");
     const choix = lireNotes(PREF_CHOIX);
@@ -1907,6 +2011,8 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
         this.traiter(w, true);
       }
       bc.children.forEach(voir);
+      // Un onglet « content » (Contacts, Paramètres) n'est pas l'enfant de la fenêtre.
+      w?.document?.querySelectorAll?.('browser[type="content"]').forEach(b => !b.isRemoteBrowser && b.browsingContext && voir(b.browsingContext));
     };
     voir(win.browsingContext);
   }
@@ -2013,7 +2119,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       () => this.aRemettre && this.remettre(),
       () => this.aRemettre && [...this.fenetres.keys()].filter(w => w.document.documentURI == DOC_PRINCIPAL).forEach(charge.rouvrirVolets),
       () => this.aRemettre && ["agendaVolets", "agendaAllege"].forEach(n => Services.prefs.clearUserPref(`extensions.modernribbon.${n}`)),
-      () => this.retrait && [PREF_EMOJI, PREF_COMPACT].forEach(n => Services.prefs.clearUserPref(n)),
+      () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION].forEach(n => Services.prefs.clearUserPref(n)),
       () => this.fenetres.clear(),
       () => this.enleverTheme(),
       () => defaire(this.suivi),

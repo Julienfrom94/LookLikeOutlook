@@ -157,9 +157,6 @@
   "print": {
     "message": "Печать"
   },
-  "foldRibbon": {
-    "message": "Свернуть или развернуть ленту"
-  },
   "density": {
     "message": "Плотность"
   },
@@ -922,5 +919,323 @@
   },
   "markNotJunk": {
     "message": "Не спам"
+  },
+  "tabHome": {
+    "message": "Главная"
+  },
+  "tabSendReceive": {
+    "message": "Отправка и получение"
+  },
+  "tabFolder": {
+    "message": "Папка"
+  },
+  "tabView": {
+    "message": "Вид"
+  },
+  "grpNew": {
+    "message": "Создать"
+  },
+  "grpDelete": {
+    "message": "Удалить"
+  },
+  "grpReport": {
+    "message": "Сообщить"
+  },
+  "grpRespond": {
+    "message": "Ответить"
+  },
+  "grpMove": {
+    "message": "Переместить"
+  },
+  "grpFlags": {
+    "message": "Теги"
+  },
+  "grpFind": {
+    "message": "Найти"
+  },
+  "grpSendReceive": {
+    "message": "Отправка и получение"
+  },
+  "grpConnection": {
+    "message": "Подключение"
+  },
+  "grpActions": {
+    "message": "Действия"
+  },
+  "grpProperties": {
+    "message": "Свойства"
+  },
+  "grpMessages": {
+    "message": "Сообщения"
+  },
+  "grpArrange": {
+    "message": "Упорядочение"
+  },
+  "grpLayout": {
+    "message": "Макет"
+  },
+  "grpZoom": {
+    "message": "Масштаб"
+  },
+  "newMail": {
+    "message": "Новое сообщение"
+  },
+  "newItems": {
+    "message": "Новые элементы"
+  },
+  "newEvent": {
+    "message": "Встреча или собрание"
+  },
+  "newTask": {
+    "message": "Задача"
+  },
+  "newContact": {
+    "message": "Контакт"
+  },
+  "clearFolder": {
+    "message": "Очистить корзину"
+  },
+  "junk": {
+    "message": "Спам"
+  },
+  "replyMeeting": {
+    "message": "Ответить собранием"
+  },
+  "forwardAttached": {
+    "message": "Переслать как вложение"
+  },
+  "redirect": {
+    "message": "Перенаправить"
+  },
+  "move": {
+    "message": "Переместить"
+  },
+  "moveAgain": {
+    "message": "Переместить ещё раз"
+  },
+  "readUnread": {
+    "message": "Не прочитано/Прочитано"
+  },
+  "markMenu": {
+    "message": "Пометить"
+  },
+  "filterMail": {
+    "message": "Фильтр почты"
+  },
+  "addressBook": {
+    "message": "Адресная книга"
+  },
+  "getAll": {
+    "message": "Все папки"
+  },
+  "getAccount": {
+    "message": "Только эта учётная запись"
+  },
+  "sendUnsent": {
+    "message": "Отправить неотправленные"
+  },
+  "markAllRead": {
+    "message": "Пометить все как прочитанные"
+  },
+  "workOffline": {
+    "message": "Автономная работа"
+  },
+  "newFolder": {
+    "message": "Новая папка"
+  },
+  "newSearchFolder": {
+    "message": "Новая папка поиска"
+  },
+  "renameFolder": {
+    "message": "Переименовать папку"
+  },
+  "deleteFolder": {
+    "message": "Удалить папку"
+  },
+  "compactFolder": {
+    "message": "Сжать папку"
+  },
+  "folderProperties": {
+    "message": "Свойства папки"
+  },
+  "showConversations": {
+    "message": "Показать как беседы"
+  },
+  "conversationSettings": {
+    "message": "Параметры беседы"
+  },
+  "byDate": {
+    "message": "Дата"
+  },
+  "bySender": {
+    "message": "От"
+  },
+  "bySubject": {
+    "message": "Тема"
+  },
+  "byCategory": {
+    "message": "Метки"
+  },
+  "bySize": {
+    "message": "Размер"
+  },
+  "byFlag": {
+    "message": "Флажок"
+  },
+  "reverseSort": {
+    "message": "Обратный порядок"
+  },
+  "expandAll": {
+    "message": "Развернуть все"
+  },
+  "collapseAll": {
+    "message": "Свернуть все"
+  },
+  "tighter": {
+    "message": "Уменьшить интервалы"
+  },
+  "folderPane": {
+    "message": "Область папок"
+  },
+  "readingPane": {
+    "message": "Область чтения"
+  },
+  "todayPane": {
+    "message": "Панель «Сегодня»"
+  },
+  "paneRight": {
+    "message": "Справа"
+  },
+  "paneBottom": {
+    "message": "Снизу"
+  },
+  "paneOff": {
+    "message": "Отключить"
+  },
+  "zoomIn": {
+    "message": "Увеличить"
+  },
+  "zoomOut": {
+    "message": "Уменьшить"
+  },
+  "zoomReset": {
+    "message": "Обычный размер"
+  },
+  "ribbonOptions": {
+    "message": "Параметры отображения ленты"
+  },
+  "ribbonLayout": {
+    "message": "Макет ленты"
+  },
+  "ribbonClassic": {
+    "message": "Классическая лента"
+  },
+  "ribbonSimplified": {
+    "message": "Упрощённая лента"
+  },
+  "ribbonShow": {
+    "message": "Показывать ленту"
+  },
+  "ribbonFullScreen": {
+    "message": "Полноэкранный режим"
+  },
+  "ribbonTabsOnly": {
+    "message": "Показывать только вкладки"
+  },
+  "ribbonAlways": {
+    "message": "Всегда показывать ленту"
+  },
+  "meetingOccurrence": {
+    "message": "Экземпляр собрания"
+  },
+  "meetingSeries": {
+    "message": "Ряд собраний"
+  },
+  "appointmentOccurrence": {
+    "message": "Экземпляр встречи"
+  },
+  "appointmentSeries": {
+    "message": "Ряд встреч"
+  },
+  "pickTitle": {
+    "message": "Выбор участников и помещений"
+  },
+  "pickSearch": {
+    "message": "Поиск имени или адреса"
+  },
+  "pickEmpty": {
+    "message": "Контакты не найдены. Адрес можно ввести ниже."
+  },
+  "macContact": {
+    "message": "Этот контакт взят из адресной книги Mac. Thunderbird может его читать, но не изменять."
+  },
+  "readOnlyContact": {
+    "message": "Адресная книга «$1» доступна только для чтения: изменить этот контакт в ней нельзя."
+  },
+  "editInContacts": {
+    "message": "Изменить в «Контактах»"
+  },
+  "copyToEdit": {
+    "message": "Скопировать в Thunderbird и изменить"
+  },
+  "invAccepted": {
+    "message": "$1: приглашение принято"
+  },
+  "invTentative": {
+    "message": "$1: ответ «Под вопросом»"
+  },
+  "invDeclined": {
+    "message": "$1: приглашение отклонено"
+  },
+  "invDelegated": {
+    "message": "$1: приглашение передано другому участнику"
+  },
+  "invCounter": {
+    "message": "$1 предлагает другое время"
+  },
+  "invCounterRefused": {
+    "message": "$1: предложенное время отклонено"
+  },
+  "invCancelled": {
+    "message": "Это собрание отменено"
+  },
+  "invRequest": {
+    "message": "Приглашение: $1"
+  },
+  "joinMeeting": {
+    "message": "Присоединиться к собранию"
+  },
+  "convBySort": {
+    "message": "Группировать по критерию сортировки"
+  },
+  "formatText": {
+    "message": "Формат текста"
+  },
+  "cancelInvite": {
+    "message": "Отменить приглашение"
+  },
+  "grpCategorize": {
+    "message": "Категория"
+  },
+  "calendar": {
+    "message": "Календарь"
+  },
+  "badAddressClose": {
+    "message": "«$1» не является известным адресом: этот участник не будет приглашён. Всё равно закрыть?"
+  },
+  "accept": {
+    "message": "Принять"
+  },
+  "decline": {
+    "message": "Отклонить"
+  },
+  "edit": {
+    "message": "Изменить"
+  },
+  "open": {
+    "message": "Открыть"
+  },
+  "close": {
+    "message": "Закрыть"
   }
 }

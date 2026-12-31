@@ -8,12 +8,43 @@
 
 /* global Services, Ci, ChromeUtils */
 
-const PREF_GROUPER = "extensions.modernribbon.conversations"; // « 1:123 » grouper, « 0:123 » un par un ; 123 = moment du choix
+const PREF_GROUPER = "extensions.modernribbon.conversations"; // « 1:123 » par conversation, « 0:123 » un par un, « 2:123 » par critère de tri ; 123 = moment du choix
+const PREF_NATIF = "mailnews.default_view_flags"; // le même choix, dans Paramètres > Apparence
 const PREF_PILE = "extensions.modernribbon.conversationLecture"; // recent, ancien, separe
 const XHTML = "http://www.w3.org/1999/xhtml";
 const NOMBRE_MAX = 100; // mails montrés dans une conversation
 const HAUTEUR_MAX = 30000;
 const REPONSES = new Set(["cmd_reply", "cmd_replySender", "cmd_replyGroup", "cmd_replyall", "cmd_replylist", "cmd_forward", "cmd_forwardInline", "cmd_forwardAttachment"]);
+
+const MODES = ["showUnthreaded", "showThreaded", "showGroupedBySort"];
+const modeNatif = () => {
+  const drapeaux = Services.prefs.getIntPref(PREF_NATIF, 1);
+  return drapeaux & Ci.nsMsgViewFlagsType.kGroupBySort ? 2 : drapeaux & Ci.nsMsgViewFlagsType.kThreadedDisplay ? 1 : 0;
+};
+const poserNatif = mode => {
+  const { kGroupBySort, kThreadedDisplay } = Ci.nsMsgViewFlagsType;
+  const autres = Services.prefs.getIntPref(PREF_NATIF, 1) & ~(kGroupBySort | kThreadedDisplay);
+  Services.prefs.setIntPref(PREF_NATIF, autres | [0, kThreadedDisplay, kGroupBySort][mode]);
+};
+/** Le nôtre d'abord : le guetteur n'a alors plus rien à faire. */
+function choisirGroupement(mode) {
+  Services.prefs.setStringPref(PREF_GROUPER, `${mode}:${Date.now()}`);
+  poserNatif(mode);
+}
+/** Notre menu et les paramètres de Thunderbird disent toujours la même chose, d'où que vienne le choix. */
+function guetterGroupement(annuler) {
+  const choix = Services.prefs.getStringPref(PREF_GROUPER, "");
+  if (choix && Number(choix[0]) != modeNatif()) {
+    poserNatif(Number(choix[0]));
+  }
+  const guetteur = () => {
+    if (Services.prefs.getStringPref(PREF_GROUPER, "")[0] != modeNatif()) {
+      choisirGroupement(modeNatif());
+    }
+  };
+  Services.prefs.addObserver(PREF_NATIF, guetteur);
+  annuler.push(() => Services.prefs.removeObserver(PREF_NATIF, guetteur));
+}
 
 /** Les messages de la conversation repliée à cette ligne, du plus ancien au plus récent ; [] si elle est dépliée ou seule. */
 function conversationRepliee(vue, index) {
@@ -245,12 +276,12 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
     peindre(pastille, nom);
     const date = new Date(message.date / 1000);
     const quand = html("time", "", dateCourte(date));
-    quand.title = date.toLocaleString(Services.locale.appLocaleAsBCP47);
+    quand.title = date.toLocaleString(Services.locale.regionalPrefsLocales[0]);
     const droite = html("span", "ol-fil-droite");
     droite.append(html("span", "ol-importance"), html("span", "ol-categories"), html("span", "ol-fait"), html("span", "ol-fil-drapeau"), quand);
     const fiche = { message, cle: message.messageKey, article, tete, droite, navigateur: null, suivi: null };
     marquer(fiche);
-    fiche.apercu = html("span", "ol-fil-apercu", message.getStringProperty("preview"));
+    fiche.apercu = html("span", "ol-fil-apercu", apercuDe(message));
     const dossier = message.folder.URI == win.gFolder?.URI ? "" : message.folder.localizedName;
     tete.append(pastille, html("span", "ol-fil-nom", nom), html("span", "ol-fil-dossier", dossier), droite, fiche.apercu, html("span", "ol-fil-chevron"));
     tete.addEventListener("click", () => (fiche.navigateur ? fermer(fiche) : ouvrir(fiche)));
@@ -345,7 +376,7 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
     const vides = messages.filter(m => !m.getStringProperty("preview"));
     const remplir = () => {
       for (const { message, apercu } of articles.values()) {
-        apercu.textContent ||= message.getStringProperty("preview");
+        apercu.textContent ||= apercuDe(message);
       }
     };
     for (const [dossier, liste] of Map.groupBy(vides, m => m.folder)) {
@@ -418,16 +449,25 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
     }
     // Noté dans le dossier : ensuite, le menu de Thunderbird reste libre de le changer.
     win.gFolder.setStringProperty("olConversations", choix);
-    const grouper = choix[0] == "1";
-    if (vue.showGroupedBySort || vue.showThreaded != grouper) {
-      vue[grouper ? "showThreaded" : "showUnthreaded"] = true;
+    const mode = MODES[choix[0]];
+    if (!vue[mode]) {
+      vue[mode] = true;
       // La sélection n'a pas forcément changé, mais ce qu'elle désigne, si.
       win.setTimeout(() => win.threadTree.dispatchEvent(new win.CustomEvent("select")), 0);
     }
   };
   const surDossier = () => win.setTimeout(appliquer, 0);
   win.addEventListener("folderURIChanged", surDossier);
-  annuler.push(() => win.removeEventListener("folderURIChanged", surDossier), () => {
+  Services.prefs.addObserver(PREF_GROUPER, surDossier);
+  annuler.push(() => win.removeEventListener("folderURIChanged", surDossier), () => Services.prefs.removeObserver(PREF_GROUPER, surDossier));
+  // « Appliquer l'affichage à… » de Thunderbird : ces dossiers ont leur choix, on n'y revient pas.
+  annuler.push(envelopper(win.threadPane, "_applyView", avant => function (dossier, enfants) {
+    const choix = Services.prefs.getStringPref(PREF_GROUPER, "");
+    const noter = d => d.isServer || d.setStringProperty("olConversations", choix);
+    enfants ? MailUtils.takeActionOnFolderAndDescendents(dossier, noter) : noter(dossier);
+    return avant.call(this, dossier, enfants);
+  }));
+  annuler.push(() => {
     const affichee = !volet.hidden;
     vider();
     volet.remove();
@@ -438,17 +478,15 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
   });
 
   return {
+    /** Le mail ouvert le plus récent de la conversation : zoom, impression… Rien si elle n'est pas affichée. */
+    lecture: () =>
+      volet.hidden ? null : [...articles.values()].filter(f => f.navigateur?.contentWindow?.gMessage).sort((a, b) => b.message.date - a.message.date)[0]?.navigateur.contentWindow.getMessagePaneBrowser() ?? null,
     /** Pour le menu d'affichage : [titre, [[texte, coché ?, action], …]] */
     menus: () => [
       [t("convList"), [
-        [t("convGroup"), !!win.gViewWrapper?.showThreaded, () => {
-          Services.prefs.setStringPref(PREF_GROUPER, `1:${Date.now()}`);
-          appliquer();
-        }],
-        [t("convSingle"), !!win.gViewWrapper?.showUnthreaded, () => {
-          Services.prefs.setStringPref(PREF_GROUPER, `0:${Date.now()}`);
-          appliquer();
-        }],
+        [t("convGroup"), !!win.gViewWrapper?.showThreaded, () => choisirGroupement(1)],
+        [t("convSingle"), !!win.gViewWrapper?.showUnthreaded, () => choisirGroupement(0)],
+        [t("convBySort"), !!win.gViewWrapper?.showGroupedBySort, () => choisirGroupement(2)],
       ]],
       [t("convPane"), [["convNewestTop", "recent"], ["convNewestBottom", "ancien"], ["convSeparate", "separe"]].map(([cle, valeur]) => [t(cle), lecture() == valeur, () => {
         Services.prefs.setStringPref(PREF_PILE, valeur);

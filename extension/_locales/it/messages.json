@@ -157,9 +157,6 @@
   "print": {
     "message": "Stampa"
   },
-  "foldRibbon": {
-    "message": "Comprimi o espandi la barra multifunzione"
-  },
   "density": {
     "message": "Densità"
   },
@@ -553,7 +550,7 @@
     "message": "Raggruppa per conversazione"
   },
   "convSingle": {
-    "message": "Messaggi singoli"
+    "message": "Messaggi separati"
   },
   "convPane": {
     "message": "Conversazioni nel riquadro di lettura"
@@ -922,5 +919,323 @@
   },
   "markNotJunk": {
     "message": "Posta attendibile"
+  },
+  "tabHome": {
+    "message": "Home"
+  },
+  "tabSendReceive": {
+    "message": "Invia/Ricevi"
+  },
+  "tabFolder": {
+    "message": "Cartella"
+  },
+  "tabView": {
+    "message": "Visualizza"
+  },
+  "grpNew": {
+    "message": "Nuovo"
+  },
+  "grpDelete": {
+    "message": "Elimina"
+  },
+  "grpReport": {
+    "message": "Segnala"
+  },
+  "grpRespond": {
+    "message": "Rispondi"
+  },
+  "grpMove": {
+    "message": "Sposta"
+  },
+  "grpFlags": {
+    "message": "Contrassegni"
+  },
+  "grpFind": {
+    "message": "Trova"
+  },
+  "grpSendReceive": {
+    "message": "Invia e ricevi"
+  },
+  "grpConnection": {
+    "message": "Connessione"
+  },
+  "grpActions": {
+    "message": "Azioni"
+  },
+  "grpProperties": {
+    "message": "Proprietà"
+  },
+  "grpMessages": {
+    "message": "Messaggi"
+  },
+  "grpArrange": {
+    "message": "Disposizione"
+  },
+  "grpLayout": {
+    "message": "Layout"
+  },
+  "grpZoom": {
+    "message": "Zoom"
+  },
+  "newMail": {
+    "message": "Nuovo messaggio"
+  },
+  "newItems": {
+    "message": "Nuovi elementi"
+  },
+  "newEvent": {
+    "message": "Appuntamento o riunione"
+  },
+  "newTask": {
+    "message": "Attività"
+  },
+  "newContact": {
+    "message": "Contatto"
+  },
+  "clearFolder": {
+    "message": "Svuota cestino"
+  },
+  "junk": {
+    "message": "Indesiderata"
+  },
+  "replyMeeting": {
+    "message": "Rispondi con riunione"
+  },
+  "forwardAttached": {
+    "message": "Inoltra come allegato"
+  },
+  "redirect": {
+    "message": "Reindirizza"
+  },
+  "move": {
+    "message": "Sposta"
+  },
+  "moveAgain": {
+    "message": "Sposta di nuovo"
+  },
+  "readUnread": {
+    "message": "Da leggere/Letto"
+  },
+  "markMenu": {
+    "message": "Segna"
+  },
+  "filterMail": {
+    "message": "Filtra posta"
+  },
+  "addressBook": {
+    "message": "Rubrica"
+  },
+  "getAll": {
+    "message": "Invia/Ricevi tutto"
+  },
+  "getAccount": {
+    "message": "Solo questo account"
+  },
+  "sendUnsent": {
+    "message": "Invia messaggi in attesa"
+  },
+  "markAllRead": {
+    "message": "Segna tutto come letto"
+  },
+  "workOffline": {
+    "message": "Lavora offline"
+  },
+  "newFolder": {
+    "message": "Nuova cartella"
+  },
+  "newSearchFolder": {
+    "message": "Nuova cartella ricerche"
+  },
+  "renameFolder": {
+    "message": "Rinomina cartella"
+  },
+  "deleteFolder": {
+    "message": "Elimina cartella"
+  },
+  "compactFolder": {
+    "message": "Compatta cartella"
+  },
+  "folderProperties": {
+    "message": "Proprietà cartella"
+  },
+  "showConversations": {
+    "message": "Mostra come conversazioni"
+  },
+  "conversationSettings": {
+    "message": "Impostazioni conversazione"
+  },
+  "byDate": {
+    "message": "Data"
+  },
+  "bySender": {
+    "message": "Da"
+  },
+  "bySubject": {
+    "message": "Oggetto"
+  },
+  "byCategory": {
+    "message": "Etichette"
+  },
+  "bySize": {
+    "message": "Dimensione"
+  },
+  "byFlag": {
+    "message": "Contrassegno"
+  },
+  "reverseSort": {
+    "message": "Inverti ordinamento"
+  },
+  "expandAll": {
+    "message": "Espandi tutto"
+  },
+  "collapseAll": {
+    "message": "Comprimi tutto"
+  },
+  "tighter": {
+    "message": "Spaziatura ridotta"
+  },
+  "folderPane": {
+    "message": "Riquadro cartelle"
+  },
+  "readingPane": {
+    "message": "Riquadro di lettura"
+  },
+  "todayPane": {
+    "message": "Riquadro Oggi"
+  },
+  "paneRight": {
+    "message": "A destra"
+  },
+  "paneBottom": {
+    "message": "In basso"
+  },
+  "paneOff": {
+    "message": "Disattivato"
+  },
+  "zoomIn": {
+    "message": "Ingrandisci"
+  },
+  "zoomOut": {
+    "message": "Riduci"
+  },
+  "zoomReset": {
+    "message": "Dimensioni reali"
+  },
+  "ribbonOptions": {
+    "message": "Opzioni di visualizzazione barra multifunzione"
+  },
+  "ribbonLayout": {
+    "message": "Layout barra multifunzione"
+  },
+  "ribbonClassic": {
+    "message": "Barra multifunzione classica"
+  },
+  "ribbonSimplified": {
+    "message": "Barra multifunzione semplificata"
+  },
+  "ribbonShow": {
+    "message": "Mostra barra multifunzione"
+  },
+  "ribbonFullScreen": {
+    "message": "Modalità schermo intero"
+  },
+  "ribbonTabsOnly": {
+    "message": "Mostra solo schede"
+  },
+  "ribbonAlways": {
+    "message": "Mostra sempre barra multifunzione"
+  },
+  "meetingOccurrence": {
+    "message": "Occorrenza riunione"
+  },
+  "meetingSeries": {
+    "message": "Serie di riunioni"
+  },
+  "appointmentOccurrence": {
+    "message": "Occorrenza appuntamento"
+  },
+  "appointmentSeries": {
+    "message": "Serie di appuntamenti"
+  },
+  "pickTitle": {
+    "message": "Seleziona partecipanti e sale"
+  },
+  "pickSearch": {
+    "message": "Cerca un nome o un indirizzo"
+  },
+  "pickEmpty": {
+    "message": "Nessun contatto trovato. Puoi scrivere l’indirizzo qui sotto."
+  },
+  "macContact": {
+    "message": "Questo contatto proviene dalla rubrica del Mac. Thunderbird può leggerlo, non modificarlo."
+  },
+  "readOnlyContact": {
+    "message": "La rubrica “$1” è di sola lettura: questo contatto non può essere modificato."
+  },
+  "editInContacts": {
+    "message": "Modifica in Contatti"
+  },
+  "copyToEdit": {
+    "message": "Copia in Thunderbird e modifica"
+  },
+  "invAccepted": {
+    "message": "$1 ha accettato l’invito"
+  },
+  "invTentative": {
+    "message": "$1 ha risposto “Provvisorio”"
+  },
+  "invDeclined": {
+    "message": "$1 ha rifiutato l’invito"
+  },
+  "invDelegated": {
+    "message": "$1 ha delegato l’invito"
+  },
+  "invCounter": {
+    "message": "$1 propone un nuovo orario"
+  },
+  "invCounterRefused": {
+    "message": "$1 ha rifiutato l’orario proposto"
+  },
+  "invCancelled": {
+    "message": "Questa riunione è stata annullata"
+  },
+  "invRequest": {
+    "message": "Invito da $1"
+  },
+  "joinMeeting": {
+    "message": "Partecipa alla riunione"
+  },
+  "convBySort": {
+    "message": "Raggruppa per criterio di ordinamento"
+  },
+  "formatText": {
+    "message": "Formato testo"
+  },
+  "cancelInvite": {
+    "message": "Annulla invito"
+  },
+  "grpCategorize": {
+    "message": "Categorizza"
+  },
+  "calendar": {
+    "message": "Calendario"
+  },
+  "badAddressClose": {
+    "message": "“$1” non è un indirizzo conosciuto: questa persona non sarà invitata. Chiudere comunque?"
+  },
+  "accept": {
+    "message": "Accetta"
+  },
+  "decline": {
+    "message": "Rifiuta"
+  },
+  "edit": {
+    "message": "Modifica"
+  },
+  "open": {
+    "message": "Apri"
+  },
+  "close": {
+    "message": "Chiudi"
   }
 }

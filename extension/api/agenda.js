@@ -2,8 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Agenda façon Outlook : jours « 28 lundi », bouton « Aujourd'hui », fiche de l'évènement au clic.
- * La fiche est celle de Thunderbird (réglage calendar.dialogs.new.enabled). Couleurs : agenda.css. */
+/* Agenda façon Outlook : jours « 28 lundi », bouton « Aujourd'hui », fiche de l'évènement au clic (fiche.js).
+ * Couleurs : agenda.css. */
 
 const PREF_AGENDA = "extensions.modernribbon.agendaAllege";
 const PREF_VOLETS = "extensions.modernribbon.agendaVolets"; // ce que l'extension a replié
@@ -186,7 +186,7 @@ function creerAgenda(win, t, envelopper) {
 
   // 3. Un clic ouvre la fiche, un double-clic la fenêtre complète.
   const zone = doc.getElementById("view-box");
-  const fiche = () => doc.getElementById("calendarDialog");
+  const fiche = poserFiche(win, t, annuler);
   let attente = 0;
   const oublier = () => {
     win.clearTimeout(attente);
@@ -207,7 +207,7 @@ function creerAgenda(win, t, envelopper) {
       win.clearTimeout(e.editingTimer);
       e.editingTimer = null;
       if (e.isConnected && !e.mEditing) {
-        win.openEventDialogForViewing(e.mOccurrence, { target: e });
+        fiche.ouvrir(e);
       }
     }, 250);
   }, true);
@@ -221,17 +221,11 @@ function creerAgenda(win, t, envelopper) {
     event.stopPropagation();
     win.clearTimeout(e.editingTimer);
     e.editingTimer = null;
-    fiche()?.close();
+    fiche.fermer();
     win.modifyEventWithDialog(e.mOccurrence, true);
   }, true);
   ecouter(zone, "dragstart", oublier, true);
-  ecouter(doc, "mousedown", event => {
-    const f = fiche();
-    if (f?.open && !f.contains(event.target) && !event.target.closest?.("menupopup, panel")) {
-      f.close();
-    }
-  }, true);
-  annuler.push(oublier, () => fiche()?.close());
+  annuler.push(oublier);
 
   // 4. Choisir une plage à la souris ouvre la fenêtre de création, avec ces heures ou ces jours.
   // Rien n'est créé si on la ferme sans enregistrer.

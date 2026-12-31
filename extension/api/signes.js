@@ -332,6 +332,37 @@ const vendredi = semaines => {
   return semaines ? dansJours(finie ? 6 : reste + 7) : dansJours(finie ? 0 : reste);
 };
 
+/** Les lignes de « Assurer un suivi », pour le clic droit et pour le ruban. « choisis » : les mails visés. */
+function lignesSuivi(doc, t, choisis) {
+  const { element, trait } = outilsMenu(doc);
+  const lancer = f => () => f(choisis())?.catch?.(console.error);
+  const drapeau = (texte, dose, action) => {
+    const e = element(t(texte), "drapeau_16_duo", "var(--ol-rouge)", action);
+    e.style.setProperty("--ol-f", `color-mix(in srgb, var(--ol-rouge) ${dose}%, transparent)`);
+    return e;
+  };
+  const terminer = element(t("markComplete"), "checkmark_16_filled", "var(--ol-vert)", lancer(terminerSuivi));
+  const effacer = element(t("clearFlag"), null, null, lancer(effacerSuivi));
+  const personnaliser = drapeau("customDate", 65, lancer(m => reglerSuivi(m, false)));
+  const rappeler = element(t("addReminder"), "alert_20_regular", null, lancer(m => reglerSuivi(m, true)));
+  const lignes = [
+    drapeau("today", 65, lancer(m => suivre(m, dansJours(0)))),
+    drapeau("tomorrow", 40, lancer(m => suivre(m, dansJours(1)))),
+    drapeau("thisWeek", 22, lancer(m => suivre(m, vendredi(0)))),
+    drapeau("nextWeek", 10, lancer(m => suivre(m, vendredi(1)))),
+    drapeau("noDate", 65, lancer(m => suivre(m, null))),
+    personnaliser, trait(), rappeler, terminer, effacer,
+  ];
+  lignes.actualiser = messages => {
+    const s = messages.length ? signesDe(messages) : null;
+    personnaliser.disabled = rappeler.disabled = messages.length != 1 || !agendaDesTaches();
+    terminer.disabled = !s?.suivi;
+    effacer.disabled = !s?.suivi && !s?.fait;
+  };
+  lignes.actualiser(choisis());
+  return lignes;
+}
+
 /** Clic droit sur un mail, dans l'ordre d'Outlook. Les éléments de Thunderbird sont déplacés, pas refaits. */
 function creerMenuMessage(win, t, { annuler, envelopper }) {
   const doc = win.document;
@@ -363,27 +394,8 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
     e.hidden = !natif;
     return e;
   };
-  const lancer = f => () => f(choisis())?.catch?.(console.error);
-
-  // Assurer un suivi
-  const drapeau = (texte, dose, action) => {
-    const e = element(t(texte), "drapeau_16_duo", ROUGE, action);
-    e.style.setProperty("--ol-f", `color-mix(in srgb, var(--ol-rouge) ${dose}%, transparent)`);
-    return e;
-  };
-  const terminer = element(t("markComplete"), "checkmark_16_filled", "var(--ol-vert)", lancer(terminerSuivi));
-  const effacer = element(t("clearFlag"), null, null, lancer(effacerSuivi));
-  const personnaliser = drapeau("customDate", 65, lancer(m => reglerSuivi(m, false)));
-  const rappeler = element(t("addReminder"), "alert_20_regular", null, lancer(m => reglerSuivi(m, true)));
-  const suivi = sousMenu(
-    t("followUp"), "drapeau_16_duo", ROUGE,
-    drapeau("today", 65, lancer(m => suivre(m, dansJours(0)))),
-    drapeau("tomorrow", 40, lancer(m => suivre(m, dansJours(1)))),
-    drapeau("thisWeek", 22, lancer(m => suivre(m, vendredi(0)))),
-    drapeau("nextWeek", 10, lancer(m => suivre(m, vendredi(1)))),
-    drapeau("noDate", 65, lancer(m => suivre(m, null))),
-    personnaliser, trait(), rappeler, terminer, effacer
-  );
+  const lignes = lignesSuivi(doc, t, choisis);
+  const suivi = sousMenu(t("followUp"), "drapeau_16_duo", ROUGE, ...lignes);
   suivi.id = "ol-suivi-menu";
   suivi.style.setProperty("--ol-f", "color-mix(in srgb, var(--ol-rouge) 65%, transparent)");
 
@@ -460,12 +472,8 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
       }
       doubles.forEach(e => e.closest("#mailContext-navigation") || (e.collapsed = e.parentNode == menu));
       const messages = surMessage ? choisis() : [];
-      const dates = !!messages.length && !!agendaDesTaches();
-      const s = messages.length ? signesDe(messages) : null;
       suivi.hidden = !messages.length || !win.commandController.isCommandEnabled("cmd_markAsFlagged");
-      personnaliser.disabled = rappeler.disabled = !dates || messages.length > 1;
-      terminer.disabled = !s?.suivi;
-      effacer.disabled = !s?.suivi && !s?.fait;
+      lignes.actualiser(messages);
       regles.hidden = !messages.length;
       creerRegle.disabled = messages.length != 1 || !adresse();
       deLExpediteur.hidden = !win.olRechercher || messages.length != 1 || !adresse();
@@ -525,8 +533,11 @@ const couleurAgenda = nom => Services.prefs.getStringPref(`calendar.category.col
 /** Une seule liste pour les mails et l'agenda, comme dans Outlook : les étiquettes, puis les catégories colorées à la main. */
 function categoriesAgenda(presentes = []) {
   const liste = new Map(MailServices.tags.getAllTags().filter(e => !e.ordinal.includes("~AUTOTAG")).map(e => [e.tag, reglee(e.tag) ? couleurAgenda(e.tag) : e.color]));
-  for (const nom of cal.category.fromPrefs()) {
-    if (!liste.has(nom) && (reglee(nom) || presentes.includes(nom))) {
+  // Celles de Paramètres > Agenda, sauf la vingtaine fournie d'office que personne n'a choisie.
+  const noms = cal.category.fromPrefs();
+  const fournies = cal.category.stringToArray(Services.prefs.getDefaultBranch("").getStringPref("calendar.categories.names", "") || cal.category.setupDefaultCategories());
+  for (const nom of noms) {
+    if (!liste.has(nom) && (!fournies.includes(nom) || reglee(nom) || presentes.includes(nom))) {
       liste.set(nom, couleurAgenda(nom));
     }
   }
@@ -578,7 +589,8 @@ function creerClasserAgenda(win, t, { annuler }) {
         voulu.recurrenceInfo.modifyException(nouveau, true);
         ancien = cible.parentItem;
       }
-      await voulu.calendar.modifyItem(voulu, ancien);
+      // Par une transaction : « Annuler » doit savoir revenir en arrière.
+      await win.doTransaction("modify", voulu, voulu.calendar, ancien, null, { responseMode: Ci.calIItipItem.NONE });
     }
   };
   const agir = choix => () => poser(choix).catch(console.error);
@@ -587,7 +599,7 @@ function creerClasserAgenda(win, t, { annuler }) {
       return;
     }
     const evenements = vus();
-    classer.hidden = !evenements.length;
+    classer.hidden = suite.hidden = !evenements.length;
     if (!evenements.length) {
       return;
     }
@@ -663,4 +675,10 @@ function completerCategories(win, { annuler, envelopper }) {
     () => win.document.querySelectorAll("#item-categories-popup .ol-ajout:not([checked])").forEach(e => e.remove())
   );
   completer();
+}
+
+/** Aperçu d'un mail ; une invitation sans texte n'a que son fichier d'agenda à montrer, autant ne rien mettre. */
+function apercuDe(message) {
+  const texte = message.getStringProperty("preview");
+  return texte.startsWith("BEGIN:VCALENDAR") ? " " : texte;
 }

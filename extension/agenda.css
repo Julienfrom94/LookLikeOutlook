@@ -49,18 +49,23 @@
   border: 0 !important;
   background: transparent !important;
 
-  /* « ‹ décembre 2026 › » : les flèches de l'année et le raccourci du jour s'effacent */
+  /* « « ‹ décembre 2026 › » » : le raccourci du jour s'efface, les flèches de l'année se rangent au bord */
   & .minimonth-header { position: relative; display: flex; align-items: center; justify-content: center; gap: 0; block-size: 32px; margin: 0 6px !important; }
   & .minimonth-nav-section { margin: 0 !important; border: 0 !important; background: none !important; }
-  & .minimonth-nav-section:first-child, & .minimonth-nav-section:last-child .minimonth-nav-btn { display: none !important; }
+  & .minimonth-nav-section:first-child { display: none !important; }
   & .minimonth-nav-item { border: 0 !important; }
   & .minimonth-nav-item input { padding: 0 3px !important; border: 0 !important; background: none !important; color: var(--ol-encre) !important; font-weight: 600 !important; opacity: 1 !important; }
   & .minimonth-month-name { text-align: end !important; }
   & .minimonth-year-name { text-align: start !important; }
-  & .minimonth-nav-btn { position: absolute; inset-block: 2px; block-size: 28px !important; min-inline-size: 28px !important; border-radius: 4px !important; }
+  & .minimonth-nav-btn { position: absolute; inset-block: 2px; block-size: 28px !important; min-inline-size: 22px !important; border-radius: 4px !important; }
   & .minimonth-nav-btn:hover { background-color: var(--ol-survol-fond) !important; }
-  & .months-back-button { inset-inline-start: 0; }
-  & .months-forward-button { inset-inline-end: 0; }
+  & .years-back-button { inset-inline-start: 0; }
+  & .months-back-button { inset-inline-start: 21px; }
+  & .months-forward-button { inset-inline-end: 21px; }
+  & .years-forward-button { inset-inline-end: 0; }
+  & :is(.years-back-button, .years-forward-button) { background-image: none !important; color: var(--ol-gris); font-size: 1.45rem !important; line-height: 1; }
+  & :is(.years-back-button, .years-forward-button)::before { content: "«"; }
+  & .years-forward-button::before { content: "»"; }
 
   & .minimonth-cal-box { inline-size: 100%; padding: 2px 6px 6px !important; }
   & .minimonth-row-header { color: var(--ol-gris); font-weight: 600; }
@@ -139,24 +144,50 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
 .calendar-month-day-box-week-label { background: none !important; color: var(--ol-eteint) !important; font-weight: 400 !important; }
 
 /* ---------- Fiche de l'évènement ---------- */
-#calendarDialog {
-  inline-size: 360px !important;
-  border: 1px solid var(--ol-trait) !important;
-  border-radius: 8px !important;
-  background: var(--ol-papier) !important;
-  color: var(--ol-encre) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24), 0 0 2px rgba(0, 0, 0, 0.2) !important;
+#ol-fiche {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 31rem;
+  max-inline-size: calc(100vw - 16px);
+  max-block-size: min(46rem, calc(100vh - 16px));
+  overflow: hidden;
+  border: 1px solid var(--ol-trait);
+  border-block-start: 4px solid var(--ol-teinte, var(--ol-bleu));
+  border-radius: 8px;
+  background: var(--ol-papier);
+  color: var(--ol-encre);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24), 0 0 2px rgba(0, 0, 0, 0.2);
+  line-height: 1.4;
 
-  & .titlebar { background: var(--ol-papier) !important; }
-  & .calendar-name { color: var(--ol-gris); }
-  & .calendar-dialog-title { font-size: 1.35rem !important; font-weight: 600 !important; }
-  & calendar-dialog-date-row { background: none !important; font-weight: 600; }
-  & .edit-button { border: 1px solid var(--ol-bleu) !important; border-radius: 4px !important; background: var(--ol-papier) !important; color: var(--ol-bleu) !important; font-size: 1rem !important; font-weight: 400 !important; text-transform: none !important; }
-  & .edit-button:hover { background: var(--ol-bleu-pale) !important; }
-  & .join-button { min-block-size: 30px; padding-inline: 14px !important; border-radius: 4px !important; font-size: 1rem !important; font-weight: 600 !important; text-transform: none !important; }
-  & .row-label { font-weight: 600 !important; }
-  & .text-link { color: var(--ol-bleu) !important; text-decoration: none; }
-  & .divider::after { border-color: var(--ol-trait) !important; }
+  & button { appearance: none; min-inline-size: 0; margin: 0; color: inherit; font: inherit; }
+  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
+  & .ol-fi-tete { display: flex; flex: none; justify-content: flex-end; gap: 2px; padding: 6px 8px 0; }
+  & .ol-fi-icone { display: grid; place-items: center; inline-size: 30px; block-size: 28px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ol-gris); }
+  & .ol-fi-icone:hover { background: var(--ol-survol-fond); color: var(--ol-encre); }
+  & .ol-fi-icone::before, & .ol-fi-signe { content: ""; display: block; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: currentColor; fill: currentColor; }
+  & .ol-fi-corps { display: flex; flex-direction: column; gap: 10px; min-block-size: 0; padding: 2px 18px 16px; overflow: auto; }
+  & h2 { margin: 0 0 2px; font-size: 1.35rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; user-select: text; }
+  & .ol-fi-barre { color: var(--ol-gris); text-decoration: line-through; }
+  & .ol-fi-ligne { display: flex; gap: 12px; }
+  & .ol-fi-ligne > div { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; user-select: text; }
+  & .ol-fi-signe { margin-block-start: 0.12rem; color: var(--ol-gris); }
+  & .ol-fi-gris { color: var(--ol-gris); }
+  & .ol-fi-plein { padding: 5px 14px; border: 0; border-radius: 4px; background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+  & .ol-fi-plein:hover { filter: brightness(0.92); }
+  & .ol-fi-gens { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
+  & .ol-fi-point { display: inline-block; box-sizing: border-box; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border: 1.5px solid var(--ol-bord-fort); border-radius: 50%; }
+  & .ol-fi-point[data-reponse="ACCEPTED"] { border-color: #6bb700; background: #6bb700; }
+  & .ol-fi-point[data-reponse="TENTATIVE"] { border-color: #eaa300; background: linear-gradient(90deg, #eaa300 50%, transparent 50%); }
+  & .ol-fi-point[data-reponse="DECLINED"] { border-color: #d13438; background: #d13438; }
+  & .ol-fi-categorie { display: inline-block; margin: 0 6px 4px 0; padding: 1px 9px; border: 1px solid var(--ol-c); border-radius: 4px; background: color-mix(in srgb, var(--ol-c) 22%, var(--ol-papier)); }
+  & .ol-fi-texte { display: -webkit-box; overflow: hidden; padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); overflow-wrap: anywhere; white-space: pre-line; user-select: text; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+  & .ol-fi-pied { display: flex; flex: none; gap: 8px; padding: 12px 18px; border-block-start: 1px solid var(--ol-trait); }
+  & .ol-fi-pied button { flex: 1; padding: 5px 8px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; background: var(--ol-papier); }
+  & .ol-fi-pied button:hover { background: var(--ol-survol-fond); }
+  & .ol-fi-pied button[aria-pressed="true"] { border-color: var(--ol-bleu); background: var(--ol-bleu-clair); font-weight: 600; }
 }
 
 /* ---------- Panneau « Aujourd'hui » et liste des évènements, s'ils sont rouverts ---------- */
@@ -187,7 +218,7 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
 #calendar-task-view-splitter { border: 0 !important; border-block-start: 1px solid var(--ol-trait) !important; background: var(--ol-papier) !important; }
 #calendar-task-details-container, #calendar-task-details, #calendar-task-details-box, #calendar-task-details-description-wrapper { border-color: var(--ol-trait) !important; background: var(--ol-papier) !important; color: var(--ol-encre) !important; }
 #calendar-task-details { padding: 8px 12px !important; }
-#calendar-task-details-grid th { color: var(--ol-gris) !important; font-weight: 400 !important; padding-inline-end: 12px !important; }
+#calendar-task-details-grid th { opacity: 1 !important; color: var(--ol-gris) !important; font-weight: 400 !important; padding-inline-end: 12px !important; }
 
 calendar-month-day-box[ol-choisi] { background-color: var(--ol-bleu-clair) !important; }
 
@@ -195,3 +226,6 @@ calendar-month-day-box[ol-choisi] { background-color: var(--ol-bleu-clair) !impo
 .calendar-month-day-box-current-month[selected],
 .calendar-month-day-box-day-off[selected],
 .calendar-month-day-box-other-month[selected] { background-color: var(--ol-bleu-clair) !important; }
+
+/* Recherche d'évènements et volet Aujourd'hui : l'élément choisi reste lisible. */
+:root[lwt-tree] #agenda { --selected-background: var(--ol-bleu-clair); --selected-foreground: var(--ol-encre); }
