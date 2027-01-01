@@ -64,6 +64,12 @@ expandAll|Tout développer|Expand all|Espandi tutto|Alle erweitern|Expandir todo
 collapseAll|Tout réduire|Collapse all|Comprimi tutto|Alle reduzieren|Contraer todo|Свернуть все|全部折叠
 tighter|Espacement plus étroit|Use tighter spacing|Spaziatura ridotta|Engerer Abstand|Espaciado más estrecho|Уменьшить интервалы|使用更紧凑的间距
 folderPane|Volet Dossiers|Folder pane|Riquadro cartelle|Ordnerbereich|Panel de carpetas|Область папок|文件夹窗格
+paneNormal|Normal|Normal|Normale|Normal|Normal|Обычный|普通
+favorites|Favoris|Favorites|Preferiti|Favoriten|Favoritos|Избранное|收藏夹
+allAccounts|Tous les comptes|All accounts|Tutti gli account|Alle Konten|Todas las cuentas|Все учётные записи|所有帐户
+eachAccount|Chaque compte|Each account|Ogni account|Einzelne Konten|Cada cuenta|Каждая учётная запись|各个帐户
+showInFavorites|Afficher dans les Favoris|Show in Favorites|Mostra nei Preferiti|In Favoriten anzeigen|Mostrar en Favoritos|Показывать в избранном|在收藏夹中显示
+favoritesEmpty|Clic droit sur un dossier pour l’ajouter ici|Right-click a folder to add it here|Clic destro su una cartella per aggiungerla qui|Rechtsklick auf einen Ordner, um ihn hier hinzuzufügen|Clic derecho en una carpeta para añadirla aquí|Щёлкните папку правой кнопкой, чтобы добавить её сюда|右键单击文件夹可将其添加到此处
 readingPane|Volet de lecture|Reading pane|Riquadro di lettura|Lesebereich|Panel de lectura|Область чтения|阅读窗格
 todayPane|Panneau « Aujourd’hui »|Today pane|Riquadro Oggi|Tagesplan|Panel de hoy|Панель «Сегодня»|今日窗格
 paneRight|À droite|Right|A destra|Rechts|Derecha|Справа|靠右

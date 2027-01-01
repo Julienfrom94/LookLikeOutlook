@@ -1,12 +1,16 @@
 # Changelog
 
-## 3.10.1 (not released yet)
+## 3.11.0 (not released yet)
 
 **New**
+- The folder pane has up to three parts, like Outlook: **Favorites** at the top, **All accounts** (one shared inbox, drafts, sent…), then each account. View > Folder pane shows or hides each part. Favorites is on from the start, All accounts is off.
+- Right-click a folder > "Show in Favorites". Each favorite shows its account underneath.
+- In a shared inbox, every message shows its account, with a colour: the one chosen in Thunderbird, or one of ours.
 - Automatic bullets: type `- text` and press Enter, and the line becomes a bulleted list. Undo right afterwards brings the hyphen back. A tick box on the add-on's page turns this off.
 - A small button next to an automatic list offers to bring the hyphens back this time, or to stop creating bullets automatically.
 
 **Improved**
+- Folder pane: slightly tighter rows, in the compact and normal densities.
 - Event window: in the ribbon, icons, labels and lists now line up from one group to the next, and the empty space under them is gone. The Scheduling Assistant, Tracking and Format Text tabs follow the same layout.
 
 ## 3.9.1 (2027-01-01)

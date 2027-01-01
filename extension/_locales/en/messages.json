@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "Stop automatically creating bulleted lists"
+  },
+  "paneNormal": {
+    "message": "Normal"
+  },
+  "favorites": {
+    "message": "Favorites"
+  },
+  "allAccounts": {
+    "message": "All accounts"
+  },
+  "eachAccount": {
+    "message": "Each account"
+  },
+  "showInFavorites": {
+    "message": "Show in Favorites"
+  },
+  "favoritesEmpty": {
+    "message": "Right-click a folder to add it here"
   }
 }

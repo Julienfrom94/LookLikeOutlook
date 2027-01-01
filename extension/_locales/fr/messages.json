@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "Ne plus créer de puces automatiquement"
+  },
+  "paneNormal": {
+    "message": "Normal"
+  },
+  "favorites": {
+    "message": "Favoris"
+  },
+  "allAccounts": {
+    "message": "Tous les comptes"
+  },
+  "eachAccount": {
+    "message": "Chaque compte"
+  },
+  "showInFavorites": {
+    "message": "Afficher dans les Favoris"
+  },
+  "favoritesEmpty": {
+    "message": "Clic droit sur un dossier pour l’ajouter ici"
   }
 }

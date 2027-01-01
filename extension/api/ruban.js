@@ -430,7 +430,19 @@ function creerRuban(win, t, { annuler }) {
           resserre = actuel || resserre;
           Services.prefs.setIntPref("mail.uidensity", actuel ? 0 : resserre);
         }, presse: () => !pref("mail.uidensity", 1) }),
-        bouton("folderPane", "panel_left_28_regular", BLEU, { ...g, cmd: "cmd_toggleFolderPane", presse: () => !liste()?.paneLayout?.folderPaneSplitter.isCollapsed }),
+        bouton("folderPane", "panel_left_28_regular", BLEU, { ...g, actif: () => !!liste(), menu: deroulant(() => {
+          const coupe = liste().paneLayout.folderPaneSplitter;
+          const ouvert = !coupe.isCollapsed;
+          const actifs = liste().folderPane.activeModes;
+          return [
+            ...lignesRadio([[t("paneNormal"), ouvert, () => coupe.expand()], [t("paneOff"), !ouvert, () => coupe.collapse()]]),
+            doc.createXULElement("menuseparator"),
+            // La dernière partie affichée ne se cache pas : le volet serait vide.
+            ...lignesRadio([["favorites", "favorite"], ["allAccounts", "smart"], ["eachAccount", "all"]].map(([cle, mode]) => [
+              t(cle), actifs.includes(mode), () => basculerSection(liste(), mode), !ouvert || (actifs.length == 1 && actifs[0] == mode),
+            ])),
+          ];
+        }) }),
         bouton("readingPane", "panel_right_28_regular", BLEU, { ...g, actif: () => !!liste(), menu: deroulant(() => {
           const coupe = liste().paneLayout.messagePaneSplitter;
           const ouvert = !coupe.isCollapsed;

@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.10.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.11.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -20,6 +20,7 @@
 - **Ruban** avec les onglets Accueil, Envoi/réception, Dossier et Affichage. La flèche à droite ouvre le choix : ruban classique, ruban simplifié, onglets uniquement, plein écran. Les groupes se replient un à un quand la fenêtre rétrécit. Les flèches, Début et Fin passent d'un onglet à l'autre.
 - **Liste des messages** sur trois lignes : pastille de l'expéditeur, objet, aperçu du texte. Au survol, des boutons permettent d'archiver, de supprimer, de marquer comme lu ou de poser un drapeau.
 - **Onglets Tous / Non lus**, branchés sur le filtre rapide de Thunderbird, et bandeau de date au-dessus de la liste.
+- **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
 - **Densité** en trois niveaux, avec le réglage de Thunderbird.
 - **Recherche** dont les résultats prennent la place de la liste.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
@@ -89,6 +90,8 @@ Liste `PREFS` dans `api/outlook.js`. Seule la valeur **par défaut** est changé
 | `browser.display.background_color.dark` | #292929 | Fond de la rédaction en mode sombre |
 
 ### Disposition posée la première fois
+
+Fonction `premiersFavoris()` (depuis la 3.11.0, une seule fois) : ajoute la partie Favoris au volet, sauf si la personne y a mis d'autres affichages de Thunderbird. Notée et remise en place comme le reste.
 
 Fonction `premiereFois()` : style des boutons, filtre rapide replié, barre d'outils composée, en-tête des dossiers masqué. La barre d'outils n'est pas touchée si la personne l'avait déjà composée. La valeur d'avant est notée dans `extensions.modernribbon.reglagesAvant`. À la désactivation, seuls les réglages que la personne n'a pas modifiés depuis reviennent en arrière.
 
@@ -164,6 +167,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/outlook.js` | Démarrage, arrêt, réglages, liste, message, rédaction, contacts |
 | `api/ruban.js` | Ruban de la fenêtre principale et de la fenêtre d'un message |
 | `api/conversations.js` | Regroupement et pile de messages dans le volet de lecture |
+| `api/dossiers.js` | Volet des dossiers : Favoris, Tous les comptes, chaque compte |
 | `api/signes.js` | Catégories, suivi, importance, menus du clic droit |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
@@ -204,7 +208,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 19 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 20 contrôles :
 
 1. installation ;
 2. boîte de réception ;
@@ -222,9 +226,10 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 14. périodicité ;
 15. fiche d'un évènement ;
 16. série qui garde ses données ;
-17. regroupement accordé au réglage de Thunderbird ;
-18. désactivation sans trace ;
-19. aucune erreur de l'extension dans la console.
+17. volet des dossiers : favoris, tous les comptes ;
+18. regroupement accordé au réglage de Thunderbird ;
+19. désactivation sans trace ;
+20. aucune erreur de l'extension dans la console.
 
 Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
 
@@ -232,6 +237,7 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.11.0 | 20 sur 20, Thunderbird en anglais |
 | macOS | 162.0 | 3.10.1 | 19 sur 19 |
 | macOS | 162.0 | 3.9.1 | 17 sur 17 |
 | macOS | 163.0b4 (bêta) | 3.9.1 | 17 sur 17 |
@@ -284,6 +290,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 
 ## 8. Pièges rencontrés
 
+- **Volet des dossiers.** Les trois parties sont des affichages de Thunderbird (`favorite`, `smart`, `all`). Sous les boîtes communes, Thunderbird répète les comptes : `dossiers.js` l'évite quand « Chaque compte » est affiché, et refait la liste quand il ne l'est plus. Un favori posé sur un dossier jamais ouvert n'apparaît pas tout de suite, même sans l'extension.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.
 - **Fenêtre à moitié habillée.** Si une étape échoue dans une fenêtre, tout y est défait, plutôt que de laisser un mélange.

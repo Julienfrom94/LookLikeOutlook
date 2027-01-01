@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "Non creare più elenchi puntati automatici"
+  },
+  "paneNormal": {
+    "message": "Normale"
+  },
+  "favorites": {
+    "message": "Preferiti"
+  },
+  "allAccounts": {
+    "message": "Tutti gli account"
+  },
+  "eachAccount": {
+    "message": "Ogni account"
+  },
+  "showInFavorites": {
+    "message": "Mostra nei Preferiti"
+  },
+  "favoritesEmpty": {
+    "message": "Clic destro su una cartella per aggiungerla qui"
   }
 }

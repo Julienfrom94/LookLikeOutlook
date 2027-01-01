@@ -215,11 +215,16 @@ r = m.js("""w.document.querySelector('#ol-fiche .ol-fi-tete').lastElementChild.c
   return [e.getProperty('CLASS'),e.getProperty('PRIORITY'),/COUNT=5/.test(e.icalString)].join()""")
 controle("évènement : une série garde ses données", r == "PRIVATE,1,true", r)
 
+r = m.js("""tm.switchToTab(0);const A=tm.currentAbout3Pane,F=A.folderPane,o=[F.activeModes.join('+')];const menu=async n=>{w.document.querySelector('[data-nom=folderPane]').click();await z(400);const k=w.document.getElementById('ol-menu-bouton');k.children[n].doCommand();k.hidePopup();await z(900)};
+  A.gFolder.setFlag(Ci.nsMsgFolderFlags.Favorite);await z(300);o.push(F._modes.favorite.containerList.children.length);const u=A.gFolder.URI;await menu(4);o.push(F.activeModes.join('+'),F._modes.smart.containerList.querySelectorAll(':scope>li[data-server-type]').length);
+  A.folderTree.updateSelection(F._modes.smart.containerList.firstElementChild);await attendre(()=>A.document.querySelector('.ol-commun .ol-dossier')?.textContent=='me@example.test');A.displayFolder(u);await z(900);await menu(4);o.push(F.activeModes.join('+'),A.gFolder.URI==u);A.gFolder.clearFlag(Ci.nsMsgFolderFlags.Favorite);return o.join()""")
+controle("volet des dossiers : favoris, tous les comptes", r == "favorite+all,1,favorite+smart+all,0,favorite+all,true", r)
+
 r = m.js("""tm.switchToTab(0);const o=[];const P=Services.prefs;for(const n of [1,64,0]){P.setIntPref('mailnews.default_view_flags',n);await z(700);o.push(P.getStringPref('extensions.modernribbon.conversations','').split(':')[0])}P.clearUserPref('mailnews.default_view_flags');await z(400);return o.join()""")
 controle("regroupement accordé au réglage de Thunderbird", len(set(str(r).split(","))) == 3, r)
 
-r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const x=await A.getAddonByID('%s');await x.disable();await z(2000);const n=w.document.querySelectorAll('[id^=ol-],[class^=ol-]').length;await x.enable();await z(2500);return n""" % ID)
-controle("désactivation sans trace", r == 0, r)
+r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const x=await A.getAddonByID('%s');await x.disable();await z(2000);const V=tm.currentAbout3Pane,n=w.document.querySelectorAll('[id^=ol-],[class^=ol-]').length+V.document.querySelectorAll('#folderTree [class^=ol-]').length,v=V.folderPane.activeModes.join();await x.enable();await z(2500);return n+' '+v""" % ID)
+controle("désactivation sans trace", r == "0 all", r)
 r = m.js("""return Services.console.getMessageArray().map(x=>{try{x.QueryInterface(Ci.nsIScriptError);return x.errorMessage+' @'+x.sourceName+':'+x.lineNumber}catch(e){return String(x.message||x)}}).filter(x=>/LookLikeOutlook|modern-ribbon/i.test(x)&&!/Layout was forced/.test(x)).slice(0,8).join('\\n')""")
 controle("aucune erreur de l'extension", not r, r)
 fermer(p, m)

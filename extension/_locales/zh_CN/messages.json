@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "不再自动创建项目符号列表"
+  },
+  "paneNormal": {
+    "message": "普通"
+  },
+  "favorites": {
+    "message": "收藏夹"
+  },
+  "allAccounts": {
+    "message": "所有帐户"
+  },
+  "eachAccount": {
+    "message": "各个帐户"
+  },
+  "showInFavorites": {
+    "message": "在收藏夹中显示"
+  },
+  "favoritesEmpty": {
+    "message": "右键单击文件夹可将其添加到此处"
   }
 }

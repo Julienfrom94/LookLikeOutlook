@@ -378,6 +378,10 @@ body#paneLayout:not(.layout-vertical) > #messagePaneSplitter { block-size: var(-
   & .ol-apercu { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ol-gris); }
   & .ol-dossier { flex: none; padding: 0 6px; border-radius: 4px; background: var(--ol-cadre2); color: var(--ol-gris); font-size: 0.9em; }
   & .ol-dossier:empty { display: none; }
+  /* Boîte commune : le compte, avec sa couleur. */
+  & .ol-commun .account-indicator { display: none !important; }
+  & .ol-commun .ol-dossier { display: flex; align-items: center; gap: 5px; max-inline-size: 45%; padding: 0; background: none; overflow: hidden; white-space: nowrap; }
+  & .ol-commun .ol-dossier::before { content: ""; flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--ol-compte); }
 
   /* Ce qui reste visible sans survol : pièce jointe, étiquettes, indicateur. */
   & .tree-button-more, & .button-spam { display: none !important; }
@@ -462,10 +466,30 @@ global-search-bar kbd { display: none !important; }
 
 /* Dossiers : lignes plates sur toute la largeur */
 #folderTree { padding: 6px 0 0 !important; }
-#folderTree .container { border-radius: 0 !important; min-block-size: 34px !important; padding-inline: calc(10px + var(--indent, 0px)) 14px !important; }
+#folderTree .container { border-radius: 0 !important; min-block-size: 30px !important; padding-inline: calc(10px + var(--indent, 0px)) 14px !important; }
 #folderTree li.selected > .container > .name { color: var(--ol-bleu) !important; }
 #folderTree li[data-server-type] > .container > .name { font-weight: 600 !important; }
 #folderTree li:not([data-server-type], .selected) > .container > .name { font-weight: 400 !important; }
+
+/* Les parties du volet : Favoris, Tous les comptes, puis chaque compte (api/dossiers.js) */
+#folderTree > li > .mode-container:has(> .ol-section) { border: 0 !important; padding-inline: 10px 6px; min-block-size: 28px; }
+#folderTree .ol-section { flex: 1; min-inline-size: 0; padding-inline-start: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ol-encre); }
+#folderTree .mode-container .mode-button { opacity: 0; }
+#folderTree .mode-container:hover .mode-button, #folderTree .mode-container .mode-button:focus-visible { opacity: 1; }
+#folderTree > li:not(:first-child) { margin-block-start: 5px; padding-block-start: 4px; border-block-start: 1px solid var(--ol-bord); }
+#folderTree > li[data-mode="all"]:not(:first-child) > .mode-container { display: none; }
+/* Un favori : le dossier, et son compte dessous. Trois « Courrier entrant » côte à côte ne se distinguent que par là. */
+#folderTree > li[data-mode="favorite"] .container:has(> .ol-compte) {
+  display: grid !important; grid-template: 1fr 1fr / auto 1fr; grid-auto-flow: column; column-gap: 6px; min-block-size: 38px !important; padding-inline-start: 16px !important;
+  & > * { grid-row: 1 / 3; align-self: center; }
+  & > .twisty, & > .account-indicator { display: none; }
+  & > :is(.icon, .new-icon) { grid-column: 1; }
+  & > .name { grid-area: 1 / 2; align-self: end; min-inline-size: 0; margin: 0; padding-block: 0; line-height: 1.3; }
+  & > .ol-compte { grid-area: 2 / 2; align-self: start; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88em; line-height: 1.3; font-weight: 400; color: var(--ol-gris); }
+}
+:root[uidensity="compact"] #folderTree > li[data-mode="favorite"] .container:has(> .ol-compte) { min-block-size: 34px !important; }
+:root[uidensity="touch"] #folderTree > li[data-mode="favorite"] .container:has(> .ol-compte) { min-block-size: 46px !important; }
+#folderTree > li > ul[data-ol-vide]:empty::after { content: attr(data-ol-vide); display: block; padding: 2px 14px 8px 16px; font-size: 0.9em; color: var(--ol-gris); }
 
 /* En-tête : Tous / Non lus */
 .ol-choix { display: flex; flex: 0 1 auto; gap: min(18px, 4%); min-inline-size: 0; padding-inline-start: min(46px, 5%); }
@@ -1009,10 +1033,11 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   & #threadTree[rows="thread-card"] {
     --ol-pastille: 26px;
     & .ol-ligne3 { display: none !important; }
+    & .ol-commun .account-indicator { display: inline-flex !important; flex: none; margin: 0 !important; }
     & .ol-pastille { inline-size: 26px; block-size: 26px; font-size: 0.85em; }
     & .thread-card-column:not(.read-status-column) { gap: 0 !important; }
   }
-  & #folderTree .container { min-block-size: 28px !important; }
+  & #folderTree .container { min-block-size: 26px !important; }
   & #unifiedToolbarContent li .unified-toolbar-button { min-block-size: 28px !important; }
   &[ol-redaction] .address-row:not(.hidden) { padding-block: 2px !important; }
   &[ol-redaction] #top-gradient-box { padding-block: 8px !important; }

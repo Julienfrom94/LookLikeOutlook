@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "Больше не создавать маркированные списки автоматически"
+  },
+  "paneNormal": {
+    "message": "Обычный"
+  },
+  "favorites": {
+    "message": "Избранное"
+  },
+  "allAccounts": {
+    "message": "Все учётные записи"
+  },
+  "eachAccount": {
+    "message": "Каждая учётная запись"
+  },
+  "showInFavorites": {
+    "message": "Показывать в избранном"
+  },
+  "favoritesEmpty": {
+    "message": "Щёлкните папку правой кнопкой, чтобы добавить её сюда"
   }
 }

@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.10.1, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.11.0, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -22,6 +22,7 @@ File names, function names and code comments are in French. Names used below are
 - **Ribbon** with Home, Send / Receive, Folder and View tabs. The arrow on the right opens the choices: classic ribbon, simplified ribbon, tabs only, full screen. Groups collapse one by one as the window gets narrower. The arrow keys, Home and End move between tabs.
 - **Message list** on three lines: sender avatar, subject, text preview. On hover, buttons archive, delete, mark as read or flag the message.
 - **All / Unread tabs**, connected to Thunderbird's quick filter, and a date band above the list.
+- **Folder pane** in three parts: Favorites, All accounts, each account. View > Folder pane shows or hides each one; All accounts is hidden at first. Right-click a folder to add it to Favorites; its account is shown underneath. In a shared inbox, each message carries the name and colour of its account.
 - **Density** in three levels, using Thunderbird's own setting.
 - **Search** whose results take the place of the list.
 - **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
@@ -91,6 +92,8 @@ The list is `PREFS` in `api/outlook.js`. Only the **default** value changes: a d
 | `browser.display.background_color.dark` | #292929 | Background of the compose area in dark mode |
 
 ### Layout set the first time
+
+`premiersFavoris()` (since 3.11.0, once only) adds the Favorites part to the folder pane, unless the person has put other Thunderbird views there. It is recorded and undone like the rest.
 
 Function `premiereFois()` ("first time"): button style, quick filter bar collapsed, toolbar filled in, folder pane header hidden. The toolbar is left alone if the person had already customised it. The previous values are noted in `extensions.modernribbon.reglagesAvant`. When the add-on is turned off, only what the person has not changed since goes back.
 
@@ -166,6 +169,7 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | `api/outlook.js` | Startup, shutdown, settings, list, message, compose, contacts |
 | `api/ruban.js` | Ribbon of the main window and of the message window |
 | `api/conversations.js` | Grouping, and the stack of messages in the reading pane |
+| `api/dossiers.js` | Folder pane: Favorites, All accounts, each account |
 | `api/signes.js` | Categories, follow-up, importance, right-click menus |
 | `api/images.js` | Picture tools |
 | `api/police.js`, `api/paragraphe.js` | Font and Paragraph windows |
@@ -206,7 +210,7 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. It makes 19 checks:
+It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. It makes 20 checks:
 
 1. installation;
 2. inbox;
@@ -224,9 +228,10 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 14. recurrence;
 15. event card;
 16. a series keeps its data;
-17. grouping in step with Thunderbird's setting;
-18. disabling leaves no trace;
-19. no error from the add-on in the console.
+17. folder pane: favorites, all accounts;
+18. grouping in step with Thunderbird's setting;
+19. disabling leaves no trace;
+20. no error from the add-on in the console.
 
 Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on Windows at 150% and on Linux. The screenshots are attached to the result.
 
@@ -234,6 +239,7 @@ Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.11.0 | 20 of 20, Thunderbird in English |
 | macOS | 162.0 | 3.10.1 | 19 of 19 |
 | macOS | 162.0 | 3.9.1 | 17 of 17 |
 | macOS | 163.0b4 (beta) | 3.9.1 | 17 of 17 |
@@ -286,6 +292,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 
 ## 8. Lessons learned
 
+- **Folder pane.** The three parts are Thunderbird views (`favorite`, `smart`, `all`). Under the shared folders, Thunderbird repeats the accounts: `dossiers.js` prevents it while "Each account" is shown, and rebuilds the list when it no longer is. A favorite set on a folder that was never opened does not show up at once, even without the add-on.
 - **Lost draft (fixed in 3.9.0).** Adding or removing a style sheet rebuilds the editor of an open compose window, which then forgets that the message was changed. Thunderbird closed it without asking. `retenir()` notes the change before each addition and removal.
 - **Personal setting equal to ours.** Thunderbird does not save a choice identical to the default value. Since the add-on changes that value, the person's choice would disappear. `choixPerso` keeps it.
 - **Half-styled window.** If a step fails in a window, everything is undone there rather than leaving a mixture.

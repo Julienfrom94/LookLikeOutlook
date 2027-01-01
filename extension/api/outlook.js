@@ -354,7 +354,11 @@ function habillerListe(win, annuler) {
       this.querySelector(".ol-nombre").textContent = nombre > 1 ? nombre : "";
       this.querySelector(".ol-lu").classList.toggle("est-lu", message.isRead);
       this.querySelector(".ol-archiver").hidden = !MessageArchiver.canArchive([message], true);
-      this.querySelector(".ol-dossier").textContent = win.gViewWrapper?.isSynthetic ? message.folder.localizedName : "";
+      if (!charge.poserCompte(win, this, message)) {
+        const zone = this.querySelector(".ol-dossier");
+        zone.textContent = win.gViewWrapper?.isSynthetic ? message.folder.localizedName : "";
+        zone.removeAttribute("title");
+      }
       const signes = charge.signesDe(suite.length ? suite : [message]);
       this.setAttribute("aria-description", charge.poserSignes(this, signes, t));
       this.classList.toggle("ol-suivi", signes.suivi);
@@ -385,6 +389,7 @@ function habillerListe(win, annuler) {
   annuler.push(() => win.threadTree?.removeEventListener("toggle-flag", surDrapeau, true));
   charge.observerSuivi(annuler, () => win.threadTree?.invalidate());
   charge.creerMenuMessage(win, t, { annuler, envelopper });
+  charge.habillerDossiers(win, t, { annuler, envelopper });
 
   // 4. Archiver au survol (les autres actions sont celles de Thunderbird).
   const surClic = event => {
@@ -1882,7 +1887,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "conversations.js", "evenement.js", "invitation.js", "ruban.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);
@@ -1920,6 +1925,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       Services.prefs.setStringPref(PREF_CHOIX, JSON.stringify(choix));
     }
     this.premiereFois();
+    this.premiersFavoris();
     // Une mise à jour arrête aussi l'extension : seuls ces deux cas remettent les réglages d'avant.
     const siMoi = module => {
       if (module.id == extension.id) {
@@ -1982,6 +1988,27 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     Services.prefs.setStringPref(PREF_DEBUT, JSON.stringify(notes));
   }
 
+  /** La partie Favoris, ajoutée une seule fois (3.11.0), sauf si la personne a composé son volet autrement. */
+  premiersFavoris() {
+    const notes = lireNotes(PREF_DEBUT);
+    if ("folderTree/mode" in notes) {
+      return;
+    }
+    const xul = Services.xulStore;
+    const lire = attribut => (xul.hasValue(DOC_PRINCIPAL, "folderTree", attribut) ? xul.getValue(DOC_PRINCIPAL, "folderTree", attribut) : null);
+    const avant = lire("mode");
+    const modes = (avant || "all").split(",");
+    notes["folderTree/mode"] = false;
+    if (modes.includes("all") && modes.every(m => charge.SECTIONS.includes(m))) {
+      this.sections = charge.rangerSections([...new Set(["favorite", ...modes])]);
+      notes["folderTree/mode"] = [avant, this.sections.join(",")];
+      notes["folderTree/compact"] = [lire("compact"), "true"];
+      xul.setValue(DOC_PRINCIPAL, "folderTree", "mode", this.sections.join(","));
+      xul.setValue(DOC_PRINCIPAL, "folderTree", "compact", "true");
+    }
+    Services.prefs.setStringPref(PREF_DEBUT, JSON.stringify(notes));
+  }
+
   remettre() {
     let notes = {};
     try {
@@ -2012,6 +2039,13 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       }
       if (id == "quickFilterBar" && avant == "true") {
         [...this.fenetres.keys()].forEach(w => w.quickFilterBar?._showFilterBar(true));
+      }
+      if (id == "folderTree") {
+        for (const { folderPane } of this.fenetres.keys()) {
+          if (folderPane?.isInitialized) {
+            attribut == "mode" ? (folderPane.activeModes = (avant || "all").split(",")) : (folderPane.isCompact = avant == "true");
+          }
+        }
       }
       if (id == "folderPaneHeaderBar") {
         for (const w of this.fenetres.keys()) {
@@ -2088,6 +2122,10 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
           r.refaire();
           if (dejaOuverte && this.replierFiltre) {
             win.quickFilterBar?._showFilterBar(false);
+          }
+          if (dejaOuverte && this.sections && win.folderPane) {
+            win.folderPane.isCompact = true;
+            win.folderPane.activeModes = this.sections;
           }
           if (dejaOuverte && this.masquerEntete && doc.getElementById("folderPaneHeaderBar")) {
             doc.getElementById("folderPaneHeaderBar").hidden = true;

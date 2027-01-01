@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "Dejar de crear viñetas automáticamente"
+  },
+  "paneNormal": {
+    "message": "Normal"
+  },
+  "favorites": {
+    "message": "Favoritos"
+  },
+  "allAccounts": {
+    "message": "Todas las cuentas"
+  },
+  "eachAccount": {
+    "message": "Cada cuenta"
+  },
+  "showInFavorites": {
+    "message": "Mostrar en Favoritos"
+  },
+  "favoritesEmpty": {
+    "message": "Clic derecho en una carpeta para añadirla aquí"
   }
 }

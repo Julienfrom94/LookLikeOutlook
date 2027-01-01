@@ -1270,5 +1270,23 @@
   },
   "bulletsNever": {
     "message": "Aufzählungen nicht mehr automatisch erstellen"
+  },
+  "paneNormal": {
+    "message": "Normal"
+  },
+  "favorites": {
+    "message": "Favoriten"
+  },
+  "allAccounts": {
+    "message": "Alle Konten"
+  },
+  "eachAccount": {
+    "message": "Einzelne Konten"
+  },
+  "showInFavorites": {
+    "message": "In Favoriten anzeigen"
+  },
+  "favoritesEmpty": {
+    "message": "Rechtsklick auf einen Ordner, um ihn hier hinzuzufügen"
   }
 }
