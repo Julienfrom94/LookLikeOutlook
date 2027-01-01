@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.12.1, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.15.2, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -262,10 +262,10 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 26 checks:
+It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 27 checks:
 
 1. installation;
-2. inbox;
+2. inbox, no text cut off;
 3. window buttons not covered;
 4. conversation;
 5. search: combined criteria, cross, criterion not understood;
@@ -278,18 +278,19 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 12. Font window;
 13. live preview in that window: shown at once, removed by Cancel, kept by OK in one undo step;
 14. right-click: tag, follow-up, importance;
-15. creation by dragging in the calendar;
-16. attendees;
-17. Scheduling Assistant;
-18. recurrence;
-19. event card;
-20. a series keeps its data;
-21. tasks: add and edit;
-22. tasks: filter, right-click, tick;
-23. folder pane: favorites, all accounts, order, hiding;
-24. grouping in step with Thunderbird's setting;
-25. disabling leaves no trace, then enabling again;
-26. no error from the add-on in the console.
+15. message in its own window: no needless tab;
+16. creation by dragging in the calendar;
+17. attendees;
+18. Scheduling Assistant;
+19. recurrence;
+20. event card;
+21. a series keeps its data;
+22. tasks: add and edit;
+23. tasks: filter, right-click, tick;
+24. folder pane: favorites, all accounts, order, hiding;
+25. grouping in step with Thunderbird's setting;
+26. disabling leaves no trace, then enabling again;
+27. no error from the add-on in the console.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`.
 
@@ -299,8 +300,12 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.15.2 | 27 of 27 |
+| macOS | 163.0b4 (beta) | 3.15.2 | 27 of 27 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.15.2 | 27 of 27 |
 | macOS | 162.0 | 3.15.1 | 26 of 26 |
 | macOS | 163.0b4 (beta) | 3.15.1 | 26 of 26 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.15.1 | 26 of 26 |
 | macOS | 162.0 | 3.15.0 | 26 of 26 |
 | macOS | 163.0b4 (beta) | 3.15.0 | 26 of 26 |
 | macOS | 162.0 | 3.14.1 | 25 of 25 |
@@ -335,11 +340,10 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - real free/busy servers (Exchange, CalDAV);
 - screen readers;
 - search in a real mailbox, and in a Gmail account, where it should leave out the duplicates from "All Mail";
-- versions 3.10.0 to 3.15.1 on Windows and Linux;
 - the actual opening of the Mac's Contacts application;
 - moving an event with the mouse in Month view;
 - dragging a task to the calendar;
-- the Tasks tab on Windows and Linux;
+- on Windows and Linux, anything the automatic test does not cover;
 - Cmd+K or Ctrl+K after the last style adjustment of 3.9.0;
 - proofreading of the translations by native speakers.
 
@@ -351,7 +355,8 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 4. Commit and push to `main`.
 5. Run the "Windows and Linux" test on GitHub, wait for the three results, look at the screenshots.
 6. Create the GitHub release `vX.Y.Z` with the file `looklikeoutlook.xpi`.
-7. Send the same file to the catalogue, with the release notes and the notes for reviewers.
+7. If the look has changed, redo the screenshots: `python3 outils/captures.py <Thunderbird in English> looklikeoutlook.xpi docs/screenshots`. Names and messages are invented.
+8. Send the same file to the catalogue, with the release notes and the notes for reviewers.
 
 **At each major version of Thunderbird**, about once a month, the add-on stays off until `strict_max_version` has been raised. It is best to test each beta as soon as it is out.
 
@@ -385,6 +390,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - **Tests and an open Thunderbird.** On a Mac, opening an application that is already running brings it to the front. A test without a window therefore kept people from opening their own Thunderbird: nothing showed up. `essais/systeme.py` starts from a temporary copy of the application.
 - **Search panel.** The box is the only source: a control changes the text, then the panel is repainted from it. The field being typed in is not repainted, otherwise the cursor would jump.
 - **Colour of panels and menus (fixed in 3.15.1).** Thunderbird sets `--panel-background-color` with a rule more specific than a single class. It needs `!important`, set once in `outlook.css`. A screenshot of the window does not show panels: measure the colour of their `content` part.
+- **Access keys (fixed in 3.15.2).** On Windows and Linux, an access key that is missing from a label is added after it: "To do (M)". To rename one of Thunderbird's labels, use `renommerLibelle()`, which removes the key when needed. On a Mac nothing shows; the test looks for these keys.
 - **Timers at startup.** A `setTimeout` that puts our additions back must be cancelled when the add-on is disabled, otherwise they come back right after.
 - **Lost draft (fixed in 3.9.0).** Adding or removing a style sheet rebuilds the editor of an open compose window, which then forgets that the message was changed. Thunderbird closed it without asking. `retenir()` notes the change before each addition and removal.
 - **Personal setting equal to ours.** Thunderbird does not save a choice identical to the default value. Since the add-on changes that value, the person's choice would disappear. `choixPerso` keeps it.

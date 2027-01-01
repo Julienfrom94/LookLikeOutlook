@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.12.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.15.2, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -260,10 +260,10 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 26 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 27 contrôles :
 
 1. installation ;
-2. boîte de réception ;
+2. boîte de réception, aucun texte rogné ;
 3. boutons de fenêtre dégagés ;
 4. conversation ;
 5. recherche : critères combinés, croix, critère non compris ;
@@ -276,18 +276,19 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 12. fenêtre Police ;
 13. aperçu direct de cette fenêtre : visible aussitôt, retiré par Annuler, gardé par OK en une seule étape d'annulation ;
 14. clic droit : étiquette, suivi, importance ;
-15. création en glissant dans l'agenda ;
-16. participants ;
-17. Assistant Planification ;
-18. périodicité ;
-19. fiche d'un évènement ;
-20. série qui garde ses données ;
-21. tâches : ajouter et modifier ;
-22. tâches : filtre, clic droit, cocher ;
-23. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
-24. regroupement accordé au réglage de Thunderbird ;
-25. désactivation sans trace, puis réactivation ;
-26. aucune erreur de l'extension dans la console.
+15. message dans sa fenêtre : pas d'onglet inutile ;
+16. création en glissant dans l'agenda ;
+17. participants ;
+18. Assistant Planification ;
+19. périodicité ;
+20. fiche d'un évènement ;
+21. série qui garde ses données ;
+22. tâches : ajouter et modifier ;
+23. tâches : filtre, clic droit, cocher ;
+24. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
+25. regroupement accordé au réglage de Thunderbird ;
+26. désactivation sans trace, puis réactivation ;
+27. aucune erreur de l'extension dans la console.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
 
@@ -297,8 +298,12 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.15.2 | 27 sur 27 |
+| macOS | 163.0b4 (bêta) | 3.15.2 | 27 sur 27 |
+| Windows, Windows à 150 %, Linux | 162.0 | 3.15.2 | 27 sur 27 |
 | macOS | 162.0 | 3.15.1 | 26 sur 26 |
 | macOS | 163.0b4 (bêta) | 3.15.1 | 26 sur 26 |
+| Windows, Windows à 150 %, Linux | 162.0 | 3.15.1 | 26 sur 26 |
 | macOS | 162.0 | 3.15.0 | 26 sur 26 |
 | macOS | 163.0b4 (bêta) | 3.15.0 | 26 sur 26 |
 | macOS | 162.0 | 3.14.1 | 25 sur 25 |
@@ -333,11 +338,10 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - de vrais serveurs de disponibilité (Exchange, CalDAV) ;
 - les lecteurs d'écran ;
 - la recherche dans une vraie boîte, et sur un compte Gmail, où elle doit écarter les doublons de « Tous les messages » ;
-- les versions 3.10.0 à 3.15.1 sous Windows et Linux ;
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
 - le glisser d'une tâche vers l'agenda ;
-- l'onglet Tâches sous Windows et Linux ;
+- sous Windows et Linux, tout ce que l'essai automatique ne couvre pas ;
 - Cmd+K ou Ctrl+K après le dernier ajustement de style de la 3.9.0 ;
 - la relecture des traductions par des personnes dont c'est la langue.
 
@@ -349,7 +353,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 4. Enregistrer et pousser sur `main`.
 5. Lancer l'essai « Windows and Linux » sur GitHub, attendre les trois résultats, regarder les photos.
 6. Créer la version GitHub `vX.Y.Z` avec le fichier `looklikeoutlook.xpi`.
-7. Envoyer le même fichier au catalogue, avec les notes de version et les notes aux relecteurs.
+7. Si l'aspect a changé, refaire les captures : `python3 outils/captures.py <Thunderbird en anglais> looklikeoutlook.xpi docs/screenshots`. Les noms et les messages sont inventés.
+8. Envoyer le même fichier au catalogue, avec les notes de version et les notes aux relecteurs.
 
 **À chaque version majeure de Thunderbird**, environ une fois par mois, l'extension est désactivée tant que `strict_max_version` n'a pas été relevé. Le mieux est d'essayer la bêta dès sa sortie.
 
@@ -383,6 +388,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Essais et Thunderbird ouvert.** Sur Mac, ouvrir une application déjà lancée la ramène devant. Un essai sans écran empêchait donc d'ouvrir son propre Thunderbird : rien ne s'affichait. `essais/systeme.py` lance depuis une copie temporaire de l'application.
 - **Panneau de recherche.** Le champ est la seule source : une commande modifie le texte, puis le panneau se repeint d'après lui. La case où l'on écrit n'est pas repeinte, sinon le curseur sauterait.
 - **Couleur des panneaux et des menus (corrigé en 3.15.1).** Thunderbird règle `--panel-background-color` avec une règle plus précise qu'une simple classe. Il faut `!important`, posé une seule fois dans `outlook.css`. Une photo de la fenêtre ne montre pas les panneaux : mesurer la couleur de leur partie `content`.
+- **Touches d'accès (corrigé en 3.15.2).** Sous Windows et Linux, une touche d'accès absente du libellé s'ajoute à la suite : « To do (M) ». Pour renommer un libellé de Thunderbird, passer par `renommerLibelle()`, qui retire la touche au besoin. Sur Mac, rien ne se voit ; l'essai cherche ces touches.
 - **Minuteurs au démarrage.** Un `setTimeout` qui repose nos ajouts doit être annulé à la désactivation, sinon ils reviennent juste après.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.

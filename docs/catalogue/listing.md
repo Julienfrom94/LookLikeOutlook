@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.9.1
+# Catalogue listing for LookLikeOutlook 3.15.2
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,7 +13,7 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.9.1.xpi` |
+| File | `looklikeoutlook-3.15.2.xpi` |
 | Source code | Not needed: nothing is minified or compiled |
 
 ## Describe the add-on
@@ -46,6 +46,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Ribbon with Home, Send / Receive, Folder and View tabs. The small arrow on its right switches between classic, simplified and tabs only.</li>
 <li>Sender avatars, a preview line, quick actions when you hover over a message, and All / Unread tabs.</li>
 <li>Conversations in the list and in the reading pane, or separate messages.</li>
+<li>Folder pane with your favorites at the top, and one shared inbox for all your accounts if you want it.</li>
 <li>Colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and tasks.</li>
 <li>Search with criteria such as from:, to:, cc:, date: or is:unread, combined with AND, OR and NOT. Click the search box to pick dates, people, unread or attachments instead of typing.</li>
 </ul>
@@ -116,7 +117,7 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.9.1**
+**Release notes for 3.15.2**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
@@ -139,6 +140,7 @@ WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
 - api/ruban.js: main ribbon. api/conversations.js: conversations. api/signes.js: tags, follow-up, context menus.
 - api/requete.js: parser of the search box. api/recherche.js: goes through the message headers, and reads the Gloda index (SELECT only) for message text and attachment names.
+- api/dossiers.js: folder pane. api/taches.js: Tasks tab.
 - api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/theme.js: colours.
@@ -146,8 +148,10 @@ Comments are in French. docs/DOCUMENTATION.md in the repository describes the ar
 
 POINTS YOU MAY WANT TO CHECK
 - Network: no fetch, XMLHttpRequest, WebSocket or remote script. Free/busy information comes from Thunderbird's own cal.freeBusyService.
-- innerHTML: only read, to detect a change (api/police.js). Never assigned.
+- innerHTML: only read, to detect a change (api/police.js). Never assigned. DOMParser: used once, to give a size to an SVG picture that the user inserts (api/images.js); the picture is then turned into a PNG.
 - nsIProcess: used once, in habillerContacts (api/outlook.js), on macOS only. When the user clicks "Edit in Contacts" on a card of the system address book, or double-clicks it, /usr/bin/open receives an addressbook:// link with the card's identifier.
+- Search: I know the guide prefers browser.messages.query() to an Experiment that uses Gloda. Most criteria (sender, recipients, date, size, tags, flags, folder) are tested on the message headers, because they can be combined with AND, OR, NOT and parentheses, and the results open in Thunderbird's own message list. Gloda is used for one thing only, in lireIndex (api/recherche.js): one SELECT that finds the words typed in message text or attachment names. I can move that lookup to messages.query() if you prefer.
+- Icon names: a few are assembled in the code (for example person_add / person_delete in api/evenement.js), so a text search can make a used icon look unused.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
 - Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
 - Changes to sent messages: the header block in replies and forwards, the signature separator, and automatic bullets. All three are described in the listing and can be turned off on the options page.
@@ -158,15 +162,17 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 2. Use the arrow at the right end of the ribbon to switch between classic and simplified.
 3. Right-click a message: Categorize, then Follow up > Tomorrow. A task is created in the calendar (in a new profile, open the calendar once first).
 4. Reply to a message: ribbon, header block above the quoted text. The small arrow under "Basic text" opens the Font window; changes show in the message at once and Cancel removes them.
-5. Open the calendar, drag across a few hours: the event window opens. Add two addresses, then open Scheduling Assistant.
-6. Click an event in the calendar: its card opens.
-7. Disable the add-on: Thunderbird's own interface returns.
+5. Click the search box: a panel opens. Pick "7 days", then Search. The criteria appear above the results. The "?" lists everything you can type.
+6. Open the calendar, drag across a few hours: the event window opens. Add two addresses, then open Scheduling Assistant.
+7. Click an event in the calendar: its card opens.
+8. Open the Tasks tab, type a task in "Add a task" and press Enter. Edit it in the pane on the right.
+9. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 21 checks in a throwaway profile (17 in 3.9.1). 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 27 checks in a throwaway profile. 3.15.2 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
-"experiment_apis" and "browser.modernRibbon" are reported because of the Experiment.
+"experiment_apis" and "modernRibbon" are reported because of the Experiment.
 
 THIRD-PARTY FILES
 No third-party code. Icons: Fluent UI System Icons 1.1.348, MIT, https://www.npmjs.com/package/@fluentui/svg-icons/v/1.1.348 . Emoji names: emojibase-data 16.0.3, MIT, https://www.npmjs.com/package/emojibase-data/v/16.0.3 . Both are reduced by the scripts in "outils"; VENDORS.md explains how.
@@ -174,18 +180,20 @@ No third-party code. Icons: Fluent UI System Icons 1.1.348, MIT, https://www.npm
 
 ## Screenshots
 
-All are 2400 × 1800 PNG files, in [`docs/screenshots`](../screenshots). Names and messages are invented.
+All are 2400 × 1800 PNG files, in [`docs/screenshots`](../screenshots), made by `outils/captures.py`. Names, messages and availability are invented.
 
 | Order | File | Caption |
 |---|---|---|
 | 1 | `01-mail.png` | Mail with the classic ribbon, sender avatars and preview lines |
-| 2 | `02-conversation-dark.png` | A conversation in dark mode, newest message on top |
-| 3 | `03-compose.png` | Compose window with the full ribbon and the attachment above the text |
-| 4 | `04-calendar.png` | Click an event to see its details and join the call |
-| 5 | `05-meeting.png` | Meeting window with attendees and their answers |
-| 6 | `06-scheduling.png` | Scheduling Assistant. Hatched rows: the calendar server gave no information |
-| 7 | `08-invitation.png` | An invitation you received, shown as a card |
-| 8 | `07-message.png` | A message in its own window, with its ribbon |
+| 2 | `02-search.png` | Click the search box to pick people, dates and attachments, or type the criteria yourself |
+| 3 | `03-conversation-dark.png` | A conversation in dark mode, newest message on top |
+| 4 | `04-compose.png` | Compose window with the full ribbon and the attachment above the text |
+| 5 | `05-calendar.png` | Click an event to see its details and join the call |
+| 6 | `06-meeting.png` | Meeting window with attendees and their answers |
+| 7 | `07-scheduling.png` | Scheduling Assistant. Hatched row: the calendar server gave no information |
+| 8 | `08-tasks.png` | Tasks grouped by due date. Edit the selected one in the pane on the right |
+| 9 | `09-invitation.png` | An invitation you received, shown as a card |
+| 10 | `10-message.png` | A message in its own window, with its ribbon |
 
 ## French version
 
@@ -207,6 +215,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Ruban avec les onglets Accueil, Envoi/réception, Dossier et Affichage. La petite flèche à droite permet de choisir le ruban classique, le ruban simplifié ou les onglets seuls.</li>
 <li>Pastilles des expéditeurs, ligne d’aperçu, actions rapides au survol d’un message, onglets Tous / Non lus.</li>
 <li>Conversations dans la liste et dans le volet de lecture, ou messages séparés.</li>
+<li>Volet des dossiers avec vos favoris en haut et, si vous le souhaitez, une boîte de réception commune à tous vos comptes.</li>
 <li>Catégories de couleur, suivi avec échéance et importance. Ce sont les étiquettes, les étoiles et les tâches de Thunderbird.</li>
 <li>Recherche par critères, comme de:, à:, cc:, date: ou est:nonlu, combinés avec ET, OU et SAUF. Un clic dans le champ permet de choisir dates, personnes, non lus ou pièces jointes sans rien taper.</li>
 </ul>
@@ -226,7 +235,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Les invitations et les réponses reçues s’affichent sous forme de carte.</li>
 </ul>
 
-Les contacts et les tâches suivent le même style.
+L’onglet Tâches est disposé comme le courrier : une liste groupée par échéance, et un volet pour modifier la tâche choisie. Les contacts suivent le même style.
 
 <b>Ce que l’extension change dans Thunderbird</b>
 <ul>
@@ -279,10 +288,12 @@ Si vous aviez installé une version précédente depuis un fichier, enregistrez 
 | Ordre | Légende |
 |---|---|
 | 1 | Le courrier avec le ruban classique, les pastilles et les aperçus |
-| 2 | Une conversation en mode sombre, le message le plus récent en haut |
-| 3 | La rédaction, avec le ruban complet et la pièce jointe au-dessus du texte |
-| 4 | Un clic sur un évènement montre ses détails et permet de rejoindre la réunion |
-| 5 | La fenêtre de réunion, avec les participants et leurs réponses |
-| 6 | L’Assistant Planification. Lignes hachurées : le serveur d’agenda n’a donné aucune information |
-| 7 | Une invitation reçue, présentée sous forme de carte |
-| 8 | Un message dans sa propre fenêtre, avec son ruban |
+| 2 | Un clic dans la recherche permet de choisir personnes, dates et pièces jointes, ou d’écrire les critères soi-même |
+| 3 | Une conversation en mode sombre, le message le plus récent en haut |
+| 4 | La rédaction, avec le ruban complet et la pièce jointe au-dessus du texte |
+| 5 | Un clic sur un évènement montre ses détails et permet de rejoindre la réunion |
+| 6 | La fenêtre de réunion, avec les participants et leurs réponses |
+| 7 | L’Assistant Planification. Ligne hachurée : le serveur d’agenda n’a donné aucune information |
+| 8 | Les tâches, groupées par échéance. Celle qui est choisie se modifie dans le volet de droite |
+| 9 | Une invitation reçue, présentée sous forme de carte |
+| 10 | Un message dans sa propre fenêtre, avec son ruban |
