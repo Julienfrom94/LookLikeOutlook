@@ -1,15 +1,16 @@
 # Changelog
 
-## 3.15.2 (not released yet)
+## 3.15.2 (2027-01-01)
 
 **Improved**
 - A message opened in its own window no longer shows a lone "Message" tab above the ribbon. It only comes back when the ribbon is set to "tabs only", where it opens the ribbon.
+- New icon: the coloured buttons of the ribbon above an envelope.
 
 **Fixed**
 - Message list: the bottom of letters such as g and p was cut off in the preview line.
 - On Windows and Linux, a stray letter followed some labels: "To do (M)" in the Tasks tab, "End time (U)" in the event window.
 
-## 3.15.1 (not released yet)
+## 3.15.1 (2027-01-01, released with 3.15.2)
 
 **Improved**
 - Search panel: the selected date and folder buttons are now solid blue, and a paperclip marks "With attachment".
@@ -17,7 +18,7 @@
 **Fixed**
 - Panels and menus had Thunderbird's grey background instead of white (or the dark tone of the theme): search panel, search help, task dates, compose palettes, right-click menus and their submenus.
 
-## 3.15.0 (not released yet)
+## 3.15.0 (2027-01-01, released with 3.15.2)
 
 **New**
 - Click the search box to unfold a panel of ready-made choices: From and To, dates (today, yesterday, 7 days, 30 days, this year, or two dates picked in a calendar), unread, with attachment, flagged, high importance, sent to me, sent by me, this folder only, trash and junk included.
@@ -27,14 +28,14 @@
 **Fixed**
 - On Windows and Linux, and in German, the search box showed a stray "+" after "Search…".
 
-## 3.14.1 (not released yet)
+## 3.14.1 (2027-01-01, released with 3.15.2)
 
 **Fixed**
 - Tasks tab: after the add-on was turned off and on again, the Today Pane no longer folded itself. It now does, as in the calendar.
 - Tasks tab: right after typing a note, the first click on another task could be lost, and the date panel could close at once.
 - Tasks tab: opening the full window within two seconds of typing a note showed the old note, and saving there erased the new one.
 
-## 3.14.0 (not released yet)
+## 3.14.0 (2027-01-01, released with 3.15.2)
 
 **New**
 - The search box understands criteria: `from:`, `to:`, `cc:`, `bcc:`, `with:`, `subject:`, `body:`, `file:`, `tag:`, `in:`, `account:`, `date:`, `since:`, `after:`, `before:`, `size:`, `is:unread`… They work in the seven languages (`de:julien à:marie` in French), and the English words work everywhere.
@@ -47,7 +48,7 @@
 - Trash and junk are left out, as before, but one click includes them.
 - "Messages from the same sender" and the contacts suggested by the search box use the same search.
 
-## 3.13.0 (not released yet)
+## 3.13.0 (2027-01-01, released with 3.15.2)
 
 **New**
 - The Tasks tab is laid out like the mail: filters with icons on the left, a list grouped by due date (Overdue, Today, Tomorrow, This week…) in the middle, and the selected task on the right.
@@ -60,7 +61,7 @@
 - Today and Next 7 days only list tasks that are due or started by then, and Overdue no longer includes tasks due later today.
 - The Today Pane folds itself once in the Tasks tab, as it already did in the calendar. The small calendar, which did nothing there, is hidden in this tab.
 
-## 3.12.1 (not released yet)
+## 3.12.1 (2027-01-01, released with 3.15.2)
 
 **New**
 - Folder pane: the "…" button next to Favorites or All accounts can hide that part. View > Folder pane brings it back, and so does adding a favorite.
@@ -68,7 +69,7 @@
 **Fixed**
 - Folder pane: All accounts went below the accounts when it was turned on from Thunderbird's own View > Folders menu. It now always appears between Favorites and the accounts.
 
-## 3.12.0 (not released yet)
+## 3.12.0 (2027-01-01, released with 3.15.2)
 
 **New**
 - Live preview in the Font and Paragraph windows: every change shows in the message at once, before you confirm. OK, or a click outside the window, keeps the result as a single undo step. Cancel or Esc puts the message back exactly as it was.
@@ -76,7 +77,7 @@
 **Fixed**
 - Paragraph window, in a message written without paragraphs: a quotation in the selection is no longer removed, and empty lines now get the same settings as the lines around them.
 
-## 3.11.0 (not released yet)
+## 3.11.0 (2027-01-01, released with 3.15.2)
 
 **New**
 - The folder pane has up to three parts, like Outlook: **Favorites** at the top, **All accounts** (one shared inbox, drafts, sent…), then each account. View > Folder pane shows or hides each part. Favorites is on from the start, All accounts is off.

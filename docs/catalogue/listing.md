@@ -5,7 +5,7 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 - [Upload](#upload)
 - [Describe the add-on](#describe-the-add-on)
 - [Notes for reviewers](#notes-for-reviewers)
-- [Screenshots](#screenshots)
+- [Icon and screenshots](#icon-and-screenshots)
 - [French version](#french-version)
 
 ## Upload
@@ -178,22 +178,73 @@ THIRD-PARTY FILES
 No third-party code. Icons: Fluent UI System Icons 1.1.348, MIT, https://www.npmjs.com/package/@fluentui/svg-icons/v/1.1.348 . Emoji names: emojibase-data 16.0.3, MIT, https://www.npmjs.com/package/emojibase-data/v/16.0.3 . Both are reduced by the scripts in "outils"; VENDORS.md explains how.
 ```
 
-## Screenshots
+## Icon and screenshots
 
-All are 2400 × 1800 PNG files, in [`docs/screenshots`](../screenshots), made by `outils/captures.py`. Names, messages and availability are invented.
+These are added on the add-on's own page, after the upload.
 
-| Order | File | Caption |
-|---|---|---|
-| 1 | `01-mail.png` | Mail with the classic ribbon, sender avatars and preview lines |
-| 2 | `02-search.png` | Click the search box to pick people, dates and attachments, or type the criteria yourself |
-| 3 | `03-conversation-dark.png` | A conversation in dark mode, newest message on top |
-| 4 | `04-compose.png` | Compose window with the full ribbon and the attachment above the text |
-| 5 | `05-calendar.png` | Click an event to see its details and join the call |
-| 6 | `06-meeting.png` | Meeting window with attendees and their answers |
-| 7 | `07-scheduling.png` | Scheduling Assistant. Hatched row: the calendar server gave no information |
-| 8 | `08-tasks.png` | Tasks grouped by due date. Edit the selected one in the pane on the right |
-| 9 | `09-invitation.png` | An invitation you received, shown as a card |
-| 10 | `10-message.png` | A message in its own window, with its ribbon |
+**Icon:** [`icon-512.png`](icon-512.png), 512 × 512. It is the add-on's own `icons/logo.svg`, drawn for this project.
+
+**Screenshots:** ten PNG files of 2400 × 1800, in [`docs/screenshots`](../screenshots), made by `outils/captures.py`. Names, messages and availability are invented. Add them in this order, and paste each description into the caption field.
+
+1. `01-mail.png`
+
+   ```
+   Your mail with the layout you know from Outlook. The main actions are in the ribbon at the top, and each message shows its sender, its subject and a line of preview.
+   ```
+
+2. `02-search.png`
+
+   ```
+   Click the search box to pick people, dates, attachments or unread messages. Your choices appear in the box as criteria, which you can also type yourself: from:sofia since:30d file:yes.
+   ```
+
+3. `03-conversation-dark.png`
+
+   ```
+   A conversation in dark mode. The newest message is open at the top, and the earlier ones unfold with a click.
+   ```
+
+4. `04-compose.png`
+
+   ```
+   The compose window and its full ribbon: fonts, colours, lists, tables, pictures and emoji. Attachments stay visible above the text.
+   ```
+
+5. `05-calendar.png`
+
+   ```
+   The calendar in week view. Click an event to see its time, its attendees and its notes, then join the meeting from the same card.
+   ```
+
+6. `06-meeting.png`
+
+   ```
+   The meeting window. The dot next to each name shows who accepted, who answered "tentative" and who has not replied yet.
+   ```
+
+7. `07-scheduling.png`
+
+   ```
+   The Scheduling Assistant shows when everyone is free, if their calendar server shares it. A hatched row means that the server gave no information.
+   ```
+
+8. `08-tasks.png`
+
+   ```
+   Your tasks, grouped by due date. Select one to change its date, reminder, category or notes in the pane on the right.
+   ```
+
+9. `09-invitation.png`
+
+   ```
+   An invitation you received, shown as a card with the time, the place and the attendees' answers. It also tells you when you already have something planned.
+   ```
+
+10. `10-message.png`
+
+    ```
+    A message opened in its own window, with its own ribbon to reply, file, categorize, print or zoom.
+    ```
 
 ## French version
 
@@ -283,17 +334,64 @@ Première version dans le catalogue de Thunderbird, pour Thunderbird 162 et 163.
 Si vous aviez installé une version précédente depuis un fichier, enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
 ```
 
-**Légendes des captures**
+**Descriptions des captures**
 
-| Ordre | Légende |
-|---|---|
-| 1 | Le courrier avec le ruban classique, les pastilles et les aperçus |
-| 2 | Un clic dans la recherche permet de choisir personnes, dates et pièces jointes, ou d’écrire les critères soi-même |
-| 3 | Une conversation en mode sombre, le message le plus récent en haut |
-| 4 | La rédaction, avec le ruban complet et la pièce jointe au-dessus du texte |
-| 5 | Un clic sur un évènement montre ses détails et permet de rejoindre la réunion |
-| 6 | La fenêtre de réunion, avec les participants et leurs réponses |
-| 7 | L’Assistant Planification. Ligne hachurée : le serveur d’agenda n’a donné aucune information |
-| 8 | Les tâches, groupées par échéance. Celle qui est choisie se modifie dans le volet de droite |
-| 9 | Une invitation reçue, présentée sous forme de carte |
-| 10 | Un message dans sa propre fenêtre, avec son ruban |
+1. `01-mail.png`
+
+   ```
+   Votre courrier, avec la disposition que vous connaissez d’Outlook. Les actions principales sont dans le ruban, en haut, et chaque message montre son expéditeur, son objet et une ligne d’aperçu.
+   ```
+
+2. `02-search.png`
+
+   ```
+   Cliquez dans la recherche pour choisir des personnes, des dates, les pièces jointes ou les non lus. Vos choix s’inscrivent dans le champ sous forme de critères, que vous pouvez aussi taper vous-même.
+   ```
+
+3. `03-conversation-dark.png`
+
+   ```
+   Une conversation en mode sombre. Le message le plus récent est ouvert en haut, et les précédents se déplient d’un clic.
+   ```
+
+4. `04-compose.png`
+
+   ```
+   La fenêtre de rédaction et son ruban complet : polices, couleurs, listes, tableaux, images et emojis. Les pièces jointes restent visibles au-dessus du texte.
+   ```
+
+5. `05-calendar.png`
+
+   ```
+   L’agenda en vue semaine. Cliquez sur un évènement pour voir son horaire, ses participants et ses notes, puis rejoignez la réunion depuis la même fiche.
+   ```
+
+6. `06-meeting.png`
+
+   ```
+   La fenêtre de réunion. Le rond à côté de chaque nom montre qui a accepté, qui a répondu « provisoire » et qui n’a pas encore répondu.
+   ```
+
+7. `07-scheduling.png`
+
+   ```
+   L’Assistant Planification montre quand tout le monde est libre, si le serveur d’agenda de chacun le partage. Une ligne hachurée signifie que le serveur n’a donné aucune information.
+   ```
+
+8. `08-tasks.png`
+
+   ```
+   Vos tâches, groupées par échéance. Choisissez-en une pour modifier sa date, son rappel, sa catégorie ou ses notes dans le volet de droite.
+   ```
+
+9. `09-invitation.png`
+
+   ```
+   Une invitation reçue, présentée sous forme de carte avec l’horaire, le lieu et les réponses des participants. Elle signale aussi quand vous avez déjà quelque chose de prévu.
+   ```
+
+10. `10-message.png`
+
+    ```
+    Un message ouvert dans sa propre fenêtre, avec son ruban pour répondre, classer, ajouter une catégorie, imprimer ou zoomer.
+    ```
