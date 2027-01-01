@@ -77,7 +77,7 @@ Found a problem? [Open an issue](../../issues) with your Thunderbird version, yo
 
 `./emballer.sh` creates `looklikeoutlook.xpi` from the `extension` folder. The scripts in `outils` download the icons and the emoji names again, and write the translations. `python essais/systeme.py <thunderbird> looklikeoutlook.xpi photos` runs the automatic test in a throwaway profile. Code comments are in French.
 
-More: [changelog](CHANGELOG.md), [full documentation (in French)](docs/DOCUMENTATION.md), [third-party files](VENDORS.md).
+More: [changelog](CHANGELOG.md), [full documentation](docs/DOCUMENTATION.md), [third-party files](VENDORS.md).
 
 ## Licence
 
@@ -110,4 +110,4 @@ Deux réglages changent les mails envoyés : le bloc De / Envoyé / À / Objet d
 
 **Limites :** l'Assistant Planification ne montre la disponibilité des autres que si le serveur d'agenda la partage ; sur Mac, les contacts du carnet d'adresses du système se lisent mais ne se modifient pas dans Thunderbird ; il n'y a pas d'Actions rapides, d'annuaire des salles ni de blocage d'expéditeur.
 
-Pour aller plus loin : [documentation complète](docs/DOCUMENTATION.md) et [historique (en anglais)](CHANGELOG.md).
+Pour aller plus loin : [documentation complète](docs/DOCUMENTATION.fr.md) et [historique (en anglais)](CHANGELOG.md).

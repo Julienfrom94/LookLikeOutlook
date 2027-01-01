@@ -1,286 +1,290 @@
-# Documentation de LookLikeOutlook
+# LookLikeOutlook documentation
 
-État du projet à la version 3.9.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+*[Version française](DOCUMENTATION.fr.md)*
 
-1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
-2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
-3. [Comment elle est construite](#3-comment-elle-est-construite)
-4. [Travailler sur le code](#4-travailler-sur-le-code)
-5. [Tester](#5-tester)
-6. [Publier une version](#6-publier-une-version)
-7. [Limites connues](#7-limites-connues)
-8. [Pièges rencontrés](#8-pièges-rencontrés)
+State of the project at version 3.9.1, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
-## 1. Ce que fait l'extension
+1. [What the add-on does](#1-what-the-add-on-does)
+2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
+3. [How it is built](#3-how-it-is-built)
+4. [Working on the code](#4-working-on-the-code)
+5. [Testing](#5-testing)
+6. [Publishing a version](#6-publishing-a-version)
+7. [Known limits](#7-known-limits)
+8. [Lessons learned](#8-lessons-learned)
 
-### Fenêtre principale
+File names, function names and code comments are in French. Names used below are explained where they appear.
 
-- **Ruban** avec les onglets Accueil, Envoi/réception, Dossier et Affichage. La flèche à droite ouvre le choix : ruban classique, ruban simplifié, onglets uniquement, plein écran. Les groupes se replient un à un quand la fenêtre rétrécit. Les flèches, Début et Fin passent d'un onglet à l'autre.
-- **Liste des messages** sur trois lignes : pastille de l'expéditeur, objet, aperçu du texte. Au survol, des boutons permettent d'archiver, de supprimer, de marquer comme lu ou de poser un drapeau.
-- **Onglets Tous / Non lus**, branchés sur le filtre rapide de Thunderbird, et bandeau de date au-dessus de la liste.
-- **Densité** en trois niveaux, avec le réglage de Thunderbird.
-- **Recherche** dont les résultats prennent la place de la liste.
-- **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
+## 1. What the add-on does
+
+### Main window
+
+- **Ribbon** with Home, Send / Receive, Folder and View tabs. The arrow on the right opens the choices: classic ribbon, simplified ribbon, tabs only, full screen. Groups collapse one by one as the window gets narrower. The arrow keys, Home and End move between tabs.
+- **Message list** on three lines: sender avatar, subject, text preview. On hover, buttons archive, delete, mark as read or flag the message.
+- **All / Unread tabs**, connected to Thunderbird's quick filter, and a date band above the list.
+- **Density** in three levels, using Thunderbird's own setting.
+- **Search** whose results take the place of the list.
+- **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
 
 ### Conversations
 
-- Trois regroupements : par conversation, messages séparés, par critère de tri. Le choix est le même dans le menu de l'extension et dans les paramètres de Thunderbird, dans les deux sens.
-- Une conversation repliée est présentée par son message le plus récent.
-- Le volet de lecture empile les messages : le plus récent en haut, le plus récent en bas, ou chaque message séparément. Les réponses envoyées y figurent quand l'index de Thunderbird les connaît.
+- Three groupings: by conversation, separate messages, by sort criterion. The add-on's menu and Thunderbird's settings always show the same choice, whichever was changed.
+- A collapsed conversation is represented by its most recent message.
+- The reading pane stacks the messages: newest on top, newest on bottom, or each message separately. Sent replies are included when Thunderbird's index knows them.
 
-### Catégories, suivi, importance
+### Categories, follow-up, importance
 
-- **Catégories :** ce sont les étiquettes de Thunderbird, montrées par un carré de couleur. Elles servent aussi aux réunions.
-- **Suivi :** c'est l'étoile de Thunderbird, présentée en drapeau. Une échéance crée une tâche dans l'agenda, avec un lien vers le message. Un clic sur le drapeau termine la tâche.
-- **Importance :** un point d'exclamation ou une flèche dans la liste, et une phrase dans le message.
-- **Clic droit** dans l'ordre d'Outlook. Les commandes de Thunderbird sont déplacées, pas supprimées ; celles qui n'ont pas d'équivalent dans Outlook sont dans « Autres actions ».
+- **Categories** are Thunderbird's tags, shown as a coloured square. Meetings use them too.
+- **Follow-up** is Thunderbird's star, shown as a flag. A due date creates a task in the calendar, with a link to the message. Clicking the flag completes the task.
+- **Importance** shows as an exclamation mark or an arrow in the list, and as a sentence in the message.
+- **The right-click menu** follows Outlook's order. Thunderbird's commands are moved, not removed; those without an Outlook equivalent are under "Other actions".
 
-### Message ouvert
+### Open message
 
-- Boutons Répondre, Répondre à tous et Transférer sous le message.
-- Ruban dans la fenêtre d'un message seul : supprimer, répondre, déplacer, classer, suivre, imprimer, zoomer.
-- « Répondre par une réunion » invite l'expéditeur et les destinataires et rappelle le message dans la description.
+- Reply, Reply all and Forward buttons below the message.
+- A ribbon in the window of a single message: delete, reply, move, categorize, follow up, print, zoom.
+- "Reply with meeting" invites the sender and the recipients, and quotes the message in the description.
 
-### Rédaction
+### Writing
 
-- Ruban complet, bouton Envoyer à gauche de l'expéditeur, pièces jointes au-dessus du texte, croix dans chaque destinataire.
-- Fenêtres **Police** (police, style, taille, couleurs, soulignement, effets, espacement) et **Paragraphe** (alignement, retraits, espacement, interligne), ouvertes par la petite flèche en bas de leur groupe.
-- Palettes de couleurs, tableau choisi dans une grille, lien, et recherche parmi les emojis dans la langue de l'interface.
-- **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
-- **Réponses et transferts :** bloc De / Envoyé / À / Cc / Objet au-dessus du message d'origine, et curseur au-dessus. Cela ne concerne que les messages en HTML.
+- Full ribbon, Send button to the left of the sender, attachments above the text, a cross in each recipient.
+- **Font** window (font, style, size, colours, underline, effects, spacing) and **Paragraph** window (alignment, indentation, spacing, line spacing), opened with the small arrow at the bottom of their group.
+- Colour palettes, table chosen on a grid, link, and emoji search in the interface language.
+- **Pictures:** border, shadow, crop, rotate, size, alt text. The effects are drawn into the picture, because many mail programs ignore these effects in CSS.
+- **Replies and forwards:** a From / Sent / To / Cc / Subject block above the original message, with the cursor above it. This applies to HTML messages only.
 
-### Agenda
+### Calendar
 
-- Un clic sur un évènement ouvre sa **fiche** : horaire, lieu, lien de visioconférence, participants, réponse à l'invitation. Un double-clic ouvre la fenêtre complète.
-- Glisser la souris sur la grille ouvre aussitôt la création.
-- **Fenêtre de réunion** à quatre onglets : Réunion, Assistant Planification, Suivi, Format du texte. Les participants se choisissent dans le carnet d'adresses, avec les rôles obligatoire, facultatif ou salle.
-- **Assistant Planification :** grille des disponibilités, sélection automatique d'un créneau, zoom. Une ligne hachurée veut dire que le serveur n'a rien répondu.
-- **Afficher comme :** Disponible, Provisoire, Occupé, Absent, Travail ailleurs.
-- **Périodicité** dans une fenêtre remise en forme, avec une phrase différente pour une occurrence et pour une série.
-- **Invitations, réponses et annulations reçues :** une carte avec la date, les participants, l'ancien horaire barré en cas de changement et les conflits.
+- Clicking an event opens its **card**: time, place, video call link, attendees, answer to the invitation. Double-clicking opens the full window.
+- Dragging across the grid opens the creation window at once.
+- **Meeting window** with four tabs: Meeting, Scheduling Assistant, Tracking, Format Text. Attendees are picked from the address book as required, optional or room.
+- **Scheduling Assistant:** availability grid, automatic choice of a free time, zoom. A hatched row means that the server gave no answer.
+- **Show as:** Free, Tentative, Busy, Away, Working elsewhere.
+- **Recurrence** in a restyled window, with a different sentence for one occurrence and for a series.
+- **Invitations, replies and cancellations received:** a card with the date, the attendees, the old time struck through when it changed, and conflicts.
 
-### Contacts et tâches
+### Contacts and tasks
 
-- Contacts : initiales colorées et fiche dans le même style. Un contact d'un carnet en lecture seule (celui du Mac, par exemple) propose « Modifier dans Contacts » ou « Copier dans Thunderbird et modifier ».
-- Tâches : mêmes couleurs et mêmes icônes. La fenêtre d'une tâche garde la disposition de Thunderbird.
+- Contacts: coloured initials and a card in the same style. A contact from a read-only address book, such as the Mac's, offers "Edit in Contacts" or "Copy to Thunderbird and edit".
+- Tasks: same colours and icons. The window of a task keeps Thunderbird's layout.
 
-### Langues
+### Languages
 
-Français, anglais, allemand, italien, espagnol, russe et chinois simplifié. Ailleurs, l'extension s'affiche en anglais. Les cinq dernières traductions n'ont pas été relues par des personnes dont c'est la langue.
+English, French, German, Italian, Spanish, Russian and Simplified Chinese. In any other language, the add-on is shown in English. The last five translations have not been proofread by native speakers.
 
-## 2. Ce qu'elle change dans Thunderbird
+## 2. What it changes in Thunderbird
 
-### Réglages changés tant qu'elle est active
+### Settings changed while it is active
 
-Liste `PREFS` dans `api/outlook.js`. Seule la valeur **par défaut** est changée : un choix personnel différent reste prioritaire, et rien n'est écrit dans le profil.
+The list is `PREFS` in `api/outlook.js`. Only the **default** value changes: a different personal choice keeps priority, and nothing is written to the profile.
 
-| Réglage | Valeur | Effet |
+| Setting | Value | Effect |
 |---|---|---|
-| `mail.openMessageBehavior` | 0 | Un double-clic ouvre une nouvelle fenêtre |
-| `mail.identity.default.suppress_signature_separator` | true | Pas de ligne « -- » au-dessus de la signature |
-| `mail.fixed_width_messages` | false | Messages en texte brut dans la police normale |
-| `font.name.sans-serif.x-western` et `.x-unicode` | Segoe UI, Helvetica Neue ou sans-serif | Police des messages qui n'en imposent pas, selon le système |
-| `calendar.view.showLocation` | true | Lieu sous le titre des évènements |
-| `calendar.view-minimonth.showWeekNumber` | false | Petit calendrier sans numéros de semaine |
-| `widget.macos.native-context-menus` | false | Menus du clic droit dessinés par Thunderbird sur Mac, avec icônes et couleurs |
-| `browser.display.background_color.dark` | #292929 | Fond de la rédaction en mode sombre |
+| `mail.openMessageBehavior` | 0 | Double-click opens a new window |
+| `mail.identity.default.suppress_signature_separator` | true | No "-- " line above the signature |
+| `mail.fixed_width_messages` | false | Plain text messages in the normal font |
+| `font.name.sans-serif.x-western` and `.x-unicode` | Segoe UI, Helvetica Neue or sans-serif | Font of messages that do not set one, depending on the system |
+| `calendar.view.showLocation` | true | Location below the title of events |
+| `calendar.view-minimonth.showWeekNumber` | false | Small calendar without week numbers |
+| `widget.macos.native-context-menus` | false | On a Mac, context menus drawn by Thunderbird, with icons and colours |
+| `browser.display.background_color.dark` | #292929 | Background of the compose area in dark mode |
 
-### Disposition posée la première fois
+### Layout set the first time
 
-Fonction `premiereFois()` : style des boutons, filtre rapide replié, barre d'outils composée, en-tête des dossiers masqué. La barre d'outils n'est pas touchée si la personne l'avait déjà composée. La valeur d'avant est notée dans `extensions.modernribbon.reglagesAvant`. À la désactivation, seuls les réglages que la personne n'a pas modifiés depuis reviennent en arrière.
+Function `premiereFois()` ("first time"): button style, quick filter bar collapsed, toolbar filled in, folder pane header hidden. The toolbar is left alone if the person had already customised it. The previous values are noted in `extensions.modernribbon.reglagesAvant`. When the add-on is turned off, only what the person has not changed since goes back.
 
-### Réglages propres à l'extension
+### The add-on's own settings
 
-Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne pas perdre les choix déjà faits.
+They start with `extensions.modernribbon.`, an older name kept so that existing choices are not lost.
 
-| Nom | Contenu | À la suppression |
+| Name | Content | On removal |
 |---|---|---|
-| `reponseEnTete` | Bloc De / Envoyé / À / Objet (case dans la page de l'extension) | Reste |
-| `sansTirets` | Ligne « -- » retirée (case dans la page de l'extension) | Reste |
-| `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
-| `planningZoom` | Zoom de l'Assistant Planification | Reste |
-| `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Forme des rubans | Effacé |
-| `emojiRecents` | Derniers emojis choisis | Effacé |
-| `reglagesAvant`, `choixPerso`, `agendaAllege`, `agendaVolets` | Notes servant à tout remettre en place | Effacé |
+| `reponseEnTete` | From / Sent / To / Subject block (tick box on the add-on's page) | Kept |
+| `sansTirets` | "-- " line left out (tick box on the add-on's page) | Kept |
+| `conversations`, `conversationLecture` | Grouping, order in the reading pane | Kept |
+| `planningZoom` | Zoom of the Scheduling Assistant | Kept |
+| `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Ribbon layouts | Cleared |
+| `emojiRecents` | Recently used emoji | Cleared |
+| `reglagesAvant`, `choixPerso`, `agendaAllege`, `agendaVolets` | Notes used to put everything back | Cleared |
 
-### Messages envoyés
+### Messages sent
 
-Deux changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, et la ligne « -- » retirée.
+Two changes, on at first, each with a tick box on the add-on's page: the header block of replies and forwards, and the "-- " line left out.
 
-### Données créées par la personne
+### Data created by the person
 
-Étiquettes, étoiles, tâches, évènements et contacts sont ceux de Thunderbird : ils restent après la suppression de l'extension. S'y ajoutent une note de suivi sur les messages marqués, et le champ `x-looklikeoutlook-source` sur un contact copié depuis un carnet en lecture seule, pour ne pas le copier deux fois.
+Tags, stars, tasks, events and contacts are Thunderbird's own, so they stay after the add-on is removed. The add-on also leaves a follow-up note on flagged messages, and the field `x-looklikeoutlook-source` on a contact copied from a read-only address book, so that it is not copied twice.
 
-### Réseau et programmes extérieurs
+### Network and external programs
 
-- L'extension n'ouvre aucune connexion et ne charge aucun code extérieur.
-- L'Assistant Planification utilise le service de disponibilité de Thunderbird, qui interroge les serveurs d'agenda de la personne.
-- Sur Mac, « Modifier dans Contacts » lance `/usr/bin/open` avec l'adresse `addressbook://` du contact. C'est le seul programme lancé.
+- The add-on opens no connection and loads no external code.
+- The Scheduling Assistant uses Thunderbird's free/busy service, which asks the person's own calendar servers.
+- On a Mac, "Edit in Contacts" starts `/usr/bin/open` with the `addressbook://` link of the contact. It is the only program started.
 
-## 3. Comment elle est construite
+## 3. How it is built
 
-### Pourquoi une « Experiment »
+### Why an Experiment
 
-Les API ordinaires des extensions ne permettent pas de remodeler les fenêtres de Thunderbird. L'extension contient donc une *Experiment API*, du code qui s'exécute avec les droits de Thunderbird. Cela a trois conséquences :
+The ordinary add-on APIs cannot reshape Thunderbird's windows. The add-on therefore contains an *Experiment API*, code that runs with Thunderbird's own rights. This has three consequences:
 
-- Thunderbird affiche l'avertissement « accès complet » à l'installation.
-- Le catalogue fait relire chaque version par une personne.
-- Le code dépend de l'intérieur de Thunderbird. `strict_max_version` doit être fixé, et relevé après essai à chaque version majeure.
+- Thunderbird shows the "full access" warning at installation.
+- The catalogue has a person review the add-on.
+- The code depends on Thunderbird's internals. `strict_max_version` must be set, and raised after testing at each major version.
 
-### Démarrage
+### Startup
 
-1. Thunderbird charge `api/outlook.js` au démarrage et appelle `onStartup()`.
-2. L'adresse `resource://modern-ribbon/` est reliée au dossier de l'extension, puis les autres fichiers de `api/` sont chargés dans l'objet `charge`.
-3. Les couleurs, les réglages et la disposition initiale sont posés.
-4. Chaque fenêtre, ouverte ou à venir, passe par `traiter()`. Cette fonction ajoute les quatre feuilles de style, puis appelle la fonction prévue pour cette page dans `HABILLAGES`.
+1. Thunderbird loads `api/outlook.js` at startup and calls `onStartup()`.
+2. The address `resource://modern-ribbon/` is connected to the add-on's folder, then the other files in `api/` are loaded into the object `charge` ("loaded").
+3. The colours, settings and initial layout are applied.
+4. Every window, already open or not, goes through `traiter()` ("process"). It adds the four style sheets, then calls the function listed for that page in `HABILLAGES` ("dressings").
 
-| Page de Thunderbird | Fonction |
+| Thunderbird page | Function |
 |---|---|
-| `about:3pane` (dossiers et liste) | `habillerListe` |
-| `about:message` (message affiché) | `habillerMessage` |
-| `messenger.xhtml` (fenêtre principale) | `habillerFenetre` |
-| `messageWindow.xhtml` (message seul) | `creerRuban` |
-| `messengercompose.xhtml` (rédaction) | `habillerRedaction` |
-| `calendar-item-iframe.xhtml` (évènement ou tâche) | `habillerEvenement` |
-| `calendar-event-dialog-recurrence.xhtml` (périodicité) | `creerPeriodicite` |
+| `about:3pane` (folders and list) | `habillerListe` |
+| `about:message` (message shown) | `habillerMessage` |
+| `messenger.xhtml` (main window) | `habillerFenetre` |
+| `messageWindow.xhtml` (single message) | `creerRuban` |
+| `messengercompose.xhtml` (compose) | `habillerRedaction` |
+| `calendar-item-iframe.xhtml` (event or task) | `habillerEvenement` |
+| `calendar-event-dialog-recurrence.xhtml` (recurrence) | `creerPeriodicite` |
 | `about:addressbook` (contacts) | `habillerContacts` |
 
-### Arrêt
+### Shutdown
 
-Chaque changement ajoute dans une liste `annuler` la fonction qui le défait. À l'arrêt, `defaire()` les exécute de la dernière à la première, et une erreur n'empêche pas les suivantes. Une mise à jour garde la disposition ; une désactivation ou une suppression la remet comme avant.
+Every change adds the function that undoes it to a list named `annuler` ("undo"). On shutdown, `defaire()` runs them from last to first, and an error does not stop the next ones. An update keeps the layout; turning off or removing the add-on puts it back as it was.
 
-Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant => function…)`, qui garde l'original et sait le remettre.
+Thunderbird's methods are replaced with `envelopper(object, name, original => function…)` ("wrap"), which keeps the original and can restore it.
 
-### Fichiers
+### Files
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `manifest.json` | Identité, versions acceptées, déclaration de l'Experiment |
-| `api/schema.json` | Les deux fonctions offertes à la page de réglages : `lire` et `ecrire` |
-| `api/outlook.js` | Démarrage, arrêt, réglages, liste, message, rédaction, contacts |
-| `api/ruban.js` | Ruban de la fenêtre principale et de la fenêtre d'un message |
-| `api/conversations.js` | Regroupement et pile de messages dans le volet de lecture |
-| `api/signes.js` | Catégories, suivi, importance, menus du clic droit |
-| `api/images.js` | Outils d'image |
-| `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
-| `api/agenda.js` | Vues de l'agenda, disponibilités, création en glissant |
-| `api/fiche.js` | Fiche d'un évènement |
-| `api/evenement.js` | Fenêtre de réunion et périodicité |
-| `api/invitation.js` | Carte des invitations et des réponses |
-| `api/theme.js` | Couleurs générales, en clair et en sombre |
-| `outlook.css` | Style général, courrier, rédaction |
-| `agenda.css`, `agenda-contacts.css` | Agenda, fenêtre de réunion, contacts |
-| `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
-| `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
-| `options/` | Page de réglages (deux cases) |
-| `_locales/` | Textes, 413 par langue |
+| `manifest.json` | Identity, accepted versions, declaration of the Experiment |
+| `api/schema.json` | The two functions offered to the options page: `lire` (read) and `ecrire` (write) |
+| `api/outlook.js` | Startup, shutdown, settings, list, message, compose, contacts |
+| `api/ruban.js` | Ribbon of the main window and of the message window |
+| `api/conversations.js` | Grouping, and the stack of messages in the reading pane |
+| `api/signes.js` | Categories, follow-up, importance, right-click menus |
+| `api/images.js` | Picture tools |
+| `api/police.js`, `api/paragraphe.js` | Font and Paragraph windows |
+| `api/agenda.js` | Calendar views, availability, creation by dragging |
+| `api/fiche.js` | Event card |
+| `api/evenement.js` | Meeting window and recurrence |
+| `api/invitation.js` | Card for invitations and replies |
+| `api/theme.js` | General colours, light and dark |
+| `outlook.css` | General style, mail, compose |
+| `agenda.css`, `agenda-contacts.css` | Calendar, meeting window, contacts |
+| `icones.css` | Icons, **generated by** `outils/icones.py` |
+| `icons/`, `emoji/` | Third-party data, see [VENDORS.md](../VENDORS.md) |
+| `options/` | Options page (two tick boxes) |
+| `_locales/` | Texts, 413 per language |
 
-Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
+The classes and identifiers added to the pages start with `ol-`. The "disabling leaves no trace" check relies on this prefix.
 
-## 4. Travailler sur le code
+## 4. Working on the code
 
-**Fabriquer le paquet :** `./emballer.sh` crée `looklikeoutlook.xpi`. Il n'y a pas d'autre étape : le paquet est le dossier `extension` compressé.
+**Build the package:** `./emballer.sh` creates `looklikeoutlook.xpi`. There is no other step: the package is the `extension` folder, zipped.
 
-**Installer :** Modules complémentaires et thèmes, roue dentée, « Installer un module depuis un fichier… », puis redémarrer Thunderbird. Utiliser un profil d'essai.
+**Install it:** Add-ons and Themes, gear, "Install Add-on From File…", then restart Thunderbird. Use a test profile.
 
-**Ajouter un texte :** l'ajouter dans les sept fichiers de `_locales` et l'appeler avec `t("cle")`. Les textes du ruban sont dans `outils/textes_ruban.py`. Thunderbird garde les textes en mémoire : sans nouveau numéro dans `manifest.json`, il montre les anciens.
+**Add a text:** add it to the seven files in `_locales` and call it with `t("key")`. The texts of the ribbon are in `outils/textes_ruban.py`. Thunderbird keeps texts in memory: without a new number in `manifest.json`, it shows the old ones.
 
-**Ajouter une langue :** créer le dossier dans `_locales`, ajouter le code dans `LANGUES` (`api/outlook.js`), puis ajouter la langue dans `outils/emoji.py` et le lancer.
+**Add a language:** create its folder in `_locales`, add its code to `LANGUES` (`api/outlook.js`), then add it to `outils/emoji.py` and run that script.
 
-**Ajouter une icône :** la citer dans `outils/icones.py`, ou directement dans `api/ruban.js`, puis lancer `outils/icones.py`. Il faut une connexion.
+**Add an icon:** name it in `outils/icones.py`, or directly in `api/ruban.js`, then run `outils/icones.py`. This needs a connection. Some icon names are assembled in the code, so a text search is not enough to decide that an icon is unused.
 
-**Habiller une autre fenêtre :** ajouter son adresse dans `HABILLAGES`, avec une fonction `(win, annuler)`. Tout changement doit ajouter son annulation dans `annuler`.
+**Restyle another window:** add its address to `HABILLAGES`, with a function `(win, annuler)`. Every change must add its undo function to `annuler`.
 
-## 5. Tester
+## 5. Testing
 
-### Essai automatique
+### Automatic test
 
 ```
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 17 contrôles :
+It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. It makes 17 checks:
 
-1. installation ;
-2. boîte de réception ;
-3. boutons de fenêtre dégagés ;
-4. conversation ;
-5. ruban de rédaction sans chevauchement, à quatre largeurs ;
-6. bloc De / Envoyé / À ;
-7. fenêtre Police ;
-8. clic droit : étiquette, suivi, importance ;
-9. création en glissant dans l'agenda ;
-10. participants ;
-11. Assistant Planification ;
-12. périodicité ;
-13. fiche d'un évènement ;
-14. série qui garde ses données ;
-15. regroupement accordé au réglage de Thunderbird ;
-16. désactivation sans trace ;
-17. aucune erreur de l'extension dans la console.
+1. installation;
+2. inbox;
+3. window buttons not covered;
+4. conversation;
+5. compose ribbon without overlap, at four widths;
+6. From / Sent / To block;
+7. Font window;
+8. right-click: tag, follow-up, importance;
+9. creation by dragging in the calendar;
+10. attendees;
+11. Scheduling Assistant;
+12. recurrence;
+13. event card;
+14. a series keeps its data;
+15. grouping in step with Thunderbird's setting;
+16. disabling leaves no trace;
+17. no error from the add-on in the console.
 
-Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
+Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on Windows at 150% and on Linux. The screenshots are attached to the result.
 
-### Résultats
+### Results
 
-| Système | Thunderbird | Version de l'extension | Résultat |
+| System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
-| macOS | 162.0 | 3.9.1 | 17 sur 17 |
-| macOS | 163.0b4 (bêta) | 3.9.1 | 17 sur 17 |
-| Windows, Windows à 150 %, Linux | 162.0 | 3.9.0 | Réussi |
+| macOS | 162.0 | 3.9.1 | 17 of 17 |
+| macOS | 163.0b4 (beta) | 3.9.1 | 17 of 17 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.9.1 | Passed |
 
-D'autres essais ont été faits à la main ou par des scripts ponctuels, avec des comptes inventés et un serveur de courrier local :
+Other tests were made by hand or with one-off scripts, using invented accounts and a local mail server:
 
-- largeur des textes dans les sept langues ;
-- invitations, réponses, changements d'horaire et annulations ;
-- rédaction et réunion ouvertes pendant une désactivation ;
-- dossiers, sélection multiple, zoom ;
-- contacts en lecture seule ;
-- accord avec les réglages natifs de l'agenda.
+- text width in the seven languages;
+- invitations, replies, time changes and cancellations;
+- compose and meeting windows open while the add-on is turned off;
+- folders, multiple selection, zoom;
+- read-only contacts;
+- agreement with Thunderbird's own calendar settings.
 
-### Ce qui n'a pas été vérifié
+### Not verified
 
-- de vrais comptes et de vrais envois vers l'extérieur ;
-- de vrais serveurs de disponibilité (Exchange, CalDAV) ;
-- les lecteurs d'écran ;
-- l'ouverture réelle de l'application Contacts du Mac ;
-- le déplacement d'un évènement à la souris dans la vue Mois ;
-- Cmd+K ou Ctrl+K après le dernier ajustement de style de la 3.9.0 ;
-- la relecture des traductions par des personnes dont c'est la langue.
+- real accounts and real messages sent outside;
+- real free/busy servers (Exchange, CalDAV);
+- screen readers;
+- the actual opening of the Mac's Contacts application;
+- moving an event with the mouse in Month view;
+- Cmd+K or Ctrl+K after the last style adjustment of 3.9.0;
+- proofreading of the translations by native speakers.
 
-## 6. Publier une version
+## 6. Publishing a version
 
-1. Augmenter `version` dans `manifest.json` et compléter `CHANGELOG.md`.
-2. Essayer sur la version actuelle de Thunderbird et sur la prochaine bêta, puis ajuster `strict_max_version`.
-3. Vérifier que cette version figure dans la [liste du catalogue](https://addons.thunderbird.net/en-US/thunderbird/pages/appversions/). Le catalogue refuse un paquet dont la version maximale lui est inconnue.
-4. Pousser sur `essai-systemes`, attendre les trois résultats, regarder les photos.
-5. Fusionner dans `main`.
-6. Créer la version GitHub `vX.Y.Z` avec le fichier `looklikeoutlook.xpi`.
-7. Envoyer le même fichier au catalogue, avec les notes de version et les notes aux relecteurs.
+1. Raise `version` in `manifest.json` and complete `CHANGELOG.md`.
+2. Test on the current version of Thunderbird and on the next beta, then adjust `strict_max_version`.
+3. Check that this version is in the [catalogue's list](https://addons.thunderbird.net/en-US/thunderbird/pages/appversions/). The catalogue refuses a package whose maximum version it does not know.
+4. Push to `essai-systemes`, wait for the three results, look at the screenshots.
+5. Merge into `main`.
+6. Create the GitHub release `vX.Y.Z` with the file `looklikeoutlook.xpi`.
+7. Send the same file to the catalogue, with the release notes and the notes for reviewers.
 
-**À chaque version majeure de Thunderbird**, environ une fois par mois, l'extension est désactivée tant que `strict_max_version` n'a pas été relevé. Le mieux est d'essayer la bêta dès sa sortie.
+**At each major version of Thunderbird**, about once a month, the add-on stays off until `strict_max_version` has been raised. It is best to test each beta as soon as it is out.
 
-## 7. Limites connues
+## 7. Known limits
 
-- Une nouvelle version de Thunderbird peut casser une partie de l'extension.
-- Si Thunderbird se ferme brutalement juste après la désactivation, la disposition de la barre peut rester. « Personnaliser… » permet de la changer.
-- Les autres thèmes de couleur sont sans effet tant que l'extension est active. La couleur d'accentuation de Thunderbird et l'affichage sur deux lignes ne s'appliquent pas non plus.
-- Avec l'option du bloc d'en-tête, la réponse s'écrit toujours au-dessus, même si Thunderbird est réglé autrement.
-- L'Assistant Planification dépend de ce que le serveur d'agenda partage.
-- Sur Mac, les contacts du système se lisent mais ne se modifient pas dans Thunderbird.
-- Volet de lecture en bas sur un petit écran : la liste devient courte.
-- Un message sans objet n'affiche pas « (Sans objet) ».
-- Une conversation dépliée dans la liste va du plus ancien au plus récent.
-- Gardent l'aspect de Thunderbird : la fenêtre d'une tâche, les rappels, le choix d'un agenda, la création d'une liste de contacts.
-- Absents : Actions rapides, annuaire des salles, blocage d'un expéditeur.
+- A new version of Thunderbird can break part of the add-on.
+- If Thunderbird crashes just after the add-on is turned off, the toolbar layout can stay. "Customize…" changes it.
+- Other colour themes have no effect while the add-on is active. Thunderbird's accent colour and two-line list do not apply either.
+- With the header block option on, replies are always written above the original message, whatever Thunderbird's setting.
+- The Scheduling Assistant depends on what the calendar server shares.
+- On a Mac, system contacts can be read but not changed in Thunderbird.
+- With the reading pane at the bottom of a small screen, the list becomes short.
+- A message without a subject does not show "(No subject)".
+- A conversation expanded in the list goes from oldest to newest.
+- These keep Thunderbird's look: the window of a task, reminders, the choice of a calendar, the creation of a contact list.
+- Not available: Quick Steps, room directory, blocking a sender.
 
-## 8. Pièges rencontrés
+## 8. Lessons learned
 
-- **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
-- **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.
-- **Fenêtre à moitié habillée.** Si une étape échoue dans une fenêtre, tout y est défait, plutôt que de laisser un mélange.
-- **Réunion « Provisoire ».** `STATUS:TENTATIVE` change ce que voient les invités. Pour une réunion, l'extension écrit `X-MICROSOFT-CDO-BUSYSTATUS`, qui ne concerne que son propre agenda.
-- **Enregistrer envoie.** Enregistrer une réunion avec des participants leur envoie un message. Le petit bouton Enregistrer et Ctrl+S le demandent d'abord.
-- **Menus sur Mac.** Les menus natifs n'affichent ni les icônes ni les couleurs, d'où `widget.macos.native-context-menus`.
-- **Agenda d'un profil neuf.** Thunderbird le laisse désactivé jusqu'à la première utilisation. Une échéance de suivi n'y crée donc pas de tâche avant.
-- **Thèmes.** Un thème installé ensuite recouvre les couleurs : `theme.js` écoute ce changement et remet les siennes.
+- **Lost draft (fixed in 3.9.0).** Adding or removing a style sheet rebuilds the editor of an open compose window, which then forgets that the message was changed. Thunderbird closed it without asking. `retenir()` notes the change before each addition and removal.
+- **Personal setting equal to ours.** Thunderbird does not save a choice identical to the default value. Since the add-on changes that value, the person's choice would disappear. `choixPerso` keeps it.
+- **Half-styled window.** If a step fails in a window, everything is undone there rather than leaving a mixture.
+- **"Tentative" meeting.** `STATUS:TENTATIVE` changes what attendees see. For a meeting, the add-on writes `X-MICROSOFT-CDO-BUSYSTATUS`, which only concerns the person's own calendar.
+- **Saving sends.** Saving a meeting with attendees sends them a message. The small Save button and Ctrl+S ask first.
+- **Menus on a Mac.** Native menus show neither icons nor colours, hence `widget.macos.native-context-menus`.
+- **Calendar of a new profile.** Thunderbird keeps it disabled until first use, so a follow-up date creates no task before that.
+- **Themes.** A theme installed later covers the colours: `theme.js` watches for this and puts its own back.

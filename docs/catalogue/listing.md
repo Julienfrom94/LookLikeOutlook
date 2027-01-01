@@ -139,7 +139,7 @@ WHERE TO LOOK
 - api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/theme.js: colours.
-Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture, also in French. I can translate any part you need.
+Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture in English, with the meaning of the French names. I can translate any part you need.
 
 POINTS YOU MAY WANT TO CHECK
 - Network: no fetch, XMLHttpRequest, WebSocket or remote script. Free/busy information comes from Thunderbird's own cal.freeBusyService.
@@ -160,7 +160,7 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 7. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 17 checks in a throwaway profile. 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4.
+essais/systeme.py runs 17 checks in a throwaway profile. 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "experiment_apis" and "browser.modernRibbon" are reported because of the Experiment.
