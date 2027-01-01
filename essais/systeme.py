@@ -63,6 +63,10 @@ def controle(nom, vrai, detail=""):
         rates.append(nom)
 
 
+# Une touche d'accès absente de son libellé s'affiche entre parenthèses sous Windows et Linux : « To do (M) ».
+ORPHELINES = "const orphelines=d=>[...d.querySelectorAll('[accesskey]')].filter(x=>{const l=x.getAttribute('label')??x.getAttribute('value');return l&&x.getClientRects().length&&!l.toLowerCase().includes(x.getAttribute('accesskey').toLowerCase())}).map(x=>(x.getAttribute('label')??x.getAttribute('value'))+' ('+x.getAttribute('accesskey')+')');"
+
+
 def photo(m, nom, uri):
     m.js("""const f=[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('%s'));
       const b=await f.browsingContext.currentWindowGlobal.drawSnapshot(null,f.devicePixelRatio,'white');
@@ -138,9 +142,9 @@ r = json.loads(m.js("""w.resizeTo(1280,820);const A=tm.currentAbout3Pane;A.displ
   const d=w.document,q=d.getElementById('unifiedToolbarContainer').getBoundingClientRect(),bt=[...d.querySelectorAll('.titlebar-button')].map(b=>b.getBoundingClientRect()).filter(b=>b.width);
   const outils=[...d.querySelectorAll('#unifiedToolbarContent li')].map(b=>b.getBoundingClientRect()).filter(b=>b.width);
   const sur=bt.some(a=>outils.some(b=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1));
-  return JSON.stringify({ratio:w.devicePixelRatio,l:w.innerWidth,pastilles:A.document.querySelectorAll('.ol-pastille').length,onglets:A.document.querySelectorAll('.ol-onglet').length,boutons:bt.map(b=>[Math.round(b.left),Math.round(b.top)]),chevauche:sur,police:w.getComputedStyle(d.documentElement).fontFamily,deborde:outils.some(b=>b.right>w.innerWidth+1)})""")
+  return JSON.stringify({ratio:w.devicePixelRatio,l:w.innerWidth,pastilles:A.document.querySelectorAll('.ol-pastille').length,onglets:A.document.querySelectorAll('.ol-onglet').length,boutons:bt.map(b=>[Math.round(b.left),Math.round(b.top)]),chevauche:sur,rogne:[...A.document.querySelectorAll('#threadTree :is(.sender,.subject,.ol-apercu)')].filter(x=>{const g=A.document.createRange();g.selectNodeContents(x);return x.textContent&&g.getBoundingClientRect().height>x.getBoundingClientRect().height+1}).map(x=>x.className),police:w.getComputedStyle(d.documentElement).fontFamily,deborde:outils.some(b=>b.right>w.innerWidth+1)})""")
   .replace("\n", " "))
-controle("boîte de réception", r["pastilles"] >= 5 and r["onglets"] >= 2, r)
+controle("boîte de réception", r["pastilles"] >= 5 and r["onglets"] >= 2 and not r["rogne"], r)
 controle("boutons de fenêtre dégagés", not r["chevauche"] and not r["deborde"])
 photo(m, "1-mail", "messenger.xhtml")
 r = m.js("""const A=tm.currentAbout3Pane;A.gViewWrapper.showThreaded=true;await z(500);A.gDBView.doCommand(Ci.nsMsgViewCommandType.collapseAll);await z(700);A.threadTree.selectedIndex=-1;await z(200);
@@ -203,6 +207,13 @@ r = m.js("""const A=tm.currentAbout3Pane;A.gViewWrapper.showThreaded=false;await
 controle("clic droit : étiquette, suivi, importance", not r.startswith("ERR") and json.loads(r)["carres"] == 1 and json.loads(r)["suivi"] and "haute" in json.loads(r)["importance"], r)
 photo(m, "4b-signes", "messenger.xhtml")
 
+r = m.js("""const A=tm.currentAbout3Pane;w.MsgOpenNewWindowForMessage(A.gDBView.getMsgHdrAt(1));const f=await attendre(()=>{const f=Services.wm.getMostRecentWindow('mail:messageWindow');return f?.document.getElementById('ol-ruban')&&f});f.resizeTo(1200,760);await z(2000);
+  const R=f.document.getElementById('ol-ruban'),O=R.querySelector('.ol-ruban-onglets'),C=R.querySelector('.ol-ruban-corps'),o=[],dire=()=>o.push(O.getClientRects().length,C.getClientRects().length),P='extensions.modernribbon.rubanOnglets';dire();
+  Services.prefs.setBoolPref(P,true);await z(300);dire();O.firstChild.click();await z(200);dire();Services.prefs.clearUserPref(P);await z(300);dire();return o.join()""")
+controle("message dans sa fenêtre : ruban sans onglet inutile", r == "0,1,1,0,1,1,0,1", r)
+photo(m, "4c-message", "messageWindow.xhtml")
+m.js("Services.wm.getMostRecentWindow('mail:messageWindow').close();await z(400)")
+
 # Thunderbird désactive l'agenda d'un profil neuf jusqu'à la première utilisation.
 m.js("const {cal}=ChromeUtils.importESModule('resource:///modules/calendar/calUtils.sys.mjs');for(const c of cal.manager.getCalendars())c.setProperty('disabled',false);await z(500)")
 r = m.js("""tm.openTab('calendar');await z(1800);w.switchToView('week');await z(1500);const vue=w.currentView(),vv=vue.getBoundingClientRect();let x=0,y=0;for(const col of [...vue.querySelectorAll('calendar-event-column')].reverse()){const l=col.getBoundingClientRect();x=l.left+l.width/2;
@@ -212,9 +223,9 @@ r = m.js("""tm.openTab('calendar');await z(1800);w.switchToView('week');await z(
   return g.calendarItem.startDate.icalString+' '+g.calendarItem.endDate.icalString+' '+g.innerWidth""")
 controle("glisser dans l'agenda ouvre la création", not r.startswith("ERR"), r)
 G = "const c=Services.wm.getMostRecentWindow('Calendar:EventDialog'),g=c.document.getElementById('calendar-item-panel-iframe').contentWindow,D=g.document,e=n=>D.getElementById(n);"
-r = m.js(G + """const s=e('ol-ev-champ-req');s.value='Camille Laurent <camille@example.test>, Hugo Petit <hugo@example.test>';s.valider();e('item-title').value='Website launch';g.updateTitle();await z(800);const b=D.querySelector('.ol-ev-ruban:not([hidden])');
-  return JSON.stringify([g.attendees.length,e('ol-ev-envoi').textContent,b.scrollWidth-b.clientWidth])""")
-controle("évènement : participants", not r.startswith("ERR") and json.loads(r)[0] >= 2, r)
+r = m.js(G + ORPHELINES + """const s=e('ol-ev-champ-req');s.value='Camille Laurent <camille@example.test>, Hugo Petit <hugo@example.test>';s.valider();e('item-title').value='Website launch';g.updateTitle();await z(800);const b=D.querySelector('.ol-ev-ruban:not([hidden])');
+  return JSON.stringify([g.attendees.length,e('ol-ev-envoi').textContent,b.scrollWidth-b.clientWidth,orphelines(D)])""")
+controle("évènement : participants", not r.startswith("ERR") and json.loads(r)[0] >= 2 and not json.loads(r)[3], r)
 photo(m, "5-evenement", "event-dialog.xhtml")
 r = m.js(G + "e('ol-ev-o-planning').click();await z(2000);return D.querySelectorAll('.ol-ev-bloc').length+' '+D.querySelector('.ol-ev-plage').getBoundingClientRect().width")
 controle("évènement : assistant de planification", not r.startswith("ERR") and int(r.split()[0]) > 0, r)
@@ -243,13 +254,13 @@ controle("évènement : une série garde ses données", r == "PRIVATE,1,true", r
 
 # Onglet Tâches : ajouter, cocher, modifier, filtrer, sans que rien de caché reste choisi.
 TACHES = """const D=w.document,T=D.getElementById('calendar-task-tree'),q=s=>D.querySelector(s),de=n=>[...D.querySelectorAll('.ol-ta-ligne')].find(x=>x.textContent.includes(n)),c=w.cal.manager.getCalendars()[0],lire=async n=>c.getItem(T.mTaskArray.find(x=>x.title==n).id);"""
-r = m.js(TACHES + """tm.openTab('tasks');await z(1200);w.taskViewUpdate('throughtoday');await z(400);
+r = m.js(TACHES + ORPHELINES + """tm.openTab('tasks');await z(1200);w.taskViewUpdate('throughtoday');await z(400);
   const ajouter=async n=>{q('#sidePanelNewTask').click();const i=q('#ol-ta-nouvelle');i.value=n;i.dispatchEvent(new w.Event('input'));i.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await attendre(()=>de(n));await z(500)};
   await ajouter('Call the printer');const o=[q('.ol-ta-groupe').dataset.cle,q('.ol-ta-detail-titre').value];
   w.taskViewUpdate('completed');await z(400);await ajouter('Sort the photos');o.push(T.getAttribute('filterValue'),q('.ol-ta-groupe:has([aria-selected=true])').dataset.cle);
   const n=q('.ol-ta-notes');n.value='See https://example.test/a.';n.dispatchEvent(new w.Event('input'));n.dispatchEvent(new w.Event('blur'));await attendre(async()=>(await lire('Sort the photos')).descriptionText);o.push(q('.ol-ta-lien').textContent);
-  q('.ol-ta-champs [data-nom=echeance]').click();const V=D.getElementById('ol-ta-date');await attendre(()=>V.state=='open');V.querySelectorAll('.ol-ta-rapide')[1].click();await attendre(async()=>(await lire('Sort the photos')).dueDate);await z(300);o.push(q('.ol-ta-groupe:has([aria-selected=true])').dataset.cle);return o.join('|')""")
-controle("tâches : ajouter et modifier", r == "jour|Call the printer|open|sans|https://example.test/a|demain", r)
+  q('.ol-ta-champs [data-nom=echeance]').click();const V=D.getElementById('ol-ta-date');await attendre(()=>V.state=='open');V.querySelectorAll('.ol-ta-rapide')[1].click();await attendre(async()=>(await lire('Sort the photos')).dueDate);await z(300);o.push(q('.ol-ta-groupe:has([aria-selected=true])').dataset.cle,orphelines(D).join());return o.join('|')""")
+controle("tâches : ajouter et modifier", r == "jour|Call the printer|open|sans|https://example.test/a|demain|", r)
 photo(m, "9b-taches", "messenger.xhtml")
 r = m.js(TACHES + """const o=[];w.taskViewUpdate('throughtoday');await z(500);T.view.selection.selectAll();await z(200);o.push(T.mTaskArray.length>T.selectedTasks.length,!!de('Sort'));
   const r=de('Call the printer');r.dispatchEvent(new w.MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2,screenX:400,screenY:400}));const M=D.getElementById('taskitem-context-menu');await attendre(()=>M.state=='open');o.push(M.children[0].disabled);M.hidePopup();

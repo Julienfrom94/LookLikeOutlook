@@ -28,6 +28,19 @@ const defaire = liste => {
   }
 };
 
+/**
+ * Change le texte d'un libellé de Thunderbird ; renvoie de quoi le remettre.
+ * Une touche d'accès absente du nouveau texte s'afficherait à la suite, « To do (M) », sous Windows et Linux : on la retire.
+ */
+function renommerLibelle(e, attribut, texte) {
+  const avant = [attribut, "accesskey"].map(n => [n, e.getAttribute(n)]);
+  e.setAttribute(attribut, texte);
+  if (!texte.toLowerCase().includes((e.getAttribute("accesskey") ?? "").toLowerCase())) {
+    e.removeAttribute("accesskey");
+  }
+  return () => avant.forEach(([n, v]) => (v === null ? e.removeAttribute(n) : e.setAttribute(n, v)));
+}
+
 // Langues traduites par nous. Ailleurs, l'anglais, et les mots de Thunderbird dans les messages envoyés.
 const LANGUES = ["en", "fr", "it", "de", "es", "ru", "zh"];
 const notreLangue = () => LANGUES.find(l => l == Services.locale.appLocaleAsBCP47.split("-")[0]);

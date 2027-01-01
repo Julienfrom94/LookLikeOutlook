@@ -991,8 +991,9 @@ function creerTaches(win, t, { annuler, envelopper }) {
     // Des noms courts : « Les tâches dont l'échéance est dépassée » élargirait toute la colonne.
     const cle = r.getAttribute("data-l10n-id");
     r.removeAttribute("data-l10n-id");
-    r.setAttribute("label", t(nom));
+    const remettre = renommerLibelle(r, "label", t(nom));
     annuler.push(() => {
+      remettre();
       r.style.removeProperty("--ol-i");
       r.removeAttribute("ol-compte");
       cle && doc.l10n.setAttributes(r, cle);

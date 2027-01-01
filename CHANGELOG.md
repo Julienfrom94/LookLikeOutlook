@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.15.2 (not released yet)
+
+**Improved**
+- A message opened in its own window no longer shows a lone "Message" tab above the ribbon. It only comes back when the ribbon is set to "tabs only", where it opens the ribbon.
+
+**Fixed**
+- Message list: the bottom of letters such as g and p was cut off in the preview line.
+- On Windows and Linux, a stray letter followed some labels: "To do (M)" in the Tasks tab, "End time (U)" in the event window.
+
 ## 3.15.1 (not released yet)
 
 **Improved**

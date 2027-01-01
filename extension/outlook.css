@@ -379,7 +379,8 @@ body#paneLayout:not(.layout-vertical) > #messagePaneSplitter { block-size: var(-
   & .date { flex: none; margin: 0 !important; font-weight: 400 !important; color: var(--ol-gris) !important; }
   & .card-layout[data-properties~="unread"] .sender { font-weight: 700 !important; }
   & .card-layout[data-properties~="unread"] :is(.subject, .date) { font-weight: 600 !important; color: var(--ol-bleu) !important; }
-  & .ol-apercu { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ol-gris); }
+  /* Sans hauteur de ligne, Thunderbird donne 1 : le bas des « g » et des « p » serait coupé. */
+  & .ol-apercu { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.45; color: var(--ol-gris); }
   & .ol-dossier { flex: none; padding: 0 6px; border-radius: 4px; background: var(--ol-cadre2); color: var(--ol-gris); font-size: 0.9em; }
   & .ol-dossier:empty { display: none; }
   /* Boîte commune : le compte, avec sa couleur. */
@@ -1282,6 +1283,8 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-ruban-fleche { appearance: none; min-inline-size: 0; margin: 0; padding: 0; inline-size: 24px; block-size: 24px; border: 0; border-radius: 4px; background: url("resource://modern-ribbon/icons/chevron_down_16_regular.svg") center / 14px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }
 .ol-ruban-fleche:not(:disabled):hover { background-color: var(--ol-survol-fond) !important; }
 #ol-ruban-fleche-principale { position: absolute; z-index: 3; inset-block-end: 10px; inset-inline-end: 12px; }
+/* Un seul onglet (message ouvert dans sa fenêtre) : il ne mène nulle part, sauf quand c'est lui qui ouvre le ruban. */
+#ol-ruban:not([ol-seuls]) > .ol-ruban-onglets:has(> :only-child) { display: none; }
 /* Onglets seuls : le ruban s'ouvre par-dessus la page. */
 #ol-ruban[ol-seuls] .ol-ruban-corps { position: absolute; z-index: 2; inset-inline: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), var(--ol-ombre); }
 #ol-ruban[ol-seuls] #ol-ruban-fleche-principale { inset-block: 3px auto; }

@@ -940,9 +940,7 @@ function creerEvenement(win, t, { annuler, envelopper }) {
       [$("event-grid-enddate-label-box").querySelector(".event-only"), "value", "endTime"],
       [$("item-location-label"), "value", "place"],
     ]) {
-      const avant = e.getAttribute(nom);
-      e.setAttribute(nom, t(cle));
-      annuler.push(() => e.setAttribute(nom, avant));
+      annuler.push(renommerLibelle(e, nom, t(cle)));
     }
 
     // L'emplacement s'affiche sous les dates : le clavier suit le même ordre.
