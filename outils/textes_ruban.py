@@ -168,6 +168,84 @@ taskNotStartedAll|Non commencées|Not started|Non iniziate|Nicht begonnen|No ini
 taskOpen|À faire|To do|Da fare|Zu erledigen|Pendientes|К выполнению|待办
 taskAll|Toutes|All|Tutte|Alle|Todas|Все|全部
 taskUntitled|Sans titre|Untitled|Senza titolo|Ohne Titel|Sin título|Без названия|无标题
+srTitle|Résultats|Results|Risultati|Ergebnisse|Resultados|Результаты|搜索结果
+srRunning|Recherche…|Searching…|Ricerca…|Suche läuft…|Buscando…|Поиск…|正在搜索…
+srNotUnderstood|Non compris : $1|Not understood: $1|Non riconosciuto: $1|Nicht verstanden: $1|No reconocido: $1|Не распознано: $1|无法识别：$1
+srNotUnderstoodTip|Ce critère est laissé de côté. Le bouton « ? » montre ce que l’on peut écrire.|This criterion is left out. The “?” button shows what you can type.|Questo criterio viene ignorato. Il pulsante “?” mostra cosa si può scrivere.|Dieses Kriterium wird ausgelassen. Die Schaltfläche „?“ zeigt, was möglich ist.|Este criterio se ignora. El botón «?» muestra lo que se puede escribir.|Это условие не учитывается. Кнопка «?» показывает, что можно ввести.|此条件已忽略。“?”按钮显示可以输入的内容。
+srRemove|Retirer ce critère|Remove this criterion|Rimuovi questo criterio|Kriterium entfernen|Quitar este criterio|Убрать это условие|移除此条件
+srTrash|Inclure la corbeille et les indésirables|Include trash and junk|Includi cestino e indesiderata|Papierkorb und Junk einbeziehen|Incluir papelera y no deseado|Искать также в корзине и спаме|包括垃圾箱和垃圾邮件
+srTrashOn|Corbeille et indésirables compris|Trash and junk included|Cestino e indesiderata inclusi|Papierkorb und Junk einbezogen|Papelera y no deseado incluidos|Включая корзину и спам|已包括垃圾箱和垃圾邮件
+srAnd|et|and|e|und|y|и|且
+srOr|ou|or|o|oder|o|или|或
+srNot|sauf|except|tranne|außer|excepto|кроме|排除
+srExcept|Sauf : $1|Except: $1|Tranne: $1|Außer: $1|Excepto: $1|Кроме: $1|排除：$1
+srContains|$1 contient « $2 »|$1 contains “$2”|$1 contiene “$2”|$1 enthält „$2“|$1 contiene «$2»|$1 содержит «$2»|$1包含“$2”
+srExactly|$1 contient exactement « $2 »|$1 contains exactly “$2”|$1 contiene esattamente “$2”|$1 enthält genau „$2“|$1 contiene exactamente «$2»|$1 содержит точно «$2»|$1精确包含“$2”
+srAnything|Contient « $1 »|Contains “$1”|Contiene “$1”|Enthält „$1“|Contiene «$1»|Содержит «$1»|包含“$1”
+srAnythingExactly|Contient exactement « $1 »|Contains exactly “$1”|Contiene esattamente “$1”|Enthält genau „$1“|Contiene exactamente «$1»|Содержит точно «$1»|精确包含“$1”
+srMe|$1 : moi|$1: me|$1: io|$1: ich|$1: yo|$1: я|$1：我
+srFilled|$1 : non vide|$1: not empty|$1: non vuoto|$1: nicht leer|$1: no vacío|$1: не пусто|$1：非空
+srFrom|Expéditeur|Sender|Mittente|Absender|Remitente|Отправитель|发件人
+srTo|Destinataire|Recipient|Destinatario|Empfänger|Destinatario|Получатель|收件人
+srCc|Cc|Cc|Cc|Cc|Cc|Копия|抄送
+srBcc|Cci|Bcc|Ccn|Bcc|Cco|Скрытая копия|密送
+srWith|Expéditeur ou destinataire|Sender or recipient|Mittente o destinatario|Absender oder Empfänger|Remitente o destinatario|Отправитель или получатель|发件人或收件人
+srSubject|Objet|Subject|Oggetto|Betreff|Asunto|Тема|主题
+srBody|Texte du message|Message text|Testo del messaggio|Nachrichtentext|Texto del mensaje|Текст сообщения|邮件正文
+srFile|Nom de pièce jointe|Attachment name|Nome dell’allegato|Anhangname|Nombre del adjunto|Имя вложения|附件名称
+srTag|Étiquette|Tag|Etichetta|Schlagwort|Etiqueta|Метка|标签
+srFolder|Dossier|Folder|Cartella|Ordner|Carpeta|Папка|文件夹
+srAccount|Compte|Account|Account|Konto|Cuenta|Учётная запись|帐户
+srOn|Date : $1|Date: $1|Data: $1|Datum: $1|Fecha: $1|Дата: $1|日期：$1
+srBetween|Date : du $1 au $2|Date: $1 to $2|Data: dal $1 al $2|Datum: $1 bis $2|Fecha: del $1 al $2|Дата: с $1 по $2|日期：$1 至 $2
+srSince|Date : depuis le $1|Date: since $1|Data: dal $1|Datum: seit $1|Fecha: desde el $1|Дата: начиная с $1|日期：自 $1 起
+srBefore|Date : avant le $1|Date: before $1|Data: prima del $1|Datum: vor dem $1|Fecha: antes del $1|Дата: до $1|日期：$1 之前
+srAtLeast|Taille : au moins $1|Size: at least $1|Dimensione: almeno $1|Größe: mindestens $1|Tamaño: al menos $1|Размер: не менее $1|大小：至少 $1
+srLess|Taille : moins de $1|Size: less than $1|Dimensione: meno di $1|Größe: weniger als $1|Tamaño: menos de $1|Размер: менее $1|大小：小于 $1
+srUnread|Non lu|Unread|Non letto|Ungelesen|No leído|Непрочитанное|未读
+srRead|Lu|Read|Letto|Gelesen|Leído|Прочитанное|已读
+srFlagged|Avec suivi|Flagged|Contrassegnato|Gekennzeichnet|Con seguimiento|С пометкой|已标记
+srReplied|Répondu|Replied|Risposto|Beantwortet|Respondido|С ответом|已答复
+srForwarded|Transféré|Forwarded|Inoltrato|Weitergeleitet|Reenviado|Пересланное|已转发
+srHasFile|Avec pièce jointe|With attachment|Con allegato|Mit Anhang|Con adjunto|С вложением|有附件
+srTagged|Avec une étiquette|With a tag|Con un’etichetta|Mit Schlagwort|Con etiqueta|С меткой|有标签
+srNormal|Importance normale|Normal importance|Importanza normale|Normale Wichtigkeit|Importancia normal|Обычная важность|普通重要性
+srHelp|Aide à la recherche|Search help|Guida alla ricerca|Hilfe zur Suche|Ayuda de búsqueda|Справка по поиску|搜索帮助
+srHelpIntro|Cliquez sur un exemple pour l’ajouter au champ de recherche.|Click an example to add it to the search box.|Fai clic su un esempio per aggiungerlo al campo di ricerca.|Klicken Sie auf ein Beispiel, um es in das Suchfeld zu übernehmen.|Haga clic en un ejemplo para añadirlo al campo de búsqueda.|Нажмите на пример, чтобы добавить его в поле поиска.|点击示例即可将其添加到搜索框。
+srHelpNote|$1, $2 et $3 s’écrivent en majuscules. Ailleurs, majuscules et accents ne comptent pas.|$1, $2 and $3 are typed in capitals. Elsewhere, capitals and accents do not matter.|$1, $2 e $3 si scrivono in maiuscolo. Altrove, maiuscole e accenti non contano.|$1, $2 und $3 werden großgeschrieben. Sonst spielen Groß-/Kleinschreibung und Akzente keine Rolle.|$1, $2 y $3 se escriben en mayúsculas. En el resto, las mayúsculas y los acentos no importan.|$1, $2 и $3 пишутся заглавными буквами. В остальном регистр не важен.|可使用 $1、$2、$3 组合条件，前后请留空格。不区分大小写。
+shPeople|Personnes|People|Persone|Personen|Personas|Люди|人员
+shContent|Contenu|Content|Contenuto|Inhalt|Contenido|Содержимое|内容
+shState|État|Status|Stato|Status|Estado|Состояние|状态
+shDate|Date et taille|Date and size|Data e dimensione|Datum und Größe|Fecha y tamaño|Дата и размер|日期和大小
+shWhere|Où chercher|Where to look|Dove cercare|Suchort|Dónde buscar|Где искать|搜索范围
+shCombine|Combiner|Combine|Combinare|Kombinieren|Combinar|Сочетания|组合
+shFrom|Expéditeur, nom ou adresse|Sender, name or address|Mittente, nome o indirizzo|Absender, Name oder Adresse|Remitente, nombre o dirección|Отправитель, имя или адрес|发件人姓名或地址
+shTo|Destinataire (À)|Recipient (To)|Destinatario (A)|Empfänger (An)|Destinatario (Para)|Получатель (Кому)|收件人
+shCc|En copie (Cc)|In copy (Cc)|In copia (Cc)|In Kopie (Cc)|En copia (Cc)|В копии|抄送
+shBcc|En copie cachée (Cci)|In blind copy (Bcc)|In copia nascosta (Ccn)|In Blindkopie (Bcc)|En copia oculta (Cco)|В скрытой копии|密送
+shWith|Expéditeur, À, Cc ou Cci|Sender, To, Cc or Bcc|Mittente, A, Cc o Ccn|Absender, An, Cc oder Bcc|Remitente, Para, Cc o Cco|Отправитель или любой получатель|发件人或任一收件人
+shMe|Une de vos adresses|One of your addresses|Uno dei tuoi indirizzi|Eine Ihrer Adressen|Una de sus direcciones|Один из ваших адресов|您的任一地址
+shAny|Partout : objet, texte, noms, pièces jointes|Everywhere: subject, text, names, attachments|Ovunque: oggetto, testo, nomi, allegati|Überall: Betreff, Text, Namen, Anhänge|En todo: asunto, texto, nombres, adjuntos|Везде: тема, текст, имена, вложения|所有位置：主题、正文、姓名、附件
+shPhrase|Le mot entier ou l’expression exacte|The whole word or exact phrase|La parola intera o la frase esatta|Ganzes Wort oder genaue Wortfolge|La palabra completa o la frase exacta|Целое слово или точная фраза|完整词语或精确短语
+shSubject|Dans l’objet|In the subject|Nell’oggetto|Im Betreff|En el asunto|В теме|在主题中
+shBody|Dans le texte du message|In the message text|Nel testo del messaggio|Im Nachrichtentext|En el texto del mensaje|В тексте сообщения|在正文中
+shFileName|Dans le nom d’une pièce jointe|In an attachment name|Nel nome di un allegato|Im Namen eines Anhangs|En el nombre de un adjunto|В имени вложения|在附件名称中
+shTag|Étiquette portant ce nom|Tag with this name|Etichetta con questo nome|Schlagwort mit diesem Namen|Etiqueta con este nombre|Метка с этим именем|具有此名称的标签
+shYesterday|Aussi : aujourd’hui, semaine, mois, année, lundi…|Also: today, week, month, year, Monday…|Anche: oggi, settimana, mese, anno, lunedì…|Auch: heute, Woche, Monat, Jahr, Montag…|También: hoy, semana, mes, año, lunes…|Также: сегодня, неделя, месяц, год, понедельник…|也可用：今天、本周、本月、今年、星期一…
+shMonth|Un jour, un mois ou une année|A day, a month or a year|Un giorno, un mese o un anno|Ein Tag, ein Monat oder ein Jahr|Un día, un mes o un año|День, месяц или год|某日、某月或某年
+shRange|Entre deux dates|Between two dates|Tra due date|Zwischen zwei Daten|Entre dos fechas|Между двумя датами|两个日期之间
+shSince|Ces 7 derniers jours (aussi : semaines, mois, ans)|The last 7 days (also: weeks, months, years)|Gli ultimi 7 giorni (anche: settimane, mesi, anni)|Die letzten 7 Tage (auch: Wochen, Monate, Jahre)|Los últimos 7 días (también: semanas, meses, años)|Последние 7 дней (также: недели, месяцы, годы)|最近 7 天（也可用：周、个月、年）
+shAfter|Après cette date|After this date|Dopo questa data|Nach diesem Datum|Después de esta fecha|После этой даты|此日期之后
+shBefore|Avant cette date|Before this date|Prima di questa data|Vor diesem Datum|Antes de esta fecha|До этой даты|此日期之前
+shBigger|Plus gros que (< pour plus petit)|Larger than (< for smaller)|Più grande di (< per più piccolo)|Größer als (< für kleiner)|Mayor que (< para menor)|Больше указанного (< — меньше)|大于（用 < 表示小于）
+shIn|Un dossier et ses sous-dossiers|A folder and its subfolders|Una cartella e le sue sottocartelle|Ein Ordner und seine Unterordner|Una carpeta y sus subcarpetas|Папка и её подпапки|文件夹及其子文件夹
+shAccount|Un seul compte|A single account|Un solo account|Nur ein Konto|Una sola cuenta|Только одна учётная запись|仅一个帐户
+shSpace|Les deux à la fois|Both at once|Entrambi insieme|Beides zugleich|Ambos a la vez|Оба условия сразу|同时满足
+shOr|L’un ou l’autre|Either one|L’uno o l’altro|Eines von beiden|Uno u otro|Любое из двух|满足其一
+shNot|Le premier, mais pas le second|The first, but not the second|Il primo, ma non il secondo|Das erste, aber nicht das zweite|El primero, pero no el segundo|Первое, но не второе|满足前者但不满足后者
+shMinus|Pareil, avec un tiret collé au mot|Same, with a hyphen stuck to the word|Lo stesso, con un trattino attaccato alla parola|Dasselbe, mit Bindestrich direkt am Wort|Lo mismo, con un guion pegado a la palabra|То же, с дефисом вплотную к слову|效果相同：在词前加连字符
+shGroup|Plusieurs valeurs pour un critère|Several values for one criterion|Più valori per un criterio|Mehrere Werte für ein Kriterium|Varios valores para un criterio|Несколько значений одного условия|一个条件的多个值
+shParens|Les parenthèses passent d’abord|Parentheses come first|Le parentesi hanno la precedenza|Klammern haben Vorrang|Los paréntesis van primero|Скобки выполняются первыми|括号优先
 """
 for i,l in enumerate(L):
     f=D/l/"messages.json"; d=json.loads(f.read_text())

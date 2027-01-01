@@ -47,6 +47,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Sender avatars, a preview line, quick actions when you hover over a message, and All / Unread tabs.</li>
 <li>Conversations in the list and in the reading pane, or separate messages.</li>
 <li>Colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and tasks.</li>
+<li>Search with criteria such as from:, to:, cc:, date: or is:unread, combined with AND, OR and NOT. A help button lists them all.</li>
 </ul>
 
 <b>Writing</b>
@@ -137,6 +138,7 @@ The API exposed to the options page has two functions, "lire" (read) and "ecrire
 WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
 - api/ruban.js: main ribbon. api/conversations.js: conversations. api/signes.js: tags, follow-up, context menus.
+- api/requete.js: parser of the search box. api/recherche.js: goes through the message headers, and reads the Gloda index (SELECT only) for message text and attachment names.
 - api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/theme.js: colours.
@@ -206,6 +208,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Pastilles des expéditeurs, ligne d’aperçu, actions rapides au survol d’un message, onglets Tous / Non lus.</li>
 <li>Conversations dans la liste et dans le volet de lecture, ou messages séparés.</li>
 <li>Catégories de couleur, suivi avec échéance et importance. Ce sont les étiquettes, les étoiles et les tâches de Thunderbird.</li>
+<li>Recherche par critères, comme de:, à:, cc:, date: ou est:nonlu, combinés avec ET, OU et SAUF. Un bouton d’aide les montre tous.</li>
 </ul>
 
 <b>Rédaction</b>

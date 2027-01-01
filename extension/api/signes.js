@@ -403,28 +403,7 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
 
   // Rechercher un élément du même type, règles
   const adresse = () => MailServices.headerParser.parseEncodedHeader(choisis()[0]?.author ?? "")[0]?.email ?? "";
-  const deLExpediteur = element(t("fromSender"), "person_16_regular", null, () => {
-    const { Gloda } = ChromeUtils.importESModule("resource:///modules/gloda/GlodaPublic.sys.mjs");
-    const { GlodaConstants } = ChromeUtils.importESModule("resource:///modules/gloda/GlodaConstants.sys.mjs");
-    const email = adresse();
-    const lire = (genre, choix) =>
-      new Promise(suite => {
-        const requete = Gloda.newQuery(genre);
-        choix(requete);
-        win.olLecture = requete.getCollection({ onItemsAdded() {}, onItemsModified() {}, onItemsRemoved() {}, onQueryCompleted: c => suite(c.items) });
-      });
-    // L'index sait qui « prend part » à un mail, pas qui l'a écrit : le tri se fait ici.
-    (async () => {
-      const [qui] = await lire(GlodaConstants.NOUN_IDENTITY, r => r.kind("email") && r.value(email.toLowerCase()));
-      const mails = qui ? await lire(GlodaConstants.NOUN_MESSAGE, r => r.involves(qui).orderBy("-date").limit(1000)) : [];
-      if (!win.closed && win.olRechercher) {
-        const requete = Gloda.newQuery(GlodaConstants.NOUN_MESSAGE);
-        requete.id(...mails.filter(m => m.from?.id == qui.id).map(m => m.id), -1);
-        win.olRechercher(requete, email);
-      }
-      delete win.olLecture;
-    })().catch(console.error);
-  });
+  const deLExpediteur = element(t("fromSender"), "person_16_regular", null, () => win.olRechercherDe(adresse()));
   const chercher = sousMenu(t("findRelated"), "search_16_regular", null, miroir("mailContext-openConversation", "inConversation", "comment_multiple_16_regular"), deLExpediteur);
   const creerRegle = element(t("createRule"), null, null, () => principale().MsgFilters(adresse(), choisis()[0]?.folder));
   const regles = sousMenu(t("rules"), "filter_16_regular", null, creerRegle, element(t("manageRules"), "settings_16_regular", null, () => principale().MsgFilters()));

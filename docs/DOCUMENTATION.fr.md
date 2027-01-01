@@ -22,7 +22,7 @@
 - **Onglets Tous / Non lus**, branchés sur le filtre rapide de Thunderbird, et bandeau de date au-dessus de la liste.
 - **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune, et le bouton « … » d'un titre la masque ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
 - **Densité** en trois niveaux, avec le réglage de Thunderbird.
-- **Recherche** dont les résultats prennent la place de la liste.
+- **Recherche** dont les résultats prennent la place de la liste. Elle comprend des critères comme `de:`, `à:`, `cc:`, `cci:`, `date:` ou `est:nonlu`, dans les sept langues, combinés avec ET, OU, SAUF, des parenthèses et des guillemets. La recherche faite est écrite en clair au-dessus des résultats, avec une croix pour retirer chaque critère, et le bouton « ? » montre tout ce que l'on peut taper.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
 
 ### Conversations
@@ -172,6 +172,8 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/ruban.js` | Ruban de la fenêtre principale et de la fenêtre d'un message |
 | `api/conversations.js` | Regroupement et pile de messages dans le volet de lecture |
 | `api/dossiers.js` | Volet des dossiers : Favoris, Tous les comptes, chaque compte |
+| `api/requete.js` | Langue du champ de recherche : lit et réécrit « de:julien à:marie ». Ne dépend pas de Thunderbird |
+| `api/recherche.js` | Parcours des dossiers, résultats, critères en clair, aide « ? » |
 | `api/signes.js` | Catégories, suivi, importance, menus du clic droit |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
@@ -188,7 +190,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages (trois cases) |
-| `_locales/` | Textes, 463 par langue |
+| `_locales/` | Textes, 541 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -214,29 +216,35 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 21 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 25 contrôles :
 
 1. installation ;
 2. boîte de réception ;
 3. boutons de fenêtre dégagés ;
 4. conversation ;
-5. ruban de rédaction sans chevauchement, à quatre largeurs ;
-6. bloc De / Envoyé / À ;
-7. puces automatiques ;
-8. bouton des puces automatiques et son menu ;
-9. fenêtre Police ;
-10. aperçu direct de cette fenêtre : visible aussitôt, retiré par Annuler, gardé par OK en une seule étape d'annulation ;
-11. clic droit : étiquette, suivi, importance ;
-12. création en glissant dans l'agenda ;
-13. participants ;
-14. Assistant Planification ;
-15. périodicité ;
-16. fiche d'un évènement ;
-17. série qui garde ses données ;
-18. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
-19. regroupement accordé au réglage de Thunderbird ;
-20. désactivation sans trace ;
-21. aucune erreur de l'extension dans la console.
+5. recherche : critères combinés, croix, critère non compris ;
+6. sortie de la recherche et aide ;
+7. ruban de rédaction sans chevauchement, à quatre largeurs ;
+8. bloc De / Envoyé / À ;
+9. puces automatiques ;
+10. bouton des puces automatiques et son menu ;
+11. fenêtre Police ;
+12. aperçu direct de cette fenêtre : visible aussitôt, retiré par Annuler, gardé par OK en une seule étape d'annulation ;
+13. clic droit : étiquette, suivi, importance ;
+14. création en glissant dans l'agenda ;
+15. participants ;
+16. Assistant Planification ;
+17. périodicité ;
+18. fiche d'un évènement ;
+19. série qui garde ses données ;
+20. tâches : ajouter et modifier ;
+21. tâches : filtre, clic droit, cocher ;
+22. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
+23. regroupement accordé au réglage de Thunderbird ;
+24. désactivation sans trace ;
+25. aucune erreur de l'extension dans la console.
+
+La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
 
 Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
 
@@ -244,6 +252,8 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.14.0 | 25 sur 25 |
+| macOS | 163.0b4 (bêta) | 3.14.0 | 25 sur 25 |
 | macOS | 162.0 | 3.12.1 | 21 sur 21 |
 | macOS | 162.0 | 3.12.0 | 21 sur 21 |
 | macOS | 163.0b4 (bêta) | 3.12.0 | 21 sur 21 |
@@ -286,6 +296,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 
 ## 7. Limites connues
 
+- Recherche : le texte des messages et le nom des pièces jointes viennent de l'index de Thunderbird. Il ne couvre ni la corbeille, ni les indésirables, ni les messages dont le texte n'a pas été téléchargé, et il ne trouve que des débuts de mots. Les autres critères lisent les messages eux-mêmes et n'ont pas ces limites.
+- Recherche : un dossier IMAP jamais ouvert n'a pas encore de messages connus de Thunderbird.
 - Une nouvelle version de Thunderbird peut casser une partie de l'extension.
 - Si Thunderbird se ferme brutalement juste après la désactivation, la disposition de la barre peut rester. « Personnaliser… » permet de la changer.
 - Les autres thèmes de couleur sont sans effet tant que l'extension est active. La couleur d'accentuation de Thunderbird et l'affichage sur deux lignes ne s'appliquent pas non plus.
@@ -300,6 +312,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 
 ## 8. Pièges rencontrés
 
+- **Noms partagés.** Les fichiers de `api/` sont chargés dans le même objet : deux `const` du même nom dans deux fichiers empêchent l'extension de démarrer.
+- **Recherche.** L'index de Thunderbird range À, Cc et Cci dans une seule colonne : `recherche.js` lit donc les en-têtes de chaque dossier, par tranches de 16 ms pour ne pas bloquer la fenêtre. 30 000 messages demandent moins d'une seconde.
 - **Volet des dossiers.** Les trois parties sont des affichages de Thunderbird (`favorite`, `smart`, `all`). Sous les boîtes communes, Thunderbird répète les comptes : `dossiers.js` l'évite quand « Chaque compte » est affiché, et refait la liste quand il ne l'est plus. Un favori posé sur un dossier jamais ouvert n'apparaît pas tout de suite, même sans l'extension.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.

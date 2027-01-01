@@ -1402,5 +1402,239 @@
   },
   "taskAll": {
     "message": "Все"
+  },
+  "srTitle": {
+    "message": "Результаты"
+  },
+  "srRunning": {
+    "message": "Поиск…"
+  },
+  "srNotUnderstood": {
+    "message": "Не распознано: $1"
+  },
+  "srNotUnderstoodTip": {
+    "message": "Это условие не учитывается. Кнопка «?» показывает, что можно ввести."
+  },
+  "srRemove": {
+    "message": "Убрать это условие"
+  },
+  "srTrash": {
+    "message": "Искать также в корзине и спаме"
+  },
+  "srTrashOn": {
+    "message": "Включая корзину и спам"
+  },
+  "srAnd": {
+    "message": "и"
+  },
+  "srOr": {
+    "message": "или"
+  },
+  "srNot": {
+    "message": "кроме"
+  },
+  "srExcept": {
+    "message": "Кроме: $1"
+  },
+  "srContains": {
+    "message": "$1 содержит «$2»"
+  },
+  "srExactly": {
+    "message": "$1 содержит точно «$2»"
+  },
+  "srAnything": {
+    "message": "Содержит «$1»"
+  },
+  "srAnythingExactly": {
+    "message": "Содержит точно «$1»"
+  },
+  "srMe": {
+    "message": "$1: я"
+  },
+  "srFilled": {
+    "message": "$1: не пусто"
+  },
+  "srFrom": {
+    "message": "Отправитель"
+  },
+  "srTo": {
+    "message": "Получатель"
+  },
+  "srCc": {
+    "message": "Копия"
+  },
+  "srBcc": {
+    "message": "Скрытая копия"
+  },
+  "srWith": {
+    "message": "Отправитель или получатель"
+  },
+  "srSubject": {
+    "message": "Тема"
+  },
+  "srBody": {
+    "message": "Текст сообщения"
+  },
+  "srFile": {
+    "message": "Имя вложения"
+  },
+  "srTag": {
+    "message": "Метка"
+  },
+  "srFolder": {
+    "message": "Папка"
+  },
+  "srAccount": {
+    "message": "Учётная запись"
+  },
+  "srOn": {
+    "message": "Дата: $1"
+  },
+  "srBetween": {
+    "message": "Дата: с $1 по $2"
+  },
+  "srSince": {
+    "message": "Дата: начиная с $1"
+  },
+  "srBefore": {
+    "message": "Дата: до $1"
+  },
+  "srAtLeast": {
+    "message": "Размер: не менее $1"
+  },
+  "srLess": {
+    "message": "Размер: менее $1"
+  },
+  "srUnread": {
+    "message": "Непрочитанное"
+  },
+  "srRead": {
+    "message": "Прочитанное"
+  },
+  "srFlagged": {
+    "message": "С пометкой"
+  },
+  "srReplied": {
+    "message": "С ответом"
+  },
+  "srForwarded": {
+    "message": "Пересланное"
+  },
+  "srHasFile": {
+    "message": "С вложением"
+  },
+  "srTagged": {
+    "message": "С меткой"
+  },
+  "srNormal": {
+    "message": "Обычная важность"
+  },
+  "srHelp": {
+    "message": "Справка по поиску"
+  },
+  "srHelpIntro": {
+    "message": "Нажмите на пример, чтобы добавить его в поле поиска."
+  },
+  "srHelpNote": {
+    "message": "$1, $2 и $3 пишутся заглавными буквами. В остальном регистр не важен."
+  },
+  "shPeople": {
+    "message": "Люди"
+  },
+  "shContent": {
+    "message": "Содержимое"
+  },
+  "shState": {
+    "message": "Состояние"
+  },
+  "shDate": {
+    "message": "Дата и размер"
+  },
+  "shWhere": {
+    "message": "Где искать"
+  },
+  "shCombine": {
+    "message": "Сочетания"
+  },
+  "shFrom": {
+    "message": "Отправитель, имя или адрес"
+  },
+  "shTo": {
+    "message": "Получатель (Кому)"
+  },
+  "shCc": {
+    "message": "В копии"
+  },
+  "shBcc": {
+    "message": "В скрытой копии"
+  },
+  "shWith": {
+    "message": "Отправитель или любой получатель"
+  },
+  "shMe": {
+    "message": "Один из ваших адресов"
+  },
+  "shAny": {
+    "message": "Везде: тема, текст, имена, вложения"
+  },
+  "shPhrase": {
+    "message": "Целое слово или точная фраза"
+  },
+  "shSubject": {
+    "message": "В теме"
+  },
+  "shBody": {
+    "message": "В тексте сообщения"
+  },
+  "shFileName": {
+    "message": "В имени вложения"
+  },
+  "shTag": {
+    "message": "Метка с этим именем"
+  },
+  "shYesterday": {
+    "message": "Также: сегодня, неделя, месяц, год, понедельник…"
+  },
+  "shMonth": {
+    "message": "День, месяц или год"
+  },
+  "shRange": {
+    "message": "Между двумя датами"
+  },
+  "shSince": {
+    "message": "Последние 7 дней (также: недели, месяцы, годы)"
+  },
+  "shAfter": {
+    "message": "После этой даты"
+  },
+  "shBefore": {
+    "message": "До этой даты"
+  },
+  "shBigger": {
+    "message": "Больше указанного (< — меньше)"
+  },
+  "shIn": {
+    "message": "Папка и её подпапки"
+  },
+  "shAccount": {
+    "message": "Только одна учётная запись"
+  },
+  "shSpace": {
+    "message": "Оба условия сразу"
+  },
+  "shOr": {
+    "message": "Любое из двух"
+  },
+  "shNot": {
+    "message": "Первое, но не второе"
+  },
+  "shMinus": {
+    "message": "То же, с дефисом вплотную к слову"
+  },
+  "shGroup": {
+    "message": "Несколько значений одного условия"
+  },
+  "shParens": {
+    "message": "Скобки выполняются первыми"
   }
 }

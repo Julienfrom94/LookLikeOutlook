@@ -6,7 +6,7 @@ import base64, datetime, json, os, pathlib, shutil, socket, subprocess, sys, tem
 TB, XPI, PHOTOS = sys.argv[1], os.path.abspath(sys.argv[2]), pathlib.Path(sys.argv[3])
 ECHELLE = sys.argv[4] if len(sys.argv) > 4 else ""
 PHOTOS.mkdir(parents=True, exist_ok=True)
-PORT = 28345
+PORT = int(os.environ.get("PORT", 28345))
 ID = "{d8e65d9c-6ffd-4b2f-a50a-6d0e471448e7}"
 rates = []
 
@@ -82,7 +82,7 @@ prefs = {
     "offline.startup_state": 3, "network.online": False, "mailnews.start_page.enabled": False, "mail.rights.version": 1, "mail.provider.suppress_dialog_on_startup": True,
     "app.update.enabled": False, "app.donation.eoy.version.viewed": 999, "datareporting.policy.dataSubmissionEnabled": False, "toolkit.telemetry.enabled": False,
     "extensions.autoDisableScopes": 0, "extensions.update.enabled": False, "extensions.getAddons.cache.enabled": False, "mail.shell.checkDefaultClient": False,
-    "mail.inappnotifications.enabled": False, "mail.pane_config.dynamic": 2, "mail.winsearch.firstRunDone": True, "marionette.port": PORT, "ui.systemUsesDarkTheme": 0,
+    "mail.inappnotifications.enabled": False, "mail.pane_config.dynamic": 2, "mail.winsearch.firstRunDone": True, "marionette.port": PORT, "ui.systemUsesDarkTheme": 0, "intl.locale.requested": "en-US",
 }
 if ECHELLE:
     prefs["layout.css.devPixelsPerPx"] = ECHELLE
@@ -140,6 +140,14 @@ r = m.js("""const A=tm.currentAbout3Pane;A.gViewWrapper.showThreaded=true;await 
   const k=[...Array(A.gDBView.rowCount).keys()].find(i=>/schedule/.test(A.gDBView.getMsgHdrAt(i).mime2DecodedSubject));A.threadTree.selectedIndex=k;await z(3500);return A.document.querySelectorAll('.ol-fil article').length""")
 controle("conversation", r == 3, r)
 photo(m, "2-conversation", "messenger.xhtml")
+r = m.js("""const A=tm.currentAbout3Pane,D=A.document,B=w.document.querySelector('global-search-bar').shadowRoot,c=B.querySelector('input'),o=[];const fini=()=>attendre(()=>D.getElementById('threadPaneFolderName').textContent=='Results');const dire=()=>o.push(parseInt(D.getElementById('threadPaneFolderCount').textContent)+' '+[...D.querySelectorAll('#ol-requete > :not(.ol-critere-rebut)')].map(x=>x.textContent).join(' '));
+  const chercher=async q=>{c.value=q;B.querySelector('form').requestSubmit();await z(50);await fini();dire()};
+  await chercher('from:(camille OR hugo OR "City Hall") to:me -subject:forum');D.querySelector('#ol-requete > .ol-critere.non > button').click();await z(50);await fini();dire();o.push(c.value);await chercher('cc:* OR date:nonsense');await chercher('from:camille or from:hugo');return o.join('|')""")
+controle("recherche : critères combinés", r == "2 Sender contains “camille”orSender contains “hugo”orSender contains exactly “City Hall” and Recipient: me Except: Subject contains “forum”|3 Sender contains “camille”orSender contains “hugo”orSender contains exactly “City Hall” and Recipient: me|from:(camille OR hugo OR \"City Hall\") to:me|0 Cc: not empty Not understood: date:nonsense|2 Sender contains “camille” or Sender contains “hugo”", r)
+photo(m, "2b-recherche", "messenger.xhtml")
+r = m.js("""const A=tm.currentAbout3Pane,c=w.document.querySelector('global-search-bar').shadowRoot.querySelector('input'),P=w.document.getElementById('ol-aide-recherche'),o=[];A.document.querySelector('.ol-quitter').click();await z(800);o.push(c.value,A.gFolder.URI.split('/').at(-1),A.document.getElementById('ol-requete').hidden);
+  w.document.getElementById('ol-aide-bouton').click();await attendre(()=>P.state=='open');P.querySelector('.ol-aide-ligne').click();await attendre(()=>P.state=='closed');o.push(c.value,c.value.slice(c.selectionStart,c.selectionEnd));c.value='';return o.join('|')""")
+controle("recherche : sortie et aide", r == "|Inbox|true|from:julia|julia", r)
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',1);await z(1500)")
 photo(m, "3-sombre", "messenger.xhtml")
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',0);await z(800)")

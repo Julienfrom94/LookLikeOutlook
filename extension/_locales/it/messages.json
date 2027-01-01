@@ -1402,5 +1402,239 @@
   },
   "taskAll": {
     "message": "Tutte"
+  },
+  "srTitle": {
+    "message": "Risultati"
+  },
+  "srRunning": {
+    "message": "Ricerca…"
+  },
+  "srNotUnderstood": {
+    "message": "Non riconosciuto: $1"
+  },
+  "srNotUnderstoodTip": {
+    "message": "Questo criterio viene ignorato. Il pulsante “?” mostra cosa si può scrivere."
+  },
+  "srRemove": {
+    "message": "Rimuovi questo criterio"
+  },
+  "srTrash": {
+    "message": "Includi cestino e indesiderata"
+  },
+  "srTrashOn": {
+    "message": "Cestino e indesiderata inclusi"
+  },
+  "srAnd": {
+    "message": "e"
+  },
+  "srOr": {
+    "message": "o"
+  },
+  "srNot": {
+    "message": "tranne"
+  },
+  "srExcept": {
+    "message": "Tranne: $1"
+  },
+  "srContains": {
+    "message": "$1 contiene “$2”"
+  },
+  "srExactly": {
+    "message": "$1 contiene esattamente “$2”"
+  },
+  "srAnything": {
+    "message": "Contiene “$1”"
+  },
+  "srAnythingExactly": {
+    "message": "Contiene esattamente “$1”"
+  },
+  "srMe": {
+    "message": "$1: io"
+  },
+  "srFilled": {
+    "message": "$1: non vuoto"
+  },
+  "srFrom": {
+    "message": "Mittente"
+  },
+  "srTo": {
+    "message": "Destinatario"
+  },
+  "srCc": {
+    "message": "Cc"
+  },
+  "srBcc": {
+    "message": "Ccn"
+  },
+  "srWith": {
+    "message": "Mittente o destinatario"
+  },
+  "srSubject": {
+    "message": "Oggetto"
+  },
+  "srBody": {
+    "message": "Testo del messaggio"
+  },
+  "srFile": {
+    "message": "Nome dell’allegato"
+  },
+  "srTag": {
+    "message": "Etichetta"
+  },
+  "srFolder": {
+    "message": "Cartella"
+  },
+  "srAccount": {
+    "message": "Account"
+  },
+  "srOn": {
+    "message": "Data: $1"
+  },
+  "srBetween": {
+    "message": "Data: dal $1 al $2"
+  },
+  "srSince": {
+    "message": "Data: dal $1"
+  },
+  "srBefore": {
+    "message": "Data: prima del $1"
+  },
+  "srAtLeast": {
+    "message": "Dimensione: almeno $1"
+  },
+  "srLess": {
+    "message": "Dimensione: meno di $1"
+  },
+  "srUnread": {
+    "message": "Non letto"
+  },
+  "srRead": {
+    "message": "Letto"
+  },
+  "srFlagged": {
+    "message": "Contrassegnato"
+  },
+  "srReplied": {
+    "message": "Risposto"
+  },
+  "srForwarded": {
+    "message": "Inoltrato"
+  },
+  "srHasFile": {
+    "message": "Con allegato"
+  },
+  "srTagged": {
+    "message": "Con un’etichetta"
+  },
+  "srNormal": {
+    "message": "Importanza normale"
+  },
+  "srHelp": {
+    "message": "Guida alla ricerca"
+  },
+  "srHelpIntro": {
+    "message": "Fai clic su un esempio per aggiungerlo al campo di ricerca."
+  },
+  "srHelpNote": {
+    "message": "$1, $2 e $3 si scrivono in maiuscolo. Altrove, maiuscole e accenti non contano."
+  },
+  "shPeople": {
+    "message": "Persone"
+  },
+  "shContent": {
+    "message": "Contenuto"
+  },
+  "shState": {
+    "message": "Stato"
+  },
+  "shDate": {
+    "message": "Data e dimensione"
+  },
+  "shWhere": {
+    "message": "Dove cercare"
+  },
+  "shCombine": {
+    "message": "Combinare"
+  },
+  "shFrom": {
+    "message": "Mittente, nome o indirizzo"
+  },
+  "shTo": {
+    "message": "Destinatario (A)"
+  },
+  "shCc": {
+    "message": "In copia (Cc)"
+  },
+  "shBcc": {
+    "message": "In copia nascosta (Ccn)"
+  },
+  "shWith": {
+    "message": "Mittente, A, Cc o Ccn"
+  },
+  "shMe": {
+    "message": "Uno dei tuoi indirizzi"
+  },
+  "shAny": {
+    "message": "Ovunque: oggetto, testo, nomi, allegati"
+  },
+  "shPhrase": {
+    "message": "La parola intera o la frase esatta"
+  },
+  "shSubject": {
+    "message": "Nell’oggetto"
+  },
+  "shBody": {
+    "message": "Nel testo del messaggio"
+  },
+  "shFileName": {
+    "message": "Nel nome di un allegato"
+  },
+  "shTag": {
+    "message": "Etichetta con questo nome"
+  },
+  "shYesterday": {
+    "message": "Anche: oggi, settimana, mese, anno, lunedì…"
+  },
+  "shMonth": {
+    "message": "Un giorno, un mese o un anno"
+  },
+  "shRange": {
+    "message": "Tra due date"
+  },
+  "shSince": {
+    "message": "Gli ultimi 7 giorni (anche: settimane, mesi, anni)"
+  },
+  "shAfter": {
+    "message": "Dopo questa data"
+  },
+  "shBefore": {
+    "message": "Prima di questa data"
+  },
+  "shBigger": {
+    "message": "Più grande di (< per più piccolo)"
+  },
+  "shIn": {
+    "message": "Una cartella e le sue sottocartelle"
+  },
+  "shAccount": {
+    "message": "Un solo account"
+  },
+  "shSpace": {
+    "message": "Entrambi insieme"
+  },
+  "shOr": {
+    "message": "L’uno o l’altro"
+  },
+  "shNot": {
+    "message": "Il primo, ma non il secondo"
+  },
+  "shMinus": {
+    "message": "Lo stesso, con un trattino attaccato alla parola"
+  },
+  "shGroup": {
+    "message": "Più valori per un criterio"
+  },
+  "shParens": {
+    "message": "Le parentesi hanno la precedenza"
   }
 }

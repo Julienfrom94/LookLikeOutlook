@@ -13,8 +13,6 @@ var { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonM
 var { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
 var { MessageArchiver } = ChromeUtils.importESModule("resource:///modules/MessageArchiver.sys.mjs");
 var { DisplayNameUtils } = ChromeUtils.importESModule("resource:///modules/DisplayNameUtils.sys.mjs");
-var { DBViewWrapper } = ChromeUtils.importESModule("resource:///modules/DBViewWrapper.sys.mjs");
-var { GlodaSyntheticView } = ChromeUtils.importESModule("resource:///modules/gloda/GlodaSyntheticView.sys.mjs");
 
 // Textes : dossier _locales (anglais par défaut, français).
 let t = cle => cle;
@@ -485,76 +483,7 @@ function habillerListe(win, annuler) {
   };
 
   // 6. Recherche : les résultats prennent la place de la liste.
-  const quitter = creer("button", "ol-quitter");
-  quitter.type = "button";
-  quitter.hidden = true;
-  quitter.textContent = t("leaveSearch");
-  quitter.title = t("leaveSearchTitle");
-  debut.append(quitter);
-  let dossierAvant = null;
-  const fermerVue = () => {
-    win.gViewWrapper?.close();
-    win.gViewWrapper = null;
-    win.threadTree.view = null;
-    quitter.hidden = true;
-    doc.body.classList.remove("ol-recherche");
-    const retour = dossierAvant;
-    dossierAvant = null;
-    win.top.document.dispatchEvent(new win.top.CustomEvent("ol-fin-recherche"));
-    return retour;
-  };
-  const quitterRecherche = () => {
-    if (!dossierAvant) {
-      return;
-    }
-    fermerVue();
-    win.folderTree.dispatchEvent(new win.CustomEvent("select"));
-  };
-  quitter.addEventListener("click", quitterRecherche);
-  annuler.push(() => {
-    quitterRecherche();
-    quitter.remove();
-  });
-  const surDossier = () => dossierAvant && fermerVue();
-  const surClicDossier = event => {
-    // Clic sur le dossier déjà choisi : il n'y a pas de changement de sélection.
-    if (dossierAvant && event.target.closest("li") == win.folderTree.selectedRow) {
-      quitterRecherche();
-    }
-  };
-  // En phase de capture sur le document : avant le code de Thunderbird.
-  const surChoix = event => event.target == win.folderTree && surDossier();
-  doc.addEventListener("select", surChoix, true);
-  win.folderTree.addEventListener("click", surClicDossier);
-  annuler.push(() => {
-    doc.removeEventListener("select", surChoix, true);
-    win.folderTree.removeEventListener("click", surClicDossier);
-  });
-
-  win.olRechercher = (requete, texte) => {
-    dossierAvant ??= win.gFolder?.URI ?? win.folderTree.selectedRow?.uri;
-    win.threadPane.saveSelection();
-    win.messagePane.clearAll();
-    win.gViewWrapper?.close({ leavingFolder: true });
-    win.gFolder = null;
-    const vue = new GlodaSyntheticView({ query: requete });
-    win.threadPane.restoreDefaultColumns();
-    doc.title = texte ? t("resultsFor", texte) : t("searchResults");
-    doc.body.classList.remove("account-central");
-    doc.getElementById("accountCentralBrowser").hidden = true;
-    doc.body.classList.add("ol-recherche");
-    win.gViewWrapper = new DBViewWrapper(win.dbViewWrapperListener);
-    win.gViewWrapper.openSynthetic(vue);
-    win.threadPane.restoreSortIndicator();
-    win.threadPaneHeader.onFolderSelected();
-    quitter.hidden = false;
-    win.dispatchEvent(new win.CustomEvent("folderURIChanged", { bubbles: true }));
-  };
-  win.olQuitterRecherche = quitterRecherche;
-  annuler.push(() => {
-    delete win.olRechercher;
-    delete win.olQuitterRecherche;
-  });
+  charge.creerResultats(win, t, { annuler, langueDates, langue: notreLangue() ?? "en" });
 
   return { annuler, refaire };
 }
@@ -706,74 +635,7 @@ function habillerFenetre(win, annuler) {
   });
   majOnglets();
 
-  // Barre de recherche : garde le texte pendant la recherche, l'efface à la sortie.
-  const barre = () => doc.querySelector("#unifiedToolbarContent global-search-bar");
-  const champ = () => barre()?.shadowRoot?.querySelector("input");
-  const styler = () => {
-    const racine = barre()?.shadowRoot;
-    if (!racine || racine.getElementById("ol-style")) {
-      return;
-    }
-    const style = doc.createElementNS("http://www.w3.org/1999/xhtml", "style");
-    style.id = "ol-style";
-    style.textContent = `input, form > div { padding-inline-start: 34px !important; }
-      input { border-radius: 4px !important; border-color: var(--ol-bord) !important; }
-      #search-button { display: none !important; }
-      form::before { content: ""; position: absolute; z-index: 1; inset-block: 0; inset-inline-start: 10px; inline-size: 16px; pointer-events: none;
-        background: url("resource://modern-ribbon/icons/search_16_regular.svg") center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }`;
-    racine.append(style);
-  };
-  styler();
-  const guetteurBarre = new win.MutationObserver(styler);
-  guetteurBarre.observe(doc.querySelector("unified-toolbar"), { childList: true, subtree: true });
-  for (const attente of [100, 500, 2000]) {
-    win.setTimeout(styler, attente);
-  }
-  annuler.push(() => {
-    guetteurBarre.disconnect();
-    barre()?.shadowRoot?.getElementById("ol-style")?.remove();
-  });
-  const surFin = () => {
-    const c = champ();
-    if (c) {
-      c.value = "";
-    }
-  };
-  doc.addEventListener("ol-fin-recherche", surFin);
-  annuler.push(() => doc.removeEventListener("ol-fin-recherche", surFin));
-  const surTouche = event => {
-    if (event.key == "Escape" && event.target == barre()) {
-      tabmail.currentAbout3Pane?.olQuitterRecherche?.();
-    }
-  };
-  doc.addEventListener("keydown", surTouche, true);
-  annuler.push(() => doc.removeEventListener("keydown", surTouche, true));
-
-  annuler.push(
-    envelopper(tabmail, "openTab", avant => function (mode, args = {}, ...reste) {
-      const requete = args.searcher?.buildFulltextQuery?.() ?? args.query;
-      if (!["glodaFacet", "glodaTableList"].includes(mode) || !requete) {
-        return avant.call(this, mode, args, ...reste);
-      }
-      if (!tabmail.currentAbout3Pane) {
-        const courrier = tabmail.tabInfo.find(t => t.mode.name == "mail3PaneTab");
-        courrier && tabmail.switchToTab(courrier);
-      }
-      const liste = tabmail.currentAbout3Pane;
-      if (!liste?.olRechercher) {
-        return avant.call(this, mode, args, ...reste);
-      }
-      const texte = args.searcher?.searchString ?? "";
-      liste.olRechercher(requete, texte);
-      win.setTimeout(() => {
-        const c = champ();
-        if (c) {
-          c.value = texte;
-        }
-      }, 0);
-      return tabmail.currentTabInfo;
-    })
-  );
+  charge.creerChampRecherche(win, t, { annuler, envelopper, langueDates, langue: notreLangue() ?? "en" });
   try {
     annuler.push(...charge.creerAgenda(win, t, envelopper));
     charge.creerClasserAgenda(win, t, { annuler });
@@ -1888,7 +1750,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);

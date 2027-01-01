@@ -1402,5 +1402,239 @@
   },
   "taskAll": {
     "message": "全部"
+  },
+  "srTitle": {
+    "message": "搜索结果"
+  },
+  "srRunning": {
+    "message": "正在搜索…"
+  },
+  "srNotUnderstood": {
+    "message": "无法识别：$1"
+  },
+  "srNotUnderstoodTip": {
+    "message": "此条件已忽略。“?”按钮显示可以输入的内容。"
+  },
+  "srRemove": {
+    "message": "移除此条件"
+  },
+  "srTrash": {
+    "message": "包括垃圾箱和垃圾邮件"
+  },
+  "srTrashOn": {
+    "message": "已包括垃圾箱和垃圾邮件"
+  },
+  "srAnd": {
+    "message": "且"
+  },
+  "srOr": {
+    "message": "或"
+  },
+  "srNot": {
+    "message": "排除"
+  },
+  "srExcept": {
+    "message": "排除：$1"
+  },
+  "srContains": {
+    "message": "$1包含“$2”"
+  },
+  "srExactly": {
+    "message": "$1精确包含“$2”"
+  },
+  "srAnything": {
+    "message": "包含“$1”"
+  },
+  "srAnythingExactly": {
+    "message": "精确包含“$1”"
+  },
+  "srMe": {
+    "message": "$1：我"
+  },
+  "srFilled": {
+    "message": "$1：非空"
+  },
+  "srFrom": {
+    "message": "发件人"
+  },
+  "srTo": {
+    "message": "收件人"
+  },
+  "srCc": {
+    "message": "抄送"
+  },
+  "srBcc": {
+    "message": "密送"
+  },
+  "srWith": {
+    "message": "发件人或收件人"
+  },
+  "srSubject": {
+    "message": "主题"
+  },
+  "srBody": {
+    "message": "邮件正文"
+  },
+  "srFile": {
+    "message": "附件名称"
+  },
+  "srTag": {
+    "message": "标签"
+  },
+  "srFolder": {
+    "message": "文件夹"
+  },
+  "srAccount": {
+    "message": "帐户"
+  },
+  "srOn": {
+    "message": "日期：$1"
+  },
+  "srBetween": {
+    "message": "日期：$1 至 $2"
+  },
+  "srSince": {
+    "message": "日期：自 $1 起"
+  },
+  "srBefore": {
+    "message": "日期：$1 之前"
+  },
+  "srAtLeast": {
+    "message": "大小：至少 $1"
+  },
+  "srLess": {
+    "message": "大小：小于 $1"
+  },
+  "srUnread": {
+    "message": "未读"
+  },
+  "srRead": {
+    "message": "已读"
+  },
+  "srFlagged": {
+    "message": "已标记"
+  },
+  "srReplied": {
+    "message": "已答复"
+  },
+  "srForwarded": {
+    "message": "已转发"
+  },
+  "srHasFile": {
+    "message": "有附件"
+  },
+  "srTagged": {
+    "message": "有标签"
+  },
+  "srNormal": {
+    "message": "普通重要性"
+  },
+  "srHelp": {
+    "message": "搜索帮助"
+  },
+  "srHelpIntro": {
+    "message": "点击示例即可将其添加到搜索框。"
+  },
+  "srHelpNote": {
+    "message": "可使用 $1、$2、$3 组合条件，前后请留空格。不区分大小写。"
+  },
+  "shPeople": {
+    "message": "人员"
+  },
+  "shContent": {
+    "message": "内容"
+  },
+  "shState": {
+    "message": "状态"
+  },
+  "shDate": {
+    "message": "日期和大小"
+  },
+  "shWhere": {
+    "message": "搜索范围"
+  },
+  "shCombine": {
+    "message": "组合"
+  },
+  "shFrom": {
+    "message": "发件人姓名或地址"
+  },
+  "shTo": {
+    "message": "收件人"
+  },
+  "shCc": {
+    "message": "抄送"
+  },
+  "shBcc": {
+    "message": "密送"
+  },
+  "shWith": {
+    "message": "发件人或任一收件人"
+  },
+  "shMe": {
+    "message": "您的任一地址"
+  },
+  "shAny": {
+    "message": "所有位置：主题、正文、姓名、附件"
+  },
+  "shPhrase": {
+    "message": "完整词语或精确短语"
+  },
+  "shSubject": {
+    "message": "在主题中"
+  },
+  "shBody": {
+    "message": "在正文中"
+  },
+  "shFileName": {
+    "message": "在附件名称中"
+  },
+  "shTag": {
+    "message": "具有此名称的标签"
+  },
+  "shYesterday": {
+    "message": "也可用：今天、本周、本月、今年、星期一…"
+  },
+  "shMonth": {
+    "message": "某日、某月或某年"
+  },
+  "shRange": {
+    "message": "两个日期之间"
+  },
+  "shSince": {
+    "message": "最近 7 天（也可用：周、个月、年）"
+  },
+  "shAfter": {
+    "message": "此日期之后"
+  },
+  "shBefore": {
+    "message": "此日期之前"
+  },
+  "shBigger": {
+    "message": "大于（用 < 表示小于）"
+  },
+  "shIn": {
+    "message": "文件夹及其子文件夹"
+  },
+  "shAccount": {
+    "message": "仅一个帐户"
+  },
+  "shSpace": {
+    "message": "同时满足"
+  },
+  "shOr": {
+    "message": "满足其一"
+  },
+  "shNot": {
+    "message": "满足前者但不满足后者"
+  },
+  "shMinus": {
+    "message": "效果相同：在词前加连字符"
+  },
+  "shGroup": {
+    "message": "一个条件的多个值"
+  },
+  "shParens": {
+    "message": "括号优先"
   }
 }

@@ -124,13 +124,17 @@ unified-toolbar { border-block-end: 0 !important; }
     position: absolute;
     inset-block-start: 7px;
     inset-inline-start: 252px;
-    inline-size: min(440px, 45vw);
+    inline-size: calc(min(440px, 45vw) + 34px);
     block-size: 30px;
     display: flex;
     align-items: center;
+    gap: 6px;
     color: var(--ol-encre);
   }
   #unifiedToolbarContent > li[item-id="search-bar"] > .live-content { flex: 1; }
+  #ol-aide-bouton { appearance: none; flex: none; box-sizing: border-box; inline-size: 28px; block-size: 28px; min-inline-size: 0; min-block-size: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: url("resource://modern-ribbon/icons/question_circle_20_regular.svg") center / 20px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-icone); -moz-window-dragging: no-drag; }
+  #ol-aide-bouton:is(:hover, [aria-expanded="true"]) { background-color: var(--ol-voile); }
+  #ol-aide-bouton:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: -1px; }
 
   #unifiedToolbar > #button-appmenu {
     position: absolute;
@@ -511,9 +515,26 @@ global-search-bar kbd { display: none !important; }
 #threadPaneHeaderBar { padding: 6px 12px 0 6px !important; border-block-end: 1px solid var(--ol-trait) !important; }
 #threadPaneHeaderBar .list-header-bar-container-start { flex: 1 1 auto; min-inline-size: 0; }
 body:not(.ol-recherche) :is(#threadPaneFolderName, #threadPaneFolderCount) { display: none !important; }
-body.ol-recherche .ol-choix, body.ol-recherche #threadPaneFolderCountContainer { display: none !important; }
+body.ol-recherche .ol-choix { display: none !important; }
+body.ol-recherche #threadPaneFolderCountContainer { flex: none; padding-inline-end: 6px; color: var(--ol-gris); }
 body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 0 8px 10px; font-size: 1.1em !important; }
 .ol-quitter { flex: none; margin-block: 4px; border-radius: 4px; }
+
+/* Ce qui a été cherché, en clair, sous le titre des résultats (api/recherche.js) */
+#ol-requete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border-block-end: 1px solid var(--ol-trait); color: var(--ol-encre); }
+#ol-requete[hidden], #ol-requete [hidden] { display: none; }
+.ol-critere { display: inline-flex; align-items: center; box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; min-block-size: 24px; padding-inline: 10px; border-radius: 12px; background: var(--ol-bleu-clair); color: var(--ol-bleu-fonce); overflow-wrap: anywhere; }
+.ol-critere:has(> .ol-critere-croix) { padding-inline-end: 3px; }
+.ol-critere.non { background: color-mix(in srgb, var(--ol-rouge) 13%, var(--ol-papier)); color: color-mix(in srgb, var(--ol-rouge) 82%, var(--ol-encre)); }
+.ol-critere.ignore { border: 1px dashed var(--ol-ambre); background: none; color: var(--ol-encre); }
+.ol-critere-croix { appearance: none; flex: none; inline-size: 18px; block-size: 18px; min-inline-size: 0; min-block-size: 0; margin: 0; margin-inline-start: 4px; padding: 0; border: 0; border-radius: 50%; background: url("resource://modern-ribbon/icons/dismiss_16_regular.svg") center / 12px no-repeat; -moz-context-properties: stroke; stroke: currentColor; }
+.ol-critere-croix:hover { background-color: color-mix(in srgb, currentColor 18%, transparent) !important; }
+.ol-critere-lien { color: var(--ol-gris); }
+.ol-critere-groupe { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-inline-size: 0; padding: 3px; border: 1px solid var(--ol-bord); border-radius: 16px; }
+.ol-critere-groupe.non { padding-inline-start: 10px; border-color: color-mix(in srgb, var(--ol-rouge) 50%, var(--ol-papier)); }
+.ol-critere-rebut { appearance: none; min-inline-size: 0; min-block-size: 24px; margin: 0; margin-inline-start: auto; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--ol-bleu); font: inherit; text-align: start; }
+.ol-critere-rebut:hover { background: none !important; text-decoration: underline; }
+:is(.ol-critere-croix, .ol-critere-rebut):focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 0; }
 .ol-groupe { padding: 7px 14px 7px 58px; border-block-end: 1px solid var(--ol-trait); background: var(--ol-survol); font-weight: 600; color: var(--ol-encre); }
 .ol-groupe[hidden] { display: none; }
 
@@ -929,6 +950,18 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-palette-boite .ol-champ-ligne .ol-champ { inline-size: 76px; }
 #ol-palette-lien .ol-palette-boite { inline-size: 320px; gap: 10px; }
 #ol-palette-alt .ol-palette-boite { inline-size: 300px; }
+
+/* Aide de la recherche, sous le « ? » */
+#ol-aide-recherche .ol-palette-boite { inline-size: min(760px, 92vw); max-block-size: min(690px, 84vh); overflow-y: auto; gap: 10px; padding: 16px 18px; }
+.ol-aide-colonnes { columns: 2 320px; column-gap: 26px; }
+.ol-aide-colonnes > section { break-inside: avoid; margin-block-end: 14px; }
+.ol-aide-colonnes h3 { margin: 0 0 4px; font-size: 1.1em; font-weight: 600; }
+.ol-palette-boite .ol-aide-ligne { display: grid; grid-template-columns: minmax(118px, auto) minmax(0, 1fr); align-items: baseline; gap: 10px; inline-size: 100%; padding: 4px 6px; margin-inline: -6px; text-align: start; }
+.ol-aide-ligne:hover { background: var(--ol-survol); }
+.ol-aide-ligne:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: -2px; }
+.ol-aide-ligne code { color: var(--ol-bleu-fonce); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; white-space: nowrap; }
+.ol-aide-ligne span, .ol-aide-intro, .ol-aide-note { color: var(--ol-gris); }
+.ol-aide-note { padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); }
 .ol-palette-boite .ol-champ-alt { resize: none; }
 .ol-palette-bas { display: flex; gap: 8px; }
 .ol-palette-boite .ol-valider, .ol-rogner .ol-valider { appearance: none; align-self: flex-start; margin: 0; padding: 6px 18px; border: 1px solid var(--ol-bleu); border-radius: 4px; background: var(--ol-bouton); color: #ffffff; font: inherit; font-weight: 600; }

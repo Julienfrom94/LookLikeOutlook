@@ -1402,5 +1402,239 @@
   },
   "taskAll": {
     "message": "All"
+  },
+  "srTitle": {
+    "message": "Results"
+  },
+  "srRunning": {
+    "message": "Searching…"
+  },
+  "srNotUnderstood": {
+    "message": "Not understood: $1"
+  },
+  "srNotUnderstoodTip": {
+    "message": "This criterion is left out. The “?” button shows what you can type."
+  },
+  "srRemove": {
+    "message": "Remove this criterion"
+  },
+  "srTrash": {
+    "message": "Include trash and junk"
+  },
+  "srTrashOn": {
+    "message": "Trash and junk included"
+  },
+  "srAnd": {
+    "message": "and"
+  },
+  "srOr": {
+    "message": "or"
+  },
+  "srNot": {
+    "message": "except"
+  },
+  "srExcept": {
+    "message": "Except: $1"
+  },
+  "srContains": {
+    "message": "$1 contains “$2”"
+  },
+  "srExactly": {
+    "message": "$1 contains exactly “$2”"
+  },
+  "srAnything": {
+    "message": "Contains “$1”"
+  },
+  "srAnythingExactly": {
+    "message": "Contains exactly “$1”"
+  },
+  "srMe": {
+    "message": "$1: me"
+  },
+  "srFilled": {
+    "message": "$1: not empty"
+  },
+  "srFrom": {
+    "message": "Sender"
+  },
+  "srTo": {
+    "message": "Recipient"
+  },
+  "srCc": {
+    "message": "Cc"
+  },
+  "srBcc": {
+    "message": "Bcc"
+  },
+  "srWith": {
+    "message": "Sender or recipient"
+  },
+  "srSubject": {
+    "message": "Subject"
+  },
+  "srBody": {
+    "message": "Message text"
+  },
+  "srFile": {
+    "message": "Attachment name"
+  },
+  "srTag": {
+    "message": "Tag"
+  },
+  "srFolder": {
+    "message": "Folder"
+  },
+  "srAccount": {
+    "message": "Account"
+  },
+  "srOn": {
+    "message": "Date: $1"
+  },
+  "srBetween": {
+    "message": "Date: $1 to $2"
+  },
+  "srSince": {
+    "message": "Date: since $1"
+  },
+  "srBefore": {
+    "message": "Date: before $1"
+  },
+  "srAtLeast": {
+    "message": "Size: at least $1"
+  },
+  "srLess": {
+    "message": "Size: less than $1"
+  },
+  "srUnread": {
+    "message": "Unread"
+  },
+  "srRead": {
+    "message": "Read"
+  },
+  "srFlagged": {
+    "message": "Flagged"
+  },
+  "srReplied": {
+    "message": "Replied"
+  },
+  "srForwarded": {
+    "message": "Forwarded"
+  },
+  "srHasFile": {
+    "message": "With attachment"
+  },
+  "srTagged": {
+    "message": "With a tag"
+  },
+  "srNormal": {
+    "message": "Normal importance"
+  },
+  "srHelp": {
+    "message": "Search help"
+  },
+  "srHelpIntro": {
+    "message": "Click an example to add it to the search box."
+  },
+  "srHelpNote": {
+    "message": "$1, $2 and $3 are typed in capitals. Elsewhere, capitals and accents do not matter."
+  },
+  "shPeople": {
+    "message": "People"
+  },
+  "shContent": {
+    "message": "Content"
+  },
+  "shState": {
+    "message": "Status"
+  },
+  "shDate": {
+    "message": "Date and size"
+  },
+  "shWhere": {
+    "message": "Where to look"
+  },
+  "shCombine": {
+    "message": "Combine"
+  },
+  "shFrom": {
+    "message": "Sender, name or address"
+  },
+  "shTo": {
+    "message": "Recipient (To)"
+  },
+  "shCc": {
+    "message": "In copy (Cc)"
+  },
+  "shBcc": {
+    "message": "In blind copy (Bcc)"
+  },
+  "shWith": {
+    "message": "Sender, To, Cc or Bcc"
+  },
+  "shMe": {
+    "message": "One of your addresses"
+  },
+  "shAny": {
+    "message": "Everywhere: subject, text, names, attachments"
+  },
+  "shPhrase": {
+    "message": "The whole word or exact phrase"
+  },
+  "shSubject": {
+    "message": "In the subject"
+  },
+  "shBody": {
+    "message": "In the message text"
+  },
+  "shFileName": {
+    "message": "In an attachment name"
+  },
+  "shTag": {
+    "message": "Tag with this name"
+  },
+  "shYesterday": {
+    "message": "Also: today, week, month, year, Monday…"
+  },
+  "shMonth": {
+    "message": "A day, a month or a year"
+  },
+  "shRange": {
+    "message": "Between two dates"
+  },
+  "shSince": {
+    "message": "The last 7 days (also: weeks, months, years)"
+  },
+  "shAfter": {
+    "message": "After this date"
+  },
+  "shBefore": {
+    "message": "Before this date"
+  },
+  "shBigger": {
+    "message": "Larger than (< for smaller)"
+  },
+  "shIn": {
+    "message": "A folder and its subfolders"
+  },
+  "shAccount": {
+    "message": "A single account"
+  },
+  "shSpace": {
+    "message": "Both at once"
+  },
+  "shOr": {
+    "message": "Either one"
+  },
+  "shNot": {
+    "message": "The first, but not the second"
+  },
+  "shMinus": {
+    "message": "Same, with a hyphen stuck to the word"
+  },
+  "shGroup": {
+    "message": "Several values for one criterion"
+  },
+  "shParens": {
+    "message": "Parentheses come first"
   }
 }

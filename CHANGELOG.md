@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.14.0 (not released yet)
+
+**New**
+- The search box understands criteria: `from:`, `to:`, `cc:`, `bcc:`, `with:`, `subject:`, `body:`, `file:`, `tag:`, `in:`, `account:`, `date:`, `since:`, `after:`, `before:`, `size:`, `is:unread`… They work in the seven languages (`de:julien à:marie` in French), and the English words work everywhere.
+- Criteria combine with AND, OR, NOT, a hyphen, parentheses and quotation marks.
+- Above the results, the search is written out in plain words. The cross on a criterion removes it and searches again. A criterion that makes no sense is shown as "Not understood" instead of being silently ignored.
+- A "?" button next to the search box lists everything you can type. Click an example to add it.
+
+**Improved**
+- Search goes through every folder and no longer stops at 1,000 results. It finds text in the middle of a name or an address, ignores accents, and also looks at the names in your address book.
+- Trash and junk are left out, as before, but one click includes them.
+- "Messages from the same sender" and the contacts suggested by the search box use the same search.
+
 ## 3.13.0 (not released yet)
 
 **New**

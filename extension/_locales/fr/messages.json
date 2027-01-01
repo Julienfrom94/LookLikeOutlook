@@ -1402,5 +1402,239 @@
   },
   "taskAll": {
     "message": "Toutes"
+  },
+  "srTitle": {
+    "message": "Résultats"
+  },
+  "srRunning": {
+    "message": "Recherche…"
+  },
+  "srNotUnderstood": {
+    "message": "Non compris : $1"
+  },
+  "srNotUnderstoodTip": {
+    "message": "Ce critère est laissé de côté. Le bouton « ? » montre ce que l’on peut écrire."
+  },
+  "srRemove": {
+    "message": "Retirer ce critère"
+  },
+  "srTrash": {
+    "message": "Inclure la corbeille et les indésirables"
+  },
+  "srTrashOn": {
+    "message": "Corbeille et indésirables compris"
+  },
+  "srAnd": {
+    "message": "et"
+  },
+  "srOr": {
+    "message": "ou"
+  },
+  "srNot": {
+    "message": "sauf"
+  },
+  "srExcept": {
+    "message": "Sauf : $1"
+  },
+  "srContains": {
+    "message": "$1 contient « $2 »"
+  },
+  "srExactly": {
+    "message": "$1 contient exactement « $2 »"
+  },
+  "srAnything": {
+    "message": "Contient « $1 »"
+  },
+  "srAnythingExactly": {
+    "message": "Contient exactement « $1 »"
+  },
+  "srMe": {
+    "message": "$1 : moi"
+  },
+  "srFilled": {
+    "message": "$1 : non vide"
+  },
+  "srFrom": {
+    "message": "Expéditeur"
+  },
+  "srTo": {
+    "message": "Destinataire"
+  },
+  "srCc": {
+    "message": "Cc"
+  },
+  "srBcc": {
+    "message": "Cci"
+  },
+  "srWith": {
+    "message": "Expéditeur ou destinataire"
+  },
+  "srSubject": {
+    "message": "Objet"
+  },
+  "srBody": {
+    "message": "Texte du message"
+  },
+  "srFile": {
+    "message": "Nom de pièce jointe"
+  },
+  "srTag": {
+    "message": "Étiquette"
+  },
+  "srFolder": {
+    "message": "Dossier"
+  },
+  "srAccount": {
+    "message": "Compte"
+  },
+  "srOn": {
+    "message": "Date : $1"
+  },
+  "srBetween": {
+    "message": "Date : du $1 au $2"
+  },
+  "srSince": {
+    "message": "Date : depuis le $1"
+  },
+  "srBefore": {
+    "message": "Date : avant le $1"
+  },
+  "srAtLeast": {
+    "message": "Taille : au moins $1"
+  },
+  "srLess": {
+    "message": "Taille : moins de $1"
+  },
+  "srUnread": {
+    "message": "Non lu"
+  },
+  "srRead": {
+    "message": "Lu"
+  },
+  "srFlagged": {
+    "message": "Avec suivi"
+  },
+  "srReplied": {
+    "message": "Répondu"
+  },
+  "srForwarded": {
+    "message": "Transféré"
+  },
+  "srHasFile": {
+    "message": "Avec pièce jointe"
+  },
+  "srTagged": {
+    "message": "Avec une étiquette"
+  },
+  "srNormal": {
+    "message": "Importance normale"
+  },
+  "srHelp": {
+    "message": "Aide à la recherche"
+  },
+  "srHelpIntro": {
+    "message": "Cliquez sur un exemple pour l’ajouter au champ de recherche."
+  },
+  "srHelpNote": {
+    "message": "$1, $2 et $3 s’écrivent en majuscules. Ailleurs, majuscules et accents ne comptent pas."
+  },
+  "shPeople": {
+    "message": "Personnes"
+  },
+  "shContent": {
+    "message": "Contenu"
+  },
+  "shState": {
+    "message": "État"
+  },
+  "shDate": {
+    "message": "Date et taille"
+  },
+  "shWhere": {
+    "message": "Où chercher"
+  },
+  "shCombine": {
+    "message": "Combiner"
+  },
+  "shFrom": {
+    "message": "Expéditeur, nom ou adresse"
+  },
+  "shTo": {
+    "message": "Destinataire (À)"
+  },
+  "shCc": {
+    "message": "En copie (Cc)"
+  },
+  "shBcc": {
+    "message": "En copie cachée (Cci)"
+  },
+  "shWith": {
+    "message": "Expéditeur, À, Cc ou Cci"
+  },
+  "shMe": {
+    "message": "Une de vos adresses"
+  },
+  "shAny": {
+    "message": "Partout : objet, texte, noms, pièces jointes"
+  },
+  "shPhrase": {
+    "message": "Le mot entier ou l’expression exacte"
+  },
+  "shSubject": {
+    "message": "Dans l’objet"
+  },
+  "shBody": {
+    "message": "Dans le texte du message"
+  },
+  "shFileName": {
+    "message": "Dans le nom d’une pièce jointe"
+  },
+  "shTag": {
+    "message": "Étiquette portant ce nom"
+  },
+  "shYesterday": {
+    "message": "Aussi : aujourd’hui, semaine, mois, année, lundi…"
+  },
+  "shMonth": {
+    "message": "Un jour, un mois ou une année"
+  },
+  "shRange": {
+    "message": "Entre deux dates"
+  },
+  "shSince": {
+    "message": "Ces 7 derniers jours (aussi : semaines, mois, ans)"
+  },
+  "shAfter": {
+    "message": "Après cette date"
+  },
+  "shBefore": {
+    "message": "Avant cette date"
+  },
+  "shBigger": {
+    "message": "Plus gros que (< pour plus petit)"
+  },
+  "shIn": {
+    "message": "Un dossier et ses sous-dossiers"
+  },
+  "shAccount": {
+    "message": "Un seul compte"
+  },
+  "shSpace": {
+    "message": "Les deux à la fois"
+  },
+  "shOr": {
+    "message": "L’un ou l’autre"
+  },
+  "shNot": {
+    "message": "Le premier, mais pas le second"
+  },
+  "shMinus": {
+    "message": "Pareil, avec un tiret collé au mot"
+  },
+  "shGroup": {
+    "message": "Plusieurs valeurs pour un critère"
+  },
+  "shParens": {
+    "message": "Les parenthèses passent d’abord"
   }
 }
