@@ -1261,5 +1261,14 @@
   },
   "optBulletsNote": {
     "message": "如果只想这一次保留连字符，请立即撤销（Ctrl+Z，Mac 上为 Cmd+Z）。"
+  },
+  "bulletsMenu": {
+    "message": "自动项目符号选项"
+  },
+  "bulletsUndo": {
+    "message": "撤消自动项目符号"
+  },
+  "bulletsNever": {
+    "message": "不再自动创建项目符号列表"
   }
 }

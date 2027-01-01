@@ -1261,5 +1261,14 @@
   },
   "optBulletsNote": {
     "message": "To keep the hyphen just once, undo right afterwards (Ctrl+Z, or Cmd+Z on a Mac)."
+  },
+  "bulletsMenu": {
+    "message": "Automatic bullets options"
+  },
+  "bulletsUndo": {
+    "message": "Undo automatic bullets"
+  },
+  "bulletsNever": {
+    "message": "Stop automatically creating bulleted lists"
   }
 }

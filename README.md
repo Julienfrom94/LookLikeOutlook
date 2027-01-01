@@ -29,7 +29,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 - A full ribbon, font and paragraph windows, emoji search, and attachments above the text.
 - Picture tools: borders, shadows, cropping, rotation and resizing.
 - A From / Sent / To / Subject block above the original message when you reply or forward.
-- Type `- text` and press Enter to start a bulleted list. Undo brings the hyphen back.
+- Type `- text` and press Enter to start a bulleted list. Undo, or the small button next to the list, brings the hyphens back.
 
 **Calendar**
 - Click an event to see its details, join the video call or answer the invitation. Drag across the grid to create one.

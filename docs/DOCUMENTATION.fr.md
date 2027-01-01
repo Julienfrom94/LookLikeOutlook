@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.10.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.10.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -50,7 +50,7 @@
 - Palettes de couleurs, tableau choisi dans une grille, lien, et recherche parmi les emojis dans la langue de l'interface.
 - **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
 - **Réponses et transferts :** bloc De / Envoyé / À / Cc / Objet au-dessus du message d'origine, et curseur au-dessus. Cela ne concerne que les messages en HTML.
-- **Puces automatiques :** une ligne qui commence par un tiret et une espace devient une liste à puces quand on appuie sur Entrée. Annuler rend le tiret. Le texte cité, les listes existantes et les messages en texte brut ne sont pas touchés.
+- **Puces automatiques :** une ligne qui commence par un tiret et une espace devient une liste à puces quand on appuie sur Entrée. Annuler rend le tiret. Un petit bouton à côté de la première puce permet de rendre les tirets, ou de désactiver la fonction pour toujours ; il est posé sur la fenêtre, jamais dans le message. Sous une ligne qui a gardé son tiret, les tirets restent. Le texte cité, les listes existantes et les messages en texte brut ne sont pas touchés.
 
 ### Agenda
 
@@ -167,7 +167,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/signes.js` | Catégories, suivi, importance, menus du clic droit |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
-| `api/puces.js` | Puces automatiques |
+| `api/puces.js` | Puces automatiques, leur bouton et son menu |
 | `api/agenda.js` | Vues de l'agenda, disponibilités, création en glissant |
 | `api/fiche.js` | Fiche d'un évènement |
 | `api/evenement.js` | Fenêtre de réunion et périodicité |
@@ -178,7 +178,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages (trois cases) |
-| `_locales/` | Textes, 416 par langue |
+| `_locales/` | Textes, 419 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -204,7 +204,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 18 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 19 contrôles :
 
 1. installation ;
 2. boîte de réception ;
@@ -213,17 +213,18 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 5. ruban de rédaction sans chevauchement, à quatre largeurs ;
 6. bloc De / Envoyé / À ;
 7. puces automatiques ;
-8. fenêtre Police ;
-9. clic droit : étiquette, suivi, importance ;
-10. création en glissant dans l'agenda ;
-11. participants ;
-12. Assistant Planification ;
-13. périodicité ;
-14. fiche d'un évènement ;
-15. série qui garde ses données ;
-16. regroupement accordé au réglage de Thunderbird ;
-17. désactivation sans trace ;
-18. aucune erreur de l'extension dans la console.
+8. bouton des puces automatiques et son menu ;
+9. fenêtre Police ;
+10. clic droit : étiquette, suivi, importance ;
+11. création en glissant dans l'agenda ;
+12. participants ;
+13. Assistant Planification ;
+14. périodicité ;
+15. fiche d'un évènement ;
+16. série qui garde ses données ;
+17. regroupement accordé au réglage de Thunderbird ;
+18. désactivation sans trace ;
+19. aucune erreur de l'extension dans la console.
 
 Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
 
@@ -231,7 +232,7 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
-| macOS | 162.0 | 3.10.0 | 18 sur 18 |
+| macOS | 162.0 | 3.10.1 | 19 sur 19 |
 | macOS | 162.0 | 3.9.1 | 17 sur 17 |
 | macOS | 163.0b4 (bêta) | 3.9.1 | 17 sur 17 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.9.1 | Réussi |

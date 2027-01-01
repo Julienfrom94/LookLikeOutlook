@@ -1123,6 +1123,15 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-bandeau:is(.suivi, .retard)::before { stroke: var(--ol-rouge); background-image: url("resource://modern-ribbon/icons/flag_16_filled.svg"); }
 .ol-bandeau.retard { color: var(--ol-rouge); font-weight: 600; }
 
+/* Bouton à côté d'une liste commencée par un tiret (api/puces.js) */
+#ol-puces-bouton {
+  appearance: none; position: absolute; z-index: 4; box-sizing: border-box; inline-size: 22px; block-size: 22px; min-inline-size: 0; min-block-size: 0; margin: 0; padding: 0;
+  border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier) url("resource://modern-ribbon/icons/flash_16_regular.svg") center / 14px no-repeat; -moz-context-properties: stroke; stroke: #c27d00;
+  &:hover { background-color: var(--ol-survol); }
+  &:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
+  &[hidden] { display: none; }
+}
+
 /* ---------- Menus du clic droit ---------- */
 [ol-menu], [ol-menu] menupopup, popupset > menupopup, #folderPaneContext {
   --panel-background: var(--ol-papier); --panel-background-color: var(--ol-papier); --panel-color: var(--ol-encre); --panel-text-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 6px; --panel-padding: 4px;

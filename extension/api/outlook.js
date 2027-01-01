@@ -1648,7 +1648,7 @@ function habillerRedaction(win, annuler) {
     annuler.push(adoucirReperes(win));
     if (win.gMsgCompose.composeHTML) {
       menus.images.brancher();
-      annuler.push(charge.brancherPuces(win));
+      annuler.push(charge.brancherPuces(win, t));
     }
   };
   annuler.push(

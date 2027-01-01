@@ -159,6 +159,11 @@ r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrent
   debut();await taper('- un\\n');e.undo(1);await taper('suite');o.push(puces(),b.firstElementChild.textContent,b.children[1].textContent);
   Services.prefs.setBoolPref('extensions.modernribbon.pucesAuto',false);debut();await taper('- un\\ndeux');o.push(puces());Services.prefs.clearUserPref('extensions.modernribbon.pucesAuto');return o.join('|')""")
 controle("rédaction : puces automatiques", r == "un,deux|fin||- un|suite|", r)
+r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrentEditor(),b=e.document.body,o=[],B=c.document.getElementById('ol-puces-bouton'),M=c.document.getElementById('ol-puces-menu');const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);
+  const taper=async s=>{for(const x of s){tip.beginInputTransactionForTests(c);const k=new c.KeyboardEvent('',x=='\\n'?{key:'Enter',code:'Enter',keyCode:13}:{key:x});tip.keydown(k);tip.keyup(k);await z(5)}};
+  for(const k of [0,1]){const p=e.document.createElement('p');p.append(e.document.createElement('br'));e.insertNode(p,b,0);e.selection.collapse(p,0);await taper('- un\\ndeux');o.push(!B.hidden);B.click();await attendre(()=>M.state=='open');M.children[k].doCommand();M.hidePopup();await z(50);o.push(b.firstElementChild.textContent,b.children[1].textContent,B.hidden)}
+  o.push(Services.prefs.getBoolPref('extensions.modernribbon.pucesAuto',true),/ol-puces/.test(b.innerHTML));Services.prefs.clearUserPref('extensions.modernribbon.pucesAuto');return o.join('|')""")
+controle("rédaction : bouton des puces automatiques", r == "true|- un|- deux|true|true|- un|- deux|true|false|false", r)
 r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');for(let i=0;i<60&&p.state!='open';i++)await z(100);const s=p.state;p.hidePopup();c.gContentChanged=false;c.close();return s""")
 controle("fenêtre Police", r == "open", r)
 

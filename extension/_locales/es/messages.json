@@ -1261,5 +1261,14 @@
   },
   "optBulletsNote": {
     "message": "Para conservar el guion solo esta vez, deshaga justo después (Ctrl+Z, o Cmd+Z en Mac)."
+  },
+  "bulletsMenu": {
+    "message": "Opciones de viñetas automáticas"
+  },
+  "bulletsUndo": {
+    "message": "Deshacer viñetas automáticas"
+  },
+  "bulletsNever": {
+    "message": "Dejar de crear viñetas automáticamente"
   }
 }

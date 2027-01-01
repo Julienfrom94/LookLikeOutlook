@@ -1261,5 +1261,14 @@
   },
   "optBulletsNote": {
     "message": "Pour garder le tiret une seule fois, annulez juste après (Ctrl+Z, ou Cmd+Z sur Mac)."
+  },
+  "bulletsMenu": {
+    "message": "Options des puces automatiques"
+  },
+  "bulletsUndo": {
+    "message": "Annuler les puces automatiques"
+  },
+  "bulletsNever": {
+    "message": "Ne plus créer de puces automatiquement"
   }
 }

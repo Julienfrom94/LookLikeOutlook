@@ -161,7 +161,7 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 7. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 18 checks in a throwaway profile (17 in 3.9.1). 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 19 checks in a throwaway profile (17 in 3.9.1). 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "experiment_apis" and "browser.modernRibbon" are reported because of the Experiment.

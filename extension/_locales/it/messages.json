@@ -1261,5 +1261,14 @@
   },
   "optBulletsNote": {
     "message": "Per mantenere il trattino una sola volta, annulla subito dopo (Ctrl+Z, o Cmd+Z su Mac)."
+  },
+  "bulletsMenu": {
+    "message": "Opzioni degli elenchi puntati automatici"
+  },
+  "bulletsUndo": {
+    "message": "Annulla elenco puntato automatico"
+  },
+  "bulletsNever": {
+    "message": "Non creare più elenchi puntati automatici"
   }
 }

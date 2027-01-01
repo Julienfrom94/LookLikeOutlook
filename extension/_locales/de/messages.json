@@ -1261,5 +1261,14 @@
   },
   "optBulletsNote": {
     "message": "Um den Bindestrich nur dieses Mal zu behalten, machen Sie den Schritt direkt danach rückgängig (Strg+Z, auf dem Mac Cmd+Z)."
+  },
+  "bulletsMenu": {
+    "message": "Optionen für automatische Aufzählungen"
+  },
+  "bulletsUndo": {
+    "message": "Automatische Aufzählung rückgängig machen"
+  },
+  "bulletsNever": {
+    "message": "Aufzählungen nicht mehr automatisch erstellen"
   }
 }
