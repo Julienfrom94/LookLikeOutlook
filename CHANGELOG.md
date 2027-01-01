@@ -4,7 +4,6 @@
 
 **Improved**
 - A message opened in its own window no longer shows a lone "Message" tab above the ribbon. It only comes back when the ribbon is set to "tabs only", where it opens the ribbon.
-- New icon: the coloured buttons of the ribbon above an envelope.
 
 **Fixed**
 - Message list: the bottom of letters such as g and p was cut off in the preview line.
