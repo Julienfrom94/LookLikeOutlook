@@ -7,3 +7,13 @@ p + h1 { margin-top: 20px; }
 label:has(select) { align-items: center; }
 #accueil { margin-block-start: 20px; }
 label + h1 { margin-block-start: 28px; }
+#onglets { display: flex; gap: 4px; margin-block-end: 16px; border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+[role="tab"] { appearance: none; margin: 0 0 -1px; padding: 7px 14px; border: 0; border-block-end: 3px solid transparent; background: none; color: inherit; font: inherit; }
+[role="tab"]:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+[role="tab"][aria-selected="true"] { border-block-end-color: #0f6cbd; font-weight: 600; }
+[role="tab"]:focus-visible { outline: 2px solid #0f6cbd; outline-offset: -2px; }
+.choix { display: flex; flex-wrap: wrap; column-gap: 22px; }
+@media (prefers-color-scheme: dark) {
+  [role="tab"][aria-selected="true"] { border-block-end-color: #62abf5; }
+  [role="tab"]:focus-visible { outline-color: #62abf5; }
+}

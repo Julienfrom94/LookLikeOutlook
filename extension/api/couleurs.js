@@ -8,6 +8,7 @@
 
 /* global Services */
 
+const PREF_AIDE_COULEURS = "extensions.modernribbon.aideCouleurs"; // true : l'aide de la première fois a été vue
 const NOMS_THEMES = { outlook: "Outlook", brume: "themeMist", sable: "themeSand", dracula: "Dracula", nord: "Nord", perso: "colMine" };
 // Les éléments proposés ; le reste en découle (DERIVEES, palettes.js).
 const ELEMENTS = [
@@ -18,9 +19,17 @@ const ELEMENTS = [
 const TEXTES_A_LIRE = ["encre", "gris", "bleu"];
 const FONDS_A_LIRE = ["cadre", "fond", "papier", "bleu-clair", "survol", "suivi"];
 
+/** Un halo bref : ouvert depuis la page de l'extension, le panneau arrive loin de l'endroit du clic. */
+function signaler(panneau) {
+  panneau.removeAttribute("ol-signale");
+  panneau.getBoundingClientRect(); // sans cette lecture, l'animation ne repartirait pas
+  panneau.setAttribute("ol-signale", "");
+}
+
 function ouvrirCouleurs(win, t) {
   const deja = win.document.getElementById("ol-couleurs");
   if (deja) {
+    signaler(deja);
     deja.querySelector("input:checked").focus();
     return;
   }
@@ -200,6 +209,35 @@ function ouvrirCouleurs(win, t) {
 
   corps.append(radios("ol-co-modes", "mode", [["clair", t("colLight"), mode == "clair"], ["sombre", t("colDark"), mode == "sombre"]], changerMode), choixTheme, alerte, detail);
   d.append(corps, bas);
+
+  // La première fois : le reste s'assombrit, jusqu'au premier geste, et une aide dit quoi faire.
+  let compris = null;
+  if (!Services.prefs.getBoolPref(PREF_AIDE_COULEURS, false)) {
+    const voile = creer("div");
+    voile.id = "ol-couleurs-voile";
+    const eclaircir = () => voile.remove();
+    voile.addEventListener("click", eclaircir);
+    d.addEventListener("pointerdown", eclaircir);
+    d.addEventListener("change", eclaircir);
+    const aide = creer("div", "ol-co-aide");
+    const phrase = creer("p", "", t("colHelp"));
+    phrase.id = "ol-couleurs-aide";
+    d.setAttribute("aria-describedby", phrase.id);
+    compris = creer("button", "", t("colGotIt"));
+    compris.addEventListener("click", () => {
+      eclaircir();
+      aide.remove();
+      d.removeAttribute("aria-describedby");
+      d.querySelector(".ol-co-themes input:checked").focus();
+    });
+    aide.append(phrase, compris);
+    corps.before(aide);
+    d.before(voile);
+    d.addEventListener("close", () => {
+      eclaircir();
+      Services.prefs.setBoolPref(PREF_AIDE_COULEURS, true);
+    });
+  }
   remplirThemes();
   remplirDetail();
   d.addEventListener("close", () => changerModeForce(null));
@@ -228,5 +266,6 @@ function ouvrirCouleurs(win, t) {
     titre.addEventListener("lostpointercapture", () => titre.removeEventListener("pointermove", suivre), { once: true });
   });
   d.show();
-  d.querySelector(".ol-co-themes input:checked").focus();
+  signaler(d);
+  (compris ?? d.querySelector(".ol-co-themes input:checked")).focus();
 }

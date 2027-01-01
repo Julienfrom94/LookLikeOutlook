@@ -119,6 +119,7 @@
   --ol-settings-plein: url("resource://modern-ribbon/icons/settings_20_filled.svg");
   --ol-mail-prohibited-duo: url("resource://modern-ribbon/icons/mail_prohibited_20_duo.svg");
 }
+#ol-fond-blanc { list-style-image: url("resource://modern-ribbon/icons/weather_sunny_20_regular.svg") !important; }
 #boldButton { list-style-image: url("resource://modern-ribbon/icons/text_bold_20_regular.svg") !important; }
 #italicButton { list-style-image: url("resource://modern-ribbon/icons/text_italic_20_regular.svg") !important; }
 #underlineButton { list-style-image: url("resource://modern-ribbon/icons/text_underline_20_regular.svg") !important; }

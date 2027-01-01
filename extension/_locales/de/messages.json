@@ -1933,5 +1933,26 @@
   },
   "colAmber": {
     "message": "Warnungen"
+  },
+  "colHelp": {
+    "message": "Wählen Sie hier ein Design: Thunderbird ändert sich sofort hinter diesem Fenster. Ziehen Sie es an seinem Titel, um mehr zu sehen."
+  },
+  "colGotIt": {
+    "message": "Verstanden"
+  },
+  "optLook": {
+    "message": "Darstellung"
+  },
+  "whitePage": {
+    "message": "Weißer Hintergrund"
+  },
+  "whitePageTip": {
+    "message": "Die Nachricht auf weißem Hintergrund ansehen, wie die meisten Empfänger. Die gesendete Nachricht ändert sich nicht."
+  },
+  "darkPage": {
+    "message": "Dunkler Hintergrund"
+  },
+  "darkPageTip": {
+    "message": "Zurück zum dunklen Hintergrund"
   }
 }

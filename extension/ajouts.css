@@ -161,3 +161,26 @@
 #ol-couleurs .ol-co-ligne > .ol-d-icone { flex: none; inline-size: 26px; min-block-size: 26px; }
 #ol-couleurs .ol-co-ligne > .ol-d-icone[ol-vide] { visibility: hidden; }
 #ol-couleurs .ol-co-alerte { margin: 0; padding: 7px 10px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; }
+#ol-couleurs .ol-co-aide { display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 10px 12px; border-radius: 6px; background: var(--ol-bleu-pale); }
+#ol-couleurs .ol-co-aide > p { flex: 1; margin: 0; line-height: 1.4; }
+#ol-couleurs .ol-co-aide > button { flex: none; }
+#ol-couleurs-voile { position: fixed; z-index: 2147481999; inset: 0; background: rgba(0, 0, 0, 0.42); }
+/* Halo à l'ouverture : deux battements, puis plus rien. */
+#ol-couleurs[ol-signale] { animation: ol-halo 700ms ease-out 2; }
+@keyframes ol-halo {
+  from { outline: 3px solid var(--ol-bleu); outline-offset: 0; }
+  to { outline: 3px solid transparent; outline-offset: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ol-couleurs[ol-signale] { animation: none; }
+}
+
+/* ---------- Rédaction en sombre : voir le message sur fond blanc ---------- */
+:root[ol-redaction] #ol-fond-blanc[ol-blanc] { list-style-image: url("resource://modern-ribbon/icons/weather_moon_20_regular.svg") !important; }
+@media (prefers-color-scheme: light) {
+  #ol-fond-blanc { display: none; }
+}
+/* Sur Mac, le titre de la fenêtre partage cette ligne : il commence après le bouton. */
+@media (-moz-platform: macos) and (prefers-color-scheme: dark) {
+  :root[ol-redaction] #titlebar-title { padding-inline-start: 660px; }
+}

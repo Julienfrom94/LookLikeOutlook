@@ -82,5 +82,5 @@ function proposerAccueil(win, t, reglages, annuler) {
       ouvrirAccueil(win, t, reglages);
     }
   }, 1500);
-  annuler.push(() => win.clearTimeout(minuteur), () => ["ol-accueil", "ol-couleurs", "ol-rapide", "ol-rapides"].forEach(id => win.document.getElementById(id)?.remove()));
+  annuler.push(() => win.clearTimeout(minuteur), () => ["ol-accueil", "ol-couleurs", "ol-couleurs-voile", "ol-rapide", "ol-rapides"].forEach(id => win.document.getElementById(id)?.remove()));
 }

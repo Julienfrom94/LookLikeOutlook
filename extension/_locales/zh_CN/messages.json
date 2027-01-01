@@ -1933,5 +1933,26 @@
   },
   "colAmber": {
     "message": "警告"
+  },
+  "colHelp": {
+    "message": "在此选择主题：此面板后面的 Thunderbird 会立即变化。若要看得更清楚，请拖动面板标题来移动它。"
+  },
+  "colGotIt": {
+    "message": "知道了"
+  },
+  "optLook": {
+    "message": "外观"
+  },
+  "whitePage": {
+    "message": "白色背景"
+  },
+  "whitePageTip": {
+    "message": "在白色背景上查看邮件，与大多数收件人看到的一样。发送的邮件不会改变。"
+  },
+  "darkPage": {
+    "message": "深色背景"
+  },
+  "darkPageTip": {
+    "message": "恢复深色背景"
   }
 }

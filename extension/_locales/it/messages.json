@@ -1933,5 +1933,26 @@
   },
   "colAmber": {
     "message": "Avvisi"
+  },
+  "colHelp": {
+    "message": "Scegli un tema qui: dietro questo riquadro Thunderbird cambia subito. Per vedere meglio, trascina il riquadro dal titolo."
+  },
+  "colGotIt": {
+    "message": "Ho capito"
+  },
+  "optLook": {
+    "message": "Aspetto"
+  },
+  "whitePage": {
+    "message": "Sfondo bianco"
+  },
+  "whitePageTip": {
+    "message": "Mostra il messaggio su sfondo bianco, come lo vedrà la maggior parte dei destinatari. Il messaggio inviato non cambia."
+  },
+  "darkPage": {
+    "message": "Sfondo scuro"
+  },
+  "darkPageTip": {
+    "message": "Torna allo sfondo scuro"
   }
 }

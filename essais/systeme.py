@@ -204,6 +204,20 @@ photo(m, "3-sombre", "messenger.xhtml")
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',0);await z(800)")
 COULEURS = """const P=Services.prefs,A=tm.currentAbout3Pane,d=w.document,ouvrir=async()=>{d.querySelector('#ol-ruban [data-nom=optColors]').click();return attendre(()=>d.getElementById('ol-couleurs'))},cliquer=(D,g,v)=>D.querySelector('[name=ol-couleurs-'+g+'][value='+v+']').click();
   const voir=()=>{const s=A.getComputedStyle(A.document.documentElement);return [s.getPropertyValue('--ol-papier'),s.getPropertyValue('--ol-bleu'),w.matchMedia('(prefers-color-scheme: dark)').matches].join()},o=[];"""
+PAGE = """const P=Services.prefs,d=w.document,trouver=r=>{for(const e of r.querySelectorAll('*')){if(e.localName=='browser')return e;const x=e.shadowRoot&&trouver(e.shadowRoot);if(x)return x}};
+  const page=()=>trouver(tm.currentTabInfo.browser.contentDocument),agir=async s=>{page().messageManager.loadFrameScript('data:,'+encodeURIComponent('{const d=content.document;'+s+'}'),false);await z(500)};"""
+r = m.js(PAGE + """const o=[],dire=()=>agir("sendAsyncMessage('llo',[...d.querySelectorAll('[role=tabpanel]')].map(x=>x.id+!x.hidden).join())");tm.openTab('contentTab',{url:'about:addons'});const W=tm.currentTabInfo.browser.contentWindow;await attendre(()=>W.loadView);await z(800);
+  await W.loadView('addons://detail/'+encodeURIComponent('%s')+'/preferences');await attendre(()=>page()?.currentURI?.spec.endsWith('options.html'));await z(1200);page().messageManager.addMessageListener('llo',x=>o.push(x.data));
+  await dire();await agir("d.querySelector('[name=ruban][value=simplifie]').click();d.querySelectorAll('[name=densite]')[2].click()");o.push(P.getStringPref('extensions.modernribbon.ruban'),P.getIntPref('mail.uidensity'));
+  await agir("d.querySelector('[name=ruban][value=classique]').click();d.querySelectorAll('[name=densite]')[1].click();d.getElementById('o-messages').click()");o.push(P.getStringPref('extensions.modernribbon.ruban'),P.getIntPref('mail.uidensity'));await dire();return o.join('|')""" % ID)
+controle("page de l'extension : onglets, ruban, densité", r == "apparencetrue,messagesfalse|simplifie|0|classique|1|apparencefalse,messagestrue", r)
+r = m.js(PAGE + """await agir("d.getElementById('couleurs').click()");const D=await attendre(()=>d.getElementById('ol-couleurs')),o=[tm.tabInfo.indexOf(tm.currentTabInfo),D.open];D.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await z(500);P.clearUserPref('extensions.modernribbon.aideCouleurs');
+  while(tm.tabInfo.length>1)tm.closeTab(tm.tabInfo.at(-1));await z(500);return o.join('|')""")
+controle("page de l'extension : Couleurs s'ouvre sur le courrier", r == "0|true", r)
+r = m.js(COULEURS + """const D=await ouvrir(),v=()=>!!d.getElementById('ol-couleurs-voile');o.push(v(),d.activeElement==D.querySelector('.ol-co-aide button'));await z(300);return o.join('|')""")
+photo(m, "3c-couleurs-aide", "messenger.xhtml")
+r += m.js(COULEURS + """const D=d.getElementById('ol-couleurs'),v=()=>!!d.getElementById('ol-couleurs-voile');o.push('');D.querySelector('.ol-co-aide button').click();o.push(v(),!!D.querySelector('.ol-co-aide'),d.activeElement.value);D.querySelector('.ol-d-ok').click();await z(200);const E=await ouvrir();o.push(v(),!!E.querySelector('.ol-co-aide'));E.querySelector('.ol-d-ok').click();return o.join('|')""")
+controle("couleurs : aide de la première fois", r == "true|true|false|false|outlook|false|false", r)
 r = m.js(COULEURS + """const D=await ouvrir();cliquer(D,'theme','sable');await z(400);o.push(voir());cliquer(D,'mode','sombre');await z(400);cliquer(D,'theme','dracula');await z(400);o.push(voir());
   D.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await z(400);o.push(voir(),P.prefHasUserValue('extensions.modernribbon.themeClair'));return o.join('|')""")
 controle("couleurs : thèmes en direct, puis annuler", r == "#fcfaf5,#0f5ea8,false|#282a36,#bd93f9,true|#ffffff,#0f6cbd,false|false", r)
@@ -221,6 +235,11 @@ v = json.loads(r) if not r.startswith("ERR") else {"o": [[0, -99]], "cite": Fals
 controle("rédaction : ruban sans chevauchement", all(x[1] >= -1 for x in v["o"]), r)
 controle("rédaction : bloc De / Envoyé / À", v["cite"])
 photo(m, "4-redaction", "messengercompose.xhtml")
+r = m.js("""const P=Services.prefs,c=Services.wm.getMostRecentWindow('msgcompose'),B=c.document.getElementById('ol-fond-blanc'),b=()=>c.GetCurrentEditor().document.body,o=[],html=()=>b().outerHTML,voir=()=>{const s=c.getComputedStyle(b()),a=b().ownerDocument.createElement('a');a.href='https://example.test';b().append(a);const l=c.getComputedStyle(a).color;a.remove();return [!!B.getClientRects().length,s.backgroundColor,s.color,l=='rgb(0, 0, 238)'].join()};
+  o.push(!!B.getClientRects().length);P.setIntPref('ui.systemUsesDarkTheme',1);await z(1200);const avant=html();c.gContentChanged=false;o.push(voir());B.click();await z(400);o.push(voir(),c.gContentChanged==c.gMsgCompose.bodyModified,html()==avant);return o.join('|')""")
+photo(m, "4e-fond-blanc", "messengercompose.xhtml")
+r += m.js("""const P=Services.prefs,c=Services.wm.getMostRecentWindow('msgcompose'),B=c.document.getElementById('ol-fond-blanc'),b=c.GetCurrentEditor().document.body;B.click();await z(300);const s=c.getComputedStyle(b).backgroundColor;P.setIntPref('ui.systemUsesDarkTheme',0);await z(900);return '|'+s""")
+controle("rédaction : fond blanc en sombre", r == "false|true,rgb(41, 41, 41),rgb(249, 249, 250),false|true,rgb(255, 255, 255),rgb(0, 0, 0),true|true|true|rgb(41, 41, 41)", r)
 r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrentEditor(),b=e.document.body,o=[];const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);
   const taper=async s=>{for(const x of s){tip.beginInputTransactionForTests(c);const k=new c.KeyboardEvent('',x=='\\n'?{key:'Enter',code:'Enter',keyCode:13}:{key:x});tip.keydown(k);tip.keyup(k);await z(5)}};
   c.document.getElementById('messageEditor').focus();const debut=()=>{const p=e.document.createElement('p');p.append(e.document.createElement('br'));e.insertNode(p,b,0);e.selection.collapse(p,0)};const puces=()=>[...b.querySelectorAll('li')].map(x=>x.textContent).join();

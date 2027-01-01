@@ -1357,6 +1357,45 @@ const fondRedaction = () => {
   `);
 };
 
+/** En sombre : le message tel qu'il se lira sur du blanc. Une feuille de style, rien n'est écrit dans le mail ; il garde les couleurs qu'il impose. */
+const fondBlanc = corps => "data:text/css," + encodeURIComponent(`
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: light !important; background-color: #ffffff !important; }
+    ${corps?.bgColor || corps?.style.background || corps?.style.backgroundColor ? "" : "body { background-color: #ffffff !important; }"}
+    ${corps?.text || corps?.style.color ? "" : "body { color: #000000 !important; }"}
+    span[_moz_quote="true"] { color: #1373d9 !important; }
+    :any-link { color: #0000ee; } /* sans « !important » : un lien garde la couleur que le mail lui donne */
+  }
+`);
+
+/** Le bouton « Fond blanc », en haut à côté de « Contacts ». Il ne se voit qu'en sombre (outlook.css) et vaut pour cette fenêtre. */
+function creerFondBlanc(win, annuler) {
+  const doc = win.document;
+  const barre = doc.getElementById("composeToolbar2");
+  if (!barre) {
+    return;
+  }
+  const b = doc.createXULElement("toolbarbutton");
+  b.id = "ol-fond-blanc";
+  b.className = "toolbarbutton-1";
+  b.setAttribute("skipintoolbarset", "true"); // « Personnaliser » ne doit pas l'enregistrer
+  const dire = () => {
+    b.setAttribute("label", t(win.olFondBlanc ? "darkPage" : "whitePage"));
+    b.setAttribute("tooltiptext", t(win.olFondBlanc ? "darkPageTip" : "whitePageTip"));
+    b.toggleAttribute("ol-blanc", !!win.olFondBlanc);
+  };
+  b.addEventListener("command", () => {
+    win.olFondBlanc = !win.olFondBlanc;
+    retenirMail(win);
+    win.olPeindreFond?.();
+    dire();
+  });
+  dire();
+  const contacts = barre.querySelector("#button-contacts");
+  contacts ? contacts.after(b) : barre.append(b);
+  annuler.push(() => b.remove(), () => delete win.olFondBlanc);
+}
+
 function adoucirReperes(win) {
   const u = win.GetCurrentEditor()?.document?.defaultView?.windowUtils;
   if (!u) {
@@ -1365,7 +1404,7 @@ function adoucirReperes(win) {
   u.loadSheetUsingURIString(REPERES, u.USER_SHEET);
   let fond = null;
   win.olPeindreFond = () => {
-    const voulu = fondRedaction();
+    const voulu = win.olFondBlanc ? fondBlanc(win.GetCurrentEditor()?.document.body) : fondRedaction();
     if (voulu != fond) {
       fond && u.removeSheetUsingURIString(fond, u.USER_SHEET);
       u.loadSheetUsingURIString((fond = voulu), u.USER_SHEET);
@@ -1559,6 +1598,7 @@ function habillerRedaction(win, annuler) {
   const menus = faireMenus(win);
   annuler.push(() => defaire(menus.annuler), ...faireRuban(win, lance, menus), () => doc.getElementById("ol-menu-signature")?.remove());
   charge.creerDelaiEnvoi(win, t, { annuler, envelopper });
+  creerFondBlanc(win, annuler);
   const COMMANDES = "#FormatToolbar :is(.ol-r-groupe :is(toolbarbutton, menulist, .color-button), #ol-r-fold)";
   charge.creerTouches(win, { annuler, contenu: () => [envoyer, fleche, ...doc.querySelectorAll(COMMANDES)].filter(e => !e.parentElement.closest("toolbarbutton, menulist")) });
   const surCorps = () => {
@@ -1798,11 +1838,21 @@ const REGLAGES = {
       ...Object.fromEntries(Object.entries(this.cases()).map(([nom, pref]) => [nom, Services.prefs.getBoolPref(pref, true)])),
       touches: charge.touchesActives(),
       delai: charge.delaiEnvoi(),
+      ruban: Services.prefs.getStringPref(charge.PREF_RUBAN, "classique"),
+      densite: Services.prefs.getIntPref("mail.uidensity", 1),
     };
   },
   ecrire(nom, valeur) {
     if (nom == "delai") {
       Services.prefs.setIntPref(charge.PREF_DELAI, Number(valeur));
+      return;
+    }
+    if (nom == "ruban") {
+      Services.prefs.setStringPref(charge.PREF_RUBAN, valeur == "simplifie" ? "simplifie" : "classique");
+      return;
+    }
+    if (nom == "densite") {
+      Services.prefs.setIntPref("mail.uidensity", Math.min(2, Number(valeur) || 0));
       return;
     }
     Services.prefs.setBoolPref(nom == "touches" ? charge.PREF_TOUCHES : this.cases()[nom], !!valeur);

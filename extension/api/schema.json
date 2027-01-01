@@ -23,7 +23,9 @@
               "puces",
               "mentions",
               "touches",
-              "delai"
+              "delai",
+              "ruban",
+              "densite"
             ]
           },
           {
@@ -36,6 +38,13 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 60
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "classique",
+                  "simplifie"
+                ]
               }
             ]
           }

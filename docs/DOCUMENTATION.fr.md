@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.17.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.17.1, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -96,6 +96,7 @@ Tout peut aussi se taper directement, puis Entrée. Sans critère, un mot est ch
 - **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
 - **Réponses et transferts :** bloc De / Envoyé / À / Cc / Objet au-dessus du message d'origine, et curseur au-dessus. Cela ne concerne que les messages en HTML.
 - **Puces automatiques :** une ligne qui commence par un tiret et une espace devient une liste à puces quand on appuie sur Entrée. Annuler rend le tiret. Un petit bouton à côté de la première puce permet de rendre les tirets, ou de désactiver la fonction pour toujours ; il est posé sur la fenêtre, jamais dans le message. Sous une ligne qui a gardé son tiret, les tirets restent. Le texte cité, les listes existantes et les messages en texte brut ne sont pas touchés.
+- **Fond blanc :** en sombre, un bouton en haut de la rédaction montre le message sur du blanc, pour cette fenêtre seulement. C'est une feuille de style posée sur l'éditeur (`fondBlanc`, `api/outlook.js`) : rien n'est écrit dans le message.
 
 ### Agenda
 
@@ -161,6 +162,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `mentions`, `delaiEnvoi`, `touches` | Mentions, délai avant l'envoi en secondes (0 : aucun), touches du ruban. Tous dans la page de l'extension | Reste |
 | `actionsRapides` | Actions rapides | Reste |
 | `themeClair`, `themeSombre`, `paletteClair`, `paletteSombre` | Thème de couleur en clair et en sombre ; palette personnelle : thème de départ et couleurs changées | Reste |
+| `aideCouleurs` | L'aide du panneau Couleurs a été vue | Reste |
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
 | `recherches` | Les quatre dernières recherches, montrées sous le champ | Effacé |
@@ -256,7 +258,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages |
-| `_locales/` | Textes, 640 par langue |
+| `_locales/` | Textes, 647 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -330,6 +332,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.17.1 | 43 sur 43 |
 | macOS | 162.0 | 3.17.0 | 39 sur 39 |
 | macOS | 162.0 | 3.16.1 | 37 sur 37 |
 | macOS | 162.0 | 3.16.0 | 37 sur 37 |

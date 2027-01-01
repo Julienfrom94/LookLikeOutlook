@@ -345,6 +345,13 @@ colRed|Drapeau, retard, importance|Flag, overdue, importance|Contrassegno, scadu
 colGreen|Archiver, terminé|Archive, done|Archivia, completato|Archivieren, erledigt|Archivar, completado|Архив, выполнено|存档、已完成
 colViolet|Répondre|Reply|Rispondi|Antworten|Responder|Ответить|答复
 colAmber|Avertissements|Warnings|Avvisi|Warnungen|Advertencias|Предупреждения|警告
+colHelp|Choisissez un thème ici : derrière ce panneau, Thunderbird change aussitôt. Pour mieux voir, déplacez le panneau par son titre.|Pick a theme here: Thunderbird changes right away behind this panel. To see better, drag the panel by its title.|Scegli un tema qui: dietro questo riquadro Thunderbird cambia subito. Per vedere meglio, trascina il riquadro dal titolo.|Wählen Sie hier ein Design: Thunderbird ändert sich sofort hinter diesem Fenster. Ziehen Sie es an seinem Titel, um mehr zu sehen.|Elija un tema aquí: Thunderbird cambia al instante detrás de este panel. Para ver mejor, arrastre el panel por su título.|Выберите тему здесь: Thunderbird сразу изменится за этой панелью. Чтобы лучше видеть, перетащите панель за заголовок.|在此选择主题：此面板后面的 Thunderbird 会立即变化。若要看得更清楚，请拖动面板标题来移动它。
+colGotIt|Compris|Got it|Ho capito|Verstanden|Entendido|Понятно|知道了
+optLook|Apparence|Appearance|Aspetto|Darstellung|Apariencia|Внешний вид|外观
+whitePage|Fond blanc|White page|Sfondo bianco|Weißer Hintergrund|Fondo blanco|Белый фон|白色背景
+whitePageTip|Voir le message sur fond blanc, comme chez la plupart des destinataires. Le message envoyé ne change pas.|See the message on a white background, as most recipients will. The message you send does not change.|Mostra il messaggio su sfondo bianco, come lo vedrà la maggior parte dei destinatari. Il messaggio inviato non cambia.|Die Nachricht auf weißem Hintergrund ansehen, wie die meisten Empfänger. Die gesendete Nachricht ändert sich nicht.|Ver el mensaje sobre fondo blanco, como la mayoría de los destinatarios. El mensaje enviado no cambia.|Показать письмо на белом фоне, как его увидит большинство получателей. Отправляемое письмо не меняется.|在白色背景上查看邮件，与大多数收件人看到的一样。发送的邮件不会改变。
+darkPage|Fond sombre|Dark page|Sfondo scuro|Dunkler Hintergrund|Fondo oscuro|Тёмный фон|深色背景
+darkPageTip|Revenir au fond sombre|Back to the dark background|Torna allo sfondo scuro|Zurück zum dunklen Hintergrund|Volver al fondo oscuro|Вернуть тёмный фон|恢复深色背景
 """
 for i,l in enumerate(L):
     f=D/l/"messages.json"; d=json.loads(f.read_text())

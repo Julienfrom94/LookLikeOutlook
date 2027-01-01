@@ -1933,5 +1933,26 @@
   },
   "colAmber": {
     "message": "Advertencias"
+  },
+  "colHelp": {
+    "message": "Elija un tema aquí: Thunderbird cambia al instante detrás de este panel. Para ver mejor, arrastre el panel por su título."
+  },
+  "colGotIt": {
+    "message": "Entendido"
+  },
+  "optLook": {
+    "message": "Apariencia"
+  },
+  "whitePage": {
+    "message": "Fondo blanco"
+  },
+  "whitePageTip": {
+    "message": "Ver el mensaje sobre fondo blanco, como la mayoría de los destinatarios. El mensaje enviado no cambia."
+  },
+  "darkPage": {
+    "message": "Fondo oscuro"
+  },
+  "darkPageTip": {
+    "message": "Volver al fondo oscuro"
   }
 }

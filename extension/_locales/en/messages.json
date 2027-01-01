@@ -1933,5 +1933,26 @@
   },
   "colAmber": {
     "message": "Warnings"
+  },
+  "colHelp": {
+    "message": "Pick a theme here: Thunderbird changes right away behind this panel. To see better, drag the panel by its title."
+  },
+  "colGotIt": {
+    "message": "Got it"
+  },
+  "optLook": {
+    "message": "Appearance"
+  },
+  "whitePage": {
+    "message": "White page"
+  },
+  "whitePageTip": {
+    "message": "See the message on a white background, as most recipients will. The message you send does not change."
+  },
+  "darkPage": {
+    "message": "Dark page"
+  },
+  "darkPageTip": {
+    "message": "Back to the dark background"
   }
 }

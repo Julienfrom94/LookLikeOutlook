@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.17.1 (2027-01-02)
+
+**New**
+- In dark mode, the compose window has a **White page** button at the top: see the message on white, as most recipients will. Only the display changes, never the message.
+
+**Improved**
+- The Colors panel is easier to spot: a short halo when it opens and, the first time, a tip while the rest of the window is dimmed.
+- The add-on's page has two tabs: Appearance (colors, ribbon, density) and Messages (replies, sending, writing).
+
 ## 3.17.0 (2027-01-01)
 
 **New**

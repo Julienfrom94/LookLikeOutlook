@@ -6,9 +6,29 @@
 <script src="options.js" defer></script>
 </head>
 <body>
+<div role="tablist" id="onglets">
+<button type="button" role="tab" id="o-apparence" aria-controls="apparence" aria-selected="true" data-texte="optLook"></button>
+<button type="button" role="tab" id="o-messages" aria-controls="messages" aria-selected="false" tabindex="-1" data-texte="grpMessages"></button>
+</div>
+<section role="tabpanel" id="apparence" aria-labelledby="o-apparence">
 <h1 data-texte="optColors"></h1>
 <button type="button" id="couleurs" data-texte="optColorsOpen"></button>
 <p data-texte="optColorsNote"></p>
+<h1 id="t-ruban" data-texte="welRibbon"></h1>
+<div class="choix" role="radiogroup" aria-labelledby="t-ruban">
+<label><input type="radio" name="ruban" value="classique"> <span data-texte="ribbonClassic"></span></label>
+<label><input type="radio" name="ruban" value="simplifie"> <span data-texte="ribbonSimplified"></span></label>
+</div>
+<label><input type="checkbox" name="touches"> <span data-texte="optKeys"></span></label>
+<p data-texte="optKeysNote"></p>
+<h1 id="t-densite" data-texte="density"></h1>
+<div class="choix" role="radiogroup" aria-labelledby="t-densite">
+<label><input type="radio" name="densite" value="2"> <span data-texte="roomy"></span></label>
+<label><input type="radio" name="densite" value="1"> <span data-texte="cozy"></span></label>
+<label><input type="radio" name="densite" value="0"> <span data-texte="compact"></span></label>
+</div>
+</section>
+<section role="tabpanel" id="messages" aria-labelledby="o-messages" hidden>
 <h1 data-texte="optReply"></h1>
 <label><input type="checkbox" name="citation"> <span data-texte="optHeader"></span></label>
 <label><input type="checkbox" name="sansTirets"> <span data-texte="optDashes"></span></label>
@@ -20,9 +40,7 @@
 <label><input type="checkbox" name="puces"> <span data-texte="optBullets"></span></label>
 <p data-texte="optBulletsNote"></p>
 <label><input type="checkbox" name="mentions"> <span data-texte="optMentions"></span></label>
-<h1 data-texte="optKeyboard"></h1>
-<label><input type="checkbox" name="touches"> <span data-texte="optKeys"></span></label>
-<p data-texte="optKeysNote"></p>
+</section>
 <button type="button" id="accueil" data-texte="welAgain"></button>
 </body>
 </html>
