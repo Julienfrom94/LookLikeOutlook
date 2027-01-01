@@ -66,7 +66,7 @@
     "message": "LookLikeOutlook"
   },
   "description": {
-    "message": "让 Thunderbird 看起来像新版 Outlook：功能区、深色模式、发件人头像、撰写窗口、日历和联系人。独立项目，与 Microsoft 无关。"
+    "message": "让 Thunderbird 的外观和操作都像新版 Outlook：功能区、对话、深色模式、撰写窗口、带日程安排助理的日历和联系人。独立项目，与 Microsoft 无关。"
   },
   "send": {
     "message": "发送"

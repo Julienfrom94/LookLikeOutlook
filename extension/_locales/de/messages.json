@@ -66,7 +66,7 @@
     "message": "LookLikeOutlook"
   },
   "description": {
-    "message": "Lässt Thunderbird wie das neue Outlook aussehen: Menüband, dunkler Modus, Absenderbilder, Verfassen-Fenster, Kalender und Kontakte. Unabhängiges Projekt, nicht mit Microsoft verbunden."
+    "message": "Lässt Thunderbird wie das aktuelle Outlook aussehen und arbeiten: Menüband, Unterhaltungen, dunkler Modus, Verfassen-Fenster, Kalender mit Terminplanungs-Assistent, Kontakte. Unabhängiges Projekt, nicht mit Microsoft verbunden."
   },
   "send": {
     "message": "Senden"

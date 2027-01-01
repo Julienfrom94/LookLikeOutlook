@@ -1,0 +1,283 @@
+# Catalogue listing for LookLikeOutlook 3.9.1
+
+Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
+
+- [Upload](#upload)
+- [Describe the add-on](#describe-the-add-on)
+- [Notes for reviewers](#notes-for-reviewers)
+- [Screenshots](#screenshots)
+- [French version](#french-version)
+
+## Upload
+
+| Field | Value |
+|---|---|
+| Where to distribute | On this site |
+| File | `looklikeoutlook-3.9.1.xpi` |
+| Source code | Not needed: nothing is minified or compiled |
+
+## Describe the add-on
+
+**Name** (50 characters at most)
+
+```
+LookLikeOutlook
+```
+
+**Address** (30 characters at most)
+
+```
+looklikeoutlook
+```
+
+**Summary** (250 characters at most; filled in from the add-on in all seven languages)
+
+```
+Makes Thunderbird look and work like modern Outlook: ribbon, conversations, dark mode, compose window, calendar with Scheduling Assistant, and contacts. Independent project, not affiliated with Microsoft.
+```
+
+**Description**
+
+```
+Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, a three-line message list, a full compose window and an Outlook-style calendar, in light and dark mode. Your accounts, messages and folders stay in Thunderbird.
+
+<b>Mail</b>
+<ul>
+<li>Ribbon with Home, Send / Receive, Folder and View tabs. The small arrow on its right switches between classic, simplified and tabs only.</li>
+<li>Sender avatars, a preview line, quick actions when you hover over a message, and All / Unread tabs.</li>
+<li>Conversations in the list and in the reading pane, or separate messages.</li>
+<li>Colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and tasks.</li>
+</ul>
+
+<b>Writing</b>
+<ul>
+<li>Full formatting ribbon, Font and Paragraph windows, emoji search, and attachments above the text.</li>
+<li>Picture tools: border, shadow, crop, rotate, resize and alt text.</li>
+<li>Replies and forwards show the original message under a From / Sent / To / Subject block.</li>
+</ul>
+
+<b>Calendar</b>
+<ul>
+<li>Click an event to see its details, join the video call or answer the invitation. Drag across the grid to create one.</li>
+<li>Meeting window with Scheduling Assistant and Tracking tabs, and the Free, Tentative, Busy, Away and Working elsewhere statuses.</li>
+<li>Invitations and replies you receive appear as a clear card.</li>
+</ul>
+
+Contacts and tasks follow the same style.
+
+<b>What it changes in Thunderbird</b>
+<ul>
+<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, and no "-- " line above your signature. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
+<li>Display: colours, icons, toolbar, message font, double-click opens a message in a new window, event location shown in the calendar. Other colour themes have no effect while the add-on is active.</li>
+</ul>
+Turning the add-on off gives you back Thunderbird's own look and settings. The tags, flags and tasks you created are kept.
+
+<b>Privacy</b>
+LookLikeOutlook collects nothing and sends no data to its author or to any third party. Thunderbird says that it has full access to your computer: every add-on that changes Thunderbird's own windows shows this message.
+
+<b>Good to know</b>
+<ul>
+<li>For Thunderbird 162 and 163. After a major Thunderbird update, the add-on may stay off until a new version has been tested.</li>
+<li>Save your open drafts before you install or update it, then restart Thunderbird.</li>
+<li>The Scheduling Assistant shows other people's availability only if your calendar server shares it.</li>
+<li>Quick Steps, room directories and sender blocking are not included.</li>
+<li>In English, French, German, Italian, Spanish, Russian and Simplified Chinese. The last five have not been proofread by native speakers.</li>
+</ul>
+
+LookLikeOutlook is an independent project, not affiliated with or endorsed by Microsoft or Mozilla. Outlook is a trademark of Microsoft.
+```
+
+| Field | Value |
+|---|---|
+| This add-on is experimental | Leave unticked, or tick it to start with reduced visibility |
+| Requires payment | No |
+| Categories (2 at most) | Appearance and Customization; Calendar |
+| Tags | ribbon, outlook, dark mode, calendar, conversations, compose, categories, scheduling |
+| Support website | `https://github.com/Julienfrom94/LookLikeOutlook/issues` |
+| Homepage | `https://github.com/Julienfrom94/LookLikeOutlook` |
+| Licence | Mozilla Public License 2.0 |
+| End-user licence agreement | None |
+
+**Privacy policy**
+
+```
+LookLikeOutlook does not collect, store or share personal data, and it contains no statistics, advertising or tracking.
+
+What it reads. To show its windows, the add-on reads messages, contacts, calendars and settings that are already in Thunderbird. It does this on your computer only.
+
+What it saves. In your Thunderbird profile, it saves its own display choices (for example the ribbon layout, the grouping of conversations and recently used emoji) and a follow-up note on the messages you flag. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
+
+What is sent. The add-on itself makes no network connection. Thunderbird sends the messages, invitations and replies that you choose to send. When you open the Scheduling Assistant, Thunderbird asks your own calendar servers whether the attendees are free, which sends them the attendees' addresses and the dates.
+
+Removal. When you remove the add-on, Thunderbird's own look and settings return. A few display choices of the add-on can stay in your profile; they contain no message, contact or calendar content.
+
+Questions: use the support website shown on this page.
+```
+
+**Release notes for 3.9.1**
+
+```
+First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
+
+If you installed an earlier version from a file, save your open drafts before you update, then restart Thunderbird.
+```
+
+## Notes for reviewers
+
+```
+WHAT IT IS
+A restyling of Thunderbird's own windows: main window, message window, compose, event window, calendar and address book. No account, server or payment is needed. Nothing is minified, compiled or downloaded: the XPI is the "extension" folder of the public repository, zipped. Source: https://github.com/Julienfrom94/LookLikeOutlook
+
+WHY AN EXPERIMENT
+Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
+I know the guidelines prefer small Experiments with the logic in the WebExtension. Here almost all the code builds or adjusts elements inside Thunderbird's own documents, so it has to run there. It is split into one file per area (see below). I am ready to restructure parts of it if you tell me which ones matter to you.
+The API exposed to the options page has two functions, "lire" (read) and "ecrire" (write), limited by the schema to two named booleans.
+
+WHERE TO LOOK
+- api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
+- api/ruban.js: main ribbon. api/conversations.js: conversations. api/signes.js: tags, follow-up, context menus.
+- api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools.
+- api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
+- api/theme.js: colours.
+Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture, also in French. I can translate any part you need.
+
+POINTS YOU MAY WANT TO CHECK
+- Network: no fetch, XMLHttpRequest, WebSocket or remote script. Free/busy information comes from Thunderbird's own cal.freeBusyService.
+- innerHTML: only read, to detect a change (api/police.js). Never assigned.
+- nsIProcess: used once, in habillerContacts (api/outlook.js), on macOS only. When the user clicks "Edit in Contacts" on a card of the system address book, or double-clicks it, /usr/bin/open receives an addressbook:// link with the card's identifier.
+- Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
+- Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
+- Changes to sent messages: the header block in replies and forwards, and the signature separator. Both are described in the listing and can be turned off on the options page.
+- Cleanup: every change to a window has an undo function, run on shutdown in reverse order. The automatic test disables the add-on and checks that no element of it is left.
+
+HOW TO TEST (about 5 minutes, any profile with one mail account)
+1. Install, then restart Thunderbird. Select a message: avatars, preview line, ribbon.
+2. Use the arrow at the right end of the ribbon to switch between classic and simplified.
+3. Right-click a message: Categorize, then Follow up > Tomorrow. A task is created in the calendar (in a new profile, open the calendar once first).
+4. Reply to a message: ribbon, header block above the quoted text. The small arrow under "Basic text" opens the Font window.
+5. Open the calendar, drag across a few hours: the event window opens. Add two addresses, then open Scheduling Assistant.
+6. Click an event in the calendar: its card opens.
+7. Disable the add-on: Thunderbird's own interface returns.
+
+AUTOMATIC TEST
+essais/systeme.py runs 17 checks in a throwaway profile. 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4.
+
+VALIDATOR MESSAGES
+"experiment_apis" and "browser.modernRibbon" are reported because of the Experiment.
+
+THIRD-PARTY FILES
+No third-party code. Icons: Fluent UI System Icons 1.1.348, MIT, https://www.npmjs.com/package/@fluentui/svg-icons/v/1.1.348 . Emoji names: emojibase-data 16.0.3, MIT, https://www.npmjs.com/package/emojibase-data/v/16.0.3 . Both are reduced by the scripts in "outils"; VENDORS.md explains how.
+```
+
+## Screenshots
+
+All are 2400 × 1800 PNG files, in [`docs/screenshots`](../screenshots). Names and messages are invented.
+
+| Order | File | Caption |
+|---|---|---|
+| 1 | `01-mail.png` | Mail with the classic ribbon, sender avatars and preview lines |
+| 2 | `02-conversation-dark.png` | A conversation in dark mode, newest message on top |
+| 3 | `03-compose.png` | Compose window with the full ribbon and the attachment above the text |
+| 4 | `04-calendar.png` | Click an event to see its details and join the call |
+| 5 | `05-meeting.png` | Meeting window with attendees and their answers |
+| 6 | `06-scheduling.png` | Scheduling Assistant. Hatched rows: the calendar server gave no information |
+| 7 | `08-invitation.png` | An invitation you received, shown as a card |
+| 8 | `07-message.png` | A message in its own window, with its ribbon |
+
+## French version
+
+Choose French in the language menu of the form, then paste these texts. The summary is filled in from the add-on.
+
+**Résumé**
+
+```
+Donne à Thunderbird l’aspect et les outils de l’Outlook actuel : ruban, conversations, mode sombre, rédaction, agenda avec Assistant Planification et contacts. Projet indépendant, sans lien avec Microsoft.
+```
+
+**Description**
+
+```
+Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une disposition familière : un ruban, une liste de messages sur trois lignes, une fenêtre de rédaction complète et un agenda façon Outlook, en clair et en sombre. Vos comptes, vos messages et vos dossiers restent dans Thunderbird.
+
+<b>Courrier</b>
+<ul>
+<li>Ruban avec les onglets Accueil, Envoi/réception, Dossier et Affichage. La petite flèche à droite permet de choisir le ruban classique, le ruban simplifié ou les onglets seuls.</li>
+<li>Pastilles des expéditeurs, ligne d’aperçu, actions rapides au survol d’un message, onglets Tous / Non lus.</li>
+<li>Conversations dans la liste et dans le volet de lecture, ou messages séparés.</li>
+<li>Catégories de couleur, suivi avec échéance et importance. Ce sont les étiquettes, les étoiles et les tâches de Thunderbird.</li>
+</ul>
+
+<b>Rédaction</b>
+<ul>
+<li>Ruban de mise en forme complet, fenêtres Police et Paragraphe, recherche d’emojis, pièces jointes au-dessus du texte.</li>
+<li>Outils d’image : bordure, ombre, rognage, rotation, taille et texte de remplacement.</li>
+<li>Les réponses et les transferts montrent le message d’origine sous un bloc De / Envoyé / À / Objet.</li>
+</ul>
+
+<b>Agenda</b>
+<ul>
+<li>Cliquez sur un évènement pour voir ses détails, rejoindre la visioconférence ou répondre à l’invitation. Glissez la souris sur la grille pour en créer un.</li>
+<li>Fenêtre de réunion avec les onglets Assistant Planification et Suivi, et les disponibilités Disponible, Provisoire, Occupé, Absent et Travail ailleurs.</li>
+<li>Les invitations et les réponses reçues s’affichent sous forme de carte.</li>
+</ul>
+
+Les contacts et les tâches suivent le même style.
+
+<b>Ce que l’extension change dans Thunderbird</b>
+<ul>
+<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, et la ligne « -- » retirée au-dessus de la signature. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
+<li>L’affichage : couleurs, icônes, barre d’outils, police des messages, ouverture dans une nouvelle fenêtre au double-clic, lieu des évènements dans l’agenda. Les autres thèmes de couleur sont sans effet tant que l’extension est active.</li>
+</ul>
+Désactiver l’extension rend à Thunderbird son aspect et ses réglages. Les étiquettes, les suivis et les tâches que vous avez créés sont conservés.
+
+<b>Vie privée</b>
+LookLikeOutlook ne collecte rien et n’envoie aucune donnée à son auteur ni à un tiers. Thunderbird prévient qu’elle a un accès complet à l’ordinateur : toutes les extensions qui modifient ses fenêtres affichent ce message.
+
+<b>Bon à savoir</b>
+<ul>
+<li>Pour Thunderbird 162 et 163. Après une mise à jour importante de Thunderbird, l’extension peut rester désactivée le temps qu’une nouvelle version soit testée.</li>
+<li>Enregistrez vos brouillons ouverts avant de l’installer ou de la mettre à jour, puis redémarrez Thunderbird.</li>
+<li>L’Assistant Planification ne montre la disponibilité des autres que si votre serveur d’agenda la partage.</li>
+<li>Il n’y a pas d’Actions rapides, d’annuaire des salles ni de blocage d’expéditeur.</li>
+<li>En français, anglais, allemand, italien, espagnol, russe et chinois simplifié. Les cinq dernières langues n’ont pas été relues par des personnes dont c’est la langue.</li>
+</ul>
+
+LookLikeOutlook est un projet indépendant, sans lien avec Microsoft ni Mozilla. Outlook est une marque de Microsoft.
+```
+
+**Règles de confidentialité**
+
+```
+LookLikeOutlook ne collecte, n’enregistre et ne partage aucune donnée personnelle. L’extension ne contient ni statistiques, ni publicité, ni suivi.
+
+Ce qu’elle lit. Pour afficher ses fenêtres, l’extension lit les messages, les contacts, les agendas et les réglages déjà présents dans Thunderbird, uniquement sur votre ordinateur.
+
+Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple la forme du ruban, le regroupement des conversations et les emojis récents) et une note de suivi sur les messages que vous marquez. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
+
+Ce qui est envoyé. L’extension n’établit elle-même aucune connexion. Thunderbird envoie les messages, les invitations et les réponses que vous décidez d’envoyer. Quand vous ouvrez l’Assistant Planification, Thunderbird demande à vos propres serveurs d’agenda si les participants sont libres, ce qui leur transmet les adresses des participants et les dates.
+
+Suppression. Quand vous supprimez l’extension, Thunderbird retrouve son aspect et ses réglages. Quelques choix d’affichage de l’extension peuvent rester dans votre profil ; ils ne contiennent aucun message, contact ou évènement.
+
+Questions : utilisez le site d’assistance indiqué sur cette page.
+```
+
+**Notes de version**
+
+```
+Première version dans le catalogue de Thunderbird, pour Thunderbird 162 et 163.
+
+Si vous aviez installé une version précédente depuis un fichier, enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
+```
+
+**Légendes des captures**
+
+| Ordre | Légende |
+|---|---|
+| 1 | Le courrier avec le ruban classique, les pastilles et les aperçus |
+| 2 | Une conversation en mode sombre, le message le plus récent en haut |
+| 3 | La rédaction, avec le ruban complet et la pièce jointe au-dessus du texte |
+| 4 | Un clic sur un évènement montre ses détails et permet de rejoindre la réunion |
+| 5 | La fenêtre de réunion, avec les participants et leurs réponses |
+| 6 | L’Assistant Planification. Lignes hachurées : le serveur d’agenda n’a donné aucune information |
+| 7 | Une invitation reçue, présentée sous forme de carte |
+| 8 | Un message dans sa propre fenêtre, avec son ruban |

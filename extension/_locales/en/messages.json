@@ -66,7 +66,7 @@
     "message": "LookLikeOutlook"
   },
   "description": {
-    "message": "Makes Thunderbird look like the new Outlook: ribbon, dark mode, sender avatars, compose window, calendar and contacts. Independent project, not affiliated with Microsoft."
+    "message": "Makes Thunderbird look and work like modern Outlook: ribbon, conversations, dark mode, compose window, calendar with Scheduling Assistant, and contacts. Independent project, not affiliated with Microsoft."
   },
   "send": {
     "message": "Send"

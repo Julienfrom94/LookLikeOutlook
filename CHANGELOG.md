@@ -1,0 +1,46 @@
+# Changelog
+
+## 3.9.1 (2027-01-01)
+
+Prepared for the Thunderbird add-ons catalogue. No change in behaviour.
+
+- Declared for Thunderbird 162 and 163. Earlier versions declared 162 to 165, but 164 and 165 could not be tested.
+- The short description now says what the add-on does, not only how it looks.
+
+## 3.9.0 (2026-12-31)
+
+**Update recommended.** In 3.8.0 and earlier, if a message was being written while the add-on was updated or turned off, Thunderbird could then close it without offering to save it.
+
+**New**
+- A message opened in its own window has a ribbon.
+- Forward shows the original message with a From / Sent / To / Subject block, like replies.
+- "Reply with meeting" invites the sender and the recipients, and quotes the message in the description.
+- Forward is offered when several messages are selected.
+- The event card and the ribbon tabs work better from the keyboard.
+
+**Fixed**
+- Meeting window half styled after the add-on was turned off and on again.
+- Duplicate tags in the right-click menu.
+- Cmd+K / Ctrl+K opened a new tab instead of the search box.
+- Ribbon not following changes made in Thunderbird's own menus or font size.
+- Message cut off when zooming in a conversation.
+
+## 3.8.0 (2026-12-31)
+
+**New**
+- Classic or simplified ribbon, with Home, Send / Receive, Folder and View tabs.
+- Conversations, grouped or separate, in step with Thunderbird's own setting.
+- Follow-up flags with a due date, colour categories and importance; new right-click menu.
+- Calendar: drag to create an event, event card on click, availability types, categories on meetings.
+- Meeting window with Scheduling Assistant and Tracking tabs.
+- Invitations, replies and cancellations shown as a card, with time changes and conflicts.
+- Font and Paragraph windows.
+- Italian, German, Spanish, Russian and Simplified Chinese.
+
+**Fixed**
+- A "Tentative" meeting no longer changes the status that attendees see.
+- The small Save button asks before sending an update to the attendees.
+
+## 3.5.0 (2026-12-31)
+
+First public version, in English and French: light and dark style, mail list with avatars and previews, compose ribbon, picture tools, emoji search, calendar and contacts style.
