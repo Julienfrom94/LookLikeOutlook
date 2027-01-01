@@ -4,7 +4,8 @@
 
 /* Fenêtre « Police » : police, style, taille, couleurs, soulignement, effets, espacement.
  * Gras, police, couleur… s'écrivent en HTML simple, le reste devient un style posé sur le
- * texte choisi. Seuls les champs modifiés s'appliquent, en une étape annulable. */
+ * texte choisi. Seuls les champs modifiés s'appliquent, en une étape annulable ; ils se voient
+ * aussitôt dans le message, avant même de valider. */
 
 const REPERE = "\u200b";
 
@@ -195,7 +196,7 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
   };
 
   /** Sans sélection, c'est le mot sous le curseur ; à défaut, ce qu'on va taper. */
-  const morceaux = () => {
+  const morceaux = pourVoir => {
     const e = editeur();
     const r = e.selection.getRangeAt(0);
     if (r.collapsed) {
@@ -206,6 +207,9 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
         if (avant && apres) {
           return new Map([[n, [i - avant, i + apres]]]);
         }
+      }
+      if (pourVoir) {
+        return new Map(); // rien d'écrit, rien à montrer
       }
       if (n.nodeType != 3 || n.data[i - 1] != REPERE) {
         e.insertText(REPERE); // un caractère invisible qui porte la mise en forme
@@ -490,68 +494,72 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
   const appliquer = voulu => {
     const e = editeur();
     doc.getElementById("messageEditor").focus();
-    const touches = new Set(Object.keys(voulu).map(c => GROUPE_DE[c] ?? c));
     e.beginTransaction();
     try {
-      const pris = morceaux();
-      const sel = e.selection;
-      const seul = sel.isCollapsed;
-      const r = sel.getRangeAt(0);
-      const bouts = [[r.startContainer, r.startOffset], [r.endContainer, r.endOffset]].map(([n, i]) => ({ n, i, ou: compter(n, i) }));
-      const base = vue().getComputedStyle(corps());
-      // Tout est lu et préparé avant de toucher au message.
-      const travaux = suites(pris).map(s => {
-        const racine = e.document.createElement("span");
-        const choisis = new Map();
-        const paires = s.noeuds.flatMap(n => {
-          const copie = n.cloneNode(true);
-          racine.append(copie);
-          const f = x => (x.firstChild ? feuilles(x) : [x]);
-          const copies = f(copie);
-          return f(n).map((x, k) => [x, copies[k]]);
-        });
-        for (const [n, c] of paires) {
-          if (pris.has(n) && c) {
-            let [debut, fin] = pris.get(n);
-            let texte = c;
-            if (n.nodeType == 3) {
-              fin < n.length && c.splitText(fin);
-              texte = debut ? c.splitText(debut) : c;
-            }
-            choisis.set(texte, viser(n, voulu));
-          }
-        }
-        racine.querySelectorAll("[_moz_dirty]").forEach(x => x.removeAttribute("_moz_dirty")); // marque interne de l'éditeur
-        const avant = racine.innerHTML;
-        mettreEnForme(racine, choisis, touches, vue().getComputedStyle(s.bloc), base);
-        racine.normalize();
-        return { ...s, racine, change: racine.innerHTML != avant };
-      });
-      let bouge = false;
-      for (const { bloc, noeuds, racine, change } of travaux) {
-        if (!change) {
-          continue;
-        }
-        bouge = true;
-        const rang = n => [...bloc.childNodes].indexOf(n);
-        const borne = e.document.createElement("br"); // sépare la copie de l'original, le temps de l'échange
-        e.insertNode(borne, bloc, rang(noeuds[0]));
-        for (const n of [...racine.childNodes]) {
-          e.insertNode(n, bloc, rang(borne));
-        }
-        noeuds.forEach(n => n.isConnected && e.deleteNode(n));
-        e.deleteNode(borne);
-      }
-      if (bouge) {
-        const replacer = ({ n, i, ou }, fin) => (n.nodeType == 1 && n.isConnected && !travaux.some(q => q.change && q.bloc == n) && i <= n.childNodes.length ? [n, i] : situer(ou, fin));
-        const b = replacer(bouts[1], true);
-        const a = seul ? b : replacer(bouts[0], false);
-        a && b && sel.setBaseAndExtent(...a, ...b);
-      }
+      ecrire(voulu, e);
     } finally {
       e.endTransaction();
     }
     win.gContentChanged = true;
+  };
+  /** Écrit avec l'éditeur, ou avec le crayon de l'aperçu. */
+  const ecrire = (voulu, e, pourVoir) => {
+    const touches = new Set(Object.keys(voulu).map(c => GROUPE_DE[c] ?? c));
+    const pris = morceaux(pourVoir);
+    const sel = editeur().selection;
+    const seul = sel.isCollapsed;
+    const r = sel.getRangeAt(0);
+    const bouts = [[r.startContainer, r.startOffset], [r.endContainer, r.endOffset]].map(([n, i]) => ({ n, i, ou: compter(n, i) }));
+    const base = vue().getComputedStyle(corps());
+    // Tout est lu et préparé avant de toucher au message.
+    const travaux = suites(pris).map(s => {
+      const racine = editeur().document.createElement("span");
+      const choisis = new Map();
+      const paires = s.noeuds.flatMap(n => {
+        const copie = n.cloneNode(true);
+        racine.append(copie);
+        const f = x => (x.firstChild ? feuilles(x) : [x]);
+        const copies = f(copie);
+        return f(n).map((x, k) => [x, copies[k]]);
+      });
+      for (const [n, c] of paires) {
+        if (pris.has(n) && c) {
+          let [debut, fin] = pris.get(n);
+          let texte = c;
+          if (n.nodeType == 3) {
+            fin < n.length && c.splitText(fin);
+            texte = debut ? c.splitText(debut) : c;
+          }
+          choisis.set(texte, viser(n, voulu));
+        }
+      }
+      racine.querySelectorAll("[_moz_dirty]").forEach(x => x.removeAttribute("_moz_dirty")); // marque interne de l'éditeur
+      const avant = racine.innerHTML;
+      mettreEnForme(racine, choisis, touches, vue().getComputedStyle(s.bloc), base);
+      racine.normalize();
+      return { ...s, racine, change: racine.innerHTML != avant };
+    });
+    let bouge = false;
+    for (const { bloc, noeuds, racine, change } of travaux) {
+      if (!change) {
+        continue;
+      }
+      bouge = true;
+      const rang = n => [...bloc.childNodes].indexOf(n);
+      const borne = editeur().document.createElement("br"); // sépare la copie de l'original, le temps de l'échange
+      e.insertNode(borne, bloc, rang(noeuds[0]));
+      for (const n of [...racine.childNodes]) {
+        e.insertNode(n, bloc, rang(borne));
+      }
+      noeuds.forEach(n => n.isConnected && e.deleteNode(n));
+      e.deleteNode(borne);
+    }
+    if (bouge) {
+      const replacer = ({ n, i, ou }, fin) => (n.nodeType == 1 && n.isConnected && !travaux.some(q => q.change && q.bloc == n) && i <= n.childNodes.length ? [n, i] : situer(ou, fin));
+      const b = replacer(bouts[1], true);
+      const a = seul ? b : replacer(bouts[0], false);
+      a && b && sel.setBaseAndExtent(...a, ...b);
+    }
   };
 
   // ---- Le panneau
@@ -791,6 +799,7 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
       letterSpacing: v.espDe && v.esp != "normal" ? `${v.esp == "wide" ? "" : "-"}${v.espDe}pt` : "",
       verticalAlign: v.expo ? "super" : v.indice ? "sub" : v.posDe && v.pos != "normal" ? `${v.pos == "raised" ? "" : "-"}${v.posDe}pt` : "",
     });
+    essai.prevoir();
   };
   const listerPolices = () => {
     if (!polices) {
@@ -831,6 +840,16 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
     p.hidePopup();
     doc.getElementById("messageEditor").focus();
   };
+  /** Ce qui a changé depuis l'ouverture ; un champ vide ou illisible ne compte pas. */
+  const voulu = () => {
+    const v = saisie();
+    const change = Object.fromEntries(Object.entries(v).filter(([nom, x]) => x !== depart[nom] && x !== undefined && (x !== "" || nom == "police")));
+    if (v.soul == "none") {
+      delete change.soulCouleur;
+    }
+    return change;
+  };
+  const essai = creerEssai(win, p, { voulu, appliquer: (v, crayon) => (crayon ? ecrire(v, crayon, true) : appliquer(v)) });
   const valider = () => {
     const faux = p.querySelector("input[ol-faux]:not([disabled])");
     if (faux) {
@@ -838,15 +857,7 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
       faux.focus();
       return;
     }
-    const v = saisie();
-    const voulu = Object.fromEntries(Object.entries(v).filter(([nom, x]) => x !== depart[nom] && x !== undefined && (x !== "" || nom == "police")));
-    if (v.soul == "none") {
-      delete voulu.soulCouleur;
-    }
-    fermer();
-    if (Object.keys(voulu).length) {
-      appliquer(voulu);
-    }
+    fermer(); // la fermeture applique
   };
   p.addEventListener("input", event => event.target.type == "number" && maj());
   champs.underline.addEventListener("command", maj);
@@ -871,8 +882,12 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
     }
   });
   ok.addEventListener("click", valider);
-  non.addEventListener("click", fermer);
+  non.addEventListener("click", () => {
+    essai.finir();
+    fermer();
+  });
   defaut.addEventListener("click", () => {
+    essai.finir();
     fermer();
     const base = vue().getComputedStyle(corps());
     appliquer({ police: "", style: "normal", taille: parseFloat(base.fontSize) * PX_PT, couleur: "auto", soul: "none", soulCouleur: "auto", barre: false, expo: false, indice: false, petites: false, capitales: false, esp: "normal", espDe: 0, pos: "normal", posDe: 0 });
@@ -882,6 +897,7 @@ function creerPolice(win, t, { palette, html, grillesCouleurs }) {
     ouvrir: b => {
       remplir();
       p.openPopup(b, "after_start");
+      essai.commencer();
     },
   };
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.12.0 (not released yet)
+
+**New**
+- Live preview in the Font and Paragraph windows: every change shows in the message at once, before you confirm. OK, or a click outside the window, keeps the result as a single undo step. Cancel or Esc puts the message back exactly as it was.
+
+**Fixed**
+- Paragraph window, in a message written without paragraphs: a quotation in the selection is no longer removed, and empty lines now get the same settings as the lines around them.
+
 ## 3.11.0 (not released yet)
 
 **New**

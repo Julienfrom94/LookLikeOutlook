@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.11.0, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.12.0, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -49,7 +49,7 @@ File names, function names and code comments are in French. Names used below are
 ### Writing
 
 - Full ribbon, Send button to the left of the sender, attachments above the text, a cross in each recipient.
-- **Font** window (font, style, size, colours, underline, effects, spacing) and **Paragraph** window (alignment, indentation, spacing, line spacing), opened with the small arrow at the bottom of their group.
+- **Font** window (font, style, size, colours, underline, effects, spacing) and **Paragraph** window (alignment, indentation, spacing, line spacing), opened with the small arrow at the bottom of their group. Each change shows in the message at once. OK, or a click outside the window, keeps it as a single undo step; Cancel or Esc puts everything back.
 - Colour palettes, table chosen on a grid, link, and emoji search in the interface language.
 - **Pictures:** border, shadow, crop, rotate, size, alt text. The effects are drawn into the picture, because many mail programs ignore these effects in CSS.
 - **Replies and forwards:** a From / Sent / To / Cc / Subject block above the original message, with the cursor above it. This applies to HTML messages only.
@@ -210,7 +210,7 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. It makes 20 checks:
+It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. It makes 21 checks:
 
 1. installation;
 2. inbox;
@@ -221,17 +221,18 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 7. automatic bullets;
 8. button of the automatic bullets, and its menu;
 9. Font window;
-10. right-click: tag, follow-up, importance;
-11. creation by dragging in the calendar;
-12. attendees;
-13. Scheduling Assistant;
-14. recurrence;
-15. event card;
-16. a series keeps its data;
-17. folder pane: favorites, all accounts;
-18. grouping in step with Thunderbird's setting;
-19. disabling leaves no trace;
-20. no error from the add-on in the console.
+10. live preview in that window: shown at once, removed by Cancel, kept by OK in one undo step;
+11. right-click: tag, follow-up, importance;
+12. creation by dragging in the calendar;
+13. attendees;
+14. Scheduling Assistant;
+15. recurrence;
+16. event card;
+17. a series keeps its data;
+18. folder pane: favorites, all accounts;
+19. grouping in step with Thunderbird's setting;
+20. disabling leaves no trace;
+21. no error from the add-on in the console.
 
 Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on Windows at 150% and on Linux. The screenshots are attached to the result.
 
@@ -239,6 +240,8 @@ Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.12.0 | 21 of 21 |
+| macOS | 163.0b4 (beta) | 3.12.0 | 21 of 21 |
 | macOS | 162.0 | 3.11.0 | 20 of 20, Thunderbird in English |
 | macOS | 162.0 | 3.10.1 | 19 of 19 |
 | macOS | 162.0 | 3.9.1 | 17 of 17 |

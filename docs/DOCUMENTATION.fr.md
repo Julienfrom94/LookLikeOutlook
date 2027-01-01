@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.11.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.12.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -47,7 +47,7 @@
 ### Rédaction
 
 - Ruban complet, bouton Envoyer à gauche de l'expéditeur, pièces jointes au-dessus du texte, croix dans chaque destinataire.
-- Fenêtres **Police** (police, style, taille, couleurs, soulignement, effets, espacement) et **Paragraphe** (alignement, retraits, espacement, interligne), ouvertes par la petite flèche en bas de leur groupe.
+- Fenêtres **Police** (police, style, taille, couleurs, soulignement, effets, espacement) et **Paragraphe** (alignement, retraits, espacement, interligne), ouvertes par la petite flèche en bas de leur groupe. Chaque réglage se voit aussitôt dans le message. OK, ou un clic en dehors de la fenêtre, le garde en une seule étape d'annulation ; Annuler ou Échap remet tout comme avant.
 - Palettes de couleurs, tableau choisi dans une grille, lien, et recherche parmi les emojis dans la langue de l'interface.
 - **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
 - **Réponses et transferts :** bloc De / Envoyé / À / Cc / Objet au-dessus du message d'origine, et curseur au-dessus. Cela ne concerne que les messages en HTML.
@@ -208,7 +208,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 20 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 21 contrôles :
 
 1. installation ;
 2. boîte de réception ;
@@ -219,17 +219,18 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 7. puces automatiques ;
 8. bouton des puces automatiques et son menu ;
 9. fenêtre Police ;
-10. clic droit : étiquette, suivi, importance ;
-11. création en glissant dans l'agenda ;
-12. participants ;
-13. Assistant Planification ;
-14. périodicité ;
-15. fiche d'un évènement ;
-16. série qui garde ses données ;
-17. volet des dossiers : favoris, tous les comptes ;
-18. regroupement accordé au réglage de Thunderbird ;
-19. désactivation sans trace ;
-20. aucune erreur de l'extension dans la console.
+10. aperçu direct de cette fenêtre : visible aussitôt, retiré par Annuler, gardé par OK en une seule étape d'annulation ;
+11. clic droit : étiquette, suivi, importance ;
+12. création en glissant dans l'agenda ;
+13. participants ;
+14. Assistant Planification ;
+15. périodicité ;
+16. fiche d'un évènement ;
+17. série qui garde ses données ;
+18. volet des dossiers : favoris, tous les comptes ;
+19. regroupement accordé au réglage de Thunderbird ;
+20. désactivation sans trace ;
+21. aucune erreur de l'extension dans la console.
 
 Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
 
@@ -237,6 +238,8 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.12.0 | 21 sur 21 |
+| macOS | 163.0b4 (bêta) | 3.12.0 | 21 sur 21 |
 | macOS | 162.0 | 3.11.0 | 20 sur 20, Thunderbird en anglais |
 | macOS | 162.0 | 3.10.1 | 19 sur 19 |
 | macOS | 162.0 | 3.9.1 | 17 sur 17 |

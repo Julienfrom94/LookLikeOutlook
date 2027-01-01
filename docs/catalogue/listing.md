@@ -51,7 +51,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 
 <b>Writing</b>
 <ul>
-<li>Full formatting ribbon, Font and Paragraph windows, emoji search, and attachments above the text.</li>
+<li>Full formatting ribbon, Font and Paragraph windows with live preview, emoji search, and attachments above the text.</li>
 <li>Picture tools: border, shadow, crop, rotate, resize and alt text.</li>
 <li>Replies and forwards show the original message under a From / Sent / To / Subject block.</li>
 <li>Automatic bullets: type a hyphen, a space and some text, then press Enter.</li>
@@ -155,13 +155,13 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 1. Install, then restart Thunderbird. Select a message: avatars, preview line, ribbon.
 2. Use the arrow at the right end of the ribbon to switch between classic and simplified.
 3. Right-click a message: Categorize, then Follow up > Tomorrow. A task is created in the calendar (in a new profile, open the calendar once first).
-4. Reply to a message: ribbon, header block above the quoted text. The small arrow under "Basic text" opens the Font window.
+4. Reply to a message: ribbon, header block above the quoted text. The small arrow under "Basic text" opens the Font window; changes show in the message at once and Cancel removes them.
 5. Open the calendar, drag across a few hours: the event window opens. Add two addresses, then open Scheduling Assistant.
 6. Click an event in the calendar: its card opens.
 7. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 19 checks in a throwaway profile (17 in 3.9.1). 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 21 checks in a throwaway profile (17 in 3.9.1). 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "experiment_apis" and "browser.modernRibbon" are reported because of the Experiment.
@@ -210,7 +210,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 
 <b>Rédaction</b>
 <ul>
-<li>Ruban de mise en forme complet, fenêtres Police et Paragraphe, recherche d’emojis, pièces jointes au-dessus du texte.</li>
+<li>Ruban de mise en forme complet, fenêtres Police et Paragraphe avec aperçu direct dans le message, recherche d’emojis, pièces jointes au-dessus du texte.</li>
 <li>Outils d’image : bordure, ombre, rognage, rotation, taille et texte de remplacement.</li>
 <li>Les réponses et les transferts montrent le message d’origine sous un bloc De / Envoyé / À / Objet.</li>
 <li>Puces automatiques : tapez un tiret, une espace et du texte, puis appuyez sur Entrée.</li>

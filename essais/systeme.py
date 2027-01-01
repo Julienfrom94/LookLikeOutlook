@@ -164,8 +164,13 @@ r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrent
   for(const k of [0,1]){const p=e.document.createElement('p');p.append(e.document.createElement('br'));e.insertNode(p,b,0);e.selection.collapse(p,0);await taper('- un\\ndeux');o.push(!B.hidden);B.click();await attendre(()=>M.state=='open');M.children[k].doCommand();M.hidePopup();await z(50);o.push(b.firstElementChild.textContent,b.children[1].textContent,B.hidden)}
   o.push(Services.prefs.getBoolPref('extensions.modernribbon.pucesAuto',true),/ol-puces/.test(b.innerHTML));Services.prefs.clearUserPref('extensions.modernribbon.pucesAuto');return o.join('|')""")
 controle("rédaction : bouton des puces automatiques", r == "true|- un|- deux|true|true|- un|- deux|true|false|false", r)
-r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');for(let i=0;i<60&&p.state!='open';i++)await z(100);const s=p.state;p.hidePopup();c.gContentChanged=false;c.close();return s""")
+r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');for(let i=0;i<60&&p.state!='open';i++)await z(100);const s=p.state;p.hidePopup();return s""")
 controle("fenêtre Police", r == "open", r)
+r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrentEditor(),b=e.document.body,o=[],P=c.document.getElementById('ol-palette-police');
+  const p=e.document.createElement('p');p.append('essai');e.insertNode(p,b,0);const avant=b.innerHTML;
+  for(const k of ['.ol-secondaire','.ol-valider']){e.selection.selectAllChildren(b.firstChild);c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();await attendre(()=>P.state=='open');P.querySelector(".ol-f-taille [data-valeur='24']").click();await attendre(()=>b.innerHTML!=avant);o.push(/24pt/.test(b.innerHTML));P.querySelector(k).click();await attendre(()=>P.state=='closed');o.push(b.innerHTML==avant)}
+  e.undo(1);o.push(b.innerHTML==avant);c.gContentChanged=false;c.close();return o.join()""")
+controle("fenêtre Police : aperçu direct", r == "true,true,true,false,true", r)
 
 r = m.js("""const A=tm.currentAbout3Pane;A.gViewWrapper.showThreaded=false;await z(500);A.threadTree.selectedIndex=1;await z(1200);const M=A.document.getElementById('mailContext');
   const ouvrir=async()=>{A.mailContextMenu.setAsThreadPaneContextMenu();M.openPopup(A.threadTree.getRowAtIndex(1),'after_start',60,0,true);await z(500)};

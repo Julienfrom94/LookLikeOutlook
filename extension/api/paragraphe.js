@@ -4,7 +4,8 @@
 
 /* Réglages du paragraphe : alignement, retraits, espacement, interligne.
  * Le panneau montre les réglages des paragraphes sélectionnés ; un champ vide veut dire
- * qu'ils diffèrent. Seuls les champs modifiés sont appliqués, en une étape annulable. */
+ * qu'ils diffèrent. Seuls les champs modifiés sont appliqués, en une étape annulable.
+ * Ils se voient aussitôt dans le message, avant même de valider. */
 
 /** Tous les textes d'un élément. */
 function* noeudsTexte(racine) {
@@ -75,6 +76,128 @@ function champsPanneau(doc, t, html) {
   return { champs, nombre, liste, groupe, lisible };
 }
 
+/**
+ * L'aperçu dans le message : chaque réglage se voit tout de suite sur le texte choisi.
+ * C'est un brouillon écrit directement dans la page, sans passer par l'éditeur : il s'efface
+ * sans laisser de trace dans les annulations. Ce qui est gardé à la fermeture est ensuite
+ * appliqué pour de bon, en une seule étape annulable. Seuls « Annuler » et Échap renoncent.
+ */
+function creerEssai(win, p, { voulu, appliquer }) {
+  const DELAI_FRAPPE = 250; // « 18 » ne passe pas par « 1 »
+  let actif = false;
+  let minuteur = 0;
+  let frappe = false;
+  let echap = false;
+  let enregistre = false; // un brouillon est parti avec l'aperçu dedans
+  let traces = [];
+  let avant = null;
+  const ailleurs = n => {
+    const [parent, suivant] = [n.parentNode, n.nextSibling];
+    return () => (parent ? parent.insertBefore(n, suivant) : n.remove());
+  };
+  /** Les mêmes gestes que l'éditeur, chacun avec son retour en arrière. */
+  const crayon = {
+    insertNode(n, parent, rang) {
+      traces.push(ailleurs(n));
+      parent.insertBefore(n, parent.childNodes[rang] ?? null);
+    },
+    deleteNode(n) {
+      traces.push(ailleurs(n));
+      n.remove();
+    },
+    setAttribute(x, nom, valeur) {
+      const ancien = x.getAttribute(nom);
+      traces.push(() => (ancien === null ? x.removeAttribute(nom) : x.setAttribute(nom, ancien)));
+      x.setAttribute(nom, valeur);
+    },
+    removeAttribute(x, nom) {
+      const ancien = x.getAttribute(nom);
+      traces.push(() => x.setAttribute(nom, ancien));
+      x.removeAttribute(nom);
+    },
+  };
+  const selection = () => win.GetCurrentEditor().selection;
+  const page = () => win.GetCurrentEditor().document.scrollingElement;
+  const retirer = () => {
+    win.clearTimeout(minuteur);
+    minuteur = 0;
+    if (!avant) {
+      return;
+    }
+    traces.reverse().forEach(defaire => defaire());
+    traces = [];
+    const sel = selection();
+    sel.removeAllRanges();
+    for (const [a, i, b, j] of avant.plages) {
+      const r = a.ownerDocument.createRange();
+      r.setStart(a, i);
+      r.setEnd(b, j);
+      sel.addRange(r);
+    }
+    page().scrollTop = avant.haut;
+    avant = null;
+    if (enregistre) {
+      win.gContentChanged = true; // le prochain enregistrement remettra le brouillon d'accord
+      enregistre = false;
+    }
+  };
+  const montrer = () => {
+    const haut = page().scrollTop;
+    retirer();
+    const v = voulu();
+    if (Object.keys(v).length) {
+      const sel = selection();
+      const plages = Array.from({ length: sel.rangeCount }, (_, k) => sel.getRangeAt(k)).map(r => [r.startContainer, r.startOffset, r.endContainer, r.endOffset]);
+      avant = { plages, haut };
+      appliquer(v, crayon);
+    }
+    page().scrollTop = haut;
+  };
+  const noter = () => (enregistre = !!avant);
+
+  p.addEventListener("input", event => (frappe = /^(text|number)$/.test(event.target.type)), true);
+  /** La touche ferme la fenêtre avant d'arriver jusqu'à elle : il faut la voir passer de plus haut. */
+  const touche = event => {
+    if (event.key == "Escape") {
+      echap = true;
+      win.setTimeout(() => (echap = false));
+    }
+  };
+  const essai = {
+    commencer() {
+      actif = true;
+      echap = enregistre = false;
+      win.addEventListener("compose-send-message", noter);
+      win.addEventListener("keydown", touche, true);
+    },
+    /** Un réglage vient de changer. */
+    prevoir() {
+      if (actif) {
+        win.clearTimeout(minuteur);
+        minuteur = win.setTimeout(montrer, frappe ? DELAI_FRAPPE : 0);
+      }
+      frappe = false;
+    },
+    /** Le message redevient ce qu'il était ; ce qui suit ne regarde plus l'aperçu. */
+    finir() {
+      actif = false;
+      retirer();
+      win.removeEventListener("compose-send-message", noter);
+      win.removeEventListener("keydown", touche, true);
+    },
+  };
+  p.addEventListener("popuphiding", event => {
+    if (event.target == p && actif) {
+      const v = echap ? {} : voulu();
+      essai.finir();
+      if (Object.keys(v).length) {
+        appliquer(v);
+      }
+    }
+  });
+  return essai;
+}
+
 function creerParagraphe(win, t, { palette, html }) {
   const doc = win.document;
   const editeur = () => win.GetCurrentEditor();
@@ -138,10 +261,9 @@ function creerParagraphe(win, t, { palette, html }) {
 
   // ---- Écrire
   const PROPRES = ["text-align", "margin", "text-indent", "line-height"];
-  const styler = (x, changer, alignement) => {
+  const styler = (e, x, changer, alignement) => {
     const s = x.cloneNode(false);
     changer(s.style);
-    const e = editeur();
     const css = s.getAttribute("style");
     if (css) {
       e.setAttribute(x, "style", css);
@@ -166,48 +288,82 @@ function creerParagraphe(win, t, { palette, html }) {
   };
   /** Met en paragraphes le seul texte qui n'en a pas ; titres, listes et citations voisins restent ce qu'ils sont. */
   const habillerTexteNu = e => {
-    const sel = e.selection;
-    const tous = [...noeudsChoisis(e)];
-    const nus = tous.filter(n => nu(blocDe(n)));
-    if (!nus.length) {
-      e.document.execCommand("formatBlock", false, "p");
-      return null;
-    }
+    const sel = editeur().selection;
     const { startContainer: a, startOffset: i, endContainer: b, endOffset: j } = sel.getRangeAt(0);
-    for (const n of nus) {
-      if (n.isConnected && nu(blocDe(n))) {
-        n.nodeType == 3 ? sel.collapse(n, 0) : sel.collapse(n.parentNode, [...n.parentNode.childNodes].indexOf(n));
-        e.document.execCommand("formatBlock", false, "p");
+    const pris = [...noeudsChoisis(editeur())];
+    const tous = pris.length ? pris : [a.nodeType == 1 ? a.childNodes[i] ?? a.lastChild : a].filter(Boolean);
+    const voisin = (n, sens) => {
+      const v = n[sens];
+      return v && (v.nodeType != 1 || /^(inline|contents|none)/.test(vue().getComputedStyle(v).display)) ? v : null;
+    };
+    const rang = n => [...n.parentNode.childNodes].indexOf(n);
+    const copies = new Map();
+    const copier = x => {
+      const y = x.cloneNode(false);
+      copies.set(x, y);
+      x.firstChild && y.append(...[...x.childNodes].map(copier));
+      return y;
+    };
+    const dernier = new Map(); // retour à la ligne enlevé → ce qui termine maintenant sa ligne
+    for (const n of tous) {
+      const bloc = n.isConnected && blocDe(n);
+      if (bloc && nu(bloc) && n != bloc) {
+        // Toute la ligne, d'un retour à l'autre ; une ligne vide n'a que son retour.
+        let debut = n;
+        while (debut.parentElement != bloc) {
+          debut = debut.parentElement;
+        }
+        const ligne = [debut];
+        for (let v; (v = voisin(ligne[0], "previousSibling")) && v.nodeName != "BR"; ) {
+          ligne.unshift(v);
+        }
+        for (let v; ligne.at(-1).nodeName != "BR" && (v = voisin(ligne.at(-1), "nextSibling")); ) {
+          ligne.push(v);
+        }
+        const retour = ligne.length > 1 && ligne.at(-1).nodeName == "BR" ? ligne.pop() : null; // le paragraphe en tient lieu
+        // Une copie, posée d'un bloc : vidé puis rempli, le paragraphe serait supprimé par l'éditeur, ou vide une fois « refait ».
+        const neuf = bloc.ownerDocument.createElement("p");
+        neuf.append(...ligne.map(copier));
+        e.insertNode(neuf, bloc, rang(ligne[0]));
+        [...ligne, retour].forEach(x => x && e.deleteNode(x));
+        retour && dernier.set(retour, neuf.lastChild);
       }
     }
+    if (!tous.length) {
+      return [];
+    }
     // Les bornes posées sur le corps du message ne veulent plus rien dire : il a de nouveaux enfants.
-    const restent = tous.filter(n => n.isConnected);
-    const rang = n => [...n.parentNode.childNodes].indexOf(n);
-    const debut = a.nodeType == 3 && a.isConnected ? [a, Math.min(i, a.length)] : [restent[0].parentNode, rang(restent[0])];
-    const fin = b.nodeType == 3 && b.isConnected ? [b, Math.min(j, b.length)] : [restent.at(-1).parentNode, rang(restent.at(-1)) + 1];
+    const place = n => copies.get(n) ?? dernier.get(n) ?? n;
+    const borne = (n, apres) => {
+      const x = place(n);
+      return [x.parentNode, rang(x) + (apres || dernier.has(n) ? 1 : 0)];
+    };
+    const debut = a.nodeType == 3 ? [place(a), i] : borne(tous[0], false);
+    const fin = b.nodeType == 3 ? [place(b), j] : borne(tous.at(-1), pris.length);
     sel.setBaseAndExtent(...debut, ...fin);
-    return [...new Set(restent.map(blocDe))];
+    return [...new Set(tous.map(n => blocDe(place(n))))];
   };
   /** Ces réglages passent d'une puce à ses sous-puces : on garde à celles-ci ce qu'elles avaient. */
-  const protegerSousListes = (x, voulu) => {
+  const protegerSousListes = (e, x, voulu) => {
     const herites = [["align", "text-align"], ["special", "text-indent"], ["de", "text-indent"], ["ligne", "line-height"], ["valeur", "line-height"]].filter(([c]) => c in voulu).map(([, p]) => p);
     if (herites.length && x.tagName == "LI") {
       for (const l of [...x.children].filter(q => /^[UO]L$/.test(q.tagName))) {
         const c = vue().getComputedStyle(l);
         const avant = herites.map(p => [p, p == "text-align" ? lire(l).align : p == "line-height" ? l.style.lineHeight || x.style.lineHeight || "normal" : c.getPropertyValue(p)]);
-        styler(l, s => avant.forEach(([p, v]) => s.setProperty(p, v)));
+        styler(e, l, s => avant.forEach(([p, v]) => s.setProperty(p, v)));
       }
     }
   };
-  const appliquer = voulu =>
-    enUneFois(e => {
+  /** Pour de bon, ou seulement pour voir avec le crayon de l'aperçu. */
+  const appliquer = (voulu, crayon) => {
+    const agir = e => {
       let liste = blocs();
       const habilles = new Set(liste.filter(x => !nu(x)));
       if (habilles.size < liste.length) {
-        liste = (habillerTexteNu(e) ?? blocs()).filter(x => !nu(x));
+        liste = habillerTexteNu(e).filter(x => !nu(x));
       }
       for (const [x, v] of liste.map(q => [q, lire(q)])) {
-        protegerSousListes(x, voulu);
+        protegerSousListes(e, x, voulu);
         const neuf = !habilles.has(x);
         if (neuf) {
           v.dessus = v.dessous = 0; // le texte nu n'avait pas d'espace autour de lui
@@ -215,6 +371,7 @@ function creerParagraphe(win, t, { palette, html }) {
         const f = { ...v, ...voulu };
         const touche = (...cles) => cles.some(c => c in voulu);
         styler(
+          e,
           x,
           s => {
             const pt = n => (n ? `${arrondi(n)}pt` : "0");
@@ -245,11 +402,13 @@ function creerParagraphe(win, t, { palette, html }) {
           touche("align")
         );
       }
-    });
+    };
+    crayon ? agir(crayon) : enUneFois(agir);
+  };
   const effacer = () =>
-    enUneFois(() => {
+    enUneFois(e => {
       for (const x of blocs().filter(b => !nu(b))) {
-        styler(x, s => PROPRES.forEach(p => s.removeProperty(p)), true);
+        styler(e, x, s => PROPRES.forEach(p => s.removeProperty(p)), true);
       }
     });
 
@@ -333,6 +492,7 @@ function creerParagraphe(win, t, { palette, html }) {
       marginBottom: moitie(v.dessous),
       lineHeight: v.ligne == "exact" ? moitie(v.valeur) : v.ligne == "multiple" ? v.valeur || "normal" : v.ligne == "single" || !v.ligne ? "normal" : v.ligne,
     });
+    essai.prevoir();
   };
   const remplir = () => {
     const vus = blocs().map(lire);
@@ -351,26 +511,26 @@ function creerParagraphe(win, t, { palette, html }) {
     depart = saisie();
     maj();
   };
+  /** Ce qui a changé depuis l'ouverture ; un champ vide ou illisible ne compte pas. */
+  const voulu = () => {
+    const v = saisie();
+    const change = Object.fromEntries(Object.entries(v).filter(([nom, x]) => x !== depart[nom] && x !== ""));
+    if ("ligne" in change && /^(multiple|exact)$/.test(v.ligne)) {
+      change.valeur = Number(v.valeur) || (v.ligne == "exact" ? 12 : 1);
+    }
+    if (change.valeur === 0) {
+      delete change.valeur; // un interligne nul rendrait le texte illisible
+    }
+    return change;
+  };
+  const essai = creerEssai(win, p, { voulu, appliquer });
+  const fermer = () => {
+    p.hidePopup();
+    doc.getElementById("messageEditor").focus();
+  };
   const valider = () => {
     const mauvais = Object.values(champs).find(x => x.localName == "input" && !x.disabled && x.hasAttribute("ol-faux"));
-    if (mauvais) {
-      mauvais.focus();
-      return;
-    }
-    const v = saisie();
-    const voulu = Object.fromEntries(Object.entries(v).filter(([nom, x]) => x !== depart[nom] && x !== ""));
-    if ("ligne" in voulu && /^(multiple|exact)$/.test(v.ligne)) {
-      voulu.valeur = Number(v.valeur) || (v.ligne == "exact" ? 12 : 1);
-    }
-    if (voulu.valeur === 0) {
-      delete voulu.valeur; // un interligne nul rendrait le texte illisible
-    }
-    p.hidePopup();
-    if (Object.keys(voulu).length) {
-      appliquer(voulu);
-    } else {
-      doc.getElementById("messageEditor").focus();
-    }
+    mauvais ? mauvais.focus() : fermer(); // la fermeture applique
   };
 
   alignements.addEventListener("click", event => {
@@ -412,10 +572,11 @@ function creerParagraphe(win, t, { palette, html }) {
   p.addEventListener("popupshown", event => event.target == p && champs.paraLeft.focus());
   ok.addEventListener("click", valider);
   non.addEventListener("click", () => {
-    p.hidePopup();
-    doc.getElementById("messageEditor").focus();
+    essai.finir();
+    fermer();
   });
   defaut.addEventListener("click", () => {
+    essai.finir();
     p.hidePopup();
     effacer();
   });
@@ -424,6 +585,7 @@ function creerParagraphe(win, t, { palette, html }) {
     ouvrir: b => {
       remplir();
       p.openPopup(b, "after_start");
+      essai.commencer();
     },
   };
 }
