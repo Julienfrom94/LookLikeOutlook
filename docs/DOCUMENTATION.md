@@ -313,7 +313,7 @@ It creates a throwaway offline profile with invented messages and calendars, and
 29. undo send: nothing reaches the server;
 30. sending after the delay;
 31. message without a subject;
-32. ribbon keys;
+32. ribbon keys, with the menu bar staying closed;
 33. Quick Step: unread, category, follow-up, move;
 34. block, then unblock a sender;
 35. reminders window;
@@ -329,6 +329,8 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
 | macOS | 162.0 | 3.16.0 | 37 of 37 |
+| macOS | 163.0b4 (beta) | 3.16.0 | 37 of 37 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.16.0 | 37 of 37 |
 | macOS | 162.0 | 3.15.2 | 27 of 27 |
 | macOS | 163.0b4 (beta) | 3.15.2 | 27 of 27 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.15.2 | 27 of 27 |
@@ -372,8 +374,6 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - the actual opening of the Mac's Contacts application;
 - moving an event with the mouse in Month view;
 - dragging a task to the calendar;
-- 3.16.0 on Windows, on Linux and on the 163 beta;
-- on Windows and Linux, whether Alt alone still opens the menu bar on top of the ribbon keys;
 - on Windows and Linux, anything the automatic test does not cover;
 - Cmd+K or Ctrl+K after the last style adjustment of 3.9.0;
 - proofreading of the translations by native speakers.

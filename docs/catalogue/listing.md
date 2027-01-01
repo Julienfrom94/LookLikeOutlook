@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.15.2
+# Catalogue listing for LookLikeOutlook 3.16.0
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,7 +13,7 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.15.2.xpi` |
+| File | `looklikeoutlook-3.16.0.xpi` |
 | Source code | Not needed: nothing is minified or compiled |
 
 ## Describe the add-on
@@ -48,11 +48,14 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Conversations in the list and in the reading pane, or separate messages.</li>
 <li>Folder pane with your favorites at the top, and one shared inbox for all your accounts if you want it.</li>
 <li>Colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and tasks.</li>
+<li>Quick Steps: one click can categorize, flag and move a message. You can also block a sender, with an ordinary Thunderbird filter.</li>
 <li>Search with criteria such as from:, to:, cc:, date: or is:unread, combined with AND, OR and NOT. Click the search box to pick dates, people, unread or attachments instead of typing.</li>
 </ul>
 
 <b>Writing</b>
 <ul>
+<li>Undo send: a message waits 10 seconds before it leaves. Choose another delay, or none, in the settings.</li>
+<li>Type @ and a name to add someone to the recipients, and pick your signature from the ribbon.</li>
 <li>Full formatting ribbon, Font and Paragraph windows with live preview, emoji search, and attachments above the text.</li>
 <li>Picture tools: border, shadow, crop, rotate, resize and alt text.</li>
 <li>Replies and forwards show the original message under a From / Sent / To / Subject block.</li>
@@ -70,10 +73,10 @@ The Tasks tab is laid out like the mail: a list grouped by due date, and a pane 
 
 <b>What it changes in Thunderbird</b>
 <ul>
-<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, no "-- " line above your signature, and automatic bullets. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
+<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, no "-- " line above your signature, automatic bullets, and @names turned into links. Sending is also delayed by 10 seconds. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
 <li>Display: colours, icons, toolbar, message font, double-click opens a message in a new window, event location shown in the calendar. Other colour themes have no effect while the add-on is active.</li>
 </ul>
-Turning the add-on off gives you back Thunderbird's own look and settings. The tags, flags and tasks you created are kept.
+Turning the add-on off gives you back Thunderbird's own look and settings. The tags, flags and tasks you created are kept, and so are the filter of blocked senders and your saved signatures.
 
 <b>Privacy</b>
 LookLikeOutlook collects nothing and sends no data to its author or to any third party. Thunderbird says that it has full access to your computer: every add-on that changes Thunderbird's own windows shows this message.
@@ -83,7 +86,8 @@ LookLikeOutlook collects nothing and sends no data to its author or to any third
 <li>For Thunderbird 162 and 163. After a major Thunderbird update, the add-on may stay off until a new version has been tested.</li>
 <li>Save your open drafts before you install or update it, then restart Thunderbird.</li>
 <li>The Scheduling Assistant shows other people's availability only if your calendar server shares it.</li>
-<li>Quick Steps, room directories and sender blocking are not included.</li>
+<li>On Windows and Linux, press Alt to show a letter on each ribbon button. On a Mac, turn this on in the settings.</li>
+<li>Room directories are not included.</li>
 <li>In English, French, German, Italian, Spanish, Russian and Simplified Chinese. The last five have not been proofread by native speakers.</li>
 </ul>
 
@@ -108,16 +112,16 @@ LookLikeOutlook does not collect or share personal data, and it contains no stat
 
 What it reads. To show its windows, the add-on reads messages, contacts, calendars and settings that are already in Thunderbird. It does this on your computer only.
 
-What it saves. In your Thunderbird profile, it saves its own display choices (for example the ribbon layout, the grouping of conversations and recently used emoji), your last four searches, which you can clear from the search panel, and a follow-up note on the messages you flag. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
+What it saves. In your Thunderbird profile, it saves its own display choices (for example the ribbon layout, the grouping of conversations and recently used emoji), your last four searches, which you can clear from the search panel, your Quick Steps, the signatures you save, and a follow-up note on the messages you flag. Blocking a sender adds that address to an ordinary Thunderbird message filter. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
 
 What is sent. The add-on itself makes no network connection. Thunderbird sends the messages, invitations and replies that you choose to send. When you open the Scheduling Assistant, Thunderbird asks your own calendar servers whether the attendees are free, which sends them the attendees' addresses and the dates.
 
-Removal. When you remove the add-on, Thunderbird's own look and settings return. A few display choices of the add-on can stay in your profile; they contain no message, contact or calendar content.
+Removal. When you remove the add-on, Thunderbird's own look and settings return. Your Quick Steps, your saved signatures (file looklikeoutlook-signatures.json), the filter of blocked senders and a few display choices stay in your profile. You can delete the signatures from the Signature menu before you remove the add-on, and the filter in Message Filters at any time.
 
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.15.2**
+**Release notes for 3.16.0**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
@@ -134,7 +138,7 @@ A restyling of Thunderbird's own windows: main window, message window, compose, 
 WHY AN EXPERIMENT
 Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
 I know the guidelines prefer small Experiments with the logic in the WebExtension. Here almost all the code builds or adjusts elements inside Thunderbird's own documents, so it has to run there. It is split into one file per area (see below). I am ready to restructure parts of it if you tell me which ones matter to you.
-The API exposed to the options page has two functions, "lire" (read) and "ecrire" (write), limited by the schema to three named booleans.
+The API exposed to the options page has three functions: "lire" (read), "ecrire" (write), limited by the schema to six named settings (booleans, and one number of seconds from 0 to 60), and "accueil", which opens the welcome page.
 
 WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
@@ -142,23 +146,28 @@ WHERE TO LOOK
 - api/requete.js: parser of the search box. api/recherche.js: goes through the message headers, and reads the Gloda index (SELECT only) for message text and attachment names.
 - api/dossiers.js: folder pane. api/taches.js: Tasks tab.
 - api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
+- api/envoi.js: undo send. api/mentions.js: @name. api/signature.js: signatures. api/rapides.js: Quick Steps. api/bloquer.js: sender blocking. api/touches.js: ribbon keys. api/accueil.js: welcome page.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/theme.js: colours.
 Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture in English, with the meaning of the French names. I can translate any part you need.
 
 POINTS YOU MAY WANT TO CHECK
-- Network: no fetch, XMLHttpRequest, WebSocket or remote script. Free/busy information comes from Thunderbird's own cal.freeBusyService.
-- innerHTML: only read, to detect a change (api/police.js). Never assigned. DOMParser: used once, to give a size to an SVG picture that the user inserts (api/images.js); the picture is then turned into a PNG.
+- Network: no XMLHttpRequest, WebSocket or remote script. fetch is used once, in api/signature.js, when the user saves selected text as a signature: it reads the pictures of the message being written, to store them as data: URLs. http and https pictures are skipped. Free/busy information comes from Thunderbird's own cal.freeBusyService.
+- innerHTML: only read, to detect a change (api/police.js) and to save a signature (api/signature.js). Never assigned. A signature is inserted through nsIParserUtils.parseFragment, which removes scripts and forms. A mention is built with DOM methods, then inserted in the editor with the insertHTML command so that it can be undone. DOMParser: used once, to give a size to an SVG picture that the user inserts (api/images.js); the picture is then turned into a PNG.
 - nsIProcess: used once, in habillerContacts (api/outlook.js), on macOS only. When the user clicks "Edit in Contacts" on a card of the system address book, or double-clicks it, /usr/bin/open receives an addressbook:// link with the card's identifier.
 - Search: I know the guide prefers browser.messages.query() to an Experiment that uses Gloda. Most criteria (sender, recipients, date, size, tags, flags, folder) are tested on the message headers, because they can be combined with AND, OR, NOT and parentheses, and the results open in Thunderbird's own message list. Gloda is used for one thing only, in lireIndex (api/recherche.js): one SELECT that finds the words typed in message text or attachment names. I can move that lookup to messages.query() if you prefer.
+- Undo send: CompleteGenericSendMessage in the compose window is wrapped. It waits for the chosen delay, then calls Thunderbird's own function, or stops if the user cancels or closes the window. The add-on never sends anything itself.
+- Blocked senders: one filter per account, created with Thunderbird's filter API after a confirmation, visible in Message Filters.
+- Files: the add-on writes one file, looklikeoutlook-signatures.json, in the profile.
+- Welcome page: a dialog in the main window, shown once after the first installation. It makes no network request.
 - Icon names: a few are assembled in the code (for example person_add / person_delete in api/evenement.js), so a text search can make a used icon look unused.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
 - Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
-- Changes to sent messages: the header block in replies and forwards, the signature separator, and automatic bullets. All three are described in the listing and can be turned off on the options page.
+- Changes to sent messages: the header block in replies and forwards, the signature separator, automatic bullets and mentions. All four are described in the listing, the first three are also on the welcome page, and all and can be turned off on the options page.
 - Cleanup: every change to a window has an undo function, run on shutdown in reverse order. The automatic test disables the add-on and checks that no element of it is left.
 
 HOW TO TEST (about 5 minutes, any profile with one mail account)
-1. Install, then restart Thunderbird. Select a message: avatars, preview line, ribbon.
+1. Install: a welcome page opens. Close it, then restart Thunderbird. Select a message: avatars, preview line, ribbon.
 2. Use the arrow at the right end of the ribbon to switch between classic and simplified.
 3. Right-click a message: Categorize, then Follow up > Tomorrow. A task is created in the calendar (in a new profile, open the calendar once first).
 4. Reply to a message: ribbon, header block above the quoted text. The small arrow under "Basic text" opens the Font window; changes show in the message at once and Cancel removes them.
@@ -166,10 +175,12 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 6. Open the calendar, drag across a few hours: the event window opens. Add two addresses, then open Scheduling Assistant.
 7. Click an event in the calendar: its card opens.
 8. Open the Tasks tab, type a task in "Add a task" and press Enter. Edit it in the pane on the right.
-9. Disable the add-on: Thunderbird's own interface returns.
+9. In the ribbon, Quick Steps > New Quick Step: choose a category and a folder, save, then click it with a message selected.
+10. Write a message to yourself and click Send: a bar counts down for 10 seconds. "Undo send" returns to the message.
+11. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 27 checks in a throwaway profile. 3.15.2 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 37 checks in a throwaway profile, with a small mail server on the local machine. 3.16.0 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "experiment_apis" and "modernRibbon" are reported because of the Experiment.
@@ -268,11 +279,14 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Conversations dans la liste et dans le volet de lecture, ou messages séparés.</li>
 <li>Volet des dossiers avec vos favoris en haut et, si vous le souhaitez, une boîte de réception commune à tous vos comptes.</li>
 <li>Catégories de couleur, suivi avec échéance et importance. Ce sont les étiquettes, les étoiles et les tâches de Thunderbird.</li>
+<li>Actions rapides : un clic peut classer un message, le marquer pour suivi et le déplacer. Vous pouvez aussi bloquer un expéditeur, avec un filtre ordinaire de Thunderbird.</li>
 <li>Recherche par critères, comme de:, à:, cc:, date: ou est:nonlu, combinés avec ET, OU et SAUF. Un clic dans le champ permet de choisir dates, personnes, non lus ou pièces jointes sans rien taper.</li>
 </ul>
 
 <b>Rédaction</b>
 <ul>
+<li>Annuler l’envoi : un message attend 10 secondes avant de partir. Vous pouvez choisir un autre délai, ou aucun, dans les réglages.</li>
+<li>Tapez @ et un nom pour ajouter une personne aux destinataires, et choisissez votre signature dans le ruban.</li>
 <li>Ruban de mise en forme complet, fenêtres Police et Paragraphe avec aperçu direct dans le message, recherche d’emojis, pièces jointes au-dessus du texte.</li>
 <li>Outils d’image : bordure, ombre, rognage, rotation, taille et texte de remplacement.</li>
 <li>Les réponses et les transferts montrent le message d’origine sous un bloc De / Envoyé / À / Objet.</li>
@@ -290,10 +304,10 @@ L’onglet Tâches est disposé comme le courrier : une liste groupée par éch�
 
 <b>Ce que l’extension change dans Thunderbird</b>
 <ul>
-<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne « -- » retirée au-dessus de la signature, et les puces automatiques. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
+<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne « -- » retirée au-dessus de la signature, les puces automatiques et les @noms transformés en liens. L’envoi est aussi retardé de 10 secondes. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
 <li>L’affichage : couleurs, icônes, barre d’outils, police des messages, ouverture dans une nouvelle fenêtre au double-clic, lieu des évènements dans l’agenda. Les autres thèmes de couleur sont sans effet tant que l’extension est active.</li>
 </ul>
-Désactiver l’extension rend à Thunderbird son aspect et ses réglages. Les étiquettes, les suivis et les tâches que vous avez créés sont conservés.
+Désactiver l’extension rend à Thunderbird son aspect et ses réglages. Les étiquettes, les suivis et les tâches que vous avez créés sont conservés, ainsi que le filtre des expéditeurs bloqués et vos signatures enregistrées.
 
 <b>Vie privée</b>
 LookLikeOutlook ne collecte rien et n’envoie aucune donnée à son auteur ni à un tiers. Thunderbird prévient qu’elle a un accès complet à l’ordinateur : toutes les extensions qui modifient ses fenêtres affichent ce message.
@@ -303,7 +317,8 @@ LookLikeOutlook ne collecte rien et n’envoie aucune donnée à son auteur ni �
 <li>Pour Thunderbird 162 et 163. Après une mise à jour importante de Thunderbird, l’extension peut rester désactivée le temps qu’une nouvelle version soit testée.</li>
 <li>Enregistrez vos brouillons ouverts avant de l’installer ou de la mettre à jour, puis redémarrez Thunderbird.</li>
 <li>L’Assistant Planification ne montre la disponibilité des autres que si votre serveur d’agenda la partage.</li>
-<li>Il n’y a pas d’Actions rapides, d’annuaire des salles ni de blocage d’expéditeur.</li>
+<li>Sous Windows et Linux, la touche Alt affiche une lettre sur chaque bouton du ruban. Sur Mac, cela s’active dans les réglages.</li>
+<li>Il n’y a pas d’annuaire des salles.</li>
 <li>En français, anglais, allemand, italien, espagnol, russe et chinois simplifié. Les cinq dernières langues n’ont pas été relues par des personnes dont c’est la langue.</li>
 </ul>
 
@@ -317,11 +332,11 @@ LookLikeOutlook ne collecte et ne partage aucune donnée personnelle. L’extens
 
 Ce qu’elle lit. Pour afficher ses fenêtres, l’extension lit les messages, les contacts, les agendas et les réglages déjà présents dans Thunderbird, uniquement sur votre ordinateur.
 
-Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple la forme du ruban, le regroupement des conversations et les emojis récents), vos quatre dernières recherches, que vous pouvez effacer depuis le panneau de recherche, et une note de suivi sur les messages que vous marquez. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
+Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple la forme du ruban, le regroupement des conversations et les emojis récents), vos quatre dernières recherches, que vous pouvez effacer depuis le panneau de recherche, vos actions rapides, les signatures que vous enregistrez, et une note de suivi sur les messages que vous marquez. Bloquer un expéditeur ajoute son adresse à un filtre de messages ordinaire de Thunderbird. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
 
 Ce qui est envoyé. L’extension n’établit elle-même aucune connexion. Thunderbird envoie les messages, les invitations et les réponses que vous décidez d’envoyer. Quand vous ouvrez l’Assistant Planification, Thunderbird demande à vos propres serveurs d’agenda si les participants sont libres, ce qui leur transmet les adresses des participants et les dates.
 
-Suppression. Quand vous supprimez l’extension, Thunderbird retrouve son aspect et ses réglages. Quelques choix d’affichage de l’extension peuvent rester dans votre profil ; ils ne contiennent aucun message, contact ou évènement.
+Suppression. Quand vous supprimez l’extension, Thunderbird retrouve son aspect et ses réglages. Vos actions rapides, vos signatures enregistrées (fichier looklikeoutlook-signatures.json), le filtre des expéditeurs bloqués et quelques choix d’affichage restent dans votre profil. Vous pouvez supprimer les signatures depuis le menu Signature avant de retirer l’extension, et le filtre dans Filtres de messages à tout moment.
 
 Questions : utilisez le site d’assistance indiqué sur cette page.
 ```

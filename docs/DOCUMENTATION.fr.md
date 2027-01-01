@@ -311,7 +311,7 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 29. annuler l'envoi : rien n'arrive au serveur ;
 30. envoi après le délai ;
 31. message sans objet ;
-32. touches du ruban ;
+32. touches du ruban, sans que la barre de menus s'ouvre ;
 33. action rapide : non lu, catégorie, suivi, déplacement ;
 34. bloquer puis débloquer un expéditeur ;
 35. fenêtre des rappels ;
@@ -327,6 +327,8 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
 | macOS | 162.0 | 3.16.0 | 37 sur 37 |
+| macOS | 163.0b4 (bêta) | 3.16.0 | 37 sur 37 |
+| Windows, Windows à 150 %, Linux | 162.0 | 3.16.0 | 37 sur 37 |
 | macOS | 162.0 | 3.15.2 | 27 sur 27 |
 | macOS | 163.0b4 (bêta) | 3.15.2 | 27 sur 27 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.15.2 | 27 sur 27 |
@@ -370,8 +372,6 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
 - le glisser d'une tâche vers l'agenda ;
-- la 3.16.0 sous Windows, sous Linux et sur la bêta 163 ;
-- sous Windows et Linux, si Alt seul ouvre encore la barre de menus par-dessus les touches du ruban ;
 - sous Windows et Linux, tout ce que l'essai automatique ne couvre pas ;
 - Cmd+K ou Ctrl+K après le dernier ajustement de style de la 3.9.0 ;
 - la relecture des traductions par des personnes dont c'est la langue.
