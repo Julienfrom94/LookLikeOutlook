@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.16.0
+# Catalogue listing for LookLikeOutlook 3.16.1
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,7 +13,7 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.16.0.xpi` |
+| File | `looklikeoutlook-3.16.1.xpi` |
 | Source code | Not needed: nothing is minified or compiled |
 
 ## Describe the add-on
@@ -121,7 +121,7 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.16.0**
+**Release notes for 3.16.1**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
@@ -180,10 +180,10 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 11. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 37 checks in a throwaway profile, with a small mail server on the local machine. 3.16.0 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 37 checks in a throwaway profile, with a small mail server on the local machine. 3.16.0 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0. 3.16.1 only rewrites the style sheets without nesting; it passes on macOS with 162.0.
 
 VALIDATOR MESSAGES
-No errors. The 58 "Selectors should not be nested" warnings are about standard CSS nesting, which Thunderbird 162 supports. "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
+"strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
 
 THIRD-PARTY FILES
 No third-party code. Icons: Fluent UI System Icons 1.1.348, MIT, https://www.npmjs.com/package/@fluentui/svg-icons/v/1.1.348 . Emoji names: emojibase-data 16.0.3, MIT, https://www.npmjs.com/package/emojibase-data/v/16.0.3 . Both are reduced by the scripts in "outils"; VENDORS.md explains how.

@@ -48,63 +48,57 @@
   inline-size: 100%;
   border: 0 !important;
   background: transparent !important;
-
-  /* « « ‹ décembre 2026 › » » : le raccourci du jour s'efface, les flèches de l'année se rangent au bord */
-  & .minimonth-header { position: relative; display: flex; align-items: center; justify-content: center; gap: 0; block-size: 32px; margin: 0 6px !important; }
-  & .minimonth-nav-section { margin: 0 !important; border: 0 !important; background: none !important; }
-  & .minimonth-nav-section:first-child { display: none !important; }
-  & .minimonth-nav-item { border: 0 !important; }
-  & .minimonth-nav-item input { padding: 0 3px !important; border: 0 !important; background: none !important; color: var(--ol-encre) !important; font-weight: 600 !important; opacity: 1 !important; }
-  & .minimonth-month-name { text-align: end !important; }
-  & .minimonth-year-name { text-align: start !important; }
-  & .minimonth-nav-btn { position: absolute; inset-block: 2px; block-size: 28px !important; min-inline-size: 20px !important; padding: 0 !important; border-radius: 4px !important; }
-  & .minimonth-nav-btn:hover { background-color: var(--ol-survol-fond) !important; }
-  & .years-back-button { inset-inline-start: 0; }
-  & .months-back-button { inset-inline-start: 18px; }
-  & .months-forward-button { inset-inline-end: 18px; }
-  & .years-forward-button { inset-inline-end: 0; }
-  & :is(.years-back-button, .years-forward-button) { background-image: none !important; color: var(--ol-gris); font-size: 1.45rem !important; line-height: 1; }
-  & :is(.years-back-button, .years-forward-button)::before { content: "«"; }
-  & .years-forward-button::before { content: "»"; }
-
-  & .minimonth-cal-box { inline-size: 100%; padding: 2px 6px 6px !important; }
-  & .minimonth-row-header { color: var(--ol-gris); font-weight: 600; }
-  & :is(.minimonth-day, .minimonth-week) { position: relative; z-index: 0; block-size: 30px; padding: 0 !important; border: 0 !important; background: none !important; vertical-align: middle !important; font-weight: 400 !important; }
-  & .minimonth-day { color: var(--ol-encre) !important; }
-  & .minimonth-day[othermonth="true"] { color: var(--ol-gris) !important; opacity: 0.9; }
-  & .minimonth-day::before { content: ""; position: absolute; z-index: -1; inset: 50% auto auto 50%; inline-size: 26px; block-size: 26px; border-radius: 50%; translate: -50% -50%; }
-  & .minimonth-day:hover::before { background: var(--ol-survol-fond); }
-  & .minimonth-day[selected]::before { background: var(--ol-bleu-clair); }
-  & .minimonth-day[today="true"] { color: #ffffff !important; font-weight: 600 !important; }
-  & .minimonth-day[today="true"]::before { background: var(--ol-bouton); }
-  & .minimonth-day::after { position: absolute; inset: auto auto 1px 50%; margin: 0 !important; inline-size: 4px !important; block-size: 4px !important; translate: -50% 0; }
-  & .minimonth-day[today="true"][busy]::after { background-color: #ffffff !important; inset-block-end: 4px; }
 }
+/* « « ‹ décembre 2026 › » » : le raccourci du jour s'efface, les flèches de l'année se rangent au bord */
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-header { position: relative; display: flex; align-items: center; justify-content: center; gap: 0; block-size: 32px; margin: 0 6px !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-nav-section { margin: 0 !important; border: 0 !important; background: none !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-nav-section:first-child { display: none !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-nav-item { border: 0 !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-nav-item input { padding: 0 3px !important; border: 0 !important; background: none !important; color: var(--ol-encre) !important; font-weight: 600 !important; opacity: 1 !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-month-name { text-align: end !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-year-name { text-align: start !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-nav-btn { position: absolute; inset-block: 2px; block-size: 28px !important; min-inline-size: 20px !important; padding: 0 !important; border-radius: 4px !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-nav-btn:hover { background-color: var(--ol-survol-fond) !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .years-back-button { inset-inline-start: 0; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .months-back-button { inset-inline-start: 18px; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .months-forward-button { inset-inline-end: 18px; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .years-forward-button { inset-inline-end: 0; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) :is(.years-back-button, .years-forward-button) { background-image: none !important; color: var(--ol-gris); font-size: 1.45rem !important; line-height: 1; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) :is(.years-back-button, .years-forward-button)::before { content: "«"; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .years-forward-button::before { content: "»"; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-cal-box { inline-size: 100%; padding: 2px 6px 6px !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-row-header { color: var(--ol-gris); font-weight: 600; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) :is(.minimonth-day, .minimonth-week) { position: relative; z-index: 0; block-size: 30px; padding: 0 !important; border: 0 !important; background: none !important; vertical-align: middle !important; font-weight: 400 !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day { color: var(--ol-encre) !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[othermonth="true"] { color: var(--ol-gris) !important; opacity: 0.9; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day::before { content: ""; position: absolute; z-index: -1; inset: 50% auto auto 50%; inline-size: 26px; block-size: 26px; border-radius: 50%; translate: -50% -50%; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day:hover::before { background: var(--ol-survol-fond); }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[selected]::before { background: var(--ol-bleu-clair); }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"] { color: #ffffff !important; font-weight: 600 !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"]::before { background: var(--ol-bouton); }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day::after { position: absolute; inset: auto auto 1px 50%; margin: 0 !important; inline-size: 4px !important; block-size: 4px !important; translate: -50% 0; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"][busy]::after { background-color: #ffffff !important; inset-block-end: 4px; }
 .calendar-list-header { padding-inline: 14px !important; font-weight: 600 !important; }
-#calendar-list {
-  & > li { position: relative; min-block-size: 32px; margin: 0 !important; padding-inline: 14px 8px !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; }
-  & > li:hover { background: var(--ol-survol-fond) !important; }
-  & > li.selected { background: transparent !important; color: var(--ol-encre) !important; font-weight: 600; }
-  & > li.selected:hover { background: var(--ol-survol-fond) !important; }
-  &:focus-visible > li.selected { box-shadow: inset 0 0 0 1px var(--ol-bleu) !important; }
-  /* Rond plein et coché : agenda affiché ; rond vide : agenda masqué */
-  & .calendar-color { position: relative; display: grid; place-items: center; inline-size: 16px !important; block-size: 16px !important; margin-inline-end: 10px !important; border-radius: 50% !important; }
-  & .calendar-color::before { content: ""; inline-size: 8px; block-size: 4px; margin-block-start: -2px; border: solid #ffffff; border-width: 0 0 1.5px 1.5px; rotate: -45deg; }
-  & li:has(.calendar-displayed:not(:checked)) .calendar-color::before { inline-size: 12px; block-size: 12px; margin: 0; border: 0; border-radius: 50%; background: var(--ol-fond); rotate: none; }
-  & li:has(.calendar-displayed[hidden]) .calendar-color::before { display: none; }
-  & .calendar-displayed { position: absolute; inset-inline-start: 12px; inset-block-start: 50%; inline-size: 20px; block-size: 20px; margin: 0 !important; opacity: 0; translate: 0 -50%; cursor: pointer; }
-  & .calendar-displayed:focus-visible { opacity: 1; appearance: none; border: 0; border-radius: 50%; background: none; outline: 2px solid var(--ol-bleu); }
-}
+#calendar-list > li { position: relative; min-block-size: 32px; margin: 0 !important; padding-inline: 14px 8px !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; }
+#calendar-list > li:hover { background: var(--ol-survol-fond) !important; }
+#calendar-list > li.selected { background: transparent !important; color: var(--ol-encre) !important; font-weight: 600; }
+#calendar-list > li.selected:hover { background: var(--ol-survol-fond) !important; }
+#calendar-list:focus-visible > li.selected { box-shadow: inset 0 0 0 1px var(--ol-bleu) !important; }
+/* Rond plein et coché : agenda affiché ; rond vide : agenda masqué */
+#calendar-list .calendar-color { position: relative; display: grid; place-items: center; inline-size: 16px !important; block-size: 16px !important; margin-inline-end: 10px !important; border-radius: 50% !important; }
+#calendar-list .calendar-color::before { content: ""; inline-size: 8px; block-size: 4px; margin-block-start: -2px; border: solid #ffffff; border-width: 0 0 1.5px 1.5px; rotate: -45deg; }
+#calendar-list li:has(.calendar-displayed:not(:checked)) .calendar-color::before { inline-size: 12px; block-size: 12px; margin: 0; border: 0; border-radius: 50%; background: var(--ol-fond); rotate: none; }
+#calendar-list li:has(.calendar-displayed[hidden]) .calendar-color::before { display: none; }
+#calendar-list .calendar-displayed { position: absolute; inset-inline-start: 12px; inset-block-start: 50%; inline-size: 20px; block-size: 20px; margin: 0 !important; opacity: 0; translate: 0 -50%; cursor: pointer; }
+#calendar-list .calendar-displayed:focus-visible { opacity: 1; appearance: none; border: 0; border-radius: 50%; background: none; outline: 2px solid var(--ol-bleu); }
 
 /* ---------- Vues Journée et Semaine ---------- */
-.multiday-grid:not(.multiday-grid-rotated) {
-  & .multiday-header-corner { border-inline-end-width: 1px !important; border-block-end-width: 1px !important; }
-  & .multiday-timebar { border-inline-end-width: 1px !important; background: var(--ol-papier); }
-  & .multiday-timebar-time { padding-inline-end: 8px; font-size: 0.92rem; translate: 0 -0.75em; }
-  & .multiday-timebar-time:nth-of-type(2) { visibility: hidden; }
-  & calendar-header-container { border-block-end-width: 1px !important; }
-  & .day-column-heading { padding-block: 6px !important; justify-content: flex-start !important; padding-inline: 10px 4px !important; border-inline: 1px solid transparent !important; border-block: 0 !important; color: var(--ol-encre) !important; font-weight: 400 !important; }
-}
+.multiday-grid:not(.multiday-grid-rotated) .multiday-header-corner { border-inline-end-width: 1px !important; border-block-end-width: 1px !important; }
+.multiday-grid:not(.multiday-grid-rotated) .multiday-timebar { border-inline-end-width: 1px !important; background: var(--ol-papier); }
+.multiday-grid:not(.multiday-grid-rotated) .multiday-timebar-time { padding-inline-end: 8px; font-size: 0.92rem; translate: 0 -0.75em; }
+.multiday-grid:not(.multiday-grid-rotated) .multiday-timebar-time:nth-of-type(2) { visibility: hidden; }
+.multiday-grid:not(.multiday-grid-rotated) calendar-header-container { border-block-end-width: 1px !important; }
+.multiday-grid:not(.multiday-grid-rotated) .day-column-heading { padding-block: 6px !important; justify-content: flex-start !important; padding-inline: 10px 4px !important; border-inline: 1px solid transparent !important; border-block: 0 !important; color: var(--ol-encre) !important; font-weight: 400 !important; }
 .day-column-heading > span:not([hidden]) { display: inline-flex; align-items: center; block-size: 28px; }
 .ol-jour { display: inline-grid; place-items: center; min-inline-size: 26px; block-size: 26px; margin-inline-end: 6px; font-weight: 600; font-size: 1.08em; }
 .day-column-today .ol-jour { border-radius: 50%; background: var(--ol-bouton); color: #ffffff; }
@@ -161,34 +155,33 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
   color: var(--ol-encre);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24), 0 0 2px rgba(0, 0, 0, 0.2);
   line-height: 1.4;
-
-  & button { appearance: none; min-inline-size: 0; margin: 0; color: inherit; font: inherit; }
-  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
-  & .ol-fi-tete { display: flex; flex: none; justify-content: flex-end; gap: 2px; padding: 6px 8px 0; }
-  & .ol-fi-icone { display: grid; place-items: center; inline-size: 30px; block-size: 28px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ol-gris); }
-  & .ol-fi-icone:hover { background: var(--ol-survol-fond); color: var(--ol-encre); }
-  & .ol-fi-icone::before, & .ol-fi-signe { content: ""; display: block; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: currentColor; fill: currentColor; }
-  & .ol-fi-corps { display: flex; flex-direction: column; gap: 10px; min-block-size: 0; padding: 2px 18px 16px; overflow: auto; }
-  & h2 { margin: 0 0 2px; font-size: 1.35rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; user-select: text; }
-  & .ol-fi-barre { color: var(--ol-gris); text-decoration: line-through; }
-  & .ol-fi-ligne { display: flex; gap: 12px; }
-  & .ol-fi-ligne > div { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; user-select: text; }
-  & .ol-fi-signe { margin-block-start: 0.12rem; color: var(--ol-gris); }
-  & .ol-fi-gris { color: var(--ol-gris); }
-  & .ol-fi-plein { padding: 5px 14px; border: 0; border-radius: 4px; background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
-  & .ol-fi-plein:hover { filter: brightness(0.92); }
-  & .ol-fi-gens { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
-  & .ol-fi-point { display: inline-block; box-sizing: border-box; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border: 1.5px solid var(--ol-bord-fort); border-radius: 50%; }
-  & .ol-fi-point[data-reponse="ACCEPTED"] { border-color: #6bb700; background: #6bb700; }
-  & .ol-fi-point[data-reponse="TENTATIVE"] { border-color: #eaa300; background: linear-gradient(90deg, #eaa300 50%, transparent 50%); }
-  & .ol-fi-point[data-reponse="DECLINED"] { border-color: #d13438; background: #d13438; }
-  & .ol-fi-categorie { display: inline-block; margin: 0 6px 4px 0; padding: 1px 9px; border: 1px solid var(--ol-c); border-radius: 4px; background: color-mix(in srgb, var(--ol-c) 22%, var(--ol-papier)); }
-  & .ol-fi-texte { padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); overflow-wrap: anywhere; white-space: pre-line; user-select: text; }
-  & .ol-fi-pied { display: flex; flex: none; gap: 8px; padding: 12px 18px; border-block-start: 1px solid var(--ol-trait); }
-  & .ol-fi-pied button { flex: 1; padding: 5px 8px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; background: var(--ol-papier); }
-  & .ol-fi-pied button:hover { background: var(--ol-survol-fond); }
-  & .ol-fi-pied button[aria-pressed="true"] { border-color: var(--ol-bleu); background: var(--ol-bleu-clair); font-weight: 600; }
 }
+#ol-fiche button { appearance: none; min-inline-size: 0; margin: 0; color: inherit; font: inherit; }
+#ol-fiche button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
+#ol-fiche .ol-fi-tete { display: flex; flex: none; justify-content: flex-end; gap: 2px; padding: 6px 8px 0; }
+#ol-fiche .ol-fi-icone { display: grid; place-items: center; inline-size: 30px; block-size: 28px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ol-gris); }
+#ol-fiche .ol-fi-icone:hover { background: var(--ol-survol-fond); color: var(--ol-encre); }
+#ol-fiche .ol-fi-icone::before, #ol-fiche .ol-fi-signe { content: ""; display: block; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: currentColor; fill: currentColor; }
+#ol-fiche .ol-fi-corps { display: flex; flex-direction: column; gap: 10px; min-block-size: 0; padding: 2px 18px 16px; overflow: auto; }
+#ol-fiche h2 { margin: 0 0 2px; font-size: 1.35rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; user-select: text; }
+#ol-fiche .ol-fi-barre { color: var(--ol-gris); text-decoration: line-through; }
+#ol-fiche .ol-fi-ligne { display: flex; gap: 12px; }
+#ol-fiche .ol-fi-ligne > div { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; user-select: text; }
+#ol-fiche .ol-fi-signe { margin-block-start: 0.12rem; color: var(--ol-gris); }
+#ol-fiche .ol-fi-gris { color: var(--ol-gris); }
+#ol-fiche .ol-fi-plein { padding: 5px 14px; border: 0; border-radius: 4px; background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+#ol-fiche .ol-fi-plein:hover { filter: brightness(0.92); }
+#ol-fiche .ol-fi-gens { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
+#ol-fiche .ol-fi-point { display: inline-block; box-sizing: border-box; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border: 1.5px solid var(--ol-bord-fort); border-radius: 50%; }
+#ol-fiche .ol-fi-point[data-reponse="ACCEPTED"] { border-color: #6bb700; background: #6bb700; }
+#ol-fiche .ol-fi-point[data-reponse="TENTATIVE"] { border-color: #eaa300; background: linear-gradient(90deg, #eaa300 50%, transparent 50%); }
+#ol-fiche .ol-fi-point[data-reponse="DECLINED"] { border-color: #d13438; background: #d13438; }
+#ol-fiche .ol-fi-categorie { display: inline-block; margin: 0 6px 4px 0; padding: 1px 9px; border: 1px solid var(--ol-c); border-radius: 4px; background: color-mix(in srgb, var(--ol-c) 22%, var(--ol-papier)); }
+#ol-fiche .ol-fi-texte { padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); overflow-wrap: anywhere; white-space: pre-line; user-select: text; }
+#ol-fiche .ol-fi-pied { display: flex; flex: none; gap: 8px; padding: 12px 18px; border-block-start: 1px solid var(--ol-trait); }
+#ol-fiche .ol-fi-pied button { flex: 1; padding: 5px 8px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; background: var(--ol-papier); }
+#ol-fiche .ol-fi-pied button:hover { background: var(--ol-survol-fond); }
+#ol-fiche .ol-fi-pied button[aria-pressed="true"] { border-color: var(--ol-bleu); background: var(--ol-bleu-clair); font-weight: 600; }
 
 /* ---------- Panneau « Aujourd'hui » et liste des évènements, s'ils sont rouverts ---------- */
 #today-pane-panel, #bottom-events-box { background: var(--ol-papier) !important; }

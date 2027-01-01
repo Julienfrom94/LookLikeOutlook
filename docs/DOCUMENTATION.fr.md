@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.16.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.16.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -326,6 +326,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.16.1 | 37 sur 37 |
 | macOS | 162.0 | 3.16.0 | 37 sur 37 |
 | macOS | 163.0b4 (bêta) | 3.16.0 | 37 sur 37 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.16.0 | 37 sur 37 |
@@ -432,3 +433,4 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Thèmes.** Un thème installé ensuite recouvre les couleurs : `theme.js` écoute ce changement et remet les siennes.
 - **Identités.** Dans Thunderbird 162, une identité n'a pas de propriété pour le « -- » au-dessus de la signature, et les dossiers n'ont plus `compareSortKeys`. Lire le réglage `mail.identity.<clé>.suppress_signature_separator`, et trier avec `FolderUtils.compareFolders`.
 - **Essais et questions de Thunderbird.** Une boîte de confirmation suspend le script d'essai en cours : la réponse part d'une minuterie indépendante de la fenêtre, et la suite se vérifie dans un autre script.
+- **Feuilles de style.** Ne pas imbriquer les règles : le contrôle du catalogue donne un avertissement pour chacune. Une règle dans `@media` ne pose pas de problème.

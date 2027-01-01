@@ -7,28 +7,27 @@
 #task-tree-filtergroup {
   margin: 0 !important;
   padding: 0 !important;
-
-  & > radio {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-block-size: 32px;
-    margin: 0 !important;
-    padding: 0 14px 0 18px !important;
-    border: 0 !important;
-    outline: 0 !important;
-    color: var(--ol-encre);
-  }
-  & > radio::before { content: ""; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: var(--ol-icone); fill: var(--ol-icone); }
-  & > radio[ol-compte]::after { content: attr(ol-compte); margin-inline-start: auto; color: var(--ol-bleu); font-size: 0.92em; font-weight: 600; }
-  & > radio[value="overdue"][ol-compte]::after { color: var(--ol-rouge); }
-  & .radio-check { display: none !important; }
-  & .radio-label-box { margin: 0 !important; padding: 0 !important; }
-  & > radio:hover { background: var(--ol-survol-fond) !important; }
-  & > radio[selected] { background: var(--ol-bleu-clair) !important; color: var(--ol-bleu) !important; font-weight: 600; }
-  & > radio[selected]::before { stroke: var(--ol-bleu); fill: var(--ol-bleu); }
-  &:focus-visible > radio[selected] { box-shadow: inset 0 0 0 1px var(--ol-bleu); }
 }
+#task-tree-filtergroup > radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 32px;
+  margin: 0 !important;
+  padding: 0 14px 0 18px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  color: var(--ol-encre);
+}
+#task-tree-filtergroup > radio::before { content: ""; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: var(--ol-icone); fill: var(--ol-icone); }
+#task-tree-filtergroup > radio[ol-compte]::after { content: attr(ol-compte); margin-inline-start: auto; color: var(--ol-bleu); font-size: 0.92em; font-weight: 600; }
+#task-tree-filtergroup > radio[value="overdue"][ol-compte]::after { color: var(--ol-rouge); }
+#task-tree-filtergroup .radio-check { display: none !important; }
+#task-tree-filtergroup .radio-label-box { margin: 0 !important; padding: 0 !important; }
+#task-tree-filtergroup > radio:hover { background: var(--ol-survol-fond) !important; }
+#task-tree-filtergroup > radio[selected] { background: var(--ol-bleu-clair) !important; color: var(--ol-bleu) !important; font-weight: 600; }
+#task-tree-filtergroup > radio[selected]::before { stroke: var(--ol-bleu); fill: var(--ol-bleu); }
+#task-tree-filtergroup:focus-visible > radio[selected] { box-shadow: inset 0 0 0 1px var(--ol-bleu); }
 
 /* ---------- La page : deux cartes, comme le courrier ---------- */
 #calendar-task-box[ol-taches] {
@@ -36,11 +35,10 @@
   position: relative;
   overflow: hidden;
   background: var(--ol-fond) !important;
-
-  & > #task-addition-box { display: none !important; }
-  /* La liste de Thunderbird travaille toujours, sans se montrer. */
-  & > vbox:has(> #calendar-task-tree) { position: absolute; inset: 0 auto auto 0; inline-size: 400px; block-size: 200px; visibility: hidden; pointer-events: none; }
 }
+#calendar-task-box[ol-taches] > #task-addition-box { display: none !important; }
+/* La liste de Thunderbird travaille toujours, sans se montrer. */
+#calendar-task-box[ol-taches] > vbox:has(> #calendar-task-tree) { position: absolute; inset: 0 auto auto 0; inline-size: 400px; block-size: 200px; visibility: hidden; pointer-events: none; }
 #ol-taches {
   flex: 1;
   contain: size; /* la liste défile, elle n'agrandit pas la fenêtre */
@@ -51,12 +49,11 @@
   min-block-size: 0;
   padding: 6px var(--ol-ecart) var(--ol-ecart);
   color: var(--ol-encre);
-
-  & button, & input, & textarea { appearance: none; box-sizing: border-box; min-inline-size: 0; min-block-size: 0; margin: 0; color: inherit; font: inherit; }
-  & button { border: 0; background: none; }
-  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: -1px; }
-  & button:disabled { opacity: 1; }
 }
+#ol-taches button, #ol-taches input, #ol-taches textarea { appearance: none; box-sizing: border-box; min-inline-size: 0; min-block-size: 0; margin: 0; color: inherit; font: inherit; }
+#ol-taches button { border: 0; background: none; }
+#ol-taches button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: -1px; }
+#ol-taches button:disabled { opacity: 1; }
 .ol-ta-carte { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; overflow: hidden; border-radius: var(--ol-rayon); background: var(--ol-papier); box-shadow: var(--ol-ombre); }
 .ol-ta-liste { flex: 1 1 56%; }
 .ol-ta-detail { flex: 1 1 44%; max-inline-size: 620px; }
@@ -181,12 +178,11 @@
   inline-size: 270px;
   padding: 8px;
   color: var(--ol-encre);
-
-  & button { appearance: none; min-inline-size: 0; min-block-size: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; }
-  & .ol-ta-rapides { display: flex; flex-direction: column; margin-block-end: 6px; padding-block-end: 6px; border-block-end: 1px solid var(--ol-trait); }
-  & .ol-ta-rapide { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 4px; }
-  & .ol-ta-rapide:hover, & .ol-ta-rapide:focus-visible { outline: 0; background: var(--ol-survol-fond); }
-  & .ol-ta-pied-date { display: flex; align-items: center; justify-content: space-between; margin-block-start: 6px; padding: 8px 6px 2px; border-block-start: 1px solid var(--ol-trait); }
-  & .ol-ta-heure { display: flex; align-items: center; gap: 8px; color: var(--ol-gris); }
-  & input { box-sizing: border-box; block-size: 30px; margin: 0; padding: 0 6px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
 }
+.ol-ta-date button { appearance: none; min-inline-size: 0; min-block-size: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; }
+.ol-ta-date .ol-ta-rapides { display: flex; flex-direction: column; margin-block-end: 6px; padding-block-end: 6px; border-block-end: 1px solid var(--ol-trait); }
+.ol-ta-date .ol-ta-rapide { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 4px; }
+.ol-ta-date .ol-ta-rapide:hover, .ol-ta-date .ol-ta-rapide:focus-visible { outline: 0; background: var(--ol-survol-fond); }
+.ol-ta-date .ol-ta-pied-date { display: flex; align-items: center; justify-content: space-between; margin-block-start: 6px; padding: 8px 6px 2px; border-block-start: 1px solid var(--ol-trait); }
+.ol-ta-date .ol-ta-heure { display: flex; align-items: center; gap: 8px; color: var(--ol-gris); }
+.ol-ta-date input { box-sizing: border-box; block-size: 30px; margin: 0; padding: 0 6px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }

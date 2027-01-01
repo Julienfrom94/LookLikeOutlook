@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.16.1 (2027-01-01)
+
+**Improved**
+- Style sheets are written without nesting, as the add-ons catalogue's checker asks. Nothing changes on screen.
+
 ## 3.16.0 (2027-01-01)
 
 **New**

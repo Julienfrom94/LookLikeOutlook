@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.16.0, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.16.1, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -328,6 +328,7 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.16.1 | 37 of 37 |
 | macOS | 162.0 | 3.16.0 | 37 of 37 |
 | macOS | 163.0b4 (beta) | 3.16.0 | 37 of 37 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.16.0 | 37 of 37 |
@@ -434,3 +435,4 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - **Themes.** A theme installed later covers the colours: `theme.js` watches for this and puts its own back.
 - **Identities.** In Thunderbird 162, an identity has no property for the "-- " above the signature, and folders no longer have `compareSortKeys`. Read `mail.identity.<key>.suppress_signature_separator`, and sort with `FolderUtils.compareFolders`.
 - **Tests and Thunderbird's questions.** A confirmation box suspends the test script that is running: the answer comes from a timer that does not depend on the window, and the rest is checked in another script.
+- **Style sheets.** Do not nest rules: the catalogue's checker gives one warning for each. A rule inside `@media` is fine.
