@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.16.1
+# Catalogue listing for LookLikeOutlook 3.17.0
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,7 +13,7 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.16.1.xpi` |
+| File | `looklikeoutlook-3.17.0.xpi` |
 | Source code | Not needed: nothing is minified or compiled |
 
 ## Describe the add-on
@@ -71,10 +71,12 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 
 The Tasks tab is laid out like the mail: a list grouped by due date, and a pane to edit the selected task. Contacts share the same style.
 
+Pick your colors from the View tab: Outlook, Mist or Sand in light mode, Outlook, Dracula or Nord in dark mode, or your own palette. Thunderbird changes as you choose.
+
 <b>What it changes in Thunderbird</b>
 <ul>
 <li>Messages you send: the From / Sent / To / Subject block in replies and forwards, no "-- " line above your signature, automatic bullets, and @names turned into links. Sending is also delayed by 10 seconds. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
-<li>Display: colours, icons, toolbar, message font, double-click opens a message in a new window, event location shown in the calendar. Other colour themes have no effect while the add-on is active.</li>
+<li>Display: colours, icons, toolbar, message font, double-click opens a message in a new window, event location shown in the calendar. Thunderbird's other colour themes have no effect while the add-on is active.</li>
 </ul>
 Turning the add-on off gives you back Thunderbird's own look and settings. The tags, flags and tasks you created are kept, and so are the filter of blocked senders and your saved signatures.
 
@@ -112,7 +114,7 @@ LookLikeOutlook does not collect or share personal data, and it contains no stat
 
 What it reads. To show its windows, the add-on reads messages, contacts, calendars and settings that are already in Thunderbird. It does this on your computer only.
 
-What it saves. In your Thunderbird profile, it saves its own display choices (for example the ribbon layout, the grouping of conversations and recently used emoji), your last four searches, which you can clear from the search panel, your Quick Steps, the signatures you save, and a follow-up note on the messages you flag. Blocking a sender adds that address to an ordinary Thunderbird message filter. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
+What it saves. In your Thunderbird profile, it saves its own display choices (for example the colors, the ribbon layout, the grouping of conversations and recently used emoji), your last four searches, which you can clear from the search panel, your Quick Steps, the signatures you save, and a follow-up note on the messages you flag. Blocking a sender adds that address to an ordinary Thunderbird message filter. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
 
 What is sent. The add-on itself makes no network connection. Thunderbird sends the messages, invitations and replies that you choose to send. When you open the Scheduling Assistant, Thunderbird asks your own calendar servers whether the attendees are free, which sends them the attendees' addresses and the dates.
 
@@ -121,7 +123,7 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.16.1**
+**Release notes for 3.17.0**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
@@ -138,7 +140,7 @@ A restyling of Thunderbird's own windows: main window, message window, compose, 
 WHY AN EXPERIMENT
 Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
 I know the guidelines prefer small Experiments with the logic in the WebExtension. Here almost all the code builds or adjusts elements inside Thunderbird's own documents, so it has to run there. It is split into one file per area (see below). I am ready to restructure parts of it if you tell me which ones matter to you.
-The API exposed to the options page has three functions: "lire" (read), "ecrire" (write), limited by the schema to six named settings (booleans, and one number of seconds from 0 to 60), and "accueil", which opens the welcome page.
+The API exposed to the options page has four functions: "lire" (read), "ecrire" (write), limited by the schema to six named settings (booleans, and one number of seconds from 0 to 60), "accueil", which opens the welcome page, and "couleurs", which opens the Colors panel.
 
 WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
@@ -148,7 +150,7 @@ WHERE TO LOOK
 - api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
 - api/envoi.js: undo send. api/mentions.js: @name. api/signature.js: signatures. api/rapides.js: Quick Steps. api/bloquer.js: sender blocking. api/touches.js: ribbon keys. api/accueil.js: welcome page.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
-- api/theme.js: colours.
+- api/palettes.js: colour themes and the user's own palette. api/theme.js: Thunderbird's general colours. api/couleurs.js: Colors panel.
 Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture in English, with the meaning of the French names. I can translate any part you need.
 
 POINTS YOU MAY WANT TO CHECK
@@ -160,10 +162,11 @@ POINTS YOU MAY WANT TO CHECK
 - Blocked senders: one filter per account, created with Thunderbird's filter API after a confirmation, visible in Message Filters.
 - Files: the add-on writes one file, looklikeoutlook-signatures.json, in the profile.
 - Welcome page: a dialog in the main window, shown once after the first installation. It makes no network request.
+- Colors: the themes are one style sheet, built from the constants in api/palettes.js and loaded as a data: URL. A personal palette is stored as JSON in a preference; on reading, only known names and #rrggbb values are kept. Received messages and the compose area get the theme's background and text colour from a user style sheet, only on screen: nothing is written in the message.
 - Icon names: a few are assembled in the code (for example person_add / person_delete in api/evenement.js), so a text search can make a used icon look unused.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
 - Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
-- Changes to sent messages: the header block in replies and forwards, the signature separator, automatic bullets and mentions. All four are described in the listing, the first three are also on the welcome page, and all and can be turned off on the options page.
+- Changes to sent messages: the header block in replies and forwards, the signature separator, automatic bullets and mentions. All four are described in the listing, the first three are also on the welcome page, and all can be turned off on the options page.
 - Cleanup: every change to a window has an undo function, run on shutdown in reverse order. The automatic test disables the add-on and checks that no element of it is left.
 
 HOW TO TEST (about 5 minutes, any profile with one mail account)
@@ -177,10 +180,11 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 8. Open the Tasks tab, type a task in "Add a task" and press Enter. Edit it in the pane on the right.
 9. In the ribbon, Quick Steps > New Quick Step: choose a category and a folder, save, then click it with a message selected.
 10. Write a message to yourself and click Send: a bar counts down for 10 seconds. "Undo send" returns to the message.
-11. Disable the add-on: Thunderbird's own interface returns.
+11. In the ribbon, View > Colors: pick Sand, then Dark and Dracula. The window changes at once. Cancel puts everything back.
+12. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 37 checks in a throwaway profile, with a small mail server on the local machine. 3.16.0 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0. 3.16.1 only rewrites the style sheets without nesting; it passes on macOS with 162.0.
+essais/systeme.py runs 39 checks in a throwaway profile, with a small mail server on the local machine. 3.17.0 passes on macOS with Thunderbird 162.0. The previous feature version, 3.16.0, passed its 37 checks on macOS with 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
@@ -302,10 +306,12 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 
 L’onglet Tâches est disposé comme le courrier : une liste groupée par échéance, et un volet pour modifier la tâche choisie. Les contacts suivent le même style.
 
+Choisissez vos couleurs dans l’onglet Affichage : Outlook, Brume ou Sable en clair, Outlook, Dracula ou Nord en sombre, ou votre propre palette. Thunderbird change à mesure que vous choisissez.
+
 <b>Ce que l’extension change dans Thunderbird</b>
 <ul>
 <li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne « -- » retirée au-dessus de la signature, les puces automatiques et les @noms transformés en liens. L’envoi est aussi retardé de 10 secondes. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
-<li>L’affichage : couleurs, icônes, barre d’outils, police des messages, ouverture dans une nouvelle fenêtre au double-clic, lieu des évènements dans l’agenda. Les autres thèmes de couleur sont sans effet tant que l’extension est active.</li>
+<li>L’affichage : couleurs, icônes, barre d’outils, police des messages, ouverture dans une nouvelle fenêtre au double-clic, lieu des évènements dans l’agenda. Les autres thèmes de couleur de Thunderbird sont sans effet tant que l’extension est active.</li>
 </ul>
 Désactiver l’extension rend à Thunderbird son aspect et ses réglages. Les étiquettes, les suivis et les tâches que vous avez créés sont conservés, ainsi que le filtre des expéditeurs bloqués et vos signatures enregistrées.
 
@@ -332,7 +338,7 @@ LookLikeOutlook ne collecte et ne partage aucune donnée personnelle. L’extens
 
 Ce qu’elle lit. Pour afficher ses fenêtres, l’extension lit les messages, les contacts, les agendas et les réglages déjà présents dans Thunderbird, uniquement sur votre ordinateur.
 
-Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple la forme du ruban, le regroupement des conversations et les emojis récents), vos quatre dernières recherches, que vous pouvez effacer depuis le panneau de recherche, vos actions rapides, les signatures que vous enregistrez, et une note de suivi sur les messages que vous marquez. Bloquer un expéditeur ajoute son adresse à un filtre de messages ordinaire de Thunderbird. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
+Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple les couleurs, la forme du ruban, le regroupement des conversations et les emojis récents), vos quatre dernières recherches, que vous pouvez effacer depuis le panneau de recherche, vos actions rapides, les signatures que vous enregistrez, et une note de suivi sur les messages que vous marquez. Bloquer un expéditeur ajoute son adresse à un filtre de messages ordinaire de Thunderbird. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
 
 Ce qui est envoyé. L’extension n’établit elle-même aucune connexion. Thunderbird envoie les messages, les invitations et les réponses que vous décidez d’envoyer. Quand vous ouvrez l’Assistant Planification, Thunderbird demande à vos propres serveurs d’agenda si les participants sont libres, ce qui leur transmet les adresses des participants et les dates.
 
