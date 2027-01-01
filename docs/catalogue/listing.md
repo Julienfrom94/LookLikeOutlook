@@ -183,7 +183,7 @@ AUTOMATIC TEST
 essais/systeme.py runs 37 checks in a throwaway profile, with a small mail server on the local machine. 3.16.0 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
-"experiment_apis" and "modernRibbon" are reported because of the Experiment.
+No errors. The 58 "Selectors should not be nested" warnings are about standard CSS nesting, which Thunderbird 162 supports. "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
 
 THIRD-PARTY FILES
 No third-party code. Icons: Fluent UI System Icons 1.1.348, MIT, https://www.npmjs.com/package/@fluentui/svg-icons/v/1.1.348 . Emoji names: emojibase-data 16.0.3, MIT, https://www.npmjs.com/package/emojibase-data/v/16.0.3 . Both are reduced by the scripts in "outils"; VENDORS.md explains how.
