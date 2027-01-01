@@ -6,17 +6,21 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 
 ![Mail window](docs/screenshots/01-mail.png)
 
-| Dark mode and conversations | Calendar |
+| Search | Dark mode and conversations |
 |---|---|
-| ![Dark mode](docs/screenshots/02-conversation-dark.png) | ![Calendar](docs/screenshots/04-calendar.png) |
+| ![Search panel](docs/screenshots/02-search.png) | ![Dark mode](docs/screenshots/03-conversation-dark.png) |
+
+| Calendar | Tasks |
+|---|---|
+| ![Calendar](docs/screenshots/05-calendar.png) | ![Tasks tab](docs/screenshots/08-tasks.png) |
 
 | New meeting | Scheduling Assistant |
 |---|---|
-| ![Meeting window](docs/screenshots/05-meeting.png) | ![Scheduling Assistant](docs/screenshots/06-scheduling.png) |
+| ![Meeting window](docs/screenshots/06-meeting.png) | ![Scheduling Assistant](docs/screenshots/07-scheduling.png) |
 
 | Compose window | Invitation received |
 |---|---|
-| ![Compose window](docs/screenshots/03-compose.png) | ![Invitation](docs/screenshots/08-invitation.png) |
+| ![Compose window](docs/screenshots/04-compose.png) | ![Invitation](docs/screenshots/09-invitation.png) |
 
 ## What it changes
 
