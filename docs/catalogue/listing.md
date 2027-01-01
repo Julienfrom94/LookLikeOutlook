@@ -143,7 +143,7 @@ The source archive contains README.md and BUILD.md. On macOS or Linux, with Pyth
 No Node.js or npm is needed. Tested on macOS 15 and Debian 12.
 
 WHAT IT IS
-A restyling of Thunderbird's own windows: main window, message window, compose, event window, calendar and address book. No account, server or payment is needed. Nothing is minified or compiled: the XPI is the "extension" folder of the public repository, zipped. Three small scripts write the icons, the emoji names and part of the translations; In the source archive, ./build.sh runs every step, and BUILD.md gives the requirements and how to compare the result with the XPI. The add-on downloads nothing when it runs. Source: https://github.com/Julienfrom94/LookLikeOutlook
+A restyling of Thunderbird's own windows: main window, message window, compose, event window, calendar and address book. No account, server or payment is needed. Nothing is minified or compiled: the XPI is the "extension" folder of the public repository, zipped. Three small scripts write the icons, the emoji names and part of the translations. In the source archive, ./build.sh runs every step, and BUILD.md gives the requirements and how to compare the result with the XPI. The add-on downloads nothing when it runs. Source: https://github.com/Julienfrom94/LookLikeOutlook
 
 WHY AN EXPERIMENT
 Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
