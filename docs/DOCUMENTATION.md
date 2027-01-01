@@ -70,9 +70,15 @@ File names, function names and code comments are in French. Names used below are
 - Contacts: coloured initials and a card in the same style. A contact from a read-only address book, such as the Mac's, offers "Edit in Contacts" or "Copy to Thunderbird and edit".
 - **Tasks** are laid out like the mail: filters on the left, a list grouped by due date in the middle, the selected task on the right.
   - Add: type in the field at the top of the list, then press Enter. Due date, category, importance and calendar are chosen just below. The blue button goes to the same field.
+  - In the "Today" filter, a new task is due the same day. If the filter or the search would hide the added task, the list switches to "To do".
   - Edit: everything can be changed in the right pane and is saved at once. For a recurring task, a change applies to the selected occurrence; the Recurrence line opens the series.
+  - Sort by due date, importance, category, title or creation date. Clicking a group's title folds it; "Completed" is folded at first.
+  - Filter: "Today" and "Next 7 days" show what starts or is due by then. "Overdue" takes the time into account: a task due this evening is not there yet.
+  - Keyboard: arrows to move, Space to tick, Enter to open, Delete to delete.
   - A double-click, or Enter, opens the full window, which keeps Thunderbird's layout.
   - Completing a task created by a follow-up also completes the follow-up on the message.
+  - In a narrow window, the details take the place of the list; a cross goes back to it.
+  - The small calendar, which has no effect here, is hidden in this tab. The Today Pane folds itself there once only; it can be opened again.
 
 ### Languages
 
@@ -112,6 +118,8 @@ They start with `extensions.modernribbon.`, an older name kept so that existing 
 | `pucesAuto` | Automatic bullets (tick box on the add-on's page) | Kept |
 | `conversations`, `conversationLecture` | Grouping, order in the reading pane | Kept |
 | `planningZoom` | Zoom of the Scheduling Assistant | Kept |
+| `tachesTri`, `tachesPliees` | Sort order of the Tasks tab, folded groups | Kept |
+| `tachesAllege` | Note that the Today Pane was already folded in this tab | Kept |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Ribbon layouts | Cleared |
 | `emojiRecents` | Recently used emoji | Cleared |
 | `reglagesAvant`, `choixPerso`, `agendaAllege`, `agendaVolets` | Notes used to put everything back | Cleared |
@@ -256,6 +264,8 @@ Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on
 |---|---|---|---|
 | macOS | 162.0 | 3.14.0 | 25 of 25 |
 | macOS | 163.0b4 (beta) | 3.14.0 | 25 of 25 |
+| macOS | 162.0 | 3.13.0 | 23 of 23 |
+| macOS | 163.0 (beta) | 3.13.0 | 23 of 23 |
 | macOS | 162.0 | 3.12.1 | 21 of 21 |
 | macOS | 162.0 | 3.12.0 | 21 of 21 |
 | macOS | 163.0b4 (beta) | 3.12.0 | 21 of 21 |
@@ -272,6 +282,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - compose and meeting windows open while the add-on is turned off;
 - folders, multiple selection, zoom;
 - read-only contacts;
+- Tasks tab: every field of the details, recurring tasks, undo, keyboard, sorting, filters, several calendars including a read-only one, narrow window, dark mode, 461 tasks at once;
 - agreement with Thunderbird's own calendar settings.
 
 ### Not verified
@@ -281,6 +292,8 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - screen readers;
 - the actual opening of the Mac's Contacts application;
 - moving an event with the mouse in Month view;
+- dragging a task to the calendar;
+- the Tasks tab on Windows and Linux;
 - Cmd+K or Ctrl+K after the last style adjustment of 3.9.0;
 - proofreading of the translations by native speakers.
 
@@ -310,6 +323,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - A message without a subject does not show "(No subject)".
 - A conversation expanded in the list goes from oldest to newest.
 - These keep Thunderbird's look: the window of a task, reminders, the choice of a calendar, the creation of a contact list.
+- Thunderbird's "Current" filter hides recurring tasks that have not started yet. "To do" shows them.
 - Not available: Quick Steps, room directory, blocking a sender.
 
 ## 8. Lessons learned
@@ -317,6 +331,9 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - **Shared names.** The files in `api/` are loaded into the same object: two `const` with the same name in two files stop the add-on from starting.
 - **Search.** Thunderbird's index keeps To, Cc and Bcc in a single column, so `recherche.js` reads the headers of every folder, in slices of 16 ms so as not to block the window. 30,000 messages take less than a second.
 - **Folder pane.** The three parts are Thunderbird views (`favorite`, `smart`, `all`). Under the shared folders, Thunderbird repeats the accounts: `dossiers.js` prevents it while "Each account" is shown, and rebuilds the list when it no longer is. A favorite set on a folder that was never opened does not show up at once, even without the add-on.
+- **Tasks tab.** Thunderbird's list stays under ours, invisible. Never set it to `display: none`: it would stop loading.
+- **Task filters.** Thunderbird counts a task due the same day as overdue, and puts every task without a start date in "Today". `convient()` corrects both after its filter.
+- **Many tasks at once.** A synchronisation brings them one by one. `bientot()` spaces out the redraws of the list according to how long each takes, and a group shows 200 lines at a time.
 - **Lost draft (fixed in 3.9.0).** Adding or removing a style sheet rebuilds the editor of an open compose window, which then forgets that the message was changed. Thunderbird closed it without asking. `retenir()` notes the change before each addition and removal.
 - **Personal setting equal to ours.** Thunderbird does not save a choice identical to the default value. Since the add-on changes that value, the person's choice would disappear. `choixPerso` keeps it.
 - **Half-styled window.** If a step fails in a window, everything is undone there rather than leaving a mixture.

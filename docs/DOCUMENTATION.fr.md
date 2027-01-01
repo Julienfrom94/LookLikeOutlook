@@ -68,9 +68,15 @@
 - Contacts : initiales colorées et fiche dans le même style. Un contact d'un carnet en lecture seule (celui du Mac, par exemple) propose « Modifier dans Contacts » ou « Copier dans Thunderbird et modifier ».
 - **Tâches :** disposées comme le courrier. À gauche les filtres, au milieu la liste groupée par échéance, à droite la tâche choisie.
   - Ajouter : écrire dans le champ en haut de la liste, puis Entrée. Échéance, catégorie, importance et agenda se choisissent juste en dessous. Le bouton bleu mène au même champ.
+  - Dans le filtre « Aujourd'hui », une nouvelle tâche est prévue pour le jour même. Si le filtre ou la recherche cachait la tâche ajoutée, la liste passe à « À faire ».
   - Modifier : tout se change dans le volet de droite et s'enregistre aussitôt. Pour une tâche périodique, le changement vaut pour l'occurrence choisie ; la ligne Périodicité ouvre la série.
+  - Trier : par échéance, importance, catégorie, titre ou date de création. Un clic sur le titre d'un groupe le replie ; « Terminées » l'est au départ.
+  - Filtrer : « Aujourd'hui » et « 7 prochains jours » montrent ce qui commence ou se termine d'ici là. « En retard » tient compte de l'heure : une tâche prévue ce soir n'y est pas encore.
+  - Au clavier : flèches pour se déplacer, Espace pour cocher, Entrée pour ouvrir, Suppr pour supprimer.
   - Un double-clic, ou Entrée, ouvre la fenêtre complète, qui garde la disposition de Thunderbird.
   - Cocher une tâche née d'un suivi termine aussi le suivi sur le message.
+  - Dans une fenêtre étroite, le détail prend la place de la liste ; une croix y ramène.
+  - Le petit calendrier, sans effet ici, est masqué dans cet onglet. Le volet « Aujourd'hui » s'y replie une seule fois ; on peut le rouvrir.
 
 ### Langues
 
@@ -110,6 +116,8 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
+| `tachesTri`, `tachesPliees` | Tri de l'onglet Tâches, groupes repliés | Reste |
+| `tachesAllege` | Note que le volet « Aujourd'hui » a déjà été replié dans cet onglet | Reste |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Forme des rubans | Effacé |
 | `emojiRecents` | Derniers emojis choisis | Effacé |
 | `reglagesAvant`, `choixPerso`, `agendaAllege`, `agendaVolets` | Notes servant à tout remettre en place | Effacé |
@@ -254,6 +262,8 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 |---|---|---|---|
 | macOS | 162.0 | 3.14.0 | 25 sur 25 |
 | macOS | 163.0b4 (bêta) | 3.14.0 | 25 sur 25 |
+| macOS | 162.0 | 3.13.0 | 23 sur 23 |
+| macOS | 163.0 (bêta) | 3.13.0 | 23 sur 23 |
 | macOS | 162.0 | 3.12.1 | 21 sur 21 |
 | macOS | 162.0 | 3.12.0 | 21 sur 21 |
 | macOS | 163.0b4 (bêta) | 3.12.0 | 21 sur 21 |
@@ -270,6 +280,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - rédaction et réunion ouvertes pendant une désactivation ;
 - dossiers, sélection multiple, zoom ;
 - contacts en lecture seule ;
+- onglet Tâches : tous les champs du détail, tâches périodiques, annulation, clavier, tris, filtres, plusieurs agendas dont un en lecture seule, fenêtre étroite, mode sombre, 461 tâches à la fois ;
 - accord avec les réglages natifs de l'agenda.
 
 ### Ce qui n'a pas été vérifié
@@ -279,6 +290,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - les lecteurs d'écran ;
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
+- le glisser d'une tâche vers l'agenda ;
+- l'onglet Tâches sous Windows et Linux ;
 - Cmd+K ou Ctrl+K après le dernier ajustement de style de la 3.9.0 ;
 - la relecture des traductions par des personnes dont c'est la langue.
 
@@ -308,6 +321,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - Un message sans objet n'affiche pas « (Sans objet) ».
 - Une conversation dépliée dans la liste va du plus ancien au plus récent.
 - Gardent l'aspect de Thunderbird : la fenêtre d'une tâche, les rappels, le choix d'un agenda, la création d'une liste de contacts.
+- Le filtre « En cours » de Thunderbird cache les tâches périodiques qui n'ont pas encore commencé. « À faire » les montre.
 - Absents : Actions rapides, annuaire des salles, blocage d'un expéditeur.
 
 ## 8. Pièges rencontrés
@@ -315,6 +329,9 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Noms partagés.** Les fichiers de `api/` sont chargés dans le même objet : deux `const` du même nom dans deux fichiers empêchent l'extension de démarrer.
 - **Recherche.** L'index de Thunderbird range À, Cc et Cci dans une seule colonne : `recherche.js` lit donc les en-têtes de chaque dossier, par tranches de 16 ms pour ne pas bloquer la fenêtre. 30 000 messages demandent moins d'une seconde.
 - **Volet des dossiers.** Les trois parties sont des affichages de Thunderbird (`favorite`, `smart`, `all`). Sous les boîtes communes, Thunderbird répète les comptes : `dossiers.js` l'évite quand « Chaque compte » est affiché, et refait la liste quand il ne l'est plus. Un favori posé sur un dossier jamais ouvert n'apparaît pas tout de suite, même sans l'extension.
+- **Onglet Tâches.** La liste de Thunderbird reste sous la nôtre, invisible. Ne jamais la mettre en `display: none` : elle cesserait de se charger.
+- **Filtres des tâches.** Thunderbird compte en retard une tâche du jour même et range dans « Aujourd'hui » toute tâche sans date de début. `convient()` corrige les deux après son filtre.
+- **Beaucoup de tâches d'un coup.** Une synchronisation les apporte une à une. `bientot()` espace les dessins de la liste selon le temps que prend chacun, et un groupe montre 200 lignes à la fois.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.
 - **Fenêtre à moitié habillée.** Si une étape échoue dans une fenêtre, tout y est défait, plutôt que de laisser un mélange.

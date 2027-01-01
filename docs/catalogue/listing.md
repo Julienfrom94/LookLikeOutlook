@@ -65,7 +65,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Invitations and replies you receive appear as a clear card.</li>
 </ul>
 
-Contacts and tasks follow the same style.
+The Tasks tab is laid out like the mail: a list grouped by due date, and a pane to edit the selected task. Contacts share the same style.
 
 <b>What it changes in Thunderbird</b>
 <ul>
