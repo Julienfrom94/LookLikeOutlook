@@ -24,8 +24,34 @@ File names, function names and code comments are in French. Names used below are
 - **All / Unread tabs**, connected to Thunderbird's quick filter, and a date band above the list.
 - **Folder pane** in three parts: Favorites, All accounts, each account. View > Folder pane shows or hides each one, and the "…" button of a title hides it; All accounts is hidden at first. Right-click a folder to add it to Favorites; its account is shown underneath. In a shared inbox, each message carries the name and colour of its account.
 - **Density** in three levels, using Thunderbird's own setting.
-- **Search** whose results take the place of the list. It understands criteria such as `from:`, `to:`, `cc:`, `bcc:`, `date:` or `is:unread`, in the seven languages, combined with AND, OR, NOT, parentheses and quotation marks. The search is written out above the results, each criterion with a cross to remove it, and the "?" button lists everything that can be typed.
+- **Search** with criteria, whose results take the place of the list. See [Search](#search).
 - **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
+
+### Search
+
+Type in the box of the top band, then press Enter. Without a criterion, a word is looked for everywhere: subject, text, names, addresses, attachments.
+
+| Criterion | Looks for |
+|---|---|
+| `from:` `to:` `cc:` `bcc:` | In that field only, name or address. The name in the address book counts too |
+| `with:` | In all four fields at once |
+| `from:me`, `to:me` | One of your own addresses |
+| `subject:` `body:` `file:invoice` | Subject, message text, name of an attachment |
+| `is:` | `unread`, `read`, `flagged`, `replied`, `forwarded`, `important` |
+| `file:yes`, `file:no` | With or without an attachment |
+| `tag:` `priority:` | Tag with this name; `high`, `normal`, `low` |
+| `date:` `since:` `after:` `before:` | `yesterday`, `last week`, `monday`, `7d`, `2026`, `december 2026`, `12/31`, `12/01..12/15` |
+| `size:` | `>5MB`, `<100KB` |
+| `in:` `account:` | A folder and its subfolders; an account |
+| `in:everywhere` | Adds trash and junk, which are left out otherwise |
+| `bcc:*` | Any message where this field is filled in |
+
+- **Combine:** a space means AND. `OR`, `NOT` and parentheses do the rest: `from:(julia OR mark) NOT is:read`. A hyphen stuck to the word also excludes it: `-contract`. These words are typed in capitals; in lower case they only count next to a criterion.
+- **Compare:** a criterion finds the text anywhere in the name or address, whatever the accents and capitals. In quotation marks, it must be the whole word or the exact phrase.
+- **Languages:** the words of the seven languages are accepted everywhere. Only the one-letter operators (`E`, `O`, `Y`, `И`) are kept to their own language.
+- **Results:** the search is written out above them, with a cross to remove each criterion. What makes no sense is shown as "Not understood" and is not taken into account.
+- **Help:** the "?" button to the right of the box shows examples; a click adds one to the search.
+- **Elsewhere:** "Messages from the same sender" (right-click) and the contacts suggested by the box use the same search.
 
 ### Conversations
 
@@ -212,7 +238,7 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 
 **Add a text:** add it to the seven files in `_locales` and call it with `t("key")`. The texts of the ribbon are in `outils/textes_ruban.py`. Thunderbird keeps texts in memory: without a new number in `manifest.json`, it shows the old ones.
 
-**Add a language:** create its folder in `_locales`, add its code to `LANGUES` (`api/outlook.js`), then add it to `outils/emoji.py` and run that script.
+**Add a language:** create its folder in `_locales`, add its code to `LANGUES` (`api/outlook.js`), then add it to `outils/emoji.py` and run that script. For search, complete `CHAMPS`, `ETATS`, `OPERATEURS` and `MOTS` in `api/requete.js`; `node essais/requete.js` checks that the help only shows words that are understood.
 
 **Add an icon:** name it in `outils/icones.py`, or directly in `api/ruban.js` or `api/taches.js`, then run `outils/icones.py`. This needs a connection. Some icon names are assembled in the code, so a text search is not enough to decide that an icon is unused.
 
@@ -256,7 +282,7 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`.
 
-Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on Windows at 150% and on Linux. The screenshots are attached to the result.
+On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on `main`, on Windows, on Windows at 150% and on Linux. From a terminal: `gh workflow run essais.yml`. The screenshots are attached to the result.
 
 ### Results
 
@@ -283,13 +309,16 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - folders, multiple selection, zoom;
 - read-only contacts;
 - Tasks tab: every field of the details, recurring tasks, undo, keyboard, sorting, filters, several calendars including a read-only one, narrow window, dark mode, 461 tasks at once;
-- agreement with Thunderbird's own calendar settings.
+- agreement with Thunderbird's own calendar settings;
+- search: 35 queries on invented messages, deleting, filtering and grouping within the results, searches started in quick succession, a mailbox of 30,000 messages.
 
 ### Not verified
 
 - real accounts and real messages sent outside;
 - real free/busy servers (Exchange, CalDAV);
 - screen readers;
+- search in a real mailbox, and in a Gmail account, where it should leave out the duplicates from "All Mail";
+- 3.14.0 on Windows and Linux;
 - the actual opening of the Mac's Contacts application;
 - moving an event with the mouse in Month view;
 - dragging a task to the calendar;
@@ -302,8 +331,8 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 1. Raise `version` in `manifest.json` and complete `CHANGELOG.md`.
 2. Test on the current version of Thunderbird and on the next beta, then adjust `strict_max_version`.
 3. Check that this version is in the [catalogue's list](https://addons.thunderbird.net/en-US/thunderbird/pages/appversions/). The catalogue refuses a package whose maximum version it does not know.
-4. Push to `essai-systemes`, wait for the three results, look at the screenshots.
-5. Merge into `main`.
+4. Commit and push to `main`.
+5. Run the "Windows and Linux" test on GitHub, wait for the three results, look at the screenshots.
 6. Create the GitHub release `vX.Y.Z` with the file `looklikeoutlook.xpi`.
 7. Send the same file to the catalogue, with the release notes and the notes for reviewers.
 

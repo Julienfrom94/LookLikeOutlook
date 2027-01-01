@@ -22,8 +22,34 @@
 - **Onglets Tous / Non lus**, branchés sur le filtre rapide de Thunderbird, et bandeau de date au-dessus de la liste.
 - **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune, et le bouton « … » d'un titre la masque ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
 - **Densité** en trois niveaux, avec le réglage de Thunderbird.
-- **Recherche** dont les résultats prennent la place de la liste. Elle comprend des critères comme `de:`, `à:`, `cc:`, `cci:`, `date:` ou `est:nonlu`, dans les sept langues, combinés avec ET, OU, SAUF, des parenthèses et des guillemets. La recherche faite est écrite en clair au-dessus des résultats, avec une croix pour retirer chaque critère, et le bouton « ? » montre tout ce que l'on peut taper.
+- **Recherche** par critères, dont les résultats prennent la place de la liste. Voir [Recherche](#recherche).
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
+
+### Recherche
+
+La recherche se tape dans le champ du bandeau, puis Entrée. Sans critère, un mot est cherché partout : objet, texte, noms, adresses, pièces jointes.
+
+| Critère | Cherche |
+|---|---|
+| `de:` `à:` `cc:` `cci:` | Dans ce champ seulement, nom ou adresse. Le nom du carnet d'adresses compte aussi |
+| `avec:` | Dans les quatre champs à la fois |
+| `de:moi`, `à:moi` | Une de ses propres adresses |
+| `objet:` `corps:` `pj:facture` | Objet, texte du message, nom d'une pièce jointe |
+| `est:` | `nonlu`, `lu`, `suivi`, `répondu`, `transféré`, `important` |
+| `pj:oui`, `pj:non` | Avec ou sans pièce jointe |
+| `étiquette:` `priorité:` | Étiquette portant ce nom ; `haute`, `normale`, `basse` |
+| `date:` `depuis:` `après:` `avant:` | `hier`, `semaine dernière`, `lundi`, `7j`, `2026`, `décembre 2026`, `31/12`, `01/12..15/12` |
+| `taille:` | `>5Mo`, `<100ko` |
+| `dans:` `compte:` | Un dossier et ses sous-dossiers ; un compte |
+| `dans:partout` | Ajoute la corbeille et les indésirables, laissés de côté sinon |
+| `cci:*` | Tout message où ce champ est rempli |
+
+- **Combiner :** une espace veut dire ET. `OU`, `SAUF` et les parenthèses complètent : `de:(julien OU marie) SAUF est:lu`. Un tiret collé au mot exclut aussi : `-contrat`. Ces mots s'écrivent en majuscules ; en minuscules, ils ne comptent qu'à côté d'un critère.
+- **Comparer :** un critère trouve le texte n'importe où dans le nom ou l'adresse, sans tenir compte des accents ni des majuscules. Entre guillemets, il faut le mot entier ou l'expression exacte.
+- **Langues :** les mots des sept langues sont acceptés partout. Seuls les opérateurs d'une lettre (`E`, `O`, `Y`, `И`) sont réservés à leur langue.
+- **Résultats :** la recherche est écrite en clair au-dessus, avec une croix pour retirer chaque critère. Ce qui n'a pas de sens apparaît en « Non compris » et n'est pas pris en compte.
+- **Aide :** le bouton « ? » à droite du champ montre des exemples ; un clic en ajoute un à la recherche.
+- **Ailleurs :** « Messages du même expéditeur » (clic droit) et les contacts suggérés par le champ passent par la même recherche.
 
 ### Conversations
 
@@ -210,7 +236,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 
 **Ajouter un texte :** l'ajouter dans les sept fichiers de `_locales` et l'appeler avec `t("cle")`. Les textes du ruban sont dans `outils/textes_ruban.py`. Thunderbird garde les textes en mémoire : sans nouveau numéro dans `manifest.json`, il montre les anciens.
 
-**Ajouter une langue :** créer le dossier dans `_locales`, ajouter le code dans `LANGUES` (`api/outlook.js`), puis ajouter la langue dans `outils/emoji.py` et le lancer.
+**Ajouter une langue :** créer le dossier dans `_locales`, ajouter le code dans `LANGUES` (`api/outlook.js`), puis ajouter la langue dans `outils/emoji.py` et le lancer. Pour la recherche, compléter `CHAMPS`, `ETATS`, `OPERATEURS` et `MOTS` dans `api/requete.js` ; `node essais/requete.js` vérifie que l'aide ne montre que des mots compris.
 
 **Ajouter une icône :** la citer dans `outils/icones.py`, ou directement dans `api/ruban.js` ou `api/taches.js`, puis lancer `outils/icones.py`. Il faut une connexion. Certains noms d'icônes sont composés dans le code : une simple recherche ne suffit pas pour juger qu'une icône est inutile.
 
@@ -254,7 +280,7 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
 
-Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
+Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le même essai sur `main`, sous Windows, sous Windows à 150 % et sous Linux. Au terminal : `gh workflow run essais.yml`. Les photos sont jointes au résultat.
 
 ### Résultats
 
@@ -281,13 +307,16 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - dossiers, sélection multiple, zoom ;
 - contacts en lecture seule ;
 - onglet Tâches : tous les champs du détail, tâches périodiques, annulation, clavier, tris, filtres, plusieurs agendas dont un en lecture seule, fenêtre étroite, mode sombre, 461 tâches à la fois ;
-- accord avec les réglages natifs de l'agenda.
+- accord avec les réglages natifs de l'agenda ;
+- recherche : 35 requêtes sur des messages inventés, suppression, filtre et regroupement dans les résultats, recherches lancées coup sur coup, boîte de 30 000 messages.
 
 ### Ce qui n'a pas été vérifié
 
 - de vrais comptes et de vrais envois vers l'extérieur ;
 - de vrais serveurs de disponibilité (Exchange, CalDAV) ;
 - les lecteurs d'écran ;
+- la recherche dans une vraie boîte, et sur un compte Gmail, où elle doit écarter les doublons de « Tous les messages » ;
+- la 3.14.0 sous Windows et Linux ;
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
 - le glisser d'une tâche vers l'agenda ;
@@ -300,8 +329,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 1. Augmenter `version` dans `manifest.json` et compléter `CHANGELOG.md`.
 2. Essayer sur la version actuelle de Thunderbird et sur la prochaine bêta, puis ajuster `strict_max_version`.
 3. Vérifier que cette version figure dans la [liste du catalogue](https://addons.thunderbird.net/en-US/thunderbird/pages/appversions/). Le catalogue refuse un paquet dont la version maximale lui est inconnue.
-4. Pousser sur `essai-systemes`, attendre les trois résultats, regarder les photos.
-5. Fusionner dans `main`.
+4. Enregistrer et pousser sur `main`.
+5. Lancer l'essai « Windows and Linux » sur GitHub, attendre les trois résultats, regarder les photos.
 6. Créer la version GitHub `vX.Y.Z` avec le fichier `looklikeoutlook.xpi`.
 7. Envoyer le même fichier au catalogue, avec les notes de version et les notes aux relecteurs.
 
