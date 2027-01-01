@@ -73,7 +73,7 @@ function creerTaches(win, t, { annuler, envelopper }) {
     m.id = "ol-ta-menu";
     m.setAttribute("ol-menu", "");
     m.append(...lignes);
-    m.addEventListener("popuphidden", event => event.target == m && m.remove());
+    m.addEventListener("popuphidden", event => event.target == m && (m.remove(), reprendre()));
     doc.getElementById("mainPopupSet").append(m);
     m.openPopup(ancre, "after_start");
   };
@@ -631,6 +631,10 @@ function creerTaches(win, t, { annuler, envelopper }) {
   const bientot = () => {
     attente ||= win.setTimeout(() => {
       attente = 0;
+      if (presse) {
+        listeEnRetard = true;
+        return;
+      }
       const debut = win.performance.now();
       try {
         dessiner();
@@ -643,6 +647,42 @@ function creerTaches(win, t, { annuler, envelopper }) {
   };
   annuler.push(() => win.clearTimeout(attente));
 
+  // Quitter une note l'enregistre, et tout se redessine : pas entre l'appui et le relâchement de la souris, le clic serait perdu,
+  // ni sous le panneau ou le menu qu'un bouton du détail vient d'ouvrir, il se fermerait.
+  let presse = false;
+  let listeEnRetard = false;
+  let detailEnRetard = false;
+  const detailOccupe = () => presse || [volet, doc.getElementById("ol-ta-menu")].some(x => x && x.state != "closed" && detail.contains(x.anchorNode));
+  const reprendre = () => win.setTimeout(() => {
+    if (listeEnRetard && !presse) {
+      listeEnRetard = false;
+      bientot();
+    }
+    if (detailEnRetard && !detailOccupe()) {
+      detailEnRetard = false;
+      montrer();
+    }
+  }, 0);
+  const relacher = () => {
+    if (presse) {
+      presse = false;
+      reprendre();
+    }
+  };
+  racine.addEventListener("mousedown", event => (presse = event.button == 0 && !event.ctrlKey), true); // le clic droit ouvre un menu, qui garde le relâchement
+  racine.addEventListener("mousemove", event => event.buttons || relacher());
+  ecouter(win, "mouseup", relacher, true);
+  ecouter(win, "dragend", relacher, true);
+  volet.addEventListener("popuphidden", reprendre);
+  annuler.push(() => (presse = listeEnRetard = detailEnRetard = false));
+
+  /** La fenêtre complète part de la version enregistrée : une note tout juste écrite y manquerait, et serait effacée. */
+  const ouvrirFenetre = async (item, occurrence = true) => {
+    montree?.titre.olGarder();
+    montree?.notes.olGarder();
+    await file;
+    win.modifyEventWithDialog((await actuelle(item)) ?? item, occurrence);
+  };
   const deLigne = event => event.target.closest?.(".ol-ta-ligne");
   liste.addEventListener("click", event => {
     const e = deLigne(event);
@@ -653,7 +693,7 @@ function creerTaches(win, t, { annuler, envelopper }) {
   liste.addEventListener("mousedown", event => event.shiftKey && event.preventDefault());
   liste.addEventListener("dblclick", event => {
     const e = deLigne(event);
-    e && win.modifyEventWithDialog(e.olItem, true);
+    e && ouvrirFenetre(e.olItem);
   });
   liste.addEventListener("dragstart", event => {
     const e = deLigne(event);
@@ -668,7 +708,7 @@ function creerTaches(win, t, { annuler, envelopper }) {
     } else if (event.key == " ") {
       choisies().forEach(terminer);
     } else if (event.key == "Enter" && c) {
-      win.modifyEventWithDialog(c, true);
+      ouvrirFenetre(c);
     } else if (event.key == "Delete" || event.key == "Backspace") {
       choisies().length && win.calendarViewController.deleteOccurrences(choisies(), false, false);
     } else {
@@ -764,7 +804,7 @@ function creerTaches(win, t, { annuler, envelopper }) {
     const libre = modifiable(item);
     const serie = !!item.recurrenceInfo; // la série entière : ses dates se règlent dans la fenêtre
     const occurrence = item.parentItem != item;
-    const fenetre = () => win.modifyEventWithDialog(item, true);
+    const fenetre = () => ouvrirFenetre(item);
     const present = doc.activeElement?.closest?.("[data-nom]")?.dataset.nom;
 
     const r = rond(item);
@@ -839,7 +879,7 @@ function creerTaches(win, t, { annuler, envelopper }) {
     }
     lignes.push(champDe("repetition", "arrow_repeat_all_16_regular", t("recurrence"), regle, b => {
       if (regle) {
-        win.modifyEventWithDialog(item.parentItem, false);
+        ouvrirFenetre(item.parentItem, false);
         return;
       }
       const { CalRecurrenceInfo } = ChromeUtils.importESModule("resource:///modules/CalRecurrenceInfo.sys.mjs");
@@ -934,6 +974,10 @@ function creerTaches(win, t, { annuler, envelopper }) {
     const [item] = siennes;
     if (montree?.cle != item.hashId) {
       construire(item);
+    } else if (detailOccupe()) {
+      montree.item = item;
+      detailEnRetard = true;
+      return;
     }
     montree.item = item;
     remplir(montree);

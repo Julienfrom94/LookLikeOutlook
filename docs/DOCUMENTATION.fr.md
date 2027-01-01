@@ -143,10 +143,9 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
 | `tachesTri`, `tachesPliees` | Tri de l'onglet Tâches, groupes repliés | Reste |
-| `tachesAllege` | Note que le volet « Aujourd'hui » a déjà été replié dans cet onglet | Reste |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Forme des rubans | Effacé |
 | `emojiRecents` | Derniers emojis choisis | Effacé |
-| `reglagesAvant`, `choixPerso`, `agendaAllege`, `agendaVolets` | Notes servant à tout remettre en place | Effacé |
+| `reglagesAvant`, `choixPerso`, `agendaAllege`, `tachesAllege`, `agendaVolets` | Notes servant à tout remettre en place | Effacé |
 
 ### Messages envoyés
 
@@ -275,7 +274,7 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 21. tâches : filtre, clic droit, cocher ;
 22. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
 23. regroupement accordé au réglage de Thunderbird ;
-24. désactivation sans trace ;
+24. désactivation sans trace, puis réactivation ;
 25. aucune erreur de l'extension dans la console.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
@@ -286,6 +285,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.14.1 | 25 sur 25 |
 | macOS | 162.0 | 3.14.0 | 25 sur 25 |
 | macOS | 163.0b4 (bêta) | 3.14.0 | 25 sur 25 |
 | macOS | 162.0 | 3.13.0 | 23 sur 23 |
@@ -359,6 +359,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Recherche.** L'index de Thunderbird range À, Cc et Cci dans une seule colonne : `recherche.js` lit donc les en-têtes de chaque dossier, par tranches de 16 ms pour ne pas bloquer la fenêtre. 30 000 messages demandent moins d'une seconde.
 - **Volet des dossiers.** Les trois parties sont des affichages de Thunderbird (`favorite`, `smart`, `all`). Sous les boîtes communes, Thunderbird répète les comptes : `dossiers.js` l'évite quand « Chaque compte » est affiché, et refait la liste quand il ne l'est plus. Un favori posé sur un dossier jamais ouvert n'apparaît pas tout de suite, même sans l'extension.
 - **Onglet Tâches.** La liste de Thunderbird reste sous la nôtre, invisible. Ne jamais la mettre en `display: none` : elle cesserait de se charger.
+- **Détail d'une tâche (corrigé en 3.14.1).** Enregistrer une note redessine la liste et le détail. Pendant un clic, le clic était perdu ; sous un panneau ouvert, il se fermait. Le dessin attend donc le relâchement de la souris et la fermeture du panneau (`detailOccupe()`, `reprendre()`).
+- **Note pas encore enregistrée (corrigé en 3.14.1).** Une note s'enregistre deux secondes après la dernière frappe, ou en quittant le champ. `ouvrirFenetre()` l'enregistre avant d'ouvrir la fenêtre complète, qui sinon partirait de l'ancienne version.
 - **Filtres des tâches.** Thunderbird compte en retard une tâche du jour même et range dans « Aujourd'hui » toute tâche sans date de début. `convient()` corrige les deux après son filtre.
 - **Beaucoup de tâches d'un coup.** Une synchronisation les apporte une à une. `bientot()` espace les dessins de la liste selon le temps que prend chacun, et un groupe montre 200 lignes à la fois.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.

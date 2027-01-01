@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.14.1 (not released yet)
+
+**Fixed**
+- Tasks tab: after the add-on was turned off and on again, the Today Pane no longer folded itself. It now does, as in the calendar.
+- Tasks tab: right after typing a note, the first click on another task could be lost, and the date panel could close at once.
+- Tasks tab: opening the full window within two seconds of typing a note showed the old note, and saving there erased the new one.
+
 ## 3.14.0 (not released yet)
 
 **New**

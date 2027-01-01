@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Essaie l'extension dans un vrai Thunderbird : python essais/systeme.py <thunderbird> <xpi> <dossier des photos> [échelle].
 Profil jetable, messages et agendas inventés, hors ligne. Se termine en erreur si un contrôle échoue."""
-import base64, datetime, json, os, pathlib, shutil, socket, subprocess, sys, tempfile, time
+import atexit, base64, datetime, json, os, pathlib, shutil, socket, subprocess, sys, tempfile, time
 
 TB, XPI, PHOTOS = sys.argv[1], os.path.abspath(sys.argv[2]), pathlib.Path(sys.argv[3])
 ECHELLE = sys.argv[4] if len(sys.argv) > 4 else ""
 PHOTOS.mkdir(parents=True, exist_ok=True)
 PORT = int(os.environ.get("PORT", 28345))
 ID = "{d8e65d9c-6ffd-4b2f-a50a-6d0e471448e7}"
+if sys.platform == "darwin" and ".app/" in TB:
+    # Sur Mac, ouvrir une application déjà lancée la ramène devant : l'essai, invisible, empêcherait d'ouvrir le vrai Thunderbird. On essaie donc une copie.
+    app, dedans = TB.split(".app/", 1)
+    copie = tempfile.mkdtemp(prefix="llo-app-")
+    atexit.register(shutil.rmtree, copie, ignore_errors=True)
+    subprocess.run(["cp", "-Rc", app + ".app", copie], check=True)
+    TB = os.path.join(copie, os.path.basename(app) + ".app", dedans)
 rates = []
 
 
@@ -254,8 +261,8 @@ controle("volet des dossiers : favoris, tous les comptes", r == "favorite+all,1,
 r = m.js("""tm.switchToTab(0);const o=[];const P=Services.prefs;for(const n of [1,64,0]){P.setIntPref('mailnews.default_view_flags',n);await z(700);o.push(P.getStringPref('extensions.modernribbon.conversations','').split(':')[0])}P.clearUserPref('mailnews.default_view_flags');await z(400);return o.join()""")
 controle("regroupement accordé au réglage de Thunderbird", len(set(str(r).split(","))) == 3, r)
 
-r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const x=await A.getAddonByID('%s');await x.disable();await z(2000);const V=tm.currentAbout3Pane,n=w.document.querySelectorAll('[id^=ol-],[class^=ol-]').length+V.document.querySelectorAll('#folderTree [class^=ol-]').length,v=V.folderPane.activeModes.join();await x.enable();await z(2500);return n+' '+v""" % ID)
-controle("désactivation sans trace", r == "0 all", r)
+r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const x=await A.getAddonByID('%s');await x.disable();await z(2000);const V=tm.currentAbout3Pane,n=w.document.querySelectorAll('[id^=ol-],[class^=ol-]').length+V.document.querySelectorAll('#folderTree [class^=ol-]').length,v=V.folderPane.activeModes.join();const replie=()=>w.document.getElementById('today-pane-panel').getAttribute('collapsedinmodes').split(',').includes('task'),o=[n,v,replie()];await x.enable();await z(2500);tm.switchToTab(tm.tabInfo.find(x=>x.mode.name=='tasks'));await z(800);o.push(replie());tm.switchToTab(0);return o.join(' ')""" % ID)
+controle("désactivation sans trace", r == "0 all false true", r)
 r = m.js("""return Services.console.getMessageArray().map(x=>{try{x.QueryInterface(Ci.nsIScriptError);return x.errorMessage+' @'+x.sourceName+':'+x.lineNumber}catch(e){return String(x.message||x)}}).filter(x=>/LookLikeOutlook|modern-ribbon/i.test(x)&&!/Layout was forced/.test(x)).slice(0,8).join('\\n')""")
 controle("aucune erreur de l'extension", not r, r)
 fermer(p, m)

@@ -2052,7 +2052,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       () => AddonManager.removeAddonListener(this.veilleur),
       () => this.aRemettre && this.remettre(),
       () => this.aRemettre && [...this.fenetres.keys()].filter(w => w.document.documentURI == DOC_PRINCIPAL).forEach(charge.rouvrirVolets),
-      () => this.aRemettre && ["agendaVolets", "agendaAllege"].forEach(n => Services.prefs.clearUserPref(`extensions.modernribbon.${n}`)),
+      () => this.aRemettre && ["agendaVolets", "agendaAllege", "tachesAllege"].forEach(n => Services.prefs.clearUserPref(`extensions.modernribbon.${n}`)),
       () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION].forEach(n => Services.prefs.clearUserPref(n)),
       () => this.fenetres.clear(),
       () => this.enleverTheme(),

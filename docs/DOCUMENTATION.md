@@ -145,10 +145,9 @@ They start with `extensions.modernribbon.`, an older name kept so that existing 
 | `conversations`, `conversationLecture` | Grouping, order in the reading pane | Kept |
 | `planningZoom` | Zoom of the Scheduling Assistant | Kept |
 | `tachesTri`, `tachesPliees` | Sort order of the Tasks tab, folded groups | Kept |
-| `tachesAllege` | Note that the Today Pane was already folded in this tab | Kept |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Ribbon layouts | Cleared |
 | `emojiRecents` | Recently used emoji | Cleared |
-| `reglagesAvant`, `choixPerso`, `agendaAllege`, `agendaVolets` | Notes used to put everything back | Cleared |
+| `reglagesAvant`, `choixPerso`, `agendaAllege`, `tachesAllege`, `agendaVolets` | Notes used to put everything back | Cleared |
 
 ### Messages sent
 
@@ -277,7 +276,7 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 21. tasks: filter, right-click, tick;
 22. folder pane: favorites, all accounts, order, hiding;
 23. grouping in step with Thunderbird's setting;
-24. disabling leaves no trace;
+24. disabling leaves no trace, then enabling again;
 25. no error from the add-on in the console.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`.
@@ -288,6 +287,7 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.14.1 | 25 of 25 |
 | macOS | 162.0 | 3.14.0 | 25 of 25 |
 | macOS | 163.0b4 (beta) | 3.14.0 | 25 of 25 |
 | macOS | 162.0 | 3.13.0 | 23 of 23 |
@@ -361,6 +361,8 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - **Search.** Thunderbird's index keeps To, Cc and Bcc in a single column, so `recherche.js` reads the headers of every folder, in slices of 16 ms so as not to block the window. 30,000 messages take less than a second.
 - **Folder pane.** The three parts are Thunderbird views (`favorite`, `smart`, `all`). Under the shared folders, Thunderbird repeats the accounts: `dossiers.js` prevents it while "Each account" is shown, and rebuilds the list when it no longer is. A favorite set on a folder that was never opened does not show up at once, even without the add-on.
 - **Tasks tab.** Thunderbird's list stays under ours, invisible. Never set it to `display: none`: it would stop loading.
+- **Details of a task (fixed in 3.14.1).** Saving a note redraws the list and the details. During a click, the click was lost; under an open panel, the panel closed. The redraw therefore waits until the mouse button is released and the panel is closed (`detailOccupe()`, `reprendre()`).
+- **Note not saved yet (fixed in 3.14.1).** A note is saved two seconds after the last key, or when leaving the field. `ouvrirFenetre()` saves it before opening the full window, which would otherwise start from the old version.
 - **Task filters.** Thunderbird counts a task due the same day as overdue, and puts every task without a start date in "Today". `convient()` corrects both after its filter.
 - **Many tasks at once.** A synchronisation brings them one by one. `bientot()` spaces out the redraws of the list according to how long each takes, and a group shows 200 lines at a time.
 - **Lost draft (fixed in 3.9.0).** Adding or removing a style sheet rebuilds the editor of an open compose window, which then forgets that the message was changed. Thunderbird closed it without asking. `retenir()` notes the change before each addition and removal.
