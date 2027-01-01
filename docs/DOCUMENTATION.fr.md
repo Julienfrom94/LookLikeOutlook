@@ -297,6 +297,8 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.15.1 | 26 sur 26 |
+| macOS | 163.0b4 (bêta) | 3.15.1 | 26 sur 26 |
 | macOS | 162.0 | 3.15.0 | 26 sur 26 |
 | macOS | 163.0b4 (bêta) | 3.15.0 | 26 sur 26 |
 | macOS | 162.0 | 3.14.1 | 25 sur 25 |
@@ -331,7 +333,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - de vrais serveurs de disponibilité (Exchange, CalDAV) ;
 - les lecteurs d'écran ;
 - la recherche dans une vraie boîte, et sur un compte Gmail, où elle doit écarter les doublons de « Tous les messages » ;
-- les versions 3.10.0 à 3.15.0 sous Windows et Linux ;
+- les versions 3.10.0 à 3.15.1 sous Windows et Linux ;
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
 - le glisser d'une tâche vers l'agenda ;
@@ -380,6 +382,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Beaucoup de tâches d'un coup.** Une synchronisation les apporte une à une. `bientot()` espace les dessins de la liste selon le temps que prend chacun, et un groupe montre 200 lignes à la fois.
 - **Essais et Thunderbird ouvert.** Sur Mac, ouvrir une application déjà lancée la ramène devant. Un essai sans écran empêchait donc d'ouvrir son propre Thunderbird : rien ne s'affichait. `essais/systeme.py` lance depuis une copie temporaire de l'application.
 - **Panneau de recherche.** Le champ est la seule source : une commande modifie le texte, puis le panneau se repeint d'après lui. La case où l'on écrit n'est pas repeinte, sinon le curseur sauterait.
+- **Couleur des panneaux et des menus (corrigé en 3.15.1).** Thunderbird règle `--panel-background-color` avec une règle plus précise qu'une simple classe. Il faut `!important`, posé une seule fois dans `outlook.css`. Une photo de la fenêtre ne montre pas les panneaux : mesurer la couleur de leur partie `content`.
 - **Minuteurs au démarrage.** Un `setTimeout` qui repose nos ajouts doit être annulé à la désactivation, sinon ils reviennent juste après.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.

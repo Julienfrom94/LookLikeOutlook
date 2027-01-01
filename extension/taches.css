@@ -176,7 +176,7 @@
 }
 
 /* ---------- Choisir une date ---------- */
-#ol-ta-date { --panel-padding: 0; --panel-background: var(--ol-papier); --panel-color: var(--ol-encre); --panel-border-color: var(--ol-trait); --panel-border-radius: 8px; }
+#ol-ta-date { --panel-padding: 0 !important; --panel-border-radius: 8px !important; }
 .ol-ta-date {
   inline-size: 270px;
   padding: 8px;

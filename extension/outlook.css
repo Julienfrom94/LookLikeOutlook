@@ -907,8 +907,12 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 }
 :root[ol-redaction] .address-label-container label { flex: 1 1 auto !important; text-align: center !important; }
 
+/* ---------- Menus et panneaux ---------- */
+/* Thunderbird leur donne son gris avec une règle plus précise que les nôtres : d'où les « !important ». */
+:is(menupopup, panel):not(.autoscroller) { --panel-background-color: var(--ol-papier) !important; --panel-text-color: var(--ol-encre) !important; --panel-border-color: var(--ol-bord) !important; }
+
 /* ---------- Palettes sous les boutons de rédaction ---------- */
-.ol-palette { --panel-background: var(--ol-papier); --panel-background-color: var(--ol-papier); --panel-color: var(--ol-encre); --panel-text-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 8px; --panel-padding: 0; color-scheme: light; }
+.ol-palette { --panel-border-radius: 8px !important; --panel-padding: 0 !important; color-scheme: light; }
 .ol-palette::part(content) { padding: 0; }
 @media (prefers-color-scheme: dark) { .ol-palette { color-scheme: dark; } }
 .ol-palette-boite {
@@ -961,9 +965,11 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-options-borne { display: flex; flex: 1; align-items: center; gap: 8px; min-inline-size: 0; }
 .ol-options-borne > span { min-inline-size: 1.5em; }
 .ol-options-borne > .ol-champ { flex: 1; min-inline-size: 0; }
-.ol-palette-boite .ol-choix { max-inline-size: 100%; padding: 4px 11px; overflow: hidden; border: 1px solid var(--ol-bord); border-radius: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ol-palette-boite .ol-choix { max-inline-size: 100%; background: var(--ol-papier); padding: 4px 11px; overflow: hidden; border: 1px solid var(--ol-bord); border-radius: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .ol-palette-boite .ol-choix:hover { background: var(--ol-survol); }
-.ol-palette-boite .ol-choix[aria-pressed="true"] { border-color: transparent; background: var(--ol-bleu-clair); color: var(--ol-bleu-fonce); }
+.ol-palette-boite .ol-choix[aria-pressed="true"] { border-color: var(--ol-bouton); background: var(--ol-bouton); color: #ffffff; }
+.ol-palette-boite .ol-choix[aria-pressed="true"]:hover { border-color: var(--ol-bouton-fonce); background: var(--ol-bouton-fonce); }
+.ol-avec-trombone::after { content: ""; flex: none; inline-size: 16px; block-size: 16px; margin-inline-start: -2px; background: url("resource://modern-ribbon/icons/attach_16_regular.svg") center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-bleu); }
 #ol-options-mois { align-self: center; inline-size: 260px !important; }
 #ol-options-mois[hidden] { display: none; }
 /* Le calendrier prend la place des recherches récentes : le bouton reste à portée. */
@@ -1218,7 +1224,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 
 /* ---------- Menus du clic droit ---------- */
 [ol-menu], [ol-menu] menupopup, popupset > menupopup, #folderPaneContext {
-  --panel-background: var(--ol-papier); --panel-background-color: var(--ol-papier); --panel-color: var(--ol-encre); --panel-text-color: var(--ol-encre); --panel-border-color: var(--ol-bord); --panel-border-radius: 6px; --panel-padding: 4px;
+  --panel-border-radius: 6px !important; --panel-padding: 4px !important;
   & :is(menu, menuitem) { min-block-size: 30px; padding: 3px 10px 3px 8px !important; border-radius: 4px; color: var(--ol-encre); }
   & :is(menu, menuitem)[disabled="true"] { color: var(--ol-eteint); }
   & :is(menu, menuitem)[_moz-menuactive]:not([disabled="true"]) { background-color: var(--ol-survol-fond) !important; color: var(--ol-encre) !important; }

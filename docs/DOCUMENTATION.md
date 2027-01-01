@@ -299,6 +299,8 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.15.1 | 26 of 26 |
+| macOS | 163.0b4 (beta) | 3.15.1 | 26 of 26 |
 | macOS | 162.0 | 3.15.0 | 26 of 26 |
 | macOS | 163.0b4 (beta) | 3.15.0 | 26 of 26 |
 | macOS | 162.0 | 3.14.1 | 25 of 25 |
@@ -333,7 +335,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - real free/busy servers (Exchange, CalDAV);
 - screen readers;
 - search in a real mailbox, and in a Gmail account, where it should leave out the duplicates from "All Mail";
-- versions 3.10.0 to 3.15.0 on Windows and Linux;
+- versions 3.10.0 to 3.15.1 on Windows and Linux;
 - the actual opening of the Mac's Contacts application;
 - moving an event with the mouse in Month view;
 - dragging a task to the calendar;
@@ -382,6 +384,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - **Many tasks at once.** A synchronisation brings them one by one. `bientot()` spaces out the redraws of the list according to how long each takes, and a group shows 200 lines at a time.
 - **Tests and an open Thunderbird.** On a Mac, opening an application that is already running brings it to the front. A test without a window therefore kept people from opening their own Thunderbird: nothing showed up. `essais/systeme.py` starts from a temporary copy of the application.
 - **Search panel.** The box is the only source: a control changes the text, then the panel is repainted from it. The field being typed in is not repainted, otherwise the cursor would jump.
+- **Colour of panels and menus (fixed in 3.15.1).** Thunderbird sets `--panel-background-color` with a rule more specific than a single class. It needs `!important`, set once in `outlook.css`. A screenshot of the window does not show panels: measure the colour of their `content` part.
 - **Timers at startup.** A `setTimeout` that puts our additions back must be cancelled when the add-on is disabled, otherwise they come back right after.
 - **Lost draft (fixed in 3.9.0).** Adding or removing a style sheet rebuilds the editor of an open compose window, which then forgets that the message was changed. Thunderbird closed it without asking. `retenir()` notes the change before each addition and removal.
 - **Personal setting equal to ours.** Thunderbird does not save a choice identical to the default value. Since the add-on changes that value, the person's choice would disappear. `choixPerso` keeps it.

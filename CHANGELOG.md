@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.15.1 (not released yet)
+
+**Improved**
+- Search panel: the selected date and folder buttons are now solid blue, and a paperclip marks "With attachment".
+
+**Fixed**
+- Panels and menus had Thunderbird's grey background instead of white (or the dark tone of the theme): search panel, search help, task dates, compose palettes, right-click menus and their submenus.
+
 ## 3.15.0 (not released yet)
 
 **New**

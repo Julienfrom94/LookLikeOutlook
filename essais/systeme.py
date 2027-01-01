@@ -156,11 +156,11 @@ r = m.js("""const A=tm.currentAbout3Pane,c=w.document.querySelector('global-sear
   w.document.getElementById('ol-aide-bouton').click();await attendre(()=>P.state=='open');P.querySelector('.ol-aide-ligne').click();await attendre(()=>P.state=='closed');o.push(c.value,c.value.slice(c.selectionStart,c.selectionEnd));c.value='';return o.join('|')""")
 controle("recherche : sortie et aide", r == "|Inbox|true|from:julia|julia", r)
 r = m.js("""const c=w.document.querySelector('global-search-bar').shadowRoot.querySelector('input'),P=w.document.getElementById('ol-options-recherche'),A=tm.currentAbout3Pane,o=[];
-  c.focus();c.click();await attendre(()=>P.state=='open');const [de]=P.querySelectorAll('.ol-options-borne input');de.focus();de.value='camille';de.dispatchEvent(new w.Event('input',{bubbles:true}));
+  c.focus();c.click();await attendre(()=>P.state=='open');o.push(w.getComputedStyle(P.shadowRoot.querySelector('[part~=content]')).backgroundColor);const [de]=P.querySelectorAll('.ol-options-borne input');de.focus();de.value='camille';de.dispatchEvent(new w.Event('input',{bubbles:true}));
   P.querySelectorAll('.ol-choix')[3].click();P.querySelector('.ol-options-cases input').click();o.push(c.value);P.querySelector('.ol-options-cases input').click();o.push(c.value);
   P.querySelector('.ol-valider').click();await attendre(()=>P.state=='closed'&&!A.document.getElementById('ol-requete').hidden);await z(800);o.push(A.gDBView.rowCount>0,A.document.querySelectorAll('#ol-requete .ol-critere-croix').length);
   c.click();await attendre(()=>P.state=='open');o.push(P.querySelector('.ol-recente').textContent,de.value);P.querySelector('.ol-options-lien').click();P.hidePopup();A.document.querySelector('.ol-quitter').click();await z(600);o.push(c.value);return o.join('|')""")
-controle("recherche : panneau sous le champ", r == "from:camille since:30d is:unread|from:camille since:30d|true|2|from:camille since:30d|camille|", r)
+controle("recherche : panneau sous le champ", r == "rgb(255, 255, 255)|from:camille since:30d is:unread|from:camille since:30d|true|2|from:camille since:30d|camille|", r)
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',1);await z(1500)")
 photo(m, "3-sombre", "messenger.xhtml")
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',0);await z(800)")

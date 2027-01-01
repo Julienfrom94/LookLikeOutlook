@@ -743,9 +743,11 @@ var creerPanneauRecherche = (win, t, { html, barre, champ, mots, langueDates }) 
   const cases = html("div", "ol-options-cases");
   const etat = e => x => x.etat == e;
   const moi = cle => x => x.champ == cle && x.moi;
+  const pieceJointe = caseACocher(t("srHasFile"), etat("pj"), `${mots.pj}:${mots.oui}`);
+  pieceJointe.classList.add("ol-avec-trombone");
   cases.append(
     caseACocher(t("spUnread"), etat("nonlu"), `${mots.est}:${mots.nonlu}`),
-    caseACocher(t("srHasFile"), etat("pj"), `${mots.pj}:${mots.oui}`),
+    pieceJointe,
     caseACocher(t("spFlagged"), etat("suivi"), `${mots.est}:${mots.suivi}`),
     caseACocher(t("highImportance"), etat("haute"), `${mots.est}:${mots.haute}`),
     caseACocher(t("spToMe"), moi("a"), `${mots.a}:${mots.moi}`),
