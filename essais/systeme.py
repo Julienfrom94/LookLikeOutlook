@@ -152,6 +152,13 @@ v = json.loads(r) if not r.startswith("ERR") else {"o": [[0, -99]], "cite": Fals
 controle("rédaction : ruban sans chevauchement", all(x[1] >= -1 for x in v["o"]), r)
 controle("rédaction : bloc De / Envoyé / À", v["cite"])
 photo(m, "4-redaction", "messengercompose.xhtml")
+r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrentEditor(),b=e.document.body,o=[];const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);
+  const taper=async s=>{for(const x of s){tip.beginInputTransactionForTests(c);const k=new c.KeyboardEvent('',x=='\\n'?{key:'Enter',code:'Enter',keyCode:13}:{key:x});tip.keydown(k);tip.keyup(k);await z(5)}};
+  c.document.getElementById('messageEditor').focus();const debut=()=>{const p=e.document.createElement('p');p.append(e.document.createElement('br'));e.insertNode(p,b,0);e.selection.collapse(p,0)};const puces=()=>[...b.querySelectorAll('li')].map(x=>x.textContent).join();
+  debut();await taper('- un\\ndeux\\n\\nfin');o.push(puces(),b.querySelector('ul').nextElementSibling.textContent);b.querySelector('ul').remove();
+  debut();await taper('- un\\n');e.undo(1);await taper('suite');o.push(puces(),b.firstElementChild.textContent,b.children[1].textContent);
+  Services.prefs.setBoolPref('extensions.modernribbon.pucesAuto',false);debut();await taper('- un\\ndeux');o.push(puces());Services.prefs.clearUserPref('extensions.modernribbon.pucesAuto');return o.join('|')""")
+controle("rédaction : puces automatiques", r == "un,deux|fin||- un|suite|", r)
 r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');for(let i=0;i<60&&p.state!='open';i++)await z(100);const s=p.state;p.hidePopup();c.gContentChanged=false;c.close();return s""")
 controle("fenêtre Police", r == "open", r)
 

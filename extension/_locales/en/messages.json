@@ -1252,5 +1252,14 @@
   },
   "tabMessage": {
     "message": "Message"
+  },
+  "optWriting": {
+    "message": "Writing"
+  },
+  "optBullets": {
+    "message": "Start a bulleted list when a line begins with a hyphen and a space (“- text”, then Enter)"
+  },
+  "optBulletsNote": {
+    "message": "To keep the hyphen just once, undo right afterwards (Ctrl+Z, or Cmd+Z on a Mac)."
   }
 }

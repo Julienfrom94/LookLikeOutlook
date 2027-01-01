@@ -29,6 +29,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 - A full ribbon, font and paragraph windows, emoji search, and attachments above the text.
 - Picture tools: borders, shadows, cropping, rotation and resizing.
 - A From / Sent / To / Subject block above the original message when you reply or forward.
+- Type `- text` and press Enter to start a bulleted list. Undo brings the hyphen back.
 
 **Calendar**
 - Click an event to see its details, join the video call or answer the invitation. Drag across the grid to create one.
@@ -51,10 +52,11 @@ To update, save your open drafts, install the newer file the same way, then rest
 
 ## Settings
 
-Two settings change the messages you send. You can turn them off in **Add-ons and Themes → LookLikeOutlook**:
+Three settings change the messages you send. You can turn them off in **Add-ons and Themes → LookLikeOutlook**:
 
 - the From / Sent / To / Subject block in replies and forwards;
-- leaving out the `-- ` line above the signature.
+- leaving out the `-- ` line above the signature;
+- starting a bulleted list when a line begins with a hyphen and a space.
 
 Disabling or removing the add-on gives you Thunderbird's own look and settings back. The tags, flags and tasks you created are kept.
 
@@ -92,7 +94,7 @@ This is an independent project. It is not affiliated with or endorsed by Microso
 LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel, en clair et en sombre.
 
 - **Courrier :** ruban classique ou simplifié, pastilles des expéditeurs, conversations, catégories de couleur, suivi avec échéance, importance.
-- **Rédaction :** ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses et les transferts.
+- **Rédaction :** ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses et les transferts, puces automatiques (`- texte`, puis Entrée).
 - **Agenda :** fiche de l'évènement au clic, création en glissant la souris, fenêtre de réunion avec Assistant Planification et Suivi, disponibilités d'Outlook, cartes claires pour les invitations et les réponses reçues.
 - **Langues :** français, anglais, allemand, italien, espagnol, russe et chinois simplifié.
 
@@ -104,7 +106,7 @@ LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel,
 
 Thunderbird prévient que l'extension a un accès complet à l'ordinateur : c'est le cas de toutes celles qui modifient ses fenêtres. LookLikeOutlook n'envoie aucune donnée. Pour mettre à jour : enregistre tes brouillons ouverts, installe le nouveau fichier de la même façon, puis redémarre Thunderbird.
 
-Deux réglages changent les mails envoyés : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, et la ligne `-- ` retirée au-dessus de la signature. Ils se désactivent dans la page de l'extension. Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
+Trois réglages changent les mails envoyés : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature et les puces automatiques. Ils se désactivent dans la page de l'extension. Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
 
 **Testé** avec Thunderbird 162, la bêta 163 et des comptes d'essai, surtout sur Mac. Sous Windows et Linux, un test automatique vérifie les fenêtres principales à chaque version. L'allemand, l'italien, l'espagnol, le russe et le chinois n'ont pas été relus par des personnes dont c'est la langue.
 

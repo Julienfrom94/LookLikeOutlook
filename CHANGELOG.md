@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.0 (not released yet)
+
+**New**
+- Automatic bullets: type `- text` and press Enter, and the line becomes a bulleted list. Undo right afterwards brings the hyphen back. A tick box on the add-on's page turns this off.
+
 ## 3.9.1 (2027-01-01)
 
 Prepared for the Thunderbird add-ons catalogue. No change in behaviour.

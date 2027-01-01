@@ -54,6 +54,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Full formatting ribbon, Font and Paragraph windows, emoji search, and attachments above the text.</li>
 <li>Picture tools: border, shadow, crop, rotate, resize and alt text.</li>
 <li>Replies and forwards show the original message under a From / Sent / To / Subject block.</li>
+<li>Automatic bullets: type a hyphen, a space and some text, then press Enter.</li>
 </ul>
 
 <b>Calendar</b>
@@ -67,7 +68,7 @@ Contacts and tasks follow the same style.
 
 <b>What it changes in Thunderbird</b>
 <ul>
-<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, and no "-- " line above your signature. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
+<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, no "-- " line above your signature, and automatic bullets. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
 <li>Display: colours, icons, toolbar, message font, double-click opens a message in a new window, event location shown in the calendar. Other colour themes have no effect while the add-on is active.</li>
 </ul>
 Turning the add-on off gives you back Thunderbird's own look and settings. The tags, flags and tasks you created are kept.
@@ -131,12 +132,12 @@ A restyling of Thunderbird's own windows: main window, message window, compose, 
 WHY AN EXPERIMENT
 Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
 I know the guidelines prefer small Experiments with the logic in the WebExtension. Here almost all the code builds or adjusts elements inside Thunderbird's own documents, so it has to run there. It is split into one file per area (see below). I am ready to restructure parts of it if you tell me which ones matter to you.
-The API exposed to the options page has two functions, "lire" (read) and "ecrire" (write), limited by the schema to two named booleans.
+The API exposed to the options page has two functions, "lire" (read) and "ecrire" (write), limited by the schema to three named booleans.
 
 WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
 - api/ruban.js: main ribbon. api/conversations.js: conversations. api/signes.js: tags, follow-up, context menus.
-- api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools.
+- api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/theme.js: colours.
 Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture in English, with the meaning of the French names. I can translate any part you need.
@@ -147,7 +148,7 @@ POINTS YOU MAY WANT TO CHECK
 - nsIProcess: used once, in habillerContacts (api/outlook.js), on macOS only. When the user clicks "Edit in Contacts" on a card of the system address book, or double-clicks it, /usr/bin/open receives an addressbook:// link with the card's identifier.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
 - Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
-- Changes to sent messages: the header block in replies and forwards, and the signature separator. Both are described in the listing and can be turned off on the options page.
+- Changes to sent messages: the header block in replies and forwards, the signature separator, and automatic bullets. All three are described in the listing and can be turned off on the options page.
 - Cleanup: every change to a window has an undo function, run on shutdown in reverse order. The automatic test disables the add-on and checks that no element of it is left.
 
 HOW TO TEST (about 5 minutes, any profile with one mail account)
@@ -160,7 +161,7 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 7. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 17 checks in a throwaway profile. 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 18 checks in a throwaway profile (17 in 3.9.1). 3.9.1 passes on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "experiment_apis" and "browser.modernRibbon" are reported because of the Experiment.
@@ -212,6 +213,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Ruban de mise en forme complet, fenêtres Police et Paragraphe, recherche d’emojis, pièces jointes au-dessus du texte.</li>
 <li>Outils d’image : bordure, ombre, rognage, rotation, taille et texte de remplacement.</li>
 <li>Les réponses et les transferts montrent le message d’origine sous un bloc De / Envoyé / À / Objet.</li>
+<li>Puces automatiques : tapez un tiret, une espace et du texte, puis appuyez sur Entrée.</li>
 </ul>
 
 <b>Agenda</b>
@@ -225,7 +227,7 @@ Les contacts et les tâches suivent le même style.
 
 <b>Ce que l’extension change dans Thunderbird</b>
 <ul>
-<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, et la ligne « -- » retirée au-dessus de la signature. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
+<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne « -- » retirée au-dessus de la signature, et les puces automatiques. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
 <li>L’affichage : couleurs, icônes, barre d’outils, police des messages, ouverture dans une nouvelle fenêtre au double-clic, lieu des évènements dans l’agenda. Les autres thèmes de couleur sont sans effet tant que l’extension est active.</li>
 </ul>
 Désactiver l’extension rend à Thunderbird son aspect et ses réglages. Les étiquettes, les suivis et les tâches que vous avez créés sont conservés.

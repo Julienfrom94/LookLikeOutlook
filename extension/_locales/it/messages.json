@@ -1252,5 +1252,14 @@
   },
   "tabMessage": {
     "message": "Messaggio"
+  },
+  "optWriting": {
+    "message": "Scrittura"
+  },
+  "optBullets": {
+    "message": "Creare un elenco puntato quando una riga inizia con un trattino e uno spazio (“- testo”, poi Invio)"
+  },
+  "optBulletsNote": {
+    "message": "Per mantenere il trattino una sola volta, annulla subito dopo (Ctrl+Z, o Cmd+Z su Mac)."
   }
 }

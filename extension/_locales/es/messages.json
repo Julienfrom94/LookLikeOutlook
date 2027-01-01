@@ -1252,5 +1252,14 @@
   },
   "tabMessage": {
     "message": "Mensaje"
+  },
+  "optWriting": {
+    "message": "Redacción"
+  },
+  "optBullets": {
+    "message": "Crear una lista con viñetas cuando una línea empieza por un guion y un espacio («- texto» y luego Intro)"
+  },
+  "optBulletsNote": {
+    "message": "Para conservar el guion solo esta vez, deshaga justo después (Ctrl+Z, o Cmd+Z en Mac)."
   }
 }

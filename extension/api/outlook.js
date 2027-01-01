@@ -1648,6 +1648,7 @@ function habillerRedaction(win, annuler) {
     annuler.push(adoucirReperes(win));
     if (win.gMsgCompose.composeHTML) {
       menus.images.brancher();
+      annuler.push(charge.brancherPuces(win));
     }
   };
   annuler.push(
@@ -1881,7 +1882,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "conversations.js", "evenement.js", "invitation.js", "ruban.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "conversations.js", "evenement.js", "invitation.js", "ruban.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);
@@ -2178,7 +2179,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
   }
 
   getAPI() {
-    const cles = { citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS };
+    const cles = { citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS, puces: charge.PREF_PUCES };
     return {
       modernRibbon: {
         lire: async () => Object.fromEntries(Object.entries(cles).map(([nom, pref]) => [nom, Services.prefs.getBoolPref(pref, true)])),

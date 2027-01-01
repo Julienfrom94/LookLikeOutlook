@@ -1252,5 +1252,14 @@
   },
   "tabMessage": {
     "message": "Message"
+  },
+  "optWriting": {
+    "message": "Rédaction"
+  },
+  "optBullets": {
+    "message": "Créer une liste à puces quand une ligne commence par un tiret et une espace (« - texte », puis Entrée)"
+  },
+  "optBulletsNote": {
+    "message": "Pour garder le tiret une seule fois, annulez juste après (Ctrl+Z, ou Cmd+Z sur Mac)."
   }
 }

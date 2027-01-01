@@ -1252,5 +1252,14 @@
   },
   "tabMessage": {
     "message": "Nachricht"
+  },
+  "optWriting": {
+    "message": "Verfassen"
+  },
+  "optBullets": {
+    "message": "Eine Aufzählung beginnen, wenn eine Zeile mit Bindestrich und Leerzeichen anfängt („- Text“, dann Eingabetaste)"
+  },
+  "optBulletsNote": {
+    "message": "Um den Bindestrich nur dieses Mal zu behalten, machen Sie den Schritt direkt danach rückgängig (Strg+Z, auf dem Mac Cmd+Z)."
   }
 }

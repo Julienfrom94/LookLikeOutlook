@@ -1252,5 +1252,14 @@
   },
   "tabMessage": {
     "message": "邮件"
+  },
+  "optWriting": {
+    "message": "撰写"
+  },
+  "optBullets": {
+    "message": "当一行以连字符和空格开头时创建项目符号列表（输入“- 文本”后按 Enter）"
+  },
+  "optBulletsNote": {
+    "message": "如果只想这一次保留连字符，请立即撤销（Ctrl+Z，Mac 上为 Cmd+Z）。"
   }
 }

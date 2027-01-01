@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.9.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.10.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -50,6 +50,7 @@
 - Palettes de couleurs, tableau choisi dans une grille, lien, et recherche parmi les emojis dans la langue de l'interface.
 - **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
 - **Réponses et transferts :** bloc De / Envoyé / À / Cc / Objet au-dessus du message d'origine, et curseur au-dessus. Cela ne concerne que les messages en HTML.
+- **Puces automatiques :** une ligne qui commence par un tiret et une espace devient une liste à puces quand on appuie sur Entrée. Annuler rend le tiret. Le texte cité, les listes existantes et les messages en texte brut ne sont pas touchés.
 
 ### Agenda
 
@@ -99,6 +100,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 |---|---|---|
 | `reponseEnTete` | Bloc De / Envoyé / À / Objet (case dans la page de l'extension) | Reste |
 | `sansTirets` | Ligne « -- » retirée (case dans la page de l'extension) | Reste |
+| `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Forme des rubans | Effacé |
@@ -107,7 +109,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 
 ### Messages envoyés
 
-Deux changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, et la ligne « -- » retirée.
+Trois changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, la ligne « -- » retirée et les puces automatiques.
 
 ### Données créées par la personne
 
@@ -165,6 +167,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/signes.js` | Catégories, suivi, importance, menus du clic droit |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
+| `api/puces.js` | Puces automatiques |
 | `api/agenda.js` | Vues de l'agenda, disponibilités, création en glissant |
 | `api/fiche.js` | Fiche d'un évènement |
 | `api/evenement.js` | Fenêtre de réunion et périodicité |
@@ -174,8 +177,8 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `agenda.css`, `agenda-contacts.css` | Agenda, fenêtre de réunion, contacts |
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
-| `options/` | Page de réglages (deux cases) |
-| `_locales/` | Textes, 413 par langue |
+| `options/` | Page de réglages (trois cases) |
+| `_locales/` | Textes, 416 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -201,7 +204,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 17 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. Il fait 18 contrôles :
 
 1. installation ;
 2. boîte de réception ;
@@ -209,17 +212,18 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 4. conversation ;
 5. ruban de rédaction sans chevauchement, à quatre largeurs ;
 6. bloc De / Envoyé / À ;
-7. fenêtre Police ;
-8. clic droit : étiquette, suivi, importance ;
-9. création en glissant dans l'agenda ;
-10. participants ;
-11. Assistant Planification ;
-12. périodicité ;
-13. fiche d'un évènement ;
-14. série qui garde ses données ;
-15. regroupement accordé au réglage de Thunderbird ;
-16. désactivation sans trace ;
-17. aucune erreur de l'extension dans la console.
+7. puces automatiques ;
+8. fenêtre Police ;
+9. clic droit : étiquette, suivi, importance ;
+10. création en glissant dans l'agenda ;
+11. participants ;
+12. Assistant Planification ;
+13. périodicité ;
+14. fiche d'un évènement ;
+15. série qui garde ses données ;
+16. regroupement accordé au réglage de Thunderbird ;
+17. désactivation sans trace ;
+18. aucune erreur de l'extension dans la console.
 
 Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Windows, sous Windows à 150 % et sous Linux. Les photos sont jointes au résultat.
 
@@ -227,6 +231,7 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.10.0 | 18 sur 18 |
 | macOS | 162.0 | 3.9.1 | 17 sur 17 |
 | macOS | 163.0b4 (bêta) | 3.9.1 | 17 sur 17 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.9.1 | Réussi |
