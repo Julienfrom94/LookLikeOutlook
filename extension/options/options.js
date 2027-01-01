@@ -20,3 +20,4 @@ browser.modernRibbon.lire().then(valeurs => {
   delai.addEventListener("change", () => browser.modernRibbon.ecrire("delai", Number(delai.value)));
 });
 document.getElementById("accueil").addEventListener("click", () => browser.modernRibbon.accueil());
+document.getElementById("couleurs").addEventListener("click", () => browser.modernRibbon.couleurs());

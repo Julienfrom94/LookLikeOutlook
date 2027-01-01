@@ -1837,5 +1837,101 @@
   },
   "welAgain": {
     "message": "Revoir la page d’accueil"
+  },
+  "optColors": {
+    "message": "Couleurs"
+  },
+  "optColorsNote": {
+    "message": "Thunderbird passe du clair au sombre en même temps que l’ordinateur. Pour rester toujours en clair ou en sombre, activez le thème Clair ou Sombre de Thunderbird dans Modules complémentaires et thèmes."
+  },
+  "themeMist": {
+    "message": "Brume"
+  },
+  "themeSand": {
+    "message": "Sable"
+  },
+  "optColorsOpen": {
+    "message": "Choisir les couleurs…"
+  },
+  "colLight": {
+    "message": "En clair"
+  },
+  "colDark": {
+    "message": "En sombre"
+  },
+  "colMine": {
+    "message": "Personnalisé"
+  },
+  "colFrom": {
+    "message": "Partir du thème"
+  },
+  "colReset": {
+    "message": "Remettre la couleur du thème de départ"
+  },
+  "colHard": {
+    "message": "Difficile à lire : $1"
+  },
+  "colOn": {
+    "message": "« $1 » sur « $2 »"
+  },
+  "colCode": {
+    "message": "Code de la couleur : $1"
+  },
+  "colBack": {
+    "message": "Fonds"
+  },
+  "colText": {
+    "message": "Textes et traits"
+  },
+  "colAccent": {
+    "message": "Couleurs vives"
+  },
+  "colFrame": {
+    "message": "Haut de la fenêtre et barre de gauche"
+  },
+  "colPanes": {
+    "message": "Dossiers et contour des volets"
+  },
+  "colPaper": {
+    "message": "Ruban, liste, messages et menus"
+  },
+  "colHover": {
+    "message": "Ligne sous la souris"
+  },
+  "colSelected": {
+    "message": "Ligne sélectionnée"
+  },
+  "colFlagged": {
+    "message": "Message à suivre"
+  },
+  "colInk": {
+    "message": "Texte"
+  },
+  "colGrey": {
+    "message": "Texte secondaire"
+  },
+  "colIcons": {
+    "message": "Icônes"
+  },
+  "colLines": {
+    "message": "Traits et contours"
+  },
+  "colMain": {
+    "message": "Liens, onglet actif, non lus"
+  },
+  "colButton": {
+    "message": "Boutons pleins (Envoyer, OK)"
+  },
+  "colRed": {
+    "message": "Drapeau, retard, importance"
+  },
+  "colGreen": {
+    "message": "Archiver, terminé"
+  },
+  "colViolet": {
+    "message": "Répondre"
+  },
+  "colAmber": {
+    "message": "Avertissements"
   }
 }

@@ -46,6 +46,12 @@
         "type": "function",
         "async": true,
         "parameters": []
+      },
+      {
+        "name": "couleurs",
+        "type": "function",
+        "async": true,
+        "parameters": []
       }
     ]
   }

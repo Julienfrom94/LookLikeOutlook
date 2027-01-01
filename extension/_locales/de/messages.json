@@ -1837,5 +1837,101 @@
   },
   "welAgain": {
     "message": "Willkommensseite erneut anzeigen"
+  },
+  "optColors": {
+    "message": "Farben"
+  },
+  "optColorsNote": {
+    "message": "Thunderbird wechselt zusammen mit dem Computer zwischen Hell und Dunkel. Um immer bei einem zu bleiben, aktivieren Sie unter Add-ons und Themes das Thunderbird-Theme Hell oder Dunkel."
+  },
+  "themeMist": {
+    "message": "Nebel"
+  },
+  "themeSand": {
+    "message": "Sand"
+  },
+  "optColorsOpen": {
+    "message": "Farben auswählen…"
+  },
+  "colLight": {
+    "message": "Hell"
+  },
+  "colDark": {
+    "message": "Dunkel"
+  },
+  "colMine": {
+    "message": "Eigene"
+  },
+  "colFrom": {
+    "message": "Ausgehen von"
+  },
+  "colReset": {
+    "message": "Farbe des Ausgangsthemas wiederherstellen"
+  },
+  "colHard": {
+    "message": "Schwer lesbar: $1"
+  },
+  "colOn": {
+    "message": "„$1“ auf „$2“"
+  },
+  "colCode": {
+    "message": "Farbcode: $1"
+  },
+  "colBack": {
+    "message": "Hintergründe"
+  },
+  "colText": {
+    "message": "Text und Linien"
+  },
+  "colAccent": {
+    "message": "Akzente"
+  },
+  "colFrame": {
+    "message": "Oberer Rand und linke Leiste"
+  },
+  "colPanes": {
+    "message": "Ordner und Umgebung der Bereiche"
+  },
+  "colPaper": {
+    "message": "Menüband, Liste, Nachrichten und Menüs"
+  },
+  "colHover": {
+    "message": "Zeile unter dem Mauszeiger"
+  },
+  "colSelected": {
+    "message": "Ausgewählte Zeile"
+  },
+  "colFlagged": {
+    "message": "Nachricht zur Nachverfolgung"
+  },
+  "colInk": {
+    "message": "Text"
+  },
+  "colGrey": {
+    "message": "Nebentext"
+  },
+  "colIcons": {
+    "message": "Symbole"
+  },
+  "colLines": {
+    "message": "Linien und Rahmen"
+  },
+  "colMain": {
+    "message": "Links, aktive Registerkarte, Ungelesenes"
+  },
+  "colButton": {
+    "message": "Gefüllte Schaltflächen (Senden, OK)"
+  },
+  "colRed": {
+    "message": "Kennzeichnung, überfällig, Wichtigkeit"
+  },
+  "colGreen": {
+    "message": "Archivieren, erledigt"
+  },
+  "colViolet": {
+    "message": "Antworten"
+  },
+  "colAmber": {
+    "message": "Warnungen"
   }
 }

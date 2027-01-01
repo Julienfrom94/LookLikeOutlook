@@ -313,6 +313,38 @@ welSend|Messages que vous envoyez|Messages you send|Messaggi inviati|Nachrichten
 welLater|Ces réglages sont dans Modules complémentaires et thèmes, LookLikeOutlook.|These settings are in Add-ons and Themes, LookLikeOutlook.|Queste impostazioni sono in Componenti aggiuntivi e temi, LookLikeOutlook.|Diese Einstellungen finden Sie unter Add-ons und Themes, LookLikeOutlook.|Estos ajustes están en Complementos y temas, LookLikeOutlook.|Эти настройки находятся в разделе «Дополнения и темы», LookLikeOutlook.|这些设置位于“附加组件和主题”中的 LookLikeOutlook。
 welStart|Commencer|Get started|Inizia|Los geht’s|Empezar|Начать|开始使用
 welAgain|Revoir la page d’accueil|Show the welcome page again|Mostra di nuovo la pagina di benvenuto|Willkommensseite erneut anzeigen|Volver a mostrar la página de bienvenida|Показать страницу приветствия ещё раз|再次显示欢迎页
+optColors|Couleurs|Colors|Colori|Farben|Colores|Цвета|颜色
+optColorsNote|Thunderbird passe du clair au sombre en même temps que l’ordinateur. Pour rester toujours en clair ou en sombre, activez le thème Clair ou Sombre de Thunderbird dans Modules complémentaires et thèmes.|Thunderbird switches between light and dark along with your computer. To stay in one of them, enable Thunderbird’s Light or Dark theme in Add-ons and Themes.|Thunderbird passa dal chiaro allo scuro insieme al computer. Per restare sempre in uno dei due, attiva il tema Chiaro o Scuro di Thunderbird in Componenti aggiuntivi e temi.|Thunderbird wechselt zusammen mit dem Computer zwischen Hell und Dunkel. Um immer bei einem zu bleiben, aktivieren Sie unter Add-ons und Themes das Thunderbird-Theme Hell oder Dunkel.|Thunderbird cambia entre claro y oscuro a la vez que el equipo. Para quedarse siempre en uno, active el tema Claro u Oscuro de Thunderbird en Complementos y temas.|Thunderbird переключается между светлым и тёмным видом вместе с компьютером. Чтобы всегда оставаться в одном из них, включите светлую или тёмную тему Thunderbird в разделе «Дополнения и темы».|Thunderbird 会随电脑在浅色和深色之间切换。若要始终保持其中一种，请在“附加组件和主题”中启用 Thunderbird 的浅色或深色主题。
+themeMist|Brume|Mist|Nebbia|Nebel|Bruma|Туман|薄雾
+themeSand|Sable|Sand|Sabbia|Sand|Arena|Песок|沙色
+optColorsOpen|Choisir les couleurs…|Choose colors…|Scegli i colori…|Farben auswählen…|Elegir colores…|Выбрать цвета…|选择颜色…
+colLight|En clair|Light|Chiaro|Hell|Claro|Светлый вид|浅色
+colDark|En sombre|Dark|Scuro|Dunkel|Oscuro|Тёмный вид|深色
+colMine|Personnalisé|Custom|Colori propri|Eigene|Colores propios|Свои цвета|自定义
+colFrom|Partir du thème|Start from|Parti dal tema|Ausgehen von|Partir del tema|Взять за основу|基于主题
+colReset|Remettre la couleur du thème de départ|Restore the starting theme’s color|Ripristina il colore del tema di partenza|Farbe des Ausgangsthemas wiederherstellen|Restaurar el color del tema de partida|Вернуть цвет исходной темы|恢复所基于主题的颜色
+colHard|Difficile à lire : $1|Hard to read: $1|Difficile da leggere: $1|Schwer lesbar: $1|Difícil de leer: $1|Плохо читается: $1|难以辨认：$1
+colOn|« $1 » sur « $2 »|“$1” on “$2”|“$1” su “$2”|„$1“ auf „$2“|«$1» sobre «$2»|«$1» на фоне «$2»|“$1”位于“$2”上
+colCode|Code de la couleur : $1|Color code: $1|Codice del colore: $1|Farbcode: $1|Código del color: $1|Код цвета: $1|颜色代码：$1
+colBack|Fonds|Backgrounds|Sfondi|Hintergründe|Fondos|Фон|背景
+colText|Textes et traits|Text and lines|Testo e linee|Text und Linien|Texto y líneas|Текст и линии|文本和线条
+colAccent|Couleurs vives|Accents|Colori vivaci|Akzente|Colores vivos|Яркие цвета|强调色
+colFrame|Haut de la fenêtre et barre de gauche|Top of the window and left bar|Parte superiore e barra a sinistra|Oberer Rand und linke Leiste|Parte superior y barra izquierda|Верх окна и левая панель|窗口顶部和左侧栏
+colPanes|Dossiers et contour des volets|Folders and around the panes|Cartelle e contorno dei riquadri|Ordner und Umgebung der Bereiche|Carpetas y contorno de los paneles|Папки и фон вокруг областей|文件夹和窗格四周
+colPaper|Ruban, liste, messages et menus|Ribbon, list, messages and menus|Barra multifunzione, elenco, messaggi e menu|Menüband, Liste, Nachrichten und Menüs|Cinta, lista, mensajes y menús|Лента, список, письма и меню|功能区、列表、邮件和菜单
+colHover|Ligne sous la souris|Row under the pointer|Riga sotto il puntatore|Zeile unter dem Mauszeiger|Fila bajo el puntero|Строка под указателем|指针所在的行
+colSelected|Ligne sélectionnée|Selected row|Riga selezionata|Ausgewählte Zeile|Fila seleccionada|Выбранная строка|选中的行
+colFlagged|Message à suivre|Flagged message|Messaggio da completare|Nachricht zur Nachverfolgung|Mensaje con seguimiento|Письмо к исполнению|待跟进的邮件
+colInk|Texte|Text|Testo|Text|Texto|Текст|文本
+colGrey|Texte secondaire|Secondary text|Testo secondario|Nebentext|Texto secundario|Второстепенный текст|次要文本
+colIcons|Icônes|Icons|Icone|Symbole|Iconos|Значки|图标
+colLines|Traits et contours|Lines and borders|Linee e bordi|Linien und Rahmen|Líneas y bordes|Линии и границы|线条和边框
+colMain|Liens, onglet actif, non lus|Links, active tab, unread|Link, scheda attiva, da leggere|Links, aktive Registerkarte, Ungelesenes|Vínculos, pestaña activa, no leídos|Ссылки, активная вкладка, непрочитанное|链接、活动选项卡、未读
+colButton|Boutons pleins (Envoyer, OK)|Solid buttons (Send, OK)|Pulsanti pieni (Invia, OK)|Gefüllte Schaltflächen (Senden, OK)|Botones rellenos (Enviar, Aceptar)|Залитые кнопки (Отправить, ОК)|实心按钮（发送、确定）
+colRed|Drapeau, retard, importance|Flag, overdue, importance|Contrassegno, scaduto, priorità|Kennzeichnung, überfällig, Wichtigkeit|Marca, atraso, importancia|Флажок, просрочено, важность|标志、逾期、重要性
+colGreen|Archiver, terminé|Archive, done|Archivia, completato|Archivieren, erledigt|Archivar, completado|Архив, выполнено|存档、已完成
+colViolet|Répondre|Reply|Rispondi|Antworten|Responder|Ответить|答复
+colAmber|Avertissements|Warnings|Avvisi|Warnungen|Advertencias|Предупреждения|警告
 """
 for i,l in enumerate(L):
     f=D/l/"messages.json"; d=json.loads(f.read_text())

@@ -56,7 +56,7 @@
 :root:is(#calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]:not([id$="-inner"])) button:not([disabled], .plain):hover { background-color: var(--ol-survol) !important; }
 /* Jours choisis de la répétition */
 :root:is(#calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]:not([id$="-inner"])) button:is([checked], [checked="true"]):not([disabled], [default], [checked="false"]) { border-color: var(--ol-bleu) !important; background-color: var(--ol-bleu-clair) !important; color: var(--ol-bleu) !important; font-weight: 600; }
-:root:is(#calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]:not([id$="-inner"])) button[default]:not([disabled]) { border-color: var(--ol-bouton) !important; background-color: var(--ol-bouton) !important; color: #ffffff !important; font-weight: 600; }
+:root:is(#calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]:not([id$="-inner"])) button[default]:not([disabled]) { border-color: var(--ol-bouton) !important; background-color: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; font-weight: 600; }
 :root:is(#calendar-summary-dialog, #calendar-event-summary-dialog, #calendar-task-summary-dialog, [id^="calendar-event-dialog-"]:not([id$="-inner"])) button[default]:not([disabled]):hover { background-color: var(--ol-bouton-fonce) !important; }
 
 /* ---------- Évènement et tâche : la fenêtre ---------- */
@@ -89,7 +89,7 @@
 }
 :root[windowtype="Calendar:EventDialog"] #event-toolbar > toolbarbutton:not([disabled]):hover { background-color: var(--ol-fond) !important; }
 :root[windowtype="Calendar:EventDialog"] #event-toolbar > toolbarbutton .toolbarbutton-icon { margin-inline: 0 6px !important; }
-:root[windowtype="Calendar:EventDialog"] #event-toolbar > :is(#button-saveandclose, #button-save) { margin-inline-end: 6px !important; padding-inline: 12px 14px !important; background: var(--ol-bouton) !important; color: #ffffff !important; stroke: #ffffff !important; font-weight: 600 !important; }
+:root[windowtype="Calendar:EventDialog"] #event-toolbar > :is(#button-saveandclose, #button-save) { margin-inline-end: 6px !important; padding-inline: 12px 14px !important; background: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; stroke: var(--ol-sur-bouton) !important; font-weight: 600 !important; }
 :root[windowtype="Calendar:EventDialog"] #event-toolbar > :is(#button-saveandclose, #button-save):not([disabled]):hover { background: var(--ol-bouton-fonce) !important; }
 :root[windowtype="Calendar:EventDialog"] #event-toolbar > :is(#button-saveandclose, #button-save)[disabled] { background: var(--ol-survol) !important; color: var(--ol-bord-fort) !important; stroke: var(--ol-eteint) !important; opacity: 1 !important; }
 :root[windowtype="Calendar:EventDialog"] #event-toolbar > toolbarbutton[type="menu"], :root[windowtype="Calendar:EventDialog"] #event-toolbar > toolbarbutton[wantdropmarker] { padding-inline-end: 24px !important; }
@@ -203,7 +203,7 @@
 #viewContact #detailsBody section#detailsActions { padding-block-end: 16px !important; border-block-end: 1px solid var(--ol-trait) !important; border-radius: 0 !important; }
 #viewContact #detailsActions button { min-block-size: 32px; margin: 0 8px 0 0 !important; padding-inline-end: 14px !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; background-color: var(--ol-papier) !important; color: var(--ol-encre) !important; font-weight: 400 !important; }
 #viewContact #detailsActions button:hover { background-color: var(--ol-survol) !important; }
-#viewContact #detailsActions #detailsWriteButton { border-color: var(--ol-bleu) !important; background-color: var(--ol-bouton) !important; color: #ffffff !important; stroke: #ffffff !important; font-weight: 600 !important; }
+#viewContact #detailsActions #detailsWriteButton { border-color: var(--ol-bleu) !important; background-color: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; stroke: var(--ol-sur-bouton) !important; font-weight: 600 !important; }
 #viewContact #detailsActions #detailsWriteButton:hover { background-color: var(--ol-bouton-fonce) !important; }
 #viewContact #detailsActions #editButton { margin: 0 !important; padding-inline: 14px !important; }
 #viewContact #detailsBody h2 { margin-block: 0 8px !important; font-size: 1.05rem !important; font-weight: 600 !important; }
@@ -231,7 +231,7 @@
 #cancelEditButton:hover { background-color: var(--ol-survol) !important; }
 
 /* Boutons principaux : le même bleu partout */
-button:is(.button-primary, .primary):not(:disabled) { background-color: var(--ol-bouton) !important; border-color: var(--ol-bouton) !important; color: #ffffff !important; stroke: #ffffff !important; }
+button:is(.button-primary, .primary):not(:disabled) { background-color: var(--ol-bouton) !important; border-color: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; stroke: var(--ol-sur-bouton) !important; }
 button:is(.button-primary, .primary):not(:disabled):hover { background-color: var(--ol-bouton-fonce) !important; }
 
 /* ---------- Évènement : ruban, onglets, assistant de planification, suivi ---------- */
@@ -468,7 +468,7 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
 :root#calendar-event-dialog-inner[ol-evenement] #ol-ev-suivi :is(th, td) { padding: 3px 8px; border: 1px solid var(--ol-trait); text-align: start; }
 :root#calendar-event-dialog-inner[ol-evenement] #ol-ev-suivi th { font-weight: 600; }
 :root#calendar-event-dialog-inner[ol-evenement] #ol-ev-suivi tr > :first-child { inline-size: 40%; }
-:root#calendar-event-dialog-inner[ol-evenement] ::selection { background-color: #0f6cbd; color: #ffffff; }
+:root#calendar-event-dialog-inner[ol-evenement] ::selection { background-color: var(--ol-selection, #0f6cbd); color: var(--ol-sur-bouton); }
 :root#calendar-event-dialog-inner[ol-evenement] #ol-ev-suivi input.ol-ev-saisie { box-sizing: border-box; inline-size: 100%; }
 /* Fenêtre étroite (petit écran, échelle de 150 %) : le ruban se resserre, puis se réduit à ses icônes ; les heures passent à la ligne. */
 @media (max-width: 1000px) {
@@ -534,7 +534,7 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
 #ol-ev-choix .ol-ev-fin { display: flex; justify-content: flex-end; gap: 8px; }
 #ol-ev-choix button { min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
 #ol-ev-choix button:hover { background: var(--ol-survol); }
-#ol-ev-choix button.ol-ev-ok { border-color: var(--ol-bouton) !important; background: var(--ol-bouton) !important; color: #fff !important; }
+#ol-ev-choix button.ol-ev-ok { border-color: var(--ol-bouton) !important; background: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; }
 #ol-ev-choix button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
 
 /* ---------- « Cette occurrence ou toute la série ? » ---------- */

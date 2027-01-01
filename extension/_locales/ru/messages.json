@@ -1837,5 +1837,101 @@
   },
   "welAgain": {
     "message": "Показать страницу приветствия ещё раз"
+  },
+  "optColors": {
+    "message": "Цвета"
+  },
+  "optColorsNote": {
+    "message": "Thunderbird переключается между светлым и тёмным видом вместе с компьютером. Чтобы всегда оставаться в одном из них, включите светлую или тёмную тему Thunderbird в разделе «Дополнения и темы»."
+  },
+  "themeMist": {
+    "message": "Туман"
+  },
+  "themeSand": {
+    "message": "Песок"
+  },
+  "optColorsOpen": {
+    "message": "Выбрать цвета…"
+  },
+  "colLight": {
+    "message": "Светлый вид"
+  },
+  "colDark": {
+    "message": "Тёмный вид"
+  },
+  "colMine": {
+    "message": "Свои цвета"
+  },
+  "colFrom": {
+    "message": "Взять за основу"
+  },
+  "colReset": {
+    "message": "Вернуть цвет исходной темы"
+  },
+  "colHard": {
+    "message": "Плохо читается: $1"
+  },
+  "colOn": {
+    "message": "«$1» на фоне «$2»"
+  },
+  "colCode": {
+    "message": "Код цвета: $1"
+  },
+  "colBack": {
+    "message": "Фон"
+  },
+  "colText": {
+    "message": "Текст и линии"
+  },
+  "colAccent": {
+    "message": "Яркие цвета"
+  },
+  "colFrame": {
+    "message": "Верх окна и левая панель"
+  },
+  "colPanes": {
+    "message": "Папки и фон вокруг областей"
+  },
+  "colPaper": {
+    "message": "Лента, список, письма и меню"
+  },
+  "colHover": {
+    "message": "Строка под указателем"
+  },
+  "colSelected": {
+    "message": "Выбранная строка"
+  },
+  "colFlagged": {
+    "message": "Письмо к исполнению"
+  },
+  "colInk": {
+    "message": "Текст"
+  },
+  "colGrey": {
+    "message": "Второстепенный текст"
+  },
+  "colIcons": {
+    "message": "Значки"
+  },
+  "colLines": {
+    "message": "Линии и границы"
+  },
+  "colMain": {
+    "message": "Ссылки, активная вкладка, непрочитанное"
+  },
+  "colButton": {
+    "message": "Залитые кнопки (Отправить, ОК)"
+  },
+  "colRed": {
+    "message": "Флажок, просрочено, важность"
+  },
+  "colGreen": {
+    "message": "Архив, выполнено"
+  },
+  "colViolet": {
+    "message": "Ответить"
+  },
+  "colAmber": {
+    "message": "Предупреждения"
   }
 }

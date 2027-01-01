@@ -49,7 +49,7 @@ G="mail calendar_ltr people clipboard_task chat settings delete archive arrow_re
 W={(n,16,"regular") for n in VARS.values() if n!="text_grammar_checkmark"}|{("text_grammar_checkmark",20,"regular"),("question_circle",20,"regular")}|{(n,20,"regular") for n in E.values()}|{(n,20,"regular") for n in G}|{("print",32,"light"),("link",32,"light")}|{(n,20,"filled") for n in "mail calendar_ltr people clipboard_task chat settings".split()}|{("flag",16,"filled"),("important",16,"filled"),("arrow_down",16,"filled"),("flash",16,"regular"),("checkmark",16,"filled"),("send",20,"regular"),("mail_inbox",16,"filled"),("dismiss",16,"regular"),("mail_read",16,"regular")}
 # Icônes citées dans le ruban de la fenêtre principale, l'onglet Tâches et les menus ajoutés en 3.16
 W|={("arrow_up",16,"regular"),("edit",16,"regular"),("delete",16,"regular")}
-W|={(n,int(s),k) for f in ("ruban","taches","rapides","bloquer","signature") for n,s,k in re.findall(r'"([a-z_]+)_(\d+)_(regular|light|filled)"',(D/f"api/{f}.js").read_text())}
+W|={(n,int(s),k) for f in ("ruban","taches","rapides","couleurs","bloquer","signature") for n,s,k in re.findall(r'"([a-z_]+)_(\d+)_(regular|light|filled)"',(D/f"api/{f}.js").read_text())}
 def get(t):
     n,s,k=t; f=f"{n}_{s}_{k}"
     x=urllib.request.urlopen(f"https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@{V}/icons/{f}.svg",timeout=20).read().decode()

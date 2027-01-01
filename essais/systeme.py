@@ -202,6 +202,16 @@ controle("recherche : panneau sous le champ", r == "rgb(255, 255, 255)|from:cami
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',1);await z(1500)")
 photo(m, "3-sombre", "messenger.xhtml")
 m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',0);await z(800)")
+COULEURS = """const P=Services.prefs,A=tm.currentAbout3Pane,d=w.document,ouvrir=async()=>{d.querySelector('#ol-ruban [data-nom=optColors]').click();return attendre(()=>d.getElementById('ol-couleurs'))},cliquer=(D,g,v)=>D.querySelector('[name=ol-couleurs-'+g+'][value='+v+']').click();
+  const voir=()=>{const s=A.getComputedStyle(A.document.documentElement);return [s.getPropertyValue('--ol-papier'),s.getPropertyValue('--ol-bleu'),w.matchMedia('(prefers-color-scheme: dark)').matches].join()},o=[];"""
+r = m.js(COULEURS + """const D=await ouvrir();cliquer(D,'theme','sable');await z(400);o.push(voir());cliquer(D,'mode','sombre');await z(400);cliquer(D,'theme','dracula');await z(400);o.push(voir());
+  D.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await z(400);o.push(voir(),P.prefHasUserValue('extensions.modernribbon.themeClair'));return o.join('|')""")
+controle("couleurs : thèmes en direct, puis annuler", r == "#fcfaf5,#0f5ea8,false|#282a36,#bd93f9,true|#ffffff,#0f6cbd,false|false", r)
+r = m.js(COULEURS + """const D=await ouvrir();cliquer(D,'theme','perso');const x=D.querySelector('#ol-co-bleu'),y=D.querySelector('#ol-co-encre');for(let i=0;i<20;i++){x.value='#10'+(50+i)+'41';x.dispatchEvent(new w.Event('input'));await z(10)}await z(300);o.push(voir(),D.querySelector('.ol-co-alerte').hidden);
+  y.value='#eeeeee';y.dispatchEvent(new w.Event('input'));await z(300);o.push(D.querySelector('.ol-co-alerte').hidden,w.getComputedStyle(D).color);y.parentNode.querySelector('button').click();await z(300);o.push(D.querySelector('.ol-co-alerte').hidden)""" + """;return o.join('|')""")
+photo(m, "3b-couleurs", "messenger.xhtml")
+r += m.js(COULEURS + """d.querySelector('#ol-couleurs .ol-d-ok').click();await z(300);o.push('',voir(),P.getStringPref('extensions.modernribbon.paletteClair'));P.clearUserPref('extensions.modernribbon.themeClair');P.clearUserPref('extensions.modernribbon.paletteClair');await z(400);o.push(voir(),d.documentElement.hasAttribute('ol-clair'));return o.join('|')""")
+controle("couleurs : palette personnelle", r == '#ffffff,#106941,false|true|false|rgb(27, 27, 27)|true|#ffffff,#106941,false|{"base":"outlook","couleurs":{"bleu":"#106941"}}|#ffffff,#0f6cbd,false|false', r)
 
 r = m.js("""w.goDoCommand('cmd_reply');const c=await attendre(()=>{const c=Services.wm.getMostRecentWindow('msgcompose');return c?.gMsgCompose?.editor&&c.document.querySelector('.ol-envoyer')&&c});await z(1500);const o=[];const f=c.document.getElementById('FormatToolbar');
   for(const l of [1300,1100,950,800]){c.resizeTo(l,720);await z(500);const v=[...f.querySelectorAll('.toolbarbutton-1,.formatting-button,.ol-r')].filter(x=>x.id!='ol-r-fold'&&x.getBoundingClientRect().width);

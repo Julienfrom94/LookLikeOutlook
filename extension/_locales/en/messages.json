@@ -1837,5 +1837,101 @@
   },
   "welAgain": {
     "message": "Show the welcome page again"
+  },
+  "optColors": {
+    "message": "Colors"
+  },
+  "optColorsNote": {
+    "message": "Thunderbird switches between light and dark along with your computer. To stay in one of them, enable Thunderbird’s Light or Dark theme in Add-ons and Themes."
+  },
+  "themeMist": {
+    "message": "Mist"
+  },
+  "themeSand": {
+    "message": "Sand"
+  },
+  "optColorsOpen": {
+    "message": "Choose colors…"
+  },
+  "colLight": {
+    "message": "Light"
+  },
+  "colDark": {
+    "message": "Dark"
+  },
+  "colMine": {
+    "message": "Custom"
+  },
+  "colFrom": {
+    "message": "Start from"
+  },
+  "colReset": {
+    "message": "Restore the starting theme’s color"
+  },
+  "colHard": {
+    "message": "Hard to read: $1"
+  },
+  "colOn": {
+    "message": "“$1” on “$2”"
+  },
+  "colCode": {
+    "message": "Color code: $1"
+  },
+  "colBack": {
+    "message": "Backgrounds"
+  },
+  "colText": {
+    "message": "Text and lines"
+  },
+  "colAccent": {
+    "message": "Accents"
+  },
+  "colFrame": {
+    "message": "Top of the window and left bar"
+  },
+  "colPanes": {
+    "message": "Folders and around the panes"
+  },
+  "colPaper": {
+    "message": "Ribbon, list, messages and menus"
+  },
+  "colHover": {
+    "message": "Row under the pointer"
+  },
+  "colSelected": {
+    "message": "Selected row"
+  },
+  "colFlagged": {
+    "message": "Flagged message"
+  },
+  "colInk": {
+    "message": "Text"
+  },
+  "colGrey": {
+    "message": "Secondary text"
+  },
+  "colIcons": {
+    "message": "Icons"
+  },
+  "colLines": {
+    "message": "Lines and borders"
+  },
+  "colMain": {
+    "message": "Links, active tab, unread"
+  },
+  "colButton": {
+    "message": "Solid buttons (Send, OK)"
+  },
+  "colRed": {
+    "message": "Flag, overdue, importance"
+  },
+  "colGreen": {
+    "message": "Archive, done"
+  },
+  "colViolet": {
+    "message": "Reply"
+  },
+  "colAmber": {
+    "message": "Warnings"
   }
 }

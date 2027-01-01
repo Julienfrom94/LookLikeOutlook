@@ -1837,5 +1837,101 @@
   },
   "welAgain": {
     "message": "再次显示欢迎页"
+  },
+  "optColors": {
+    "message": "颜色"
+  },
+  "optColorsNote": {
+    "message": "Thunderbird 会随电脑在浅色和深色之间切换。若要始终保持其中一种，请在“附加组件和主题”中启用 Thunderbird 的浅色或深色主题。"
+  },
+  "themeMist": {
+    "message": "薄雾"
+  },
+  "themeSand": {
+    "message": "沙色"
+  },
+  "optColorsOpen": {
+    "message": "选择颜色…"
+  },
+  "colLight": {
+    "message": "浅色"
+  },
+  "colDark": {
+    "message": "深色"
+  },
+  "colMine": {
+    "message": "自定义"
+  },
+  "colFrom": {
+    "message": "基于主题"
+  },
+  "colReset": {
+    "message": "恢复所基于主题的颜色"
+  },
+  "colHard": {
+    "message": "难以辨认：$1"
+  },
+  "colOn": {
+    "message": "“$1”位于“$2”上"
+  },
+  "colCode": {
+    "message": "颜色代码：$1"
+  },
+  "colBack": {
+    "message": "背景"
+  },
+  "colText": {
+    "message": "文本和线条"
+  },
+  "colAccent": {
+    "message": "强调色"
+  },
+  "colFrame": {
+    "message": "窗口顶部和左侧栏"
+  },
+  "colPanes": {
+    "message": "文件夹和窗格四周"
+  },
+  "colPaper": {
+    "message": "功能区、列表、邮件和菜单"
+  },
+  "colHover": {
+    "message": "指针所在的行"
+  },
+  "colSelected": {
+    "message": "选中的行"
+  },
+  "colFlagged": {
+    "message": "待跟进的邮件"
+  },
+  "colInk": {
+    "message": "文本"
+  },
+  "colGrey": {
+    "message": "次要文本"
+  },
+  "colIcons": {
+    "message": "图标"
+  },
+  "colLines": {
+    "message": "线条和边框"
+  },
+  "colMain": {
+    "message": "链接、活动选项卡、未读"
+  },
+  "colButton": {
+    "message": "实心按钮（发送、确定）"
+  },
+  "colRed": {
+    "message": "标志、逾期、重要性"
+  },
+  "colGreen": {
+    "message": "存档、已完成"
+  },
+  "colViolet": {
+    "message": "答复"
+  },
+  "colAmber": {
+    "message": "警告"
   }
 }

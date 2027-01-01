@@ -15,7 +15,7 @@
   --viewHighlightBorderColor: var(--ol-trait) !important;
   --viewTimeBoxColor: var(--ol-gris) !important;
   --viewTodayLabelBackground: var(--ol-bouton) !important;
-  --viewTodayLabelColor: #ffffff !important;
+  --viewTodayLabelColor: var(--ol-sur-bouton) !important;
 }
 
 /* ---------- Barre du haut : Aujourd'hui, flèches, dates, vues ---------- */
@@ -74,10 +74,10 @@
 :is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day::before { content: ""; position: absolute; z-index: -1; inset: 50% auto auto 50%; inline-size: 26px; block-size: 26px; border-radius: 50%; translate: -50% -50%; }
 :is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day:hover::before { background: var(--ol-survol-fond); }
 :is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[selected]::before { background: var(--ol-bleu-clair); }
-:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"] { color: #ffffff !important; font-weight: 600 !important; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"] { color: var(--ol-sur-bouton) !important; font-weight: 600 !important; }
 :is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"]::before { background: var(--ol-bouton); }
 :is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day::after { position: absolute; inset: auto auto 1px 50%; margin: 0 !important; inline-size: 4px !important; block-size: 4px !important; translate: -50% 0; }
-:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"][busy]::after { background-color: #ffffff !important; inset-block-end: 4px; }
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) .minimonth-day[today="true"][busy]::after { background-color: var(--ol-sur-bouton) !important; inset-block-end: 4px; }
 .calendar-list-header { padding-inline: 14px !important; font-weight: 600 !important; }
 #calendar-list > li { position: relative; min-block-size: 32px; margin: 0 !important; padding-inline: 14px 8px !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; }
 #calendar-list > li:hover { background: var(--ol-survol-fond) !important; }
@@ -101,7 +101,7 @@
 .multiday-grid:not(.multiday-grid-rotated) .day-column-heading { padding-block: 6px !important; justify-content: flex-start !important; padding-inline: 10px 4px !important; border-inline: 1px solid transparent !important; border-block: 0 !important; color: var(--ol-encre) !important; font-weight: 400 !important; }
 .day-column-heading > span:not([hidden]) { display: inline-flex; align-items: center; block-size: 28px; }
 .ol-jour { display: inline-grid; place-items: center; min-inline-size: 26px; block-size: 26px; margin-inline-end: 6px; font-weight: 600; font-size: 1.08em; }
-.day-column-today .ol-jour { border-radius: 50%; background: var(--ol-bouton); color: #ffffff; }
+.day-column-today .ol-jour { border-radius: 50%; background: var(--ol-bouton); color: var(--ol-sur-bouton); }
 .day-column-today .day-column-heading { font-weight: 600 !important; }
 .multiday-hour-box { border-color: var(--ol-trait) !important; }
 .multiday-timebar .multiday-hour-box { border-color: transparent !important; }
@@ -169,7 +169,7 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
 #ol-fiche .ol-fi-ligne > div { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; user-select: text; }
 #ol-fiche .ol-fi-signe { margin-block-start: 0.12rem; color: var(--ol-gris); }
 #ol-fiche .ol-fi-gris { color: var(--ol-gris); }
-#ol-fiche .ol-fi-plein { padding: 5px 14px; border: 0; border-radius: 4px; background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+#ol-fiche .ol-fi-plein { padding: 5px 14px; border: 0; border-radius: 4px; background: var(--ol-bouton); color: var(--ol-sur-bouton); font-weight: 600; }
 #ol-fiche .ol-fi-plein:hover { filter: brightness(0.92); }
 #ol-fiche .ol-fi-gens { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
 #ol-fiche .ol-fi-point { display: inline-block; box-sizing: border-box; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border: 1.5px solid var(--ol-bord-fort); border-radius: 50%; }

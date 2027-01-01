@@ -11,3 +11,5 @@ Neither set is a byte-for-byte copy:
 
 - **Icons.** `outils/icones.py` downloads each icon, keeps only its paths and sets the colour so that it follows light and dark mode. Files ending in `_duo.svg` use two colours: they are Fluent icons split into two parts, or drawings made for this project. `carre_16.svg`, `categories_16.svg`, `drapeau_16_duo.svg` and `logo.svg` were drawn for this project.
 - **Emoji.** `outils/emoji.py` keeps the character, name, keywords and group of each emoji, in seven languages. Emoji newer than version 15.1 are left out because some systems cannot draw them.
+
+**Colors.** The Dracula and Nord themes in `extension/api/palettes.js` follow the palettes of [Dracula](https://draculatheme.com) and [Nord](https://www.nordtheme.com), with some values adjusted for contrast. No file from these projects is included.

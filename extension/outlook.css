@@ -23,6 +23,7 @@
   --ol-bouton: #0f6cbd;
   --ol-bouton-fonce: #115ea3;
   --ol-sur-bleu: #ffffff;
+  --ol-sur-bouton: #ffffff;
   --ol-rouge: #c4314b;
   --ol-violet: #8a3ab9;
   --ol-suivi: #fffadb;
@@ -627,12 +628,12 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
   margin: 0;
   border: 0;
   block-size: 32px;
-  color: #ffffff;
+  color: var(--ol-sur-bouton);
   background: var(--ol-bouton) no-repeat;
   font: inherit;
   font-weight: 600;
   -moz-context-properties: stroke;
-  stroke: #ffffff;
+  stroke: var(--ol-sur-bouton);
 }
 :root[ol-redaction] .ol-envoyer { padding: 0 16px 0 38px; background-image: url("resource://modern-ribbon/icons/send_20_regular.svg"); background-position: 12px center; background-size: 18px; }
 :root[ol-redaction] .ol-envoyer-plus { inline-size: 28px; min-inline-size: 0; padding: 0; border-inline-start: 1px solid rgba(255, 255, 255, 0.5); background-image: var(--icon-nav-down); background-position: center; background-size: 14px; }
@@ -937,7 +938,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-options-borne > .ol-champ { flex: 1; min-inline-size: 0; }
 .ol-palette-boite .ol-choix { max-inline-size: 100%; background: var(--ol-papier); padding: 4px 11px; overflow: hidden; border: 1px solid var(--ol-bord); border-radius: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .ol-palette-boite .ol-choix:hover { background: var(--ol-survol); }
-.ol-palette-boite .ol-choix[aria-pressed="true"] { border-color: var(--ol-bouton); background: var(--ol-bouton); color: #ffffff; }
+.ol-palette-boite .ol-choix[aria-pressed="true"] { border-color: var(--ol-bouton); background: var(--ol-bouton); color: var(--ol-sur-bouton); }
 .ol-palette-boite .ol-choix[aria-pressed="true"]:hover { border-color: var(--ol-bouton-fonce); background: var(--ol-bouton-fonce); }
 .ol-avec-trombone::after { content: ""; flex: none; inline-size: 16px; block-size: 16px; margin-inline-start: -2px; background: url("resource://modern-ribbon/icons/attach_16_regular.svg") center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-bleu); }
 #ol-options-mois { align-self: center; inline-size: 260px !important; }
@@ -966,7 +967,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 .ol-aide-note { padding-block-start: 10px; border-block-start: 1px solid var(--ol-trait); }
 .ol-palette-boite .ol-champ-alt { resize: none; }
 .ol-palette-bas { display: flex; gap: 8px; }
-.ol-palette-boite .ol-valider, .ol-rogner .ol-valider { appearance: none; align-self: flex-start; margin: 0; padding: 6px 18px; border: 1px solid var(--ol-bleu); border-radius: 4px; background: var(--ol-bouton); color: #ffffff; font: inherit; font-weight: 600; }
+.ol-palette-boite .ol-valider, .ol-rogner .ol-valider { appearance: none; align-self: flex-start; margin: 0; padding: 6px 18px; border: 1px solid var(--ol-bleu); border-radius: 4px; background: var(--ol-bouton); color: var(--ol-sur-bouton); font: inherit; font-weight: 600; }
 .ol-palette-boite .ol-valider:hover, .ol-rogner .ol-valider:hover { background: var(--ol-bouton-fonce); }
 .ol-palette-boite .ol-secondaire, .ol-rogner .ol-secondaire { appearance: none; margin: 0; padding: 6px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
 .ol-palette-boite .ol-secondaire:hover, .ol-rogner .ol-secondaire:hover { background: var(--ol-survol); }
@@ -1284,7 +1285,7 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 #ol-invitation .ol-inv-mot { margin: 12px 16px 0; padding: 2px 12px; border-inline-start: 3px solid var(--ol-bord); white-space: pre-line; }
 #ol-invitation .ol-inv-corps { display: flex; gap: 16px; padding: 14px 16px; }
 #ol-invitation .ol-inv-date { display: flex; flex: none; flex-direction: column; align-items: center; align-self: flex-start; inline-size: 58px; padding-block-end: 5px; overflow: hidden; border: 1px solid var(--ol-trait); border-radius: 6px; color: var(--ol-gris); font-size: 0.92em; }
-#ol-invitation .ol-inv-date > :first-child { inline-size: 100%; margin-block-end: 3px; padding-block: 2px; background: var(--ol-bouton); color: #fff; text-align: center; }
+#ol-invitation .ol-inv-date > :first-child { inline-size: 100%; margin-block-end: 3px; padding-block: 2px; background: var(--ol-bouton); color: var(--ol-sur-bouton); text-align: center; }
 #ol-invitation .ol-inv-date > strong { color: var(--ol-encre); font-size: 1.9em; font-weight: 600; line-height: 1.15; }
 #ol-invitation .ol-inv-infos { display: flex; flex: 1; flex-direction: column; gap: 7px; min-inline-size: 0; }
 #ol-invitation h2 { margin: 0; font-size: 1.3em; font-weight: 600; overflow-wrap: anywhere; }
@@ -1312,7 +1313,7 @@ notification-message[value="remoteContent"] { --message-bar-background-color: va
 
 /* Texte choisi dans les boîtes de Thunderbird, en sombre : il y échange fond et texte, ce qui devient illisible avec nos couleurs. */
 @media (prefers-color-scheme: dark) {
-  :root[lwt-tree-brighttext] :is(input, textarea)::selection { background-color: #0f6cbd !important; color: #ffffff !important; }
+  :root[lwt-tree-brighttext] :is(input, textarea)::selection { background-color: var(--ol-selection, #0f6cbd) !important; color: var(--ol-sur-bouton) !important; }
 }
 
 /* L'en-tête limité en hauteur par Thunderbird couperait les bandeaux d'importance et de suivi. */

@@ -8,7 +8,7 @@
 #ol-envoi-attente .ol-envoi-compte { margin-inline-end: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
 #ol-envoi-attente button { appearance: none; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
 #ol-envoi-attente button:hover { background: var(--ol-survol); }
-#ol-envoi-attente .ol-envoi-annuler { border-color: var(--ol-bouton); background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+#ol-envoi-attente .ol-envoi-annuler { border-color: var(--ol-bouton); background: var(--ol-bouton); color: var(--ol-sur-bouton); font-weight: 600; }
 #ol-envoi-attente .ol-envoi-annuler:hover { background: var(--ol-bouton-fonce); }
 #ol-envoi-attente button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
 #ol-envoi-attente .ol-envoi-jauge { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 3px; background: var(--ol-bleu); transition: inline-size 200ms linear; }
@@ -34,7 +34,7 @@
 .ol-dialogue button { appearance: none; min-inline-size: 0; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
 .ol-dialogue button:not(:disabled):hover { background-color: var(--ol-survol); }
 .ol-dialogue button:disabled { opacity: 0.45; }
-.ol-dialogue button.ol-d-ok { border-color: var(--ol-bouton); background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+.ol-dialogue button.ol-d-ok { border-color: var(--ol-bouton); background: var(--ol-bouton); color: var(--ol-sur-bouton); font-weight: 600; }
 .ol-dialogue button.ol-d-ok:not(:disabled):hover { background: var(--ol-bouton-fonce); }
 .ol-dialogue button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
 .ol-dialogue .ol-d-bas { display: flex; justify-content: flex-end; gap: 8px; margin-block-start: 4px; }
@@ -119,9 +119,45 @@
 :root#calendar-alarm-dialog button { appearance: none; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font-weight: 400; }
 :root#calendar-alarm-dialog button:not([disabled]):hover { background: var(--ol-survol); }
 :root#calendar-alarm-dialog button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
-:root#calendar-alarm-dialog .alarm-dismiss-button { border-color: var(--ol-bouton); background: var(--ol-bouton) !important; color: #ffffff !important; }
+:root#calendar-alarm-dialog .alarm-dismiss-button { border-color: var(--ol-bouton); background: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; }
 :root#calendar-alarm-dialog .alarm-dismiss-button:not([disabled]):hover { background: var(--ol-bouton-fonce) !important; }
 :root#calendar-alarm-dialog #alarm-actionbar { gap: 8px; margin: 0; padding: 10px 16px; border-block-start: 1px solid var(--ol-trait); background: var(--ol-fond); }
 
 /* ---------- Message sans objet, dans le volet de lecture ---------- */
 #expandedsubjectBox > .header-row-value:empty::before { content: var(--ol-sans-objet); color: var(--ol-gris); }
+
+/* ---------- Choix des couleurs : un panneau posé sur le courrier, qu'on déplace par son titre ---------- */
+#ol-couleurs {
+  position: fixed; z-index: 2147482000; inset: auto 20px 36px auto; display: flex; gap: 12px; inline-size: 348px; max-block-size: calc(100% - 90px); margin: 0; padding: 0; overflow: hidden;
+}
+#ol-couleurs > h2 { padding: 14px 18px 0; font-size: 1.2em; cursor: move; user-select: none; }
+#ol-couleurs .ol-co-corps { display: flex; flex-direction: column; gap: 12px; min-block-size: 0; padding: 3px 18px; overflow: hidden auto; scrollbar-width: thin; }
+#ol-couleurs .ol-d-bas { margin: 0; padding: 10px 18px 14px; border-block-start: 1px solid var(--ol-trait); }
+#ol-couleurs .ol-co-detail { display: flex; flex-direction: column; gap: 14px; }
+#ol-couleurs .ol-co-titre { margin: 0 0 4px; font-weight: 600; }
+#ol-couleurs .ol-co-modes { display: flex; padding: 2px; border-radius: 6px; background: var(--ol-fond); }
+#ol-couleurs .ol-co-modes > label { flex: 1; padding: 5px 8px; border: 1px solid transparent; border-radius: 4px; text-align: center; }
+#ol-couleurs .ol-co-modes > label:has(:checked) { border-color: var(--ol-bord); background: var(--ol-papier); font-weight: 600; }
+#ol-couleurs :is(.ol-co-modes, .ol-co-themes) input { position: absolute; opacity: 0; pointer-events: none; }
+#ol-couleurs :is(.ol-co-modes, .ol-co-themes) > label:has(:focus-visible) { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
+#ol-couleurs .ol-co-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#ol-couleurs .ol-co-themes > label { display: flex; flex-direction: column; gap: 4px; min-inline-size: 0; border-radius: 6px; font-size: 0.88em; text-align: center; overflow-wrap: anywhere; }
+#ol-couleurs .ol-co-themes > label:has(:checked) { font-weight: 600; }
+#ol-couleurs .ol-co-apercu { position: relative; box-sizing: border-box; block-size: 48px; overflow: hidden; border: 1px solid var(--ol-bord); border-radius: 6px; background: var(--a-cadre); }
+#ol-couleurs label:has(:checked) > .ol-co-apercu { border-color: var(--ol-bleu); outline: 1px solid var(--ol-bleu); }
+.ol-co-apercu > i { position: absolute; }
+.ol-co-apercu > :nth-child(1) { inset: 8px auto 0 0; inline-size: 20px; background: var(--a-fond); }
+.ol-co-apercu > :nth-child(2) { inset: 8px 0 0 20px; background: var(--a-papier); }
+.ol-co-apercu > :nth-child(3) { inset: 12px 4px auto 24px; block-size: 11px; border-inline-start: 2px solid var(--a-bleu); background: var(--a-bleu-clair); }
+.ol-co-apercu > :nth-child(4) { inset: 29px 16px auto 27px; block-size: 2px; background: var(--a-encre); box-shadow: 0 6px 0 var(--a-gris), 0 -13px 0 var(--a-encre); }
+#ol-couleurs .ol-co-base { display: flex; align-items: center; gap: 10px; }
+#ol-couleurs .ol-co-base > select { flex: 1; inline-size: auto; }
+#ol-couleurs .ol-co-ligne { display: flex; align-items: center; gap: 6px; min-block-size: 32px; }
+#ol-couleurs .ol-co-ligne > label { flex: 1; min-inline-size: 0; line-height: 1.25; }
+#ol-couleurs .ol-co-ligne > input[type="text"] { flex: none; inline-size: 76px; min-block-size: 26px; padding: 2px 6px; font-family: ui-monospace, monospace; font-size: 0.92em; }
+#ol-couleurs .ol-co-ligne > input[type="text"][ol-faux] { border-color: var(--ol-rouge); }
+#ol-couleurs .ol-co-ligne > input[type="color"] { appearance: none; flex: none; box-sizing: border-box; inline-size: 34px; block-size: 26px; min-inline-size: 0; min-block-size: 0; margin: 0; padding: 2px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; background: var(--ol-papier); }
+#ol-couleurs .ol-co-ligne > input[type="color"]:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
+#ol-couleurs .ol-co-ligne > .ol-d-icone { flex: none; inline-size: 26px; min-block-size: 26px; }
+#ol-couleurs .ol-co-ligne > .ol-d-icone[ol-vide] { visibility: hidden; }
+#ol-couleurs .ol-co-alerte { margin: 0; padding: 7px 10px; border: 1px solid var(--ol-bord-fort); border-radius: 4px; }

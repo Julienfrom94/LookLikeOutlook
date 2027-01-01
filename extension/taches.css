@@ -64,7 +64,7 @@
 .ol-ta-gris { color: var(--ol-gris) !important; }
 .ol-ta-icone { display: grid; place-items: center; flex: none; inline-size: 30px; block-size: 30px; padding: 0; border-radius: 4px; color: var(--ol-gris) !important; }
 .ol-ta-icone:hover { background: var(--ol-survol-fond) !important; color: var(--ol-encre) !important; }
-.ol-ta-plein { flex: none; padding: 5px 16px !important; border: 0; border-radius: 4px; background: var(--ol-bouton) !important; color: #ffffff !important; font-weight: 600 !important; }
+.ol-ta-plein { flex: none; padding: 5px 16px !important; border: 0; border-radius: 4px; background: var(--ol-bouton) !important; color: var(--ol-sur-bouton) !important; font-weight: 600 !important; }
 .ol-ta-plein:not(:disabled):hover { background: var(--ol-bouton-fonce) !important; }
 .ol-ta-plein:disabled { background: var(--ol-survol-fond) !important; color: var(--ol-eteint) !important; }
 .ol-ta-point { display: inline-block; flex: none; inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--ol-teinte); }
@@ -132,7 +132,7 @@
 #ol-taches .ol-ta-rond:not(:disabled):hover { border-color: var(--ol-bleu); }
 .ol-ta-rond:not(:disabled):hover::before { opacity: 1; }
 #ol-taches .ol-ta-rond[aria-checked="true"] { border-color: var(--ol-bouton); background: var(--ol-bouton); }
-.ol-ta-rond[aria-checked="true"]::before { stroke: #ffffff; fill: #ffffff; opacity: 1; }
+.ol-ta-rond[aria-checked="true"]::before { stroke: var(--ol-sur-bouton); fill: var(--ol-sur-bouton); opacity: 1; }
 #ol-taches .ol-ta-rond:disabled { border-style: dashed; }
 
 .ol-ta-rien { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 48px 24px; color: var(--ol-gris); text-align: center; }

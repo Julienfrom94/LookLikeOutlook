@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.17.0 (2027-01-01)
+
+**New**
+- **Color themes.** Besides the Outlook colors: Mist and Sand in light mode, a little less white and with clearer panes, and Dracula and Nord in dark mode.
+- **Your own colors.** Start from any theme and change 16 elements one by one, with the color picker or a color code, separately for light and dark. The panel tells you when a text becomes hard to read.
+- **Live preview.** The Colors panel sits on top of your mail and Thunderbird changes at each click. You can set the dark colors while your computer is in light mode. Cancel puts everything back.
+- Open it from the ribbon (View, Colors) or from the add-on's page.
+
+**Improved**
+- In dark mode, the compose area has the same background as the rest of the window.
+
 ## 3.16.1 (2027-01-01)
 
 **Improved**

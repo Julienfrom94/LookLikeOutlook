@@ -12,6 +12,7 @@ var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServi
 var { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
 var { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
 var { MessageArchiver } = ChromeUtils.importESModule("resource:///modules/MessageArchiver.sys.mjs");
+var { setTimeout, clearTimeout } = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
 var { DisplayNameUtils } = ChromeUtils.importESModule("resource:///modules/DisplayNameUtils.sys.mjs");
 
 // Textes : dossier _locales (anglais par défaut, français).
@@ -73,7 +74,7 @@ const PREFS = [
   ["calendar.view.showLocation", true, false], // lieu sous le titre ; false : valeur quand le réglage n'existe pas
   ["calendar.view-minimonth.showWeekNumber", false],
   ["widget.macos.native-context-menus", false, true], // clic droit dessiné par Thunderbird : icônes et couleurs, comme sous Windows
-  ["browser.display.background_color.dark", "#292929"], // rédaction, en mode sombre
+  ["browser.display.background_color.dark", "#292929"], // rédaction, en mode sombre ; un autre thème y met la sienne (poserFonds)
 ];
 
 // Paires fond / texte des pastilles, dans l'esprit de celles d'Outlook.
@@ -1339,13 +1340,22 @@ const REPERES = "data:text/css," + encodeURIComponent(`
   .moz-signature table:is([border="0"], :not([border])) > :is(thead, tbody, tfoot) > tr > :is(td, th) { border: none; }
 `);
 
-// En mode sombre, Thunderbird peint les mails plus foncés que le volet qui les entoure : même gris partout.
-// Seuls les mails sont visés, pas les pages de Thunderbird ni du web.
-const FOND_MAILS = Services.io.newURI("data:text/css," + encodeURIComponent(`
+// En mode sombre, Thunderbird peint les mails et la rédaction plus foncés que le volet qui les entoure : même fond partout.
+// Seuls les mails sont visés, pas les pages de Thunderbird ni du web. Sans « !important » : un mail garde les couleurs qu'il impose.
+const fondMails = (clair, sombre) => Services.io.newURI("data:text/css," + encodeURIComponent(`
   @-moz-document regexp("(?!(chrome|about|resource|moz-extension|https?|data|blob):).*") {
-    :root { --color-gray-90: #292929 !important; }
+    :root { --color-gray-90: ${sombre?.papier ?? "#292929"} !important; }
+    ${clair ? `@media screen and (prefers-color-scheme: light) { body { background-color: ${clair.papier}; color: ${clair.encre}; } }` : ""}
   }
 `));
+/** La rédaction : Thunderbird y impose son propre gris en sombre. */
+const fondRedaction = () => {
+  const [clair, sombre] = ["clair", "sombre"].map(charge.couleursMails);
+  return "data:text/css," + encodeURIComponent(`
+    ${clair ? `@media (prefers-color-scheme: light) { body { background-color: ${clair.papier}; color: ${clair.encre}; } }` : ""}
+    @media (prefers-color-scheme: dark) { body:not([bgcolor], [style*="background"]) { background-color: ${sombre?.papier ?? "#292929"} !important; } }
+  `);
+};
 
 function adoucirReperes(win) {
   const u = win.GetCurrentEditor()?.document?.defaultView?.windowUtils;
@@ -1353,7 +1363,20 @@ function adoucirReperes(win) {
     return () => {};
   }
   u.loadSheetUsingURIString(REPERES, u.USER_SHEET);
-  return () => u.removeSheetUsingURIString(REPERES, u.USER_SHEET);
+  let fond = null;
+  win.olPeindreFond = () => {
+    const voulu = fondRedaction();
+    if (voulu != fond) {
+      fond && u.removeSheetUsingURIString(fond, u.USER_SHEET);
+      u.loadSheetUsingURIString((fond = voulu), u.USER_SHEET);
+    }
+  };
+  win.olPeindreFond();
+  return () => {
+    delete win.olPeindreFond;
+    u.removeSheetUsingURIString(fond, u.USER_SHEET);
+    u.removeSheetUsingURIString(REPERES, u.USER_SHEET);
+  };
 }
 
 /** Textes où un caractère invisible accompagne d'autres caractères : seul, il tient une ligne vide ouverte. */
@@ -1789,6 +1812,14 @@ const REGLAGES = {
   },
 };
 
+// Poser ou retirer une feuille refait l'éditeur d'une rédaction ouverte : il oublie que le mail a changé, et
+// Thunderbird le fermerait sans proposer de l'enregistrer.
+function retenirMail(win) {
+  if (win.gMsgCompose?.bodyModified) {
+    win.gContentChanged = true;
+  }
+}
+
 var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
   onStartup() {
     const { extension } = this;
@@ -1798,14 +1829,15 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "accueil.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "palettes.js", "theme.js", "couleurs.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "accueil.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
-    this.enleverTheme = charge.poserTheme(extension);
+    this.enleverTheme = charge.poserTheme(extension, () => this.changerPalette());
     this.suivi = [];
     charge.guetterSuivi(this.suivi);
     charge.guetterGroupement(this.suivi);
     this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css", "taches.css", "ajouts.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
+    this.styles.push(charge.FEUILLE_PALETTES); // après outlook.css, dont elle remplace les couleurs
     const defauts = Services.prefs.getDefaultBranch("");
     const choix = lireNotes(PREF_CHOIX);
     for (const [nom, valeur, absent] of PREFS) {
@@ -1854,16 +1886,48 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.veilleur = { onDisabling: siMoi, onUninstalling: siRetrait };
     AddonManager.addAddonListener(this.veilleur);
 
-    const feuilles = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
-    if (!feuilles.sheetRegistered(FOND_MAILS, feuilles.USER_SHEET)) {
-      feuilles.loadAndRegisterSheet(FOND_MAILS, feuilles.USER_SHEET);
-    }
-    this.enleverFond = () => feuilles.unregisterSheet(FOND_MAILS, feuilles.USER_SHEET);
+    this.poserFonds();
 
     Services.obs.addObserver(this, "document-element-inserted");
     for (const w of Services.wm.getEnumerator(null)) {
       this.parcourir(w);
     }
+  }
+
+  /** Le fond des mails et de la rédaction suit le thème : ces pages ne voient pas nos variables. */
+  poserFonds() {
+    const nom = "browser.display.background_color.dark";
+    const [clair, sombre] = ["clair", "sombre"].map(charge.couleursMails);
+    if (this.prefsAvant.some(p => p[0] == nom)) {
+      Services.prefs.getDefaultBranch("").setStringPref(nom, sombre?.papier ?? "#292929");
+    }
+    const feuilles = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
+    const feuille = fondMails(clair, sombre);
+    if (this.feuilleFond?.spec == feuille.spec) {
+      return;
+    }
+    for (const win of this.fenetres.keys()) {
+      retenirMail(win);
+    }
+    this.enleverFond?.();
+    if (!feuilles.sheetRegistered(feuille, feuilles.USER_SHEET)) {
+      feuilles.loadAndRegisterSheet(feuille, feuilles.USER_SHEET);
+    }
+    this.feuilleFond = feuille;
+    this.enleverFond = () => feuilles.unregisterSheet(feuille, feuilles.USER_SHEET);
+    for (const win of this.fenetres.keys()) {
+      win.olPeindreFond?.();
+    }
+  }
+
+  /** D'autres couleurs viennent d'être choisies : les fenêtres ouvertes changent aussitôt. */
+  changerPalette() {
+    for (const win of this.fenetres.keys()) {
+      charge.marquerFenetre(win);
+    }
+    // Les mails attendent que la couleur se stabilise : leur feuille de style se recharge en entier.
+    clearTimeout(this.attenteFonds);
+    this.attenteFonds = setTimeout(() => this.poserFonds(), 120);
   }
 
   /**
@@ -2001,18 +2065,13 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     }
     const annuler = [];
     this.fenetres.set(win, annuler);
-    // Poser ou retirer une feuille refait l'éditeur d'une rédaction ouverte : il oublie que le mail a changé, et
-    // Thunderbird le fermerait sans proposer de l'enregistrer.
-    const retenir = () => {
-      if (win.gMsgCompose?.bodyModified) {
-        win.gContentChanged = true;
-      }
-    };
-    dejaOuverte && retenir();
+    dejaOuverte && retenirMail(win);
+    charge.marquerFenetre(win);
+    annuler.push(() => charge.demarquerFenetre(win));
     for (const style of this.styles) {
       win.windowUtils.loadSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET);
       annuler.push(() => {
-        retenir();
+        retenirMail(win);
         win.windowUtils.removeSheetUsingURIString(style, win.windowUtils.AUTHOR_SHEET);
       });
     }
@@ -2108,6 +2167,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION, charge.PREF_RECENTES, charge.PREF_ACCUEIL].forEach(n => Services.prefs.clearUserPref(n)),
       () => this.fenetres.clear(),
       () => this.enleverTheme(),
+      () => clearTimeout(this.attenteFonds),
       () => defaire(this.suivi),
       () => this.enleverFond(),
       ...this.prefsAvant.map(([nom, type, valeur]) => () => defauts[`set${type}Pref`](nom, valeur)),
@@ -2139,6 +2199,13 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
         accueil: async () => {
           const win = Services.wm.getMostRecentWindow("mail:3pane");
           win && charge.ouvrirAccueil(win, t, REGLAGES);
+        },
+        couleurs: async () => {
+          const win = Services.wm.getMostRecentWindow("mail:3pane");
+          if (win) {
+            win.document.getElementById("tabmail").switchToTab(0); // le courrier, pour voir l'effet
+            charge.ouvrirCouleurs(win, t);
+          }
         },
       },
     };

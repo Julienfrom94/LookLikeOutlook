@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.16.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.17.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -27,6 +27,7 @@
 - **Touches du ruban :** Alt seul montre une lettre sur chaque onglet, puis sur chaque bouton, dans la fenêtre principale, celle d'un message et celle de rédaction. Échap remonte d'un niveau. La fenêtre de réunion ne les a pas.
 - **Page d'accueil :** montrée une fois après la première installation, jamais après une mise à jour. Elle attend qu'un compte existe.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
+- **Couleurs :** des thèmes prêts (Outlook, Brume et Sable en clair ; Outlook, Dracula et Nord en sombre) ou une palette personnelle de 16 éléments, une pour le clair et une pour le sombre. Ruban, Affichage, Couleurs. Le panneau reste posé sur la fenêtre, qui change aussitôt ; il peut montrer le sombre alors que l'ordinateur est en clair. Annuler et Échap rendent le choix d'avant. Un fond personnel trop foncé (en clair) ou trop clair (en sombre) n'est pas appliqué aux messages eux-mêmes, car beaucoup imposent leur couleur de texte.
 
 ### Recherche
 
@@ -140,7 +141,7 @@ Liste `PREFS` dans `api/outlook.js`. Seule la valeur **par défaut** est changé
 | `calendar.view.showLocation` | true | Lieu sous le titre des évènements |
 | `calendar.view-minimonth.showWeekNumber` | false | Petit calendrier sans numéros de semaine |
 | `widget.macos.native-context-menus` | false | Menus du clic droit dessinés par Thunderbird sur Mac, avec icônes et couleurs |
-| `browser.display.background_color.dark` | #292929 | Fond de la rédaction en mode sombre |
+| `browser.display.background_color.dark` | #292929 | Fond de la rédaction en mode sombre ; un autre thème y met le sien |
 
 ### Disposition posée la première fois
 
@@ -159,6 +160,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
 | `mentions`, `delaiEnvoi`, `touches` | Mentions, délai avant l'envoi en secondes (0 : aucun), touches du ruban. Tous dans la page de l'extension | Reste |
 | `actionsRapides` | Actions rapides | Reste |
+| `themeClair`, `themeSombre`, `paletteClair`, `paletteSombre` | Thème de couleur en clair et en sombre ; palette personnelle : thème de départ et couleurs changées | Reste |
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
 | `recherches` | Les quatre dernières recherches, montrées sous le champ | Effacé |
@@ -244,7 +246,9 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/taches.js` | Onglet Tâches : liste, ajout, volet de détail. La liste de Thunderbird reste dessous, invisible : elle charge, filtre et porte la sélection |
 | `api/evenement.js` | Fenêtre de réunion et périodicité |
 | `api/invitation.js` | Carte des invitations et des réponses |
-| `api/theme.js` | Couleurs générales, en clair et en sombre |
+| `api/palettes.js` | Thèmes de couleur, palette personnelle, calculs sur les couleurs. Une seule feuille de style contient tous les thèmes ; un attribut sur chaque fenêtre (`ol-clair`, `ol-sombre`) choisit le bon, donc changer de thème ne recharge rien |
+| `api/theme.js` | Couleurs générales de Thunderbird, tirées de la palette ; aperçu temporaire du clair ou du sombre |
+| `api/couleurs.js` | Panneau Couleurs |
 | `outlook.css` | Style général, courrier, rédaction |
 | `agenda.css`, `agenda-contacts.css` | Agenda, fenêtre de réunion, contacts |
 | `taches.css` | Onglet Tâches |
@@ -252,7 +256,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages |
-| `_locales/` | Textes, 608 par langue |
+| `_locales/` | Textes, 640 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -318,7 +322,7 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 36. désactivation sans trace, puis réactivation ;
 37. aucune erreur de l'extension dans la console.
 
-La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
+La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 
 Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le même essai sur `main`, sous Windows, sous Windows à 150 % et sous Linux. Au terminal : `gh workflow run essais.yml`. Les photos sont jointes au résultat.
 
@@ -326,6 +330,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.17.0 | 39 sur 39 |
 | macOS | 162.0 | 3.16.1 | 37 sur 37 |
 | macOS | 162.0 | 3.16.0 | 37 sur 37 |
 | macOS | 163.0b4 (bêta) | 3.16.0 | 37 sur 37 |
@@ -396,7 +401,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - Recherche : un dossier IMAP jamais ouvert n'a pas encore de messages connus de Thunderbird.
 - Une nouvelle version de Thunderbird peut casser une partie de l'extension.
 - Si Thunderbird se ferme brutalement juste après la désactivation, la disposition de la barre peut rester. « Personnaliser… » permet de la changer.
-- Les autres thèmes de couleur sont sans effet tant que l'extension est active. La couleur d'accentuation de Thunderbird et l'affichage sur deux lignes ne s'appliquent pas non plus.
+- Les autres thèmes de couleur de Thunderbird sont sans effet tant que l'extension est active. La couleur d'accentuation de Thunderbird et l'affichage sur deux lignes ne s'appliquent pas non plus.
 - Avec l'option du bloc d'en-tête, la réponse s'écrit toujours au-dessus, même si Thunderbird est réglé autrement.
 - L'Assistant Planification dépend de ce que le serveur d'agenda partage.
 - Sur Mac, les contacts du système se lisent mais ne se modifient pas dans Thunderbird.
@@ -423,7 +428,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Couleur des panneaux et des menus (corrigé en 3.15.1).** Thunderbird règle `--panel-background-color` avec une règle plus précise qu'une simple classe. Il faut `!important`, posé une seule fois dans `outlook.css`. Une photo de la fenêtre ne montre pas les panneaux : mesurer la couleur de leur partie `content`.
 - **Touches d'accès (corrigé en 3.15.2).** Sous Windows et Linux, une touche d'accès absente du libellé s'ajoute à la suite : « To do (M) ». Pour renommer un libellé de Thunderbird, passer par `renommerLibelle()`, qui retire la touche au besoin. Sur Mac, rien ne se voit ; l'essai cherche ces touches.
 - **Minuteurs au démarrage.** Un `setTimeout` qui repose nos ajouts doit être annulé à la désactivation, sinon ils reviennent juste après.
-- **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
+- **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenirMail()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.
 - **Fenêtre à moitié habillée.** Si une étape échoue dans une fenêtre, tout y est défait, plutôt que de laisser un mélange.
 - **Réunion « Provisoire ».** `STATUS:TENTATIVE` change ce que voient les invités. Pour une réunion, l'extension écrit `X-MICROSOFT-CDO-BUSYSTATUS`, qui ne concerne que son propre agenda.

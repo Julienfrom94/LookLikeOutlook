@@ -1837,5 +1837,101 @@
   },
   "welAgain": {
     "message": "Volver a mostrar la página de bienvenida"
+  },
+  "optColors": {
+    "message": "Colores"
+  },
+  "optColorsNote": {
+    "message": "Thunderbird cambia entre claro y oscuro a la vez que el equipo. Para quedarse siempre en uno, active el tema Claro u Oscuro de Thunderbird en Complementos y temas."
+  },
+  "themeMist": {
+    "message": "Bruma"
+  },
+  "themeSand": {
+    "message": "Arena"
+  },
+  "optColorsOpen": {
+    "message": "Elegir colores…"
+  },
+  "colLight": {
+    "message": "Claro"
+  },
+  "colDark": {
+    "message": "Oscuro"
+  },
+  "colMine": {
+    "message": "Colores propios"
+  },
+  "colFrom": {
+    "message": "Partir del tema"
+  },
+  "colReset": {
+    "message": "Restaurar el color del tema de partida"
+  },
+  "colHard": {
+    "message": "Difícil de leer: $1"
+  },
+  "colOn": {
+    "message": "«$1» sobre «$2»"
+  },
+  "colCode": {
+    "message": "Código del color: $1"
+  },
+  "colBack": {
+    "message": "Fondos"
+  },
+  "colText": {
+    "message": "Texto y líneas"
+  },
+  "colAccent": {
+    "message": "Colores vivos"
+  },
+  "colFrame": {
+    "message": "Parte superior y barra izquierda"
+  },
+  "colPanes": {
+    "message": "Carpetas y contorno de los paneles"
+  },
+  "colPaper": {
+    "message": "Cinta, lista, mensajes y menús"
+  },
+  "colHover": {
+    "message": "Fila bajo el puntero"
+  },
+  "colSelected": {
+    "message": "Fila seleccionada"
+  },
+  "colFlagged": {
+    "message": "Mensaje con seguimiento"
+  },
+  "colInk": {
+    "message": "Texto"
+  },
+  "colGrey": {
+    "message": "Texto secundario"
+  },
+  "colIcons": {
+    "message": "Iconos"
+  },
+  "colLines": {
+    "message": "Líneas y bordes"
+  },
+  "colMain": {
+    "message": "Vínculos, pestaña activa, no leídos"
+  },
+  "colButton": {
+    "message": "Botones rellenos (Enviar, Aceptar)"
+  },
+  "colRed": {
+    "message": "Marca, atraso, importancia"
+  },
+  "colGreen": {
+    "message": "Archivar, completado"
+  },
+  "colViolet": {
+    "message": "Responder"
+  },
+  "colAmber": {
+    "message": "Advertencias"
   }
 }

@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Couleurs générales de Thunderbird, en clair et en sombre (le reste est dans outlook.css).
+/* Couleurs générales de Thunderbird, en clair et en sombre (le reste est dans outlook.css, les autres thèmes dans palettes.js).
  * Avec le thème « Système », Thunderbird passe lui-même de l'un à l'autre avec l'ordinateur ;
  * les thèmes « Clair » et « Sombre » de Thunderbird imposent le leur. */
 
@@ -64,17 +64,31 @@ const THEME_SOMBRE = {
   button_background_hover: "#363636",
   button_background_active: "#474747",
 };
+/** Les mêmes couleurs, tirées d'une palette de palettes.js. */
+const themeDepuis = (p, base) =>
+  p
+    ? {
+        frame: p.cadre, frame_inactive: p.cadre, tab_background_text: p.encre, tab_selected: p.papier, tab_text: p.encre, tab_line: p.bleu,
+        toolbar: p.fond, toolbar_text: p.encre, icons: p.icone, toolbar_bottom_separator: p.fond,
+        toolbar_field: p.papier, toolbar_field_text: p.encre, toolbar_field_border: p.bord, toolbar_field_focus: p.papier, toolbar_field_border_focus: p.bleu,
+        popup: p.papier, popup_text: p.encre, popup_border: p.bord, popup_highlight: p["bleu-clair"], popup_highlight_text: p.encre,
+        sidebar: p.fond, sidebar_text: p.encre, sidebar_border: p.trait, sidebar_highlight: p["bleu-clair"], sidebar_highlight_text: p.encre,
+        button_background_hover: p["survol-fond"], button_background_active: p.trait,
+      }
+    : base;
 const PREF_THEME = "extensions.activeThemeID";
+var changerModeForce = () => {}; // « clair » ou « sombre » : le montrer le temps d'un réglage ; null : revenir au choix habituel
 const SIGNAL_THEME = "lightweight-theme-styling-update";
 
-function poserTheme(extension) {
+/** « auChangement » est appelé quand la personne choisit d'autres couleurs. */
+function poserTheme(extension, auChangement) {
   const { LightweightThemeManager } = ChromeUtils.importESModule("resource://gre/modules/LightweightThemeManager.sys.mjs");
   const details = (colors, mode) => ({ colors, properties: { color_scheme: mode, content_color_scheme: mode } });
-  const clair = details(THEME_CLAIR, "light");
-  const sombre = details(THEME_SOMBRE, "dark");
   let avant = LightweightThemeManager.themeData; // le thème à rendre quand l'extension s'arrête
   let arrete = false;
   let enCours = false;
+  let force = null;
+  let prevu = false;
 
   const envoyer = donnees => {
     enCours = true;
@@ -89,8 +103,10 @@ function poserTheme(extension) {
     if (arrete) {
       return;
     }
+    const clair = details(themeDepuis(paletteChoisie("clair"), THEME_CLAIR), "light");
+    const sombre = details(themeDepuis(paletteChoisie("sombre"), THEME_SOMBRE), "dark");
     const choisi = Services.prefs.getStringPref(PREF_THEME, "");
-    const paire = choisi.includes("compact-dark") ? [sombre] : choisi.includes("compact-light") ? [clair] : [clair, sombre];
+    const paire = force ? [force == "sombre" ? sombre : clair] : choisi.includes("compact-dark") ? [sombre] : choisi.includes("compact-light") ? [clair] : [clair, sombre];
     envoyer(LightweightThemeManager.themeDataFrom(paire[0], paire[1], null, extension.baseURI, extension.id, extension.version, extension.logger));
   };
   // Un autre thème vient de s'installer par-dessus : on remet nos couleurs, dans le mode qu'il demande.
@@ -107,12 +123,36 @@ function poserTheme(extension) {
   };
   Services.obs.addObserver(observateur, SIGNAL_THEME);
   Services.prefs.addObserver(PREF_THEME, observateur);
+  // Le sélecteur de couleur envoie des dizaines de valeurs par seconde : une seule mise à jour à la fois.
+  const surPalette = () => {
+    if (prevu) {
+      return;
+    }
+    prevu = true;
+    Services.tm.dispatchToMainThread(() => {
+      prevu = false;
+      if (!arrete) {
+        appliquer();
+        auChangement();
+      }
+    });
+  };
+  const suivies = MODES_COULEUR.flatMap(mode => Object.values(PREFS_PALETTES[mode]));
+  changerModeForce = mode => {
+    if (force != mode) {
+      force = mode;
+      appliquer();
+    }
+  };
+  suivies.forEach(n => Services.prefs.addObserver(n, surPalette));
   appliquer();
 
   return () => {
     arrete = true;
     Services.obs.removeObserver(observateur, SIGNAL_THEME);
     Services.prefs.removeObserver(PREF_THEME, observateur);
+    changerModeForce = () => {};
+    suivies.forEach(n => Services.prefs.removeObserver(n, surPalette));
     envoyer(avant?.theme && avant.theme.id != extension.id ? avant : { theme: null });
   };
 }

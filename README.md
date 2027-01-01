@@ -68,6 +68,8 @@ A welcome page asks for the main choices after the first installation. Everythin
 - turning `@name` into a link and adding the person to the recipients;
 - the delay before a message leaves (10 seconds at first).
 
+**Colors:** choose **View → Colors** in the ribbon. Light mode has Outlook, Mist and Sand; dark mode has Outlook, Dracula and Nord; and you can change each element yourself. Thunderbird changes as you choose.
+
 On Windows and Linux, press Alt to show a letter on each ribbon button. On a Mac, turn this on in the same page.
 
 Disabling or removing the add-on gives you Thunderbird's own look and settings back. The tags, flags and tasks you created are kept, and so is the filter that blocks senders.

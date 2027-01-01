@@ -473,6 +473,7 @@ function creerRuban(win, t, { annuler }) {
           return lignesRadio([[t("paneRight"), ouvert && mode == 2, poser(2)], [t("paneBottom"), ouvert && mode != 2, poser(0)], [t("paneOff"), !ouvert, () => coupe.collapse()]]);
         }) }),
         bouton("todayPane", "calendar_today_28_regular", null, { ...g, agir: event => win.TodayPane.toggleVisibility(event), presse: () => doc.getElementById("today-pane-panel")?.isVisible() }),
+        bouton("optColors", "color_28_regular", BLEU, { ...g, agir: () => ouvrirCouleurs(win, t) }),
       ]],
       ["grpZoom", "zoom_in_32_light", [[
         bouton("zoomIn", "add_16_regular", null, { agir: () => win.ZoomManager.enlarge(), actif: lisible }),
