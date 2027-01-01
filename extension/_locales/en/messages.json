@@ -1288,5 +1288,8 @@
   },
   "favoritesEmpty": {
     "message": "Right-click a folder to add it here"
+  },
+  "hideSection": {
+    "message": "Hide this section"
   }
 }

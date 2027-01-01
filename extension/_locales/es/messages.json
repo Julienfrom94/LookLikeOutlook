@@ -1288,5 +1288,8 @@
   },
   "favoritesEmpty": {
     "message": "Clic derecho en una carpeta para añadirla aquí"
+  },
+  "hideSection": {
+    "message": "Ocultar esta sección"
   }
 }

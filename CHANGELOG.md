@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.12.1 (not released yet)
+
+**New**
+- Folder pane: the "…" button next to Favorites or All accounts can hide that part. View > Folder pane brings it back, and so does adding a favorite.
+
+**Fixed**
+- Folder pane: All accounts went below the accounts when it was turned on from Thunderbird's own View > Folders menu. It now always appears between Favorites and the accounts.
+
 ## 3.12.0 (not released yet)
 
 **New**

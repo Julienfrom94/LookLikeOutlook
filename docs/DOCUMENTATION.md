@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.12.0, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.12.1, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -22,7 +22,7 @@ File names, function names and code comments are in French. Names used below are
 - **Ribbon** with Home, Send / Receive, Folder and View tabs. The arrow on the right opens the choices: classic ribbon, simplified ribbon, tabs only, full screen. Groups collapse one by one as the window gets narrower. The arrow keys, Home and End move between tabs.
 - **Message list** on three lines: sender avatar, subject, text preview. On hover, buttons archive, delete, mark as read or flag the message.
 - **All / Unread tabs**, connected to Thunderbird's quick filter, and a date band above the list.
-- **Folder pane** in three parts: Favorites, All accounts, each account. View > Folder pane shows or hides each one; All accounts is hidden at first. Right-click a folder to add it to Favorites; its account is shown underneath. In a shared inbox, each message carries the name and colour of its account.
+- **Folder pane** in three parts: Favorites, All accounts, each account. View > Folder pane shows or hides each one, and the "…" button of a title hides it; All accounts is hidden at first. Right-click a folder to add it to Favorites; its account is shown underneath. In a shared inbox, each message carries the name and colour of its account.
 - **Density** in three levels, using Thunderbird's own setting.
 - **Search** whose results take the place of the list.
 - **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
@@ -229,7 +229,7 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 15. recurrence;
 16. event card;
 17. a series keeps its data;
-18. folder pane: favorites, all accounts;
+18. folder pane: favorites, all accounts, order, hiding;
 19. grouping in step with Thunderbird's setting;
 20. disabling leaves no trace;
 21. no error from the add-on in the console.
@@ -240,6 +240,7 @@ Pushing the `essai-systemes` branch runs the same test on GitHub, on Windows, on
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.12.1 | 21 of 21 |
 | macOS | 162.0 | 3.12.0 | 21 of 21 |
 | macOS | 163.0b4 (beta) | 3.12.0 | 21 of 21 |
 | macOS | 162.0 | 3.11.0 | 20 of 20, Thunderbird in English |

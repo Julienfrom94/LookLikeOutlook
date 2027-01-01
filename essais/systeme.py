@@ -222,8 +222,10 @@ controle("évènement : une série garde ses données", r == "PRIVATE,1,true", r
 
 r = m.js("""tm.switchToTab(0);const A=tm.currentAbout3Pane,F=A.folderPane,o=[F.activeModes.join('+')];const menu=async n=>{w.document.querySelector('[data-nom=folderPane]').click();await z(400);const k=w.document.getElementById('ol-menu-bouton');k.children[n].doCommand();k.hidePopup();await z(900)};
   A.gFolder.setFlag(Ci.nsMsgFolderFlags.Favorite);await z(300);o.push(F._modes.favorite.containerList.children.length);const u=A.gFolder.URI;await menu(4);o.push(F.activeModes.join('+'),F._modes.smart.containerList.querySelectorAll(':scope>li[data-server-type]').length);
-  A.folderTree.updateSelection(F._modes.smart.containerList.firstElementChild);await attendre(()=>A.document.querySelector('.ol-commun .ol-dossier')?.textContent=='me@example.test');A.displayFolder(u);await z(900);await menu(4);o.push(F.activeModes.join('+'),A.gFolder.URI==u);A.gFolder.clearFlag(Ci.nsMsgFolderFlags.Favorite);return o.join()""")
-controle("volet des dossiers : favoris, tous les comptes", r == "favorite+all,1,favorite+smart+all,0,favorite+all,true", r)
+  A.folderTree.updateSelection(F._modes.smart.containerList.firstElementChild);await attendre(()=>A.document.querySelector('.ol-commun .ol-dossier')?.textContent=='me@example.test');A.displayFolder(u);await z(900);await menu(4);o.push(F.activeModes.join('+'),A.gFolder.URI==u);A.gFolder.clearFlag(Ci.nsMsgFolderFlags.Favorite);
+  const k=w.document.getElementById('menu_smartFolders');k.toggleAttribute('checked',true);w.PanelUI.folderViewMenuOnCommand({target:k});await z(900);o.push(F.activeModes.join('+'));
+  const ote=async m=>{F._modes[m].container.querySelector('.mode-button').click();await z(500);A.document.getElementById('ol-masquer-partie').doCommand();F.folderPaneModeContext.hidePopup();await z(700);o.push(F.activeModes.join('+'))};await ote('smart');await ote('favorite');F.activeModes=['favorite','all'];await z(500);return o.join()""")
+controle("volet des dossiers : favoris, tous les comptes", r == "favorite+all,1,favorite+smart+all,0,favorite+all,true,favorite+smart+all,favorite+all,all", r)
 
 r = m.js("""tm.switchToTab(0);const o=[];const P=Services.prefs;for(const n of [1,64,0]){P.setIntPref('mailnews.default_view_flags',n);await z(700);o.push(P.getStringPref('extensions.modernribbon.conversations','').split(':')[0])}P.clearUserPref('mailnews.default_view_flags');await z(400);return o.join()""")
 controle("regroupement accordé au réglage de Thunderbird", len(set(str(r).split(","))) == 3, r)

@@ -1288,5 +1288,8 @@
   },
   "favoritesEmpty": {
     "message": "Rechtsklick auf einen Ordner, um ihn hier hinzuzufügen"
+  },
+  "hideSection": {
+    "message": "Diesen Abschnitt ausblenden"
   }
 }

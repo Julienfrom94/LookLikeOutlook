@@ -176,15 +176,18 @@ function habillerDossiers(win, t, { annuler, envelopper }) {
         refaireCommun();
       }
       nommer();
-    }),
-    // Le menu de Thunderbird ajoute toujours en bas.
-    envelopper(folderPane, "toggleFolderMode", avant => function (event) {
-      avant.call(this, event);
-      if (event.target.hasAttribute("checked") && SECTIONS.includes(event.target.getAttribute("value"))) {
-        this.activeModes = rangerSections(this.activeModes);
-      }
     })
   );
+  // Les menus de Thunderbird ajoutent toujours en bas. Une partie qui apparaît prend sa place ; ensuite, on peut la déplacer.
+  const origine = Object.getOwnPropertyDescriptor(folderPane, "activeModes");
+  Object.defineProperty(folderPane, "activeModes", {
+    ...origine,
+    set(voulus) {
+      const avant = this.activeModes;
+      origine.set.call(this, voulus.some(m => SECTIONS.includes(m) && !avant.includes(m)) ? rangerSections(voulus) : voulus);
+    },
+  });
+  annuler.push(() => Object.defineProperty(folderPane, "activeModes", origine));
   const double = () => modes.smart.active && modes.all.active;
   annuler.unshift(() => double() && refaireCommun());
 
@@ -193,7 +196,32 @@ function habillerDossiers(win, t, { annuler, envelopper }) {
   if (choix) {
     const avant = choix.getAttribute("label");
     choix.setAttribute("label", t("showInFavorites"));
-    annuler.push(() => choix.setAttribute("label", avant));
+    // Un favori ajouté alors que la partie est masquée ne se verrait pas.
+    const surChoix = () => choix.hasAttribute("checked") && !modes.favorite.active && basculerSection(win, "favorite");
+    choix.addEventListener("command", surChoix);
+    annuler.push(() => {
+      choix.setAttribute("label", avant);
+      choix.removeEventListener("command", surChoix);
+    });
+  }
+
+  // 5. « … » à droite d'un titre : masquer la partie. Elle revient par Affichage > Volet Dossiers.
+  const menu = folderPane.folderPaneModeContext;
+  if (menu) {
+    const masquer = doc.createXULElement("menuitem");
+    masquer.id = "ol-masquer-partie";
+    masquer.setAttribute("label", t("hideSection"));
+    masquer.addEventListener("command", () => basculerSection(win, folderPane.mode));
+    const trait = doc.createXULElement("menuseparator");
+    trait.id = "ol-masquer-trait";
+    const surMenu = () => masquer.toggleAttribute("disabled", folderPane.activeModes.length < 2);
+    menu.addEventListener("popupshowing", surMenu);
+    menu.prepend(masquer, trait);
+    annuler.push(() => {
+      menu.removeEventListener("popupshowing", surMenu);
+      masquer.remove();
+      trait.remove();
+    });
   }
 
   nommer();

@@ -1288,5 +1288,8 @@
   },
   "favoritesEmpty": {
     "message": "Clic droit sur un dossier pour l’ajouter ici"
+  },
+  "hideSection": {
+    "message": "Masquer ce bloc"
   }
 }

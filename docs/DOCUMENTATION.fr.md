@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.12.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.12.1, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -20,7 +20,7 @@
 - **Ruban** avec les onglets Accueil, Envoi/réception, Dossier et Affichage. La flèche à droite ouvre le choix : ruban classique, ruban simplifié, onglets uniquement, plein écran. Les groupes se replient un à un quand la fenêtre rétrécit. Les flèches, Début et Fin passent d'un onglet à l'autre.
 - **Liste des messages** sur trois lignes : pastille de l'expéditeur, objet, aperçu du texte. Au survol, des boutons permettent d'archiver, de supprimer, de marquer comme lu ou de poser un drapeau.
 - **Onglets Tous / Non lus**, branchés sur le filtre rapide de Thunderbird, et bandeau de date au-dessus de la liste.
-- **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
+- **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune, et le bouton « … » d'un titre la masque ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
 - **Densité** en trois niveaux, avec le réglage de Thunderbird.
 - **Recherche** dont les résultats prennent la place de la liste.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
@@ -227,7 +227,7 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 15. périodicité ;
 16. fiche d'un évènement ;
 17. série qui garde ses données ;
-18. volet des dossiers : favoris, tous les comptes ;
+18. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
 19. regroupement accordé au réglage de Thunderbird ;
 20. désactivation sans trace ;
 21. aucune erreur de l'extension dans la console.
@@ -238,6 +238,7 @@ Pousser la branche `essai-systemes` lance le même essai sur GitHub, sous Window
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.12.1 | 21 sur 21 |
 | macOS | 162.0 | 3.12.0 | 21 sur 21 |
 | macOS | 163.0b4 (bêta) | 3.12.0 | 21 sur 21 |
 | macOS | 162.0 | 3.11.0 | 20 sur 20, Thunderbird en anglais |

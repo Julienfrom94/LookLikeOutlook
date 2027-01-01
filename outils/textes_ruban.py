@@ -70,6 +70,7 @@ allAccounts|Tous les comptes|All accounts|Tutti gli account|Alle Konten|Todas la
 eachAccount|Chaque compte|Each account|Ogni account|Einzelne Konten|Cada cuenta|Каждая учётная запись|各个帐户
 showInFavorites|Afficher dans les Favoris|Show in Favorites|Mostra nei Preferiti|In Favoriten anzeigen|Mostrar en Favoritos|Показывать в избранном|在收藏夹中显示
 favoritesEmpty|Clic droit sur un dossier pour l’ajouter ici|Right-click a folder to add it here|Clic destro su una cartella per aggiungerla qui|Rechtsklick auf einen Ordner, um ihn hier hinzuzufügen|Clic derecho en una carpeta para añadirla aquí|Щёлкните папку правой кнопкой, чтобы добавить её сюда|右键单击文件夹可将其添加到此处
+hideSection|Masquer ce bloc|Hide this section|Nascondi questa sezione|Diesen Abschnitt ausblenden|Ocultar esta sección|Скрыть этот раздел|隐藏此部分
 readingPane|Volet de lecture|Reading pane|Riquadro di lettura|Lesebereich|Panel de lectura|Область чтения|阅读窗格
 todayPane|Panneau « Aujourd’hui »|Today pane|Riquadro Oggi|Tagesplan|Panel de hoy|Панель «Сегодня»|今日窗格
 paneRight|À droite|Right|A destra|Rechts|Derecha|Справа|靠右

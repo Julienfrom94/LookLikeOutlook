@@ -1288,5 +1288,8 @@
   },
   "favoritesEmpty": {
     "message": "右键单击文件夹可将其添加到此处"
+  },
+  "hideSection": {
+    "message": "隐藏此部分"
   }
 }
