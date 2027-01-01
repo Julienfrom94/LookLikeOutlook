@@ -42,6 +42,8 @@
   & .ol-d-icone { inline-size: 30px; padding: 0; border-color: transparent; background: var(--ol-i) center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-icone); }
 }
 #ol-accueil {
+  /* Petit écran : le contenu défile, le bouton reste visible. */
+  & .ol-d-bas { position: sticky; inset-block-end: -18px; margin: 0 -22px -18px; padding: 10px 22px 18px; background: var(--ol-papier); }
   inline-size: min(620px, calc(100% - 32px)); gap: 16px;
   & h2 { font-size: 1.6em; }
   & .ol-d-bloc { display: flex; flex-direction: column; gap: 9px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }

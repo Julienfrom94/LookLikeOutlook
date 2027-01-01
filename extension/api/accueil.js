@@ -70,7 +70,8 @@ function ouvrirAccueil(win, t, reglages) {
   );
   d.addEventListener("close", () => Services.prefs.setStringPref(PREF_ACCUEIL, "vu"));
   d.showModal();
-  ok.focus();
+  ok.focus({ preventScroll: true }); // petit écran : commencer par le titre
+  d.scrollTop = 0;
 }
 
 /** Au démarrage. Sans compte configuré, Thunderbird montre déjà son propre accueil : le nôtre attend la fois suivante. */

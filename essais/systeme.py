@@ -164,11 +164,11 @@ p, m = lancer()
 r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const f=Cc['@mozilla.org/file/local;1'].createInstance(Ci.nsIFile);f.initWithPath(%s);
   const i=await A.getInstallForFile(f);await i.install();await z(1500);return i.addon.version+' '+i.addon.isActive+' '+Services.appinfo.OS+' '+Services.appinfo.version""" % json.dumps(XPI))
 controle("installation", " true " in str(r), r)
-r = m.js("""const P=Services.prefs,d=await attendre(()=>w.document.getElementById('ol-accueil')),s=d.querySelector('select'),c=d.querySelectorAll('[type=radio]'),o=[d.scrollHeight-d.clientHeight];c[1].click();o.push(P.getStringPref('extensions.modernribbon.ruban'));c[0].click();
+r = m.js("""const P=Services.prefs,d=await attendre(()=>w.document.getElementById('ol-accueil')),s=d.querySelector('select'),c=d.querySelectorAll('[type=radio]'),q=d.getBoundingClientRect(),dedans=x=>{const r=x.getBoundingClientRect();return r.top>=q.top&&r.bottom<=q.bottom},o=[dedans(d.querySelector('h2')),dedans(d.querySelector('.ol-d-ok'))];c[1].click();o.push(P.getStringPref('extensions.modernribbon.ruban'));c[0].click();
   s.value='5';s.dispatchEvent(new w.Event('change'));o.push(P.getIntPref('extensions.modernribbon.delaiEnvoi'));return o.join()""")
 photo(m, "0-accueil", "messenger.xhtml")
 r += m.js("w.document.querySelector('#ol-accueil .ol-d-ok').click();await z(300);return ','+!!w.document.getElementById('ol-accueil')+','+Services.prefs.getStringPref('extensions.modernribbon.accueil')")
-controle("page d'accueil à la première installation", r == "0,simplifie,5,false,vu", r)
+controle("page d'accueil à la première installation", r == "true,true,simplifie,5,false,vu", r)
 fermer(p, m)
 p, m = lancer()
 
@@ -343,10 +343,11 @@ r = m.js(LISTE + """tm.switchToTab(0);w.resizeTo(1280,820);R.createSubfolder('Do
   const v=A.messageBrowser.contentWindow;o.push(v.getComputedStyle(v.document.querySelector('#expandedsubjectBox > .header-row-value'),'::before').content);return o.join('|')""")
 controle("message sans objet", r == '(No subject)|"(No subject)"', r)
 r = m.js(LISTE + """const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);const touche=async key=>{tip.beginInputTransactionForTests(w);const k=new w.KeyboardEvent('',{key,keyCode:{Alt:18,Escape:27}[key]??0});tip.keydown(k);tip.keyup(k);await z(200)};
-  const P='extensions.modernribbon.touches',n=()=>D.querySelectorAll('#ol-touches > span').length;Services.prefs.setBoolPref(P,false);await touche('Alt');o.push(n());Services.prefs.setBoolPref(P,true);await touche('Alt');o.push(n());await touche('v');o.push(D.querySelector('.ol-ruban-onglet[aria-selected=true]').textContent,n()>9);await touche('Escape');await touche('h');o.push(n()>20);w.olT=touche;return o.join()""")
+  const P='extensions.modernribbon.touches',n=()=>D.querySelectorAll('#ol-touches > span').length;w.olMenus=0;w.addEventListener('DOMMenuBarActive',()=>w.olMenus++);Services.prefs.setBoolPref(P,true);await touche('Alt');o.push(n());await touche('v');o.push(D.querySelector('.ol-ruban-onglet[aria-selected=true]').textContent,n()>9);await touche('Escape');await touche('h');o.push(n()>20);w.olT=touche;return o.join()""")
 photo(m, "1b-touches", "messenger.xhtml")
-r += m.js("await w.olT('Escape');await w.olT('Escape');delete w.olT;Services.prefs.clearUserPref('extensions.modernribbon.touches');return ','+!!w.document.getElementById('ol-touches')")
-controle("touches du ruban", r == "0,4,View,true,true,false", r)
+# Fonction éteinte : Alt ouvre la barre de menus de Thunderbird sous Windows et Linux. Allumée, jamais.
+r += m.js("await w.olT('Escape');await w.olT('Escape');const o=[!!w.document.getElementById('ol-touches'),w.olMenus];Services.prefs.setBoolPref('extensions.modernribbon.touches',false);await w.olT('Alt');o.push(!!w.document.getElementById('ol-touches'),w.olMenus==(Services.appinfo.OS=='Darwin'?0:1));if(w.olMenus)await w.olT('Alt');delete w.olT;Services.prefs.clearUserPref('extensions.modernribbon.touches');return ','+o.join()")
+controle("touches du ruban", r == "4,View,true,true,false,0,false,true", r)
 r = m.js(LISTE + """D.querySelector('#ol-panneau-tabHome .ol-b-grand[data-nom=quickSteps]:not(.ol-ruban-resume)').click();const M=await attendre(()=>D.getElementById('ol-menu-bouton'));await z(300);M.children[0].doCommand();M.hidePopup();const d=await attendre(()=>D.querySelector('#ol-rapide .ol-d-ok')?.closest('dialog')),s=[...d.querySelectorAll('select')];
   ['nonlu','$label1','demain','deplacer'].forEach((v,i)=>{s[i].value=v;s[i].dispatchEvent(new w.Event('change'))});s[4].value=R.getChildNamed('Done').URI;s[4].dispatchEvent(new w.Event('change'));await z(300)""")
 photo(m, "1c-action-rapide", "messenger.xhtml")
@@ -359,8 +360,8 @@ r = m.js(LISTE + """const L=A.MailServices.accounts.defaultAccount.incomingServe
 controle("bloquer puis débloquer un expéditeur", r == "1|from,is,6@example.test|true|Unblock sender|0", r)
 r = m.js("""const {cal}=w,{CalEvent}=ChromeUtils.importESModule('resource:///modules/CalEvent.sys.mjs'),c=cal.manager.getCalendars()[0],u=x=>x.getInTimezone(cal.dtz.UTC).icalString;const d=cal.dtz.now();d.minute+=10;const f=d.clone();f.minute+=30;
   await c.addItem(new CalEvent('BEGIN:VCALENDAR\\nVERSION:2.0\\nBEGIN:VEVENT\\nUID:rappel-essai\\nSUMMARY:Website launch\\nLOCATION:Meeting room 2\\nDTSTART:'+u(d)+'\\nDTEND:'+u(f)+'\\nBEGIN:VALARM\\nACTION:DISPLAY\\nTRIGGER:-PT60M\\nDESCRIPTION:x\\nEND:VALARM\\nEND:VEVENT\\nEND:VCALENDAR'));
-  const a=await attendre(()=>[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('alarm-dialog')));await attendre(()=>a.document.querySelector('richlistitem'));await z(1000);return a.document.documentElement.scrollWidth<=a.innerWidth""")
-controle("fenêtre des rappels", r is True, r)
+  const a=await attendre(()=>[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('alarm-dialog')));await attendre(()=>a.document.querySelector('richlistitem'));await z(1000);return a.document.documentElement.scrollWidth-Math.ceil(a.innerWidth)""")
+controle("fenêtre des rappels", isinstance(r, int) and r <= 1, r)  # 1 : arrondi, à 150 %
 photo(m, "9c-rappels", "alarm-dialog")
 m.js("[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('alarm-dialog')).close();await z(400)")
 
