@@ -286,7 +286,7 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-It creates a throwaway offline profile with invented messages and calendars, and a small mail server on the computer itself, which shows what was really sent. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 37 checks:
+It creates a throwaway offline profile with invented messages and calendars, and a small mail server on the computer itself, which shows what was really sent. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 43 checks:
 
 1. installation;
 2. inbox, no text cut off;
@@ -323,8 +323,14 @@ It creates a throwaway offline profile with invented messages and calendars, and
 33. Quick Step: unread, category, follow-up, move;
 34. block, then unblock a sender;
 35. reminders window;
-36. disabling leaves no trace, then enabling again;
-37. no error from the add-on in the console.
+36. colours: themes applied live, then Cancel;
+37. colours: personal palette;
+38. colours: first-time tip;
+39. add-on's page: tabs, ribbon, density;
+40. add-on's page: Colors opens over the mail;
+41. white page while writing in dark mode, message unchanged;
+42. disabling leaves no trace, then enabling again;
+43. no error from the add-on in the console.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`. So do the colours: `node essais/contraste.js` checks that every text of every theme has a contrast of at least 4.5, and that the Outlook colours of `palettes.js` match `outlook.css`.
 
@@ -335,6 +341,8 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
 | macOS | 162.0 | 3.17.1 | 43 of 43 |
+| macOS | 163.0b4 (beta) | 3.17.1 | 43 of 43 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.17.1 | 43 of 43 |
 | macOS | 162.0 | 3.17.0 | 39 of 39 |
 | macOS | 162.0 | 3.16.1 | 37 of 37 |
 | macOS | 162.0 | 3.16.0 | 37 of 37 |

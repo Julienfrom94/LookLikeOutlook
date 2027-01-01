@@ -284,7 +284,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés, et un petit serveur d'envoi sur l'ordinateur lui-même, qui montre ce qui est vraiment parti. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 37 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés, et un petit serveur d'envoi sur l'ordinateur lui-même, qui montre ce qui est vraiment parti. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 43 contrôles :
 
 1. installation ;
 2. boîte de réception, aucun texte rogné ;
@@ -321,8 +321,14 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 33. action rapide : non lu, catégorie, suivi, déplacement ;
 34. bloquer puis débloquer un expéditeur ;
 35. fenêtre des rappels ;
-36. désactivation sans trace, puis réactivation ;
-37. aucune erreur de l'extension dans la console.
+36. couleurs : thèmes en direct, puis Annuler ;
+37. couleurs : palette personnelle ;
+38. couleurs : aide de la première fois ;
+39. page de l'extension : onglets, ruban, densité ;
+40. page de l'extension : Couleurs s'ouvre sur le courrier ;
+41. fond blanc en rédaction, en mode sombre, message inchangé ;
+42. désactivation sans trace, puis réactivation ;
+43. aucune erreur de l'extension dans la console.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 
@@ -333,6 +339,8 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
 | macOS | 162.0 | 3.17.1 | 43 sur 43 |
+| macOS | 163.0b4 (bêta) | 3.17.1 | 43 sur 43 |
+| Windows, Windows à 150 %, Linux | 162.0 | 3.17.1 | 43 sur 43 |
 | macOS | 162.0 | 3.17.0 | 39 sur 39 |
 | macOS | 162.0 | 3.16.1 | 37 sur 37 |
 | macOS | 162.0 | 3.16.0 | 37 sur 37 |

@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.17.0
+# Catalogue listing for LookLikeOutlook 3.17.1
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,7 +13,7 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.17.0.xpi` |
+| File | `looklikeoutlook-3.17.1.xpi` |
 | Source code | Not needed: nothing is minified or compiled |
 
 ## Describe the add-on
@@ -60,6 +60,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Picture tools: border, shadow, crop, rotate, resize and alt text.</li>
 <li>Replies and forwards show the original message under a From / Sent / To / Subject block.</li>
 <li>Automatic bullets: type a hyphen, a space and some text, then press Enter.</li>
+<li>In dark mode, the White page button shows your message on white while you write. Only the display changes.</li>
 </ul>
 
 <b>Calendar</b>
@@ -123,7 +124,7 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.17.0**
+**Release notes for 3.17.1**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
@@ -140,7 +141,7 @@ A restyling of Thunderbird's own windows: main window, message window, compose, 
 WHY AN EXPERIMENT
 Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
 I know the guidelines prefer small Experiments with the logic in the WebExtension. Here almost all the code builds or adjusts elements inside Thunderbird's own documents, so it has to run there. It is split into one file per area (see below). I am ready to restructure parts of it if you tell me which ones matter to you.
-The API exposed to the options page has four functions: "lire" (read), "ecrire" (write), limited by the schema to six named settings (booleans, and one number of seconds from 0 to 60), "accueil", which opens the welcome page, and "couleurs", which opens the Colors panel.
+The API exposed to the options page has four functions: "lire" (read), "ecrire" (write), limited by the schema to eight named settings (booleans, whole numbers from 0 to 60, and the ribbon layout "classique" or "simplifie"), "accueil", which opens the welcome page, and "couleurs", which opens the Colors panel.
 
 WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
@@ -162,7 +163,7 @@ POINTS YOU MAY WANT TO CHECK
 - Blocked senders: one filter per account, created with Thunderbird's filter API after a confirmation, visible in Message Filters.
 - Files: the add-on writes one file, looklikeoutlook-signatures.json, in the profile.
 - Welcome page: a dialog in the main window, shown once after the first installation. It makes no network request.
-- Colors: the themes are one style sheet, built from the constants in api/palettes.js and loaded as a data: URL. A personal palette is stored as JSON in a preference; on reading, only known names and #rrggbb values are kept. Received messages and the compose area get the theme's background and text colour from a user style sheet, only on screen: nothing is written in the message.
+- Colors: the themes are one style sheet, built from the constants in api/palettes.js and loaded as a data: URL. A personal palette is stored as JSON in a preference; on reading, only known names and #rrggbb values are kept. Received messages and the compose area get the theme's background and text colour from a user style sheet, only on screen: nothing is written in the message. The White page button of the compose window (fondBlanc in api/outlook.js) works the same way.
 - Icon names: a few are assembled in the code (for example person_add / person_delete in api/evenement.js), so a text search can make a used icon look unused.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
 - Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
@@ -184,7 +185,7 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 12. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 39 checks in a throwaway profile, with a small mail server on the local machine. 3.17.0 passes on macOS with Thunderbird 162.0. The previous feature version, 3.16.0, passed its 37 checks on macOS with 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 43 checks in a throwaway profile, with a small mail server on the local machine. 3.17.1 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
@@ -295,6 +296,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Outils d’image : bordure, ombre, rognage, rotation, taille et texte de remplacement.</li>
 <li>Les réponses et les transferts montrent le message d’origine sous un bloc De / Envoyé / À / Objet.</li>
 <li>Puces automatiques : tapez un tiret, une espace et du texte, puis appuyez sur Entrée.</li>
+<li>En mode sombre, le bouton « Fond blanc » montre votre message sur du blanc pendant que vous écrivez. Seul l’affichage change.</li>
 </ul>
 
 <b>Agenda</b>
