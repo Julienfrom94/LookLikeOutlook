@@ -145,6 +145,7 @@
 #ol-r-sup { list-style-image: url("resource://modern-ribbon/icons/text_superscript_20_regular.svg") !important; }
 #ol-r-attach { list-style-image: url("resource://modern-ribbon/icons/attach_20_regular.svg") !important; }
 #ol-r-link { list-style-image: url("resource://modern-ribbon/icons/link_20_regular.svg") !important; }
+#ol-r-signature { list-style-image: url("resource://modern-ribbon/icons/signature_20_regular.svg") !important; }
 #ol-r-high { list-style-image: url("resource://modern-ribbon/icons/important_20_regular.svg") !important; }
 #ol-r-low { list-style-image: url("resource://modern-ribbon/icons/arrow_down_20_regular.svg") !important; }
 #ol-r-paste { list-style-image: url("resource://modern-ribbon/icons/clipboard_paste_32_duo.svg") !important; }

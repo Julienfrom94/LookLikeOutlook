@@ -27,10 +27,13 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 **Mail**
 - A ribbon with Home, Send / Receive, Folder and View tabs. The small arrow on its right switches between the classic ribbon, the simplified one and tabs only. A message opened in its own window has a ribbon too.
 - Sender avatars, a preview line, quick actions when you hover over a message, All / Unread tabs and three densities.
+- Quick Steps that do several things in one click, and a command to block a sender.
 - Conversations, colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and settings.
 - Search with criteria: `from:`, `to:`, `cc:`, `date:`, `is:unread`… combined with AND, OR and NOT. Click the box to pick dates, people, unread or attachments instead of typing. The "?" next to it lists every criterion.
 
 **Writing**
+- Undo send: 10 seconds to change your mind after you click Send.
+- Type `@` and a name to add someone to the recipients, and pick your signature from the ribbon.
 - A full ribbon, font and paragraph windows, emoji search, and attachments above the text.
 - Picture tools: borders, shadows, cropping, rotation and resizing.
 - A From / Sent / To / Subject block above the original message when you reply or forward.
@@ -57,13 +60,17 @@ To update, save your open drafts, install the newer file the same way, then rest
 
 ## Settings
 
-Three settings change the messages you send. You can turn them off in **Add-ons and Themes → LookLikeOutlook**:
+A welcome page asks for the main choices after the first installation. Everything can be changed later in **Add-ons and Themes → LookLikeOutlook**, including what affects the messages you send:
 
 - the From / Sent / To / Subject block in replies and forwards;
 - leaving out the `-- ` line above the signature;
-- starting a bulleted list when a line begins with a hyphen and a space.
+- starting a bulleted list when a line begins with a hyphen and a space;
+- turning `@name` into a link and adding the person to the recipients;
+- the delay before a message leaves (10 seconds at first).
 
-Disabling or removing the add-on gives you Thunderbird's own look and settings back. The tags, flags and tasks you created are kept.
+On Windows and Linux, press Alt to show a letter on each ribbon button. On a Mac, turn this on in the same page.
+
+Disabling or removing the add-on gives you Thunderbird's own look and settings back. The tags, flags and tasks you created are kept, and so is the filter that blocks senders.
 
 ## Tested on
 
@@ -76,7 +83,7 @@ Thunderbird 162 and the 163 beta, with test accounts. macOS had the most complet
 - If Thunderbird crashes within seconds of disabling the add-on, its toolbar layout can stay. Right-click the toolbar and choose **Customize…** to change it.
 - The Scheduling Assistant can only show other people's availability if your calendar server shares it.
 - On a Mac, contacts from the system address book can be read but not changed in Thunderbird. The add-on offers to copy them, or to open them in Contacts.
-- Quick Steps, room directories and sender blocking are not available.
+- Room directories are not available.
 
 Found a problem? [Open an issue](../../issues) with your Thunderbird version, your system and a screenshot without personal information.
 
@@ -98,8 +105,8 @@ This is an independent project. It is not affiliated with or endorsed by Microso
 
 LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel, en clair et en sombre.
 
-- **Courrier :** ruban classique ou simplifié, pastilles des expéditeurs, conversations, catégories de couleur, suivi avec échéance, importance.
-- **Rédaction :** ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses et les transferts, puces automatiques (`- texte`, puis Entrée).
+- **Courrier :** ruban classique ou simplifié, pastilles des expéditeurs, conversations, catégories de couleur, suivi avec échéance, importance, actions rapides, blocage d'un expéditeur.
+- **Rédaction :** 10 secondes pour annuler un envoi, `@nom` pour ajouter un destinataire, choix de la signature, ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses et les transferts, puces automatiques (`- texte`, puis Entrée).
 - **Agenda :** fiche de l'évènement au clic, création en glissant la souris, fenêtre de réunion avec Assistant Planification et Suivi, disponibilités d'Outlook, cartes claires pour les invitations et les réponses reçues.
 - **Langues :** français, anglais, allemand, italien, espagnol, russe et chinois simplifié.
 
@@ -111,10 +118,10 @@ LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel,
 
 Thunderbird prévient que l'extension a un accès complet à l'ordinateur : c'est le cas de toutes celles qui modifient ses fenêtres. LookLikeOutlook n'envoie aucune donnée. Pour mettre à jour : enregistre tes brouillons ouverts, installe le nouveau fichier de la même façon, puis redémarre Thunderbird.
 
-Trois réglages changent les mails envoyés : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature et les puces automatiques. Ils se désactivent dans la page de l'extension. Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
+Une page d'accueil propose les choix principaux à la première installation. Ce qui touche aux mails envoyés se règle ensuite dans la page de l'extension : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature, les puces automatiques, les `@nom` et le délai avant l'envoi. La touche Alt montre une lettre sur chaque bouton du ruban (sur Mac, à activer dans la même page). Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
 
 **Testé** avec Thunderbird 162, la bêta 163 et des comptes d'essai, surtout sur Mac. Sous Windows et Linux, un test automatique vérifie les fenêtres principales à chaque version. L'allemand, l'italien, l'espagnol, le russe et le chinois n'ont pas été relus par des personnes dont c'est la langue.
 
-**Limites :** l'Assistant Planification ne montre la disponibilité des autres que si le serveur d'agenda la partage ; sur Mac, les contacts du carnet d'adresses du système se lisent mais ne se modifient pas dans Thunderbird ; il n'y a pas d'Actions rapides, d'annuaire des salles ni de blocage d'expéditeur.
+**Limites :** l'Assistant Planification ne montre la disponibilité des autres que si le serveur d'agenda la partage ; sur Mac, les contacts du carnet d'adresses du système se lisent mais ne se modifient pas dans Thunderbird ; il n'y a pas d'annuaire des salles.
 
 Pour aller plus loin : [documentation complète](docs/DOCUMENTATION.fr.md) et [historique (en anglais)](CHANGELOG.md).

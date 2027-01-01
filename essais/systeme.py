@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Essaie l'extension dans un vrai Thunderbird : python essais/systeme.py <thunderbird> <xpi> <dossier des photos> [échelle].
 Profil jetable, messages et agendas inventés, hors ligne. Se termine en erreur si un contrôle échoue."""
-import atexit, base64, datetime, json, os, pathlib, shutil, socket, subprocess, sys, tempfile, time
+import atexit, base64, datetime, json, os, pathlib, shutil, socket, socketserver, subprocess, sys, tempfile, threading, time
 
 TB, XPI, PHOTOS = sys.argv[1], os.path.abspath(sys.argv[2]), pathlib.Path(sys.argv[3])
 ECHELLE = sys.argv[4] if len(sys.argv) > 4 else ""
@@ -29,7 +29,7 @@ class Marionette:
         else:
             sys.exit("Thunderbird ne répond pas")
         s.k.settimeout(90); s.b = b""; s.n = 0; s.lire()
-        s.c("WebDriver:NewSession", capabilities={}); s.c("Marionette:SetContext", value="chrome")
+        s.c("WebDriver:NewSession", capabilities={"unhandledPromptBehavior": "ignore"}); s.c("Marionette:SetContext", value="chrome")
         s.c("WebDriver:SetTimeouts", script=80000)
 
     def lire(s):
@@ -79,13 +79,42 @@ def photo(m, nom, uri):
         print("photo impossible", nom, r)
 
 
+# ---------------------------------------------------------------- Faux serveur d'envoi
+recus = []
+
+
+class Smtp(socketserver.StreamRequestHandler):
+    def handle(s):
+        dire = lambda x: s.wfile.write(x + b"\r\n")
+        dire(b"220 essai")
+        corps = None
+        while l := s.rfile.readline():
+            if corps is not None:
+                if l == b".\r\n":
+                    recus.append(b"".join(corps).decode("utf-8", "replace")); corps = None; dire(b"250 ok")
+                else:
+                    corps.append(l)
+            elif l[:4].upper() == b"DATA":
+                corps = []; dire(b"354 ok")
+            elif l[:4].upper() == b"QUIT":
+                dire(b"221 ok")
+                return
+            else:
+                dire(b"250 ok")
+
+
+smtp = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Smtp)
+smtp.daemon_threads = True
+threading.Thread(target=smtp.serve_forever, daemon=True).start()
+
+
 # ---------------------------------------------------------------- Profil
 profil = pathlib.Path(tempfile.mkdtemp(prefix="llo-"))
 prefs = {
     "mail.accountmanager.accounts": "account1,account2", "mail.accountmanager.defaultaccount": "account1", "mail.accountmanager.localfoldersserver": "server2",
     "mail.account.account1.server": "server1", "mail.account.account1.identities": "id1", "mail.account.account2.server": "server2",
-    "mail.identity.id1.fullName": "Test User", "mail.identity.id1.useremail": "me@example.test", "mail.identity.id1.valid": True, "mail.identity.id1.smtpServer": "smtp1",
-    "mail.smtpservers": "smtp1", "mail.smtpserver.smtp1.hostname": "smtp.example.test", "mail.smtp.defaultserver": "smtp1",
+    "mail.identity.id1.fullName": "Test User", "mail.identity.id1.useremail": "me@example.test", "mail.identity.id1.valid": True, "mail.identity.id1.smtpServer": "smtp1", "mail.identity.id1.htmlSigText": "<b>Test User</b>", "mail.identity.id1.htmlSigFormat": True,
+    "mail.smtpservers": "smtp1", "mail.smtpserver.smtp1.hostname": "127.0.0.1", "mail.smtpserver.smtp1.port": smtp.server_address[1], "mail.smtpserver.smtp1.authMethod": 1, "mail.smtpserver.smtp1.try_ssl": 0, "mail.smtp.defaultserver": "smtp1",
     "mail.server.server1.type": "pop3", "mail.server.server1.hostname": "pop.example.test", "mail.server.server1.userName": "me", "mail.server.server1.name": "me@example.test",
     "mail.server.server1.directory-rel": "[ProfD]Mail/pop.example.test", "mail.server.server1.login_at_startup": False, "mail.server.server1.check_new_mail": False,
     "mail.server.server2.type": "none", "mail.server.server2.hostname": "Local Folders", "mail.server.server2.userName": "nobody", "mail.server.server2.name": "Local Folders",
@@ -100,7 +129,7 @@ if ECHELLE:
 (profil / "user.js").write_text("".join(f"user_pref({json.dumps(k)}, {json.dumps(v)});\n" for k, v in prefs.items()), encoding="utf-8")
 boite = profil / "Mail" / "pop.example.test"; boite.mkdir(parents=True)
 maintenant = datetime.datetime.now(datetime.timezone.utc)
-MAILS = [("Camille Laurent", "Website schedule", 50, ""), ("Hugo Petit", "Re: Website schedule", 26, "1"), ("Nadia Benali", "Re: Website schedule", 3, "1"), ("Harbour Studio", "Photos for the home page", 5, ""), ("City Hall", "Business forum 2027", 80, "")]
+MAILS = [("Camille Laurent", "Website schedule", 50, ""), ("Hugo Petit", "Re: Website schedule", 26, "1"), ("Nadia Benali", "Re: Website schedule", 3, "1"), ("Harbour Studio", "Photos for the home page", 5, ""), ("City Hall", "Business forum 2027", 80, ""), ("Spam Shop", "", 90, "")]
 texte = ""
 for i, (nom, objet, heures, parent) in enumerate(MAILS, 1):
     d = maintenant - datetime.timedelta(hours=heures)
@@ -135,6 +164,11 @@ p, m = lancer()
 r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const f=Cc['@mozilla.org/file/local;1'].createInstance(Ci.nsIFile);f.initWithPath(%s);
   const i=await A.getInstallForFile(f);await i.install();await z(1500);return i.addon.version+' '+i.addon.isActive+' '+Services.appinfo.OS+' '+Services.appinfo.version""" % json.dumps(XPI))
 controle("installation", " true " in str(r), r)
+r = m.js("""const P=Services.prefs,d=await attendre(()=>w.document.getElementById('ol-accueil')),s=d.querySelector('select'),c=d.querySelectorAll('[type=radio]'),o=[d.scrollHeight-d.clientHeight];c[1].click();o.push(P.getStringPref('extensions.modernribbon.ruban'));c[0].click();
+  s.value='5';s.dispatchEvent(new w.Event('change'));o.push(P.getIntPref('extensions.modernribbon.delaiEnvoi'));return o.join()""")
+photo(m, "0-accueil", "messenger.xhtml")
+r += m.js("w.document.querySelector('#ol-accueil .ol-d-ok').click();await z(300);return ','+!!w.document.getElementById('ol-accueil')+','+Services.prefs.getStringPref('extensions.modernribbon.accueil')")
+controle("page d'accueil à la première installation", r == "0,simplifie,5,false,vu", r)
 fermer(p, m)
 p, m = lancer()
 
@@ -277,6 +311,58 @@ controle("volet des dossiers : favoris, tous les comptes", r == "favorite+all,1,
 
 r = m.js("""tm.switchToTab(0);const o=[];const P=Services.prefs;for(const n of [1,64,0]){P.setIntPref('mailnews.default_view_flags',n);await z(700);o.push(P.getStringPref('extensions.modernribbon.conversations','').split(':')[0])}P.clearUserPref('mailnews.default_view_flags');await z(400);return o.join()""")
 controle("regroupement accordé au réglage de Thunderbird", len(set(str(r).split(","))) == 3, r)
+
+# Rédaction : mentions, signatures, annuler l'envoi (le faux serveur dit ce qui est vraiment parti).
+m.js("""const B=w.MailServices.ab.directories.find(d=>!d.readOnly);for(const [n,a] of [['Camille Laurent','camille@example.test'],['Hugo Petit','hugo@example.test']]){const k=Cc['@mozilla.org/addressbook/cardproperty;1'].createInstance(Ci.nsIAbCard);k.displayName=n;k.primaryEmail=a;B.addCard(k)}
+  Services.io.offline=false;Services.prefs.setIntPref('extensions.modernribbon.delaiEnvoi',3);w.MsgNewMessage();const c=await attendre(()=>{const c=Services.wm.getMostRecentWindow('msgcompose');return c?.gMsgCompose?.editor&&c.document.querySelector('.ol-envoyer')&&c});await z(1500);c.resizeTo(1200,760)""")
+C = """const c=Services.wm.getMostRecentWindow('msgcompose'),D=c.document,e=c.GetCurrentEditor(),b=e.document.body,o=[];const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);
+  const touche=async(key,keyCode=0,f=c)=>{tip.beginInputTransactionForTests(f);const k=new f.KeyboardEvent('',{key,keyCode});tip.keydown(k);tip.keyup(k);await z(30)};
+  const signature=async()=>{D.getElementById('ol-r-signature').doCommand();return attendre(()=>{const M=D.getElementById('ol-menu-signature');return M?.state=='open'&&M})};"""
+# Une question de Thunderbird suspend le script en cours : on y répond d'ailleurs, et on regarde la suite ensuite.
+REPONDRE = """const repondre=texte=>{const T=ChromeUtils.importESModule('resource://gre/modules/Timer.sys.mjs');const k=T.setInterval(()=>{const q=[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('commonDialog'))?.document;
+  if(q?.querySelector('dialog')?.getButton('accept')){T.clearInterval(k);if(texte)q.getElementById('loginTextbox').value=texte;q.querySelector('dialog').getButton('accept').click()}},150)};"""
+r = m.js(C + """const P=D.getElementById('ol-mentions');D.getElementById('messageEditor').focus();for(const x of 'Hi @cam')await touche(x);await attendre(()=>P.state=='open');o.push(c.getComputedStyle(P.shadowRoot.querySelector('[part~=content]')).backgroundColor);
+  await touche('Enter',13);await z(300);o.push(P.state,b.querySelector('a').href,b.querySelector('a').textContent,[...D.querySelectorAll('#addressRowTo mail-address-pill')].map(x=>x.emailAddress).join());return o.join('|')""")
+controle("rédaction : @Nom ajoute le destinataire", r == "rgb(255, 255, 255)|closed|mailto:camille@example.test|@Camille Laurent|camille@example.test", r)
+m.js(C + REPONDRE + "e.selection.selectAllChildren(b.querySelector('a'));const M=await signature();repondre('Short');[...M.children].find(x=>/^Save/.test(x.getAttribute('label'))).doCommand();M.hidePopup()")
+time.sleep(2)
+r = m.js(C + """e.selection.collapse(b,0);let M=await signature();o.push([...M.children].filter(x=>!x.hidden).map(x=>x.getAttribute('label')??'-').join('/'));const s=()=>[...b.querySelectorAll('.moz-signature')].map(x=>x.textContent).join();o.push(s());M.children[0].doCommand();M.hidePopup();await z(100);o.push(s());e.undo(1);o.push(s());e.redo(1);
+  M=await signature();[...M.children].find(x=>/^No sig/.test(x.getAttribute('label'))).doCommand();M.hidePopup();await z(100);o.push(s());return o.join('|')""")
+controle("rédaction : choisir et enregistrer une signature", r == "Short/-/Test User <me@example.test>/-/No signature/-/Save selection as signature…/Delete a signature|Test User|@Camille Laurent|Test User|", r)
+r = m.js(C + """const s=D.getElementById('msgSubject');s.value='Undo me';s.dispatchEvent(new c.Event('input'));await z(300);D.querySelector('.ol-envoyer').click();await attendre(()=>D.getElementById('ol-envoi-attente'));await z(400);o.push(c.gWindowLocked,D.activeElement.className);return o.join()""")
+photo(m, "4d-envoi", "messengercompose.xhtml")
+r += m.js(C + "await touche('Escape',27);await z(4000);return ','+[!!D.getElementById('ol-envoi-attente'),c.gWindowLocked,c.closed].join()")
+controle("annuler l'envoi : rien ne part", r == "true,ol-envoi-annuler,false,false,false" and not recus, [r, len(recus)])
+r = m.js(C + "const t=Date.now();D.querySelector('.ol-envoyer').click();await attendre(()=>c.closed);return Date.now()-t")
+controle("envoi après le délai", isinstance(r, int) and r >= 2900 and len(recus) == 1 and "Subject: Undo me" in recus[0], [r, len(recus)])
+
+# Message sans objet, touches du ruban, action rapide, expéditeur bloqué.
+LISTE = """const A=tm.currentAbout3Pane,D=w.document,R=A.MailServices.accounts.defaultAccount.incomingServer.rootFolder,I=R.getChildNamed('Inbox'),o=[];const choisir=async n=>{for(let i=0;i<A.gDBView.rowCount;i++)if(A.gDBView.getMsgHdrAt(i).mime2DecodedAuthor.includes(n))A.threadTree.selectedIndex=i;await z(1200)};
+  const menu=async()=>{const M=A.document.getElementById('mailContext');A.mailContextMenu.setAsThreadPaneContextMenu();M.openPopup(A.threadTree.getRowAtIndex(A.threadTree.selectedIndex),'after_start',60,0,true);await z(500);return [M,[...M.children].find(x=>/lock sender/.test(x.getAttribute('label')))]};"""
+r = m.js(LISTE + """tm.switchToTab(0);w.resizeTo(1280,820);R.createSubfolder('Done',null);await z(400);A.displayFolder(I);await z(1000);A.gViewWrapper.showThreaded=false;await z(500);await choisir('Spam');o.push(A.document.querySelector('.ol-sans-objet')?.textContent);
+  const v=A.messageBrowser.contentWindow;o.push(v.getComputedStyle(v.document.querySelector('#expandedsubjectBox > .header-row-value'),'::before').content);return o.join('|')""")
+controle("message sans objet", r == '(No subject)|"(No subject)"', r)
+r = m.js(LISTE + """const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);const touche=async key=>{tip.beginInputTransactionForTests(w);const k=new w.KeyboardEvent('',{key,keyCode:{Alt:18,Escape:27}[key]??0});tip.keydown(k);tip.keyup(k);await z(200)};
+  const P='extensions.modernribbon.touches',n=()=>D.querySelectorAll('#ol-touches > span').length;Services.prefs.setBoolPref(P,false);await touche('Alt');o.push(n());Services.prefs.setBoolPref(P,true);await touche('Alt');o.push(n());await touche('v');o.push(D.querySelector('.ol-ruban-onglet[aria-selected=true]').textContent,n()>9);await touche('Escape');await touche('h');o.push(n()>20);w.olT=touche;return o.join()""")
+photo(m, "1b-touches", "messenger.xhtml")
+r += m.js("await w.olT('Escape');await w.olT('Escape');delete w.olT;Services.prefs.clearUserPref('extensions.modernribbon.touches');return ','+!!w.document.getElementById('ol-touches')")
+controle("touches du ruban", r == "0,4,View,true,true,false", r)
+r = m.js(LISTE + """D.querySelector('#ol-panneau-tabHome .ol-b-grand[data-nom=quickSteps]:not(.ol-ruban-resume)').click();const M=await attendre(()=>D.getElementById('ol-menu-bouton'));await z(300);M.children[0].doCommand();M.hidePopup();const d=await attendre(()=>D.querySelector('#ol-rapide .ol-d-ok')?.closest('dialog')),s=[...d.querySelectorAll('select')];
+  ['nonlu','$label1','demain','deplacer'].forEach((v,i)=>{s[i].value=v;s[i].dispatchEvent(new w.Event('change'))});s[4].value=R.getChildNamed('Done').URI;s[4].dispatchEvent(new w.Event('change'));await z(300)""")
+photo(m, "1c-action-rapide", "messenger.xhtml")
+r = m.js(LISTE + """D.querySelector('#ol-rapide .ol-d-ok').click();await z(400);await choisir('Harbour');const n=A.gDBView.rowCount;D.querySelector('#ol-panneau-tabHome .ol-rapides .ol-b').click();await attendre(()=>[...R.getChildNamed('Done').messages].length);await z(700);const [h]=R.getChildNamed('Done').messages;o.push(n-A.gDBView.rowCount,h.mime2DecodedAuthor.split(' ')[0],h.isRead,/\\$label1/.test(h.getStringProperty('keywords')),h.isFlagged);return o.join()""")
+controle("action rapide : non lu, catégorie, suivi, déplacer", r == "1,Harbour,false,true,true", r)
+m.js(LISTE + REPONDRE + "await choisir('Spam');const [M,l]=await menu();repondre();w.setTimeout(()=>l.doCommand(),0);M.hidePopup();await z(50)")
+time.sleep(3)
+r = m.js(LISTE + """const L=A.MailServices.accounts.defaultAccount.incomingServer.getFilterList(null),T=R.getFolderWithFlags(Ci.nsMsgFolderFlags.Junk)??R.getFolderWithFlags(Ci.nsMsgFolderFlags.Trash);o.push(L.filterCount,L.getFilterAt(0)?.searchTerms.map(x=>x.termAsString).join(),[...T.messages].some(x=>/Spam/.test(x.author)));
+  A.displayFolder(T);await z(1000);await choisir('Spam');const [M,l]=await menu();o.push(l.getAttribute('label'));l.doCommand();M.hidePopup();await z(300);o.push(L.filterCount);A.displayFolder(I);await z(700);return o.join('|')""")
+controle("bloquer puis débloquer un expéditeur", r == "1|from,is,6@example.test|true|Unblock sender|0", r)
+r = m.js("""const {cal}=w,{CalEvent}=ChromeUtils.importESModule('resource:///modules/CalEvent.sys.mjs'),c=cal.manager.getCalendars()[0],u=x=>x.getInTimezone(cal.dtz.UTC).icalString;const d=cal.dtz.now();d.minute+=10;const f=d.clone();f.minute+=30;
+  await c.addItem(new CalEvent('BEGIN:VCALENDAR\\nVERSION:2.0\\nBEGIN:VEVENT\\nUID:rappel-essai\\nSUMMARY:Website launch\\nLOCATION:Meeting room 2\\nDTSTART:'+u(d)+'\\nDTEND:'+u(f)+'\\nBEGIN:VALARM\\nACTION:DISPLAY\\nTRIGGER:-PT60M\\nDESCRIPTION:x\\nEND:VALARM\\nEND:VEVENT\\nEND:VCALENDAR'));
+  const a=await attendre(()=>[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('alarm-dialog')));await attendre(()=>a.document.querySelector('richlistitem'));await z(1000);return a.document.documentElement.scrollWidth<=a.innerWidth""")
+controle("fenêtre des rappels", r is True, r)
+photo(m, "9c-rappels", "alarm-dialog")
+m.js("[...Services.wm.getEnumerator(null)].find(x=>x.document.documentURI.includes('alarm-dialog')).close();await z(400)")
 
 r = m.js("""const {AddonManager:A}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const x=await A.getAddonByID('%s');await x.disable();await z(2000);const V=tm.currentAbout3Pane,n=w.document.querySelectorAll('[id^=ol-],[class^=ol-]').length+V.document.querySelectorAll('#folderTree [class^=ol-]').length,v=V.folderPane.activeModes.join();const replie=()=>w.document.getElementById('today-pane-panel').getAttribute('collapsedinmodes').split(',').includes('task'),o=[n,v,replie()];await x.enable();await z(2500);tm.switchToTab(tm.tabInfo.find(x=>x.mode.name=='tasks'));await z(800);o.push(replie());tm.switchToTab(0);return o.join(' ')""" % ID)
 controle("désactivation sans trace", r == "0 all false true", r)

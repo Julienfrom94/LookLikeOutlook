@@ -4,3 +4,6 @@ h1 { margin: 0 0 8px; font-size: 1.1em; }
 label { display: flex; align-items: baseline; gap: 8px; margin-block: 6px; }
 p { max-width: 60ch; opacity: 0.75; }
 p + h1 { margin-top: 20px; }
+label:has(select) { align-items: center; }
+#accueil { margin-block-start: 20px; }
+label + h1 { margin-block-start: 28px; }

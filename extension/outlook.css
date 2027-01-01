@@ -860,10 +860,11 @@ body.ol-recherche #threadPaneFolderName { flex: 0 1 auto; min-inline-size: 0; ov
 :root[ol-redaction][ol-etroit~="4"] #FormatToolbar .ol-r.ol-r-texte > .toolbarbutton-text,
 :root[ol-redaction][ol-image][ol-etroit~="4"] #FormatToolbar .ol-r.ol-r-grand > .toolbarbutton-text,
 :root[ol-redaction][ol-etroit~="5"] :is(#IncreaseFontSizeButton, #DecreaseFontSizeButton, #removeStylingButton),
+:root[ol-redaction][ol-etroit~="6"] #ol-r-signature,
 :root[ol-redaction][ol-ruban-reduit][ol-etroit~="1"] :is(#ol-r-al-left, #ol-r-al-center, #ol-r-al-right, #ol-r-al-justify),
 :root[ol-redaction][ol-ruban-reduit][ol-etroit~="2"] :is(#ol-r-sub, #ol-r-sup, #outdentButton, #indentButton),
 :root[ol-redaction][ol-ruban-reduit][ol-etroit~="3"] :is(#IncreaseFontSizeButton, #DecreaseFontSizeButton, #removeStylingButton),
-:root[ol-redaction][ol-ruban-reduit][ol-etroit~="4"] :is(#ol-r-link, #ol-r-table),
+:root[ol-redaction][ol-ruban-reduit][ol-etroit~="4"] :is(#ol-r-link, #ol-r-table, #ol-r-signature),
 :root[ol-redaction][ol-ruban-reduit][ol-etroit~="5"] :is(#ulButton, #olButton),
 :root[ol-redaction][ol-ruban-reduit][ol-etroit~="6"] :is(#ol-r-strike, #ol-r-attach-plus, #ol-r-image) { display: none; }
 :root[ol-redaction][ol-image][ol-etroit~="4"] #FormatToolbar .ol-r.ol-r-grand { min-inline-size: 36px; }

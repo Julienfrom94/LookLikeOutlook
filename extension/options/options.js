@@ -12,4 +12,11 @@ browser.modernRibbon.lire().then(valeurs => {
     x.checked = valeurs[x.name];
     x.addEventListener("change", () => browser.modernRibbon.ecrire(x.name, x.checked));
   }
+  const delai = document.querySelector("select");
+  for (const n of new Set([0, 5, 10, 20, 30, valeurs.delai].sort((a, b) => a - b))) {
+    delai.add(new Option(n ? browser.i18n.getMessage("optSeconds", String(n)) : browser.i18n.getMessage("optUndoNone"), n));
+  }
+  delai.value = valeurs.delai;
+  delai.addEventListener("change", () => browser.modernRibbon.ecrire("delai", Number(delai.value)));
 });
+document.getElementById("accueil").addEventListener("click", () => browser.modernRibbon.accueil());

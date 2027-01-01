@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.15.2, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.16.0, le 1er janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -23,6 +23,9 @@
 - **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune, et le bouton « … » d'un titre la masque ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
 - **Densité** en trois niveaux, avec le réglage de Thunderbird.
 - **Recherche** par critères, dont les résultats prennent la place de la liste. Voir [Recherche](#recherche).
+- **Actions rapides :** une action nommée marque comme lu ou non lu, ajoute une catégorie et un suivi, puis déplace, copie, archive ou supprime. Les trois premières sont des boutons du ruban ; toutes sont dans son menu et au clic droit. Une action dont le dossier a disparu est grisée.
+- **Touches du ruban :** Alt seul montre une lettre sur chaque onglet, puis sur chaque bouton, dans la fenêtre principale, celle d'un message et celle de rédaction. Échap remonte d'un niveau. La fenêtre de réunion ne les a pas.
+- **Page d'accueil :** montrée une fois après la première installation, jamais après une mise à jour. Elle attend qu'un compte existe.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
 
 ### Recherche
@@ -78,11 +81,15 @@ Tout peut aussi se taper directement, puis Entrée. Sans critère, un mot est ch
 
 - Boutons Répondre, Répondre à tous et Transférer sous le message.
 - Ruban dans la fenêtre d'un message seul : supprimer, répondre, déplacer, classer, suivre, imprimer, zoomer.
+- **Bloquer l'expéditeur** (clic droit, ou Règles dans le ruban) demande confirmation, crée un seul filtre par compte et déplace les messages choisis vers Indésirables, ou vers la corbeille si le compte n'a pas ce dossier. Sur un message d'un expéditeur bloqué, la commande devient « Débloquer ».
 - « Répondre par une réunion » invite l'expéditeur et les destinataires et rappelle le message dans la description.
 
 ### Rédaction
 
 - Ruban complet, bouton Envoyer à gauche de l'expéditeur, pièces jointes au-dessus du texte, croix dans chaque destinataire.
+- **Annuler l'envoi :** le message attend 10 secondes dans sa fenêtre, verrouillée. « Annuler l'envoi », Échap ou la fermeture de la fenêtre l'arrêtent ; « Envoyer maintenant » n'attend pas. Rien ne part avant la fin du délai. « Envoyer plus tard » n'est pas retardé.
+- **Mentions :** `@` et le début d'un nom proposent des contacts. Entrée ou Tab insère un lien `mailto:` et ajoute la personne dans À, sauf si elle est déjà destinataire. Un `@` à l'intérieur d'une adresse ne fait rien.
+- **Signature :** le bouton liste les signatures des comptes et celles enregistrées, « Sans signature » et l'enregistrement du texte choisi. Le remplacement est une seule étape d'annulation.
 - Fenêtres **Police** (police, style, taille, couleurs, soulignement, effets, espacement) et **Paragraphe** (alignement, retraits, espacement, interligne), ouvertes par la petite flèche en bas de leur groupe. Chaque réglage se voit aussitôt dans le message. OK, ou un clic en dehors de la fenêtre, le garde en une seule étape d'annulation ; Annuler ou Échap remet tout comme avant.
 - Palettes de couleurs, tableau choisi dans une grille, lien, et recherche parmi les emojis dans la langue de l'interface.
 - **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
@@ -150,21 +157,24 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `reponseEnTete` | Bloc De / Envoyé / À / Objet (case dans la page de l'extension) | Reste |
 | `sansTirets` | Ligne « -- » retirée (case dans la page de l'extension) | Reste |
 | `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
+| `mentions`, `delaiEnvoi`, `touches` | Mentions, délai avant l'envoi en secondes (0 : aucun), touches du ruban. Tous dans la page de l'extension | Reste |
+| `actionsRapides` | Actions rapides | Reste |
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
-| `recherches` | Les quatre dernières recherches, montrées sous le champ | Reste |
+| `recherches` | Les quatre dernières recherches, montrées sous le champ | Effacé |
 | `tachesTri`, `tachesPliees` | Tri de l'onglet Tâches, groupes repliés | Reste |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Forme des rubans | Effacé |
 | `emojiRecents` | Derniers emojis choisis | Effacé |
+| `accueil` | La page d'accueil reste-t-elle à montrer ? | Effacé |
 | `reglagesAvant`, `choixPerso`, `agendaAllege`, `tachesAllege`, `agendaVolets` | Notes servant à tout remettre en place | Effacé |
 
 ### Messages envoyés
 
-Trois changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, la ligne « -- » retirée et les puces automatiques.
+Quatre changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, la ligne « -- » retirée, les puces automatiques et les mentions. L'envoi est aussi retardé de 10 secondes, ce qui se règle au même endroit.
 
 ### Données créées par la personne
 
-Étiquettes, étoiles, tâches, évènements et contacts sont ceux de Thunderbird : ils restent après la suppression de l'extension. S'y ajoutent une note de suivi sur les messages marqués, et le champ `x-looklikeoutlook-source` sur un contact copié depuis un carnet en lecture seule, pour ne pas le copier deux fois.
+Étiquettes, étoiles, tâches, évènements et contacts sont ceux de Thunderbird : ils restent après la suppression de l'extension. Le filtre des expéditeurs bloqués reste aussi : il se voit dans Filtres de messages et se reconnaît à sa description, `LookLikeOutlook: blocked senders`. Les signatures enregistrées sont dans `looklikeoutlook-signatures.json`, dans le profil, et restent de même. S'y ajoutent une note de suivi sur les messages marqués, et le champ `x-looklikeoutlook-source` sur un contact copié depuis un carnet en lecture seule, pour ne pas le copier deux fois.
 
 ### Réseau et programmes extérieurs
 
@@ -211,7 +221,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | Fichier | Rôle |
 |---|---|
 | `manifest.json` | Identité, versions acceptées, déclaration de l'Experiment |
-| `api/schema.json` | Les deux fonctions offertes à la page de réglages : `lire` et `ecrire` |
+| `api/schema.json` | Les trois fonctions offertes à la page de réglages : `lire`, `ecrire` et `accueil` |
 | `api/outlook.js` | Démarrage, arrêt, réglages, liste, message, rédaction, contacts |
 | `api/ruban.js` | Ruban de la fenêtre principale et de la fenêtre d'un message |
 | `api/conversations.js` | Regroupement et pile de messages dans le volet de lecture |
@@ -219,6 +229,13 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/requete.js` | Langue du champ de recherche : lit et réécrit « de:julien à:marie ». Ne dépend pas de Thunderbird |
 | `api/recherche.js` | Parcours des dossiers, résultats, critères en clair, aide « ? » |
 | `api/signes.js` | Catégories, suivi, importance, menus du clic droit |
+| `api/envoi.js` | Annuler l'envoi |
+| `api/rapides.js` | Actions rapides, et la base des fenêtres propres à l'extension |
+| `api/bloquer.js` | Blocage d'un expéditeur par un filtre |
+| `api/mentions.js` | `@nom` dans un message |
+| `api/signature.js` | Choix et enregistrement d'une signature |
+| `api/touches.js` | Touches du ruban |
+| `api/accueil.js` | Page d'accueil |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
 | `api/puces.js` | Puces automatiques, leur bouton et son menu |
@@ -231,10 +248,11 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `outlook.css` | Style général, courrier, rédaction |
 | `agenda.css`, `agenda-contacts.css` | Agenda, fenêtre de réunion, contacts |
 | `taches.css` | Onglet Tâches |
+| `ajouts.css` | Annuler l'envoi, fenêtres, page d'accueil, mentions, touches du ruban, rappels |
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
-| `options/` | Page de réglages (trois cases) |
-| `_locales/` | Textes, 558 par langue |
+| `options/` | Page de réglages |
+| `_locales/` | Textes, 608 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -260,7 +278,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 27 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés, et un petit serveur d'envoi sur l'ordinateur lui-même, qui montre ce qui est vraiment parti. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 37 contrôles :
 
 1. installation ;
 2. boîte de réception, aucun texte rogné ;
@@ -287,8 +305,18 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 23. tâches : filtre, clic droit, cocher ;
 24. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
 25. regroupement accordé au réglage de Thunderbird ;
-26. désactivation sans trace, puis réactivation ;
-27. aucune erreur de l'extension dans la console.
+26. page d'accueil à la première installation (fait en premier) ;
+27. mention : panneau, lien, destinataire ;
+28. signature : enregistrer, choisir, annuler, retirer ;
+29. annuler l'envoi : rien n'arrive au serveur ;
+30. envoi après le délai ;
+31. message sans objet ;
+32. touches du ruban ;
+33. action rapide : non lu, catégorie, suivi, déplacement ;
+34. bloquer puis débloquer un expéditeur ;
+35. fenêtre des rappels ;
+36. désactivation sans trace, puis réactivation ;
+37. aucune erreur de l'extension dans la console.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
 
@@ -298,6 +326,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.16.0 | 37 sur 37 |
 | macOS | 162.0 | 3.15.2 | 27 sur 27 |
 | macOS | 163.0b4 (bêta) | 3.15.2 | 27 sur 27 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.15.2 | 27 sur 27 |
@@ -341,6 +370,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
 - le glisser d'une tâche vers l'agenda ;
+- la 3.16.0 sous Windows, sous Linux et sur la bêta 163 ;
+- sous Windows et Linux, si Alt seul ouvre encore la barre de menus par-dessus les touches du ruban ;
 - sous Windows et Linux, tout ce que l'essai automatique ne couvre pas ;
 - Cmd+K ou Ctrl+K après le dernier ajustement de style de la 3.9.0 ;
 - la relecture des traductions par des personnes dont c'est la langue.
@@ -369,11 +400,12 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - L'Assistant Planification dépend de ce que le serveur d'agenda partage.
 - Sur Mac, les contacts du système se lisent mais ne se modifient pas dans Thunderbird.
 - Volet de lecture en bas sur un petit écran : la liste devient courte.
-- Un message sans objet n'affiche pas « (Sans objet) ».
+- L'envoi ne s'annule que tant que la fenêtre de rédaction est ouverte : ensuite, le message est parti.
+- Un expéditeur bloqué est reconnu à son adresse. Avec un compte IMAP, le filtre agit quand Thunderbird est ouvert.
 - Une conversation dépliée dans la liste va du plus ancien au plus récent.
-- Gardent l'aspect de Thunderbird : la fenêtre d'une tâche, les rappels, le choix d'un agenda, la création d'une liste de contacts.
+- Gardent l'aspect de Thunderbird : la fenêtre d'une tâche, le choix d'un agenda, la création d'une liste de contacts.
 - Le filtre « En cours » de Thunderbird cache les tâches périodiques qui n'ont pas encore commencé. « À faire » les montre.
-- Absents : Actions rapides, annuaire des salles, blocage d'un expéditeur.
+- Absent : annuaire des salles.
 
 ## 8. Pièges rencontrés
 
@@ -398,3 +430,5 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Menus sur Mac.** Les menus natifs n'affichent ni les icônes ni les couleurs, d'où `widget.macos.native-context-menus`.
 - **Agenda d'un profil neuf.** Thunderbird le laisse désactivé jusqu'à la première utilisation. Une échéance de suivi n'y crée donc pas de tâche avant.
 - **Thèmes.** Un thème installé ensuite recouvre les couleurs : `theme.js` écoute ce changement et remet les siennes.
+- **Identités.** Dans Thunderbird 162, une identité n'a pas de propriété pour le « -- » au-dessus de la signature, et les dossiers n'ont plus `compareSortKeys`. Lire le réglage `mail.identity.<clé>.suppress_signature_separator`, et trier avec `FolderUtils.compareFolders`.
+- **Essais et questions de Thunderbird.** Une boîte de confirmation suspend le script d'essai en cours : la réponse part d'une minuterie indépendante de la fenêtre, et la suite se vérifie dans un autre script.

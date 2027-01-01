@@ -408,6 +408,9 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
   const creerRegle = element(t("createRule"), null, null, () => principale().MsgFilters(adresse(), choisis()[0]?.folder));
   const regles = sousMenu(t("rules"), "filter_16_regular", null, creerRegle, element(t("manageRules"), "settings_16_regular", null, () => principale().MsgFilters()));
 
+  const bloquer = ligneBloquer(win, t, choisis);
+  const rapides = sousMenu(t("quickSteps"), "flash_16_regular", "var(--ol-ambre)");
+
   const autres = sousMenu(t("otherActions"), "more_horizontal_16_regular", null);
   const REPLIER = ["mailContext-downloadSelected", "mailContext-reply", "mailContext-forwardRedirect", "mailContext-editAsNew", "mailContext-mark", "mailContext-organize", "mailContext-threads", "mailContext-saveAs"];
   const HAUT = ["mailContext-editDraftMsg", "mailContext-newMsgFromTemplate", "mailContext-editTemplateMsg", "mailContext-open", "mailContext-openContainingFolder", "mailContext-print"];
@@ -425,8 +428,8 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
     ...speciaux, trait(), ...nommes(HAUT), trait(),
     miroir("navContext-reply", "reply", "arrow_reply_16_regular", VIOLET), miroir("mailContext-replyAll", "replyAllLong", "arrow_reply_all_16_regular", VIOLET), miroir("mailContext-forward", "forward", "arrow_forward_16_regular", BLEU), transfererTous, trait(),
     miroir("navContext-markRead", "markAsRead", "mail_read_16_regular"), miroir("navContext-markUnread", "markAsUnread", "mail_16_regular"), natifCategories, suivi, trait(),
-    chercher, trait(), regles, deplacer, copier, encore, trait(),
-    miroir("mailContext-ignoreThread", "ignore", "mail_prohibited_16_regular"), miroir("navContext-markAsJunk", "markJunk", "shield_16_regular", ROUGE), miroir("navContext-markAsNotJunk", "markNotJunk", "shield_16_regular"),
+    chercher, trait(), rapides, regles, deplacer, copier, encore, trait(),
+    miroir("mailContext-ignoreThread", "ignore", "mail_prohibited_16_regular"), miroir("navContext-markAsJunk", "markJunk", "shield_16_regular", ROUGE), miroir("navContext-markAsNotJunk", "markNotJunk", "shield_16_regular"), bloquer,
     miroir("navContext-delete", "delete", "delete_16_regular"), miroir("navContext-archive", "archive", "archive_16_regular", "var(--ol-vert)"), trait(), autres,
   ].filter(Boolean);
   const reste = fin.filter(e => !suite.includes(e) && !REPLIER.includes(e.id));
@@ -458,7 +461,11 @@ function creerMenuMessage(win, t, { annuler, envelopper }) {
       transfererTous.hidden ||= messages.length < 2;
       suivi.hidden = !messages.length || !win.commandController.isCommandEnabled("cmd_markAsFlagged");
       lignes.actualiser(messages);
-      regles.hidden = !messages.length;
+      regles.hidden = rapides.hidden = bloquer.hidden = !messages.length;
+      if (messages.length) {
+        bloquer.actualiser();
+        rapides.menupopup.replaceChildren(...lignesRapides(win, t, choisis, (commande, dossier) => win.commandController.doCommand(commande, dossier)));
+      }
       creerRegle.disabled = messages.length != 1 || !adresse();
       deLExpediteur.hidden = !win.olRechercher || messages.length != 1 || !adresse();
       chercher.hidden = !messages.length || [...chercher.menupopup.children].every(e => e.hidden);

@@ -1687,5 +1687,155 @@
   },
   "spFlagged": {
     "message": "Con seguimiento"
+  },
+  "quickSteps": {
+    "message": "Pasos rápidos"
+  },
+  "qsNew": {
+    "message": "Nuevo paso rápido…"
+  },
+  "qsManage": {
+    "message": "Administrar pasos rápidos…"
+  },
+  "qsIntro": {
+    "message": "Un solo clic hace todo esto con los mensajes seleccionados."
+  },
+  "qsEmpty": {
+    "message": "Todavía no hay pasos rápidos."
+  },
+  "qsName": {
+    "message": "Nombre"
+  },
+  "qsRead": {
+    "message": "Estado de lectura"
+  },
+  "qsKeep": {
+    "message": "No cambiar"
+  },
+  "qsThen": {
+    "message": "Después"
+  },
+  "qsStay": {
+    "message": "Dejar el mensaje en su sitio"
+  },
+  "qsMoveTo": {
+    "message": "Mover a una carpeta"
+  },
+  "qsCopyTo": {
+    "message": "Copiar en una carpeta"
+  },
+  "qsFolder": {
+    "message": "Carpeta"
+  },
+  "qsSave": {
+    "message": "Guardar"
+  },
+  "qsMissing": {
+    "message": "La carpeta de este paso rápido ya no existe."
+  },
+  "qsEdit": {
+    "message": "Editar"
+  },
+  "qsUp": {
+    "message": "Subir"
+  },
+  "qsClose": {
+    "message": "Cerrar"
+  },
+  "blockSender": {
+    "message": "Bloquear remitente…"
+  },
+  "unblockSender": {
+    "message": "Desbloquear remitente"
+  },
+  "blockTitle": {
+    "message": "Bloquear remitente"
+  },
+  "blockText": {
+    "message": "Los mensajes de $1, los seleccionados y los próximos, irán a la carpeta «$2»."
+  },
+  "blockDo": {
+    "message": "Bloquear"
+  },
+  "blockFilter": {
+    "message": "Remitentes bloqueados"
+  },
+  "undoSending": {
+    "message": "Se enviará en $1 s"
+  },
+  "undoSend": {
+    "message": "Deshacer envío"
+  },
+  "optUndo": {
+    "message": "Tiempo para deshacer un envío"
+  },
+  "optUndoNone": {
+    "message": "Ninguno: enviar al momento"
+  },
+  "optSeconds": {
+    "message": "$1 segundos"
+  },
+  "optUndoNote": {
+    "message": "El mensaje sale cuando termina ese tiempo. Mantenga Thunderbird abierto hasta entonces."
+  },
+  "optMentions": {
+    "message": "Sugerir contactos al escribir @ y un nombre, y añadir a la persona elegida a los destinatarios"
+  },
+  "mentionList": {
+    "message": "Contactos sugeridos"
+  },
+  "sigButton": {
+    "message": "Firma"
+  },
+  "sigNone": {
+    "message": "Sin firma"
+  },
+  "sigSave": {
+    "message": "Guardar la selección como firma…"
+  },
+  "sigName": {
+    "message": "Nombre de la firma:"
+  },
+  "sigExists": {
+    "message": "«$1» ya existe. ¿Reemplazarla?"
+  },
+  "sigDelete": {
+    "message": "Eliminar una firma"
+  },
+  "sigAsk": {
+    "message": "¿Eliminar la firma «$1»?"
+  },
+  "optKeys": {
+    "message": "Mostrar las letras de la cinta al pulsar solo Alt (Opción en Mac)"
+  },
+  "optKeysNote": {
+    "message": "En Windows y Linux, F10 abre entonces la barra de menús. Alt con una letra, como Alt+F, funciona como antes."
+  },
+  "optKeyboard": {
+    "message": "Teclado"
+  },
+  "emptySubject": {
+    "message": "(Sin asunto)"
+  },
+  "welTitle": {
+    "message": "Le damos la bienvenida a LookLikeOutlook"
+  },
+  "welIntro": {
+    "message": "Algunas opciones para empezar. Podrá cambiarlo todo más tarde."
+  },
+  "welRibbon": {
+    "message": "Cinta"
+  },
+  "welSend": {
+    "message": "Mensajes que envía"
+  },
+  "welLater": {
+    "message": "Estos ajustes están en Complementos y temas, LookLikeOutlook."
+  },
+  "welStart": {
+    "message": "Empezar"
+  },
+  "welAgain": {
+    "message": "Volver a mostrar la página de bienvenida"
   }
 }

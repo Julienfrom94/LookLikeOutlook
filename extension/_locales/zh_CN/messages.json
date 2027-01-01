@@ -1687,5 +1687,155 @@
   },
   "spFlagged": {
     "message": "已标记"
+  },
+  "quickSteps": {
+    "message": "快速步骤"
+  },
+  "qsNew": {
+    "message": "新建快速步骤…"
+  },
+  "qsManage": {
+    "message": "管理快速步骤…"
+  },
+  "qsIntro": {
+    "message": "单击一次即可对所选邮件执行以下全部操作。"
+  },
+  "qsEmpty": {
+    "message": "还没有快速步骤。"
+  },
+  "qsName": {
+    "message": "名称"
+  },
+  "qsRead": {
+    "message": "阅读状态"
+  },
+  "qsKeep": {
+    "message": "保持不变"
+  },
+  "qsThen": {
+    "message": "然后"
+  },
+  "qsStay": {
+    "message": "将邮件留在原处"
+  },
+  "qsMoveTo": {
+    "message": "移动到文件夹"
+  },
+  "qsCopyTo": {
+    "message": "复制到文件夹"
+  },
+  "qsFolder": {
+    "message": "文件夹"
+  },
+  "qsSave": {
+    "message": "保存"
+  },
+  "qsMissing": {
+    "message": "此快速步骤的文件夹已不存在。"
+  },
+  "qsEdit": {
+    "message": "编辑"
+  },
+  "qsUp": {
+    "message": "上移"
+  },
+  "qsClose": {
+    "message": "关闭"
+  },
+  "blockSender": {
+    "message": "阻止发件人…"
+  },
+  "unblockSender": {
+    "message": "取消阻止发件人"
+  },
+  "blockTitle": {
+    "message": "阻止发件人"
+  },
+  "blockText": {
+    "message": "来自 $1 的邮件（所选邮件及以后的邮件）将移至“$2”文件夹。"
+  },
+  "blockDo": {
+    "message": "阻止"
+  },
+  "blockFilter": {
+    "message": "已阻止的发件人"
+  },
+  "undoSending": {
+    "message": "将在 $1 秒后发送"
+  },
+  "undoSend": {
+    "message": "撤销发送"
+  },
+  "optUndo": {
+    "message": "撤销发送的时限"
+  },
+  "optUndoNone": {
+    "message": "无：立即发送"
+  },
+  "optSeconds": {
+    "message": "$1 秒"
+  },
+  "optUndoNote": {
+    "message": "时间到后邮件才会发出。在此之前请保持 Thunderbird 打开。"
+  },
+  "optMentions": {
+    "message": "输入 @ 和姓名时推荐联系人，并将所选的人添加为收件人"
+  },
+  "mentionList": {
+    "message": "推荐的联系人"
+  },
+  "sigButton": {
+    "message": "签名"
+  },
+  "sigNone": {
+    "message": "无签名"
+  },
+  "sigSave": {
+    "message": "将所选内容保存为签名…"
+  },
+  "sigName": {
+    "message": "签名名称："
+  },
+  "sigExists": {
+    "message": "“$1”已存在。是否替换？"
+  },
+  "sigDelete": {
+    "message": "删除签名"
+  },
+  "sigAsk": {
+    "message": "删除签名“$1”？"
+  },
+  "optKeys": {
+    "message": "单独按 Alt（Mac 上为 Option）时显示功能区按键提示"
+  },
+  "optKeysNote": {
+    "message": "在 Windows 和 Linux 上，此时用 F10 打开菜单栏。Alt 加字母（如 Alt+F）仍照常使用。"
+  },
+  "optKeyboard": {
+    "message": "键盘"
+  },
+  "emptySubject": {
+    "message": "(无主题)"
+  },
+  "welTitle": {
+    "message": "欢迎使用 LookLikeOutlook"
+  },
+  "welIntro": {
+    "message": "先做几项选择。以后都可以更改。"
+  },
+  "welRibbon": {
+    "message": "功能区"
+  },
+  "welSend": {
+    "message": "您发送的邮件"
+  },
+  "welLater": {
+    "message": "这些设置位于“附加组件和主题”中的 LookLikeOutlook。"
+  },
+  "welStart": {
+    "message": "开始使用"
+  },
+  "welAgain": {
+    "message": "再次显示欢迎页"
   }
 }

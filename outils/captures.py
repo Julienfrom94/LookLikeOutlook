@@ -12,7 +12,7 @@ os.environ.setdefault("PORT", "28346")
 source = (ICI.parent / "essais" / "systeme.py").read_text(encoding="utf-8")
 PROFIL, MESSAGES, LANCER, ESSAIS = [source.index(x) for x in ("# ---------------------------------------------------------------- Profil", "MAILS = [", "def lancer():", "# ---------------------------------------------------------------- Essais")]
 # Le profil de l'essai automatique, mais en ligne et au nom d'Alex Morgan.
-exec(source[:MESSAGES].replace("Test User", "Alex Morgan").replace("me@example.test", "alex.morgan@example.test").replace('"offline.startup_state": 3, "network.online": False', '"offline.startup_state": 0, "calendar.week.start": 1'))
+exec(source[:MESSAGES].replace("Test User", "Alex Morgan").replace("me@example.test", "alex.morgan@example.test").replace('"offline.startup_state": 3, "network.online": False', '"offline.startup_state": 0, "extensions.modernribbon.accueil": "vu", "calendar.week.start": 1').replace('"mail.identity.id1.htmlSigText": "<b>Alex Morgan</b>", ', ""))
 
 # ---------------------------------------------------------------- Messages
 ALEX = "Alex Morgan <alex.morgan@example.test>"

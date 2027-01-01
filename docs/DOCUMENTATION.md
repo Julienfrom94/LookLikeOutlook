@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.15.2, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.16.0, January 1, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -25,6 +25,9 @@ File names, function names and code comments are in French. Names used below are
 - **Folder pane** in three parts: Favorites, All accounts, each account. View > Folder pane shows or hides each one, and the "…" button of a title hides it; All accounts is hidden at first. Right-click a folder to add it to Favorites; its account is shown underneath. In a shared inbox, each message carries the name and colour of its account.
 - **Density** in three levels, using Thunderbird's own setting.
 - **Search** with criteria, whose results take the place of the list. See [Search](#search).
+- **Quick Steps:** a named action marks as read or unread, adds a category and a follow-up, then moves, copies, archives or deletes. The first three are direct buttons of the ribbon; all are in its menu and in the right-click menu. An action whose folder is gone is greyed out.
+- **Ribbon keys:** Alt alone shows a letter on each tab, then on each button, in the main window, the message window and the compose window. Esc goes back one level. The meeting window does not have them.
+- **Welcome page:** shown once after the first installation, never after an update. It waits until an account exists.
 - **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
 
 ### Search
@@ -80,11 +83,15 @@ Everything can also be typed directly, then Enter. Without a criterion, a word i
 
 - Reply, Reply all and Forward buttons below the message.
 - A ribbon in the window of a single message: delete, reply, move, categorize, follow up, print, zoom.
+- **Block sender** (right-click, or Rules in the ribbon) asks for confirmation, creates one filter per account, and moves the selected messages to Junk, or to Trash if the account has no Junk folder. On a message from a blocked sender, the command becomes "Unblock sender".
 - "Reply with meeting" invites the sender and the recipients, and quotes the message in the description.
 
 ### Writing
 
 - Full ribbon, Send button to the left of the sender, attachments above the text, a cross in each recipient.
+- **Undo send:** the message waits in its window, locked, for 10 seconds. "Undo send", Esc or closing the window cancels; "Send now" skips the wait. Nothing leaves before the end of the delay. "Send Later" is not delayed.
+- **Mentions:** `@` and the start of a name propose contacts. Enter or Tab inserts a `mailto:` link and adds the person to To, unless already a recipient. An `@` inside an address does nothing.
+- **Signature:** the button lists the signatures of the accounts and the saved ones, "No signature", and "Save selection as signature". Replacing a signature is a single undo step.
 - **Font** window (font, style, size, colours, underline, effects, spacing) and **Paragraph** window (alignment, indentation, spacing, line spacing), opened with the small arrow at the bottom of their group. Each change shows in the message at once. OK, or a click outside the window, keeps it as a single undo step; Cancel or Esc puts everything back.
 - Colour palettes, table chosen on a grid, link, and emoji search in the interface language.
 - **Pictures:** border, shadow, crop, rotate, size, alt text. The effects are drawn into the picture, because many mail programs ignore these effects in CSS.
@@ -152,21 +159,24 @@ They start with `extensions.modernribbon.`, an older name kept so that existing 
 | `reponseEnTete` | From / Sent / To / Subject block (tick box on the add-on's page) | Kept |
 | `sansTirets` | "-- " line left out (tick box on the add-on's page) | Kept |
 | `pucesAuto` | Automatic bullets (tick box on the add-on's page) | Kept |
+| `mentions`, `delaiEnvoi`, `touches` | Mentions, delay before sending in seconds (0: none), ribbon keys. All on the add-on's page | Kept |
+| `actionsRapides` | Quick Steps | Kept |
 | `conversations`, `conversationLecture` | Grouping, order in the reading pane | Kept |
 | `planningZoom` | Zoom of the Scheduling Assistant | Kept |
-| `recherches` | The last four searches, shown under the box | Kept |
+| `recherches` | The last four searches, shown under the box | Cleared |
 | `tachesTri`, `tachesPliees` | Sort order of the Tasks tab, folded groups | Kept |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Ribbon layouts | Cleared |
 | `emojiRecents` | Recently used emoji | Cleared |
+| `accueil` | Whether the welcome page is still to be shown | Cleared |
 | `reglagesAvant`, `choixPerso`, `agendaAllege`, `tachesAllege`, `agendaVolets` | Notes used to put everything back | Cleared |
 
 ### Messages sent
 
-Three changes, on at first, each with a tick box on the add-on's page: the header block of replies and forwards, the "-- " line left out, and automatic bullets.
+Four changes, on at first, each with a tick box on the add-on's page: the header block of replies and forwards, the "-- " line left out, automatic bullets, and mentions. Sending is also delayed by 10 seconds, which can be changed there.
 
 ### Data created by the person
 
-Tags, stars, tasks, events and contacts are Thunderbird's own, so they stay after the add-on is removed. The add-on also leaves a follow-up note on flagged messages, and the field `x-looklikeoutlook-source` on a contact copied from a read-only address book, so that it is not copied twice.
+Tags, stars, tasks, events and contacts are Thunderbird's own, so they stay after the add-on is removed. So does the filter of blocked senders, visible in Message Filters and recognised by its description, `LookLikeOutlook: blocked senders`. Saved signatures are in `looklikeoutlook-signatures.json`, in the profile, and stay too. The add-on also leaves a follow-up note on flagged messages, and the field `x-looklikeoutlook-source` on a contact copied from a read-only address book, so that it is not copied twice.
 
 ### Network and external programs
 
@@ -213,7 +223,7 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | File | Role |
 |---|---|
 | `manifest.json` | Identity, accepted versions, declaration of the Experiment |
-| `api/schema.json` | The two functions offered to the options page: `lire` (read) and `ecrire` (write) |
+| `api/schema.json` | The three functions offered to the options page: `lire` (read), `ecrire` (write) and `accueil` (welcome page) |
 | `api/outlook.js` | Startup, shutdown, settings, list, message, compose, contacts |
 | `api/ruban.js` | Ribbon of the main window and of the message window |
 | `api/conversations.js` | Grouping, and the stack of messages in the reading pane |
@@ -221,6 +231,13 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | `api/requete.js` | Language of the search box: reads and rewrites `from:julia to:mark`. Does not depend on Thunderbird |
 | `api/recherche.js` | Goes through the folders, results, criteria in plain words, "?" help |
 | `api/signes.js` | Categories, follow-up, importance, right-click menus |
+| `api/envoi.js` | Undo send |
+| `api/rapides.js` | Quick Steps, and the base of the add-on's own dialogs |
+| `api/bloquer.js` | Blocking a sender with a filter |
+| `api/mentions.js` | `@name` in a message |
+| `api/signature.js` | Choosing and saving a signature |
+| `api/touches.js` | Ribbon keys |
+| `api/accueil.js` | Welcome page |
 | `api/images.js` | Picture tools |
 | `api/police.js`, `api/paragraphe.js` | Font and Paragraph windows |
 | `api/puces.js` | Automatic bullets, their button and its menu |
@@ -233,10 +250,11 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | `outlook.css` | General style, mail, compose |
 | `agenda.css`, `agenda-contacts.css` | Calendar, meeting window, contacts |
 | `taches.css` | Tasks tab |
+| `ajouts.css` | Undo send, dialogs, welcome page, mentions, ribbon keys, reminders |
 | `icones.css` | Icons, **generated by** `outils/icones.py` |
 | `icons/`, `emoji/` | Third-party data, see [VENDORS.md](../VENDORS.md) |
-| `options/` | Options page (three tick boxes) |
-| `_locales/` | Texts, 558 per language |
+| `options/` | Options page |
+| `_locales/` | Texts, 608 per language |
 
 The classes and identifiers added to the pages start with `ol-`. The "disabling leaves no trace" check relies on this prefix.
 
@@ -262,7 +280,7 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-It creates a throwaway offline profile with invented messages and calendars. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 27 checks:
+It creates a throwaway offline profile with invented messages and calendars, and a small mail server on the computer itself, which shows what was really sent. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 37 checks:
 
 1. installation;
 2. inbox, no text cut off;
@@ -289,8 +307,18 @@ It creates a throwaway offline profile with invented messages and calendars. `SA
 23. tasks: filter, right-click, tick;
 24. folder pane: favorites, all accounts, order, hiding;
 25. grouping in step with Thunderbird's setting;
-26. disabling leaves no trace, then enabling again;
-27. no error from the add-on in the console.
+26. welcome page after the first installation (done first);
+27. mention: panel, link, recipient;
+28. signature: save, choose, undo, remove;
+29. undo send: nothing reaches the server;
+30. sending after the delay;
+31. message without a subject;
+32. ribbon keys;
+33. Quick Step: unread, category, follow-up, move;
+34. block, then unblock a sender;
+35. reminders window;
+36. disabling leaves no trace, then enabling again;
+37. no error from the add-on in the console.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`.
 
@@ -300,6 +328,7 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.16.0 | 37 of 37 |
 | macOS | 162.0 | 3.15.2 | 27 of 27 |
 | macOS | 163.0b4 (beta) | 3.15.2 | 27 of 27 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.15.2 | 27 of 27 |
@@ -343,6 +372,8 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - the actual opening of the Mac's Contacts application;
 - moving an event with the mouse in Month view;
 - dragging a task to the calendar;
+- 3.16.0 on Windows, on Linux and on the 163 beta;
+- on Windows and Linux, whether Alt alone still opens the menu bar on top of the ribbon keys;
 - on Windows and Linux, anything the automatic test does not cover;
 - Cmd+K or Ctrl+K after the last style adjustment of 3.9.0;
 - proofreading of the translations by native speakers.
@@ -371,11 +402,12 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - The Scheduling Assistant depends on what the calendar server shares.
 - On a Mac, system contacts can be read but not changed in Thunderbird.
 - With the reading pane at the bottom of a small screen, the list becomes short.
-- A message without a subject does not show "(No subject)".
+- Undo send works only while the compose window is open: afterwards, the message is gone.
+- A blocked sender is recognised by address. With an IMAP account, the filter runs when Thunderbird is open.
 - A conversation expanded in the list goes from oldest to newest.
-- These keep Thunderbird's look: the window of a task, reminders, the choice of a calendar, the creation of a contact list.
+- These keep Thunderbird's look: the window of a task, the choice of a calendar, the creation of a contact list.
 - Thunderbird's "Current" filter hides recurring tasks that have not started yet. "To do" shows them.
-- Not available: Quick Steps, room directory, blocking a sender.
+- Not available: room directory.
 
 ## 8. Lessons learned
 
@@ -400,3 +432,5 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - **Menus on a Mac.** Native menus show neither icons nor colours, hence `widget.macos.native-context-menus`.
 - **Calendar of a new profile.** Thunderbird keeps it disabled until first use, so a follow-up date creates no task before that.
 - **Themes.** A theme installed later covers the colours: `theme.js` watches for this and puts its own back.
+- **Identities.** In Thunderbird 162, an identity has no property for the "-- " above the signature, and folders no longer have `compareSortKeys`. Read `mail.identity.<key>.suppress_signature_separator`, and sort with `FolderUtils.compareFolders`.
+- **Tests and Thunderbird's questions.** A confirmation box suspends the test script that is running: the answer comes from a timer that does not depend on the window, and the rest is checked in another script.

@@ -116,18 +116,18 @@ function creerRuban(win, t, { annuler }) {
   const suivies = new Set();
   /**
    * « cmd » : commande ; « agir » : fonction ; « menu » : ce qui s'ouvre dessous ; « actif » : peut servir ?
-   * « presse » : enfoncé ? ; « icones » : sans texte.
+   * « presse » : enfoncé ? ; « muet » : sans texte ; « libelle » : un autre texte que celui de la clé.
    */
-  const bouton = (cle, image, couleur, { cmd, agir, menu, actif, presse, grand = false, muet = false } = {}) => {
+  const bouton = (cle, image, couleur, { cmd, agir, menu, actif, presse, grand = false, muet = false, libelle = t(cle) } = {}) => {
     const b = creer("button", `ol-b${grand ? " ol-b-grand" : ""}${muet ? " ol-b-muet" : ""}`);
     b.type = "button";
     b.dataset.nom = cle;
     const i = creer("span", "ol-b-icone");
     i.style.setProperty("--ol-i", `url("resource://modern-ribbon/icons/${image}.svg")`);
     couleur && i.style.setProperty("--ol-c", couleur);
-    const texte = creer("span", "ol-b-texte", t(cle));
+    const texte = creer("span", "ol-b-texte", libelle);
     b.append(i, texte);
-    b.title = t(cle);
+    b.title = libelle;
     if (muet) {
       b.setAttribute("aria-label", t(cle));
     }
@@ -281,6 +281,23 @@ function creerRuban(win, t, { annuler }) {
       return e;
     })];
   };
+  /** « Actions rapides » : les trois premières à portée de clic, toutes dans le menu. */
+  const rapides = creer("div", "ol-ruban-colonne ol-rapides");
+  const majRapides = () => {
+    for (const b of rapides.children) {
+      boutons.splice(boutons.indexOf(b.olEtat), 1);
+    }
+    rapides.replaceChildren(...lireRapides().slice(0, 3).map(a => {
+      const b = bouton("quickSteps", "flash_16_regular", AMBRE, {
+        libelle: a.nom, agir: () => faireRapide(a, choisis, lancer).catch(console.error), actif: () => !!choisis()[0]?.folder && rapidePossible(a),
+      });
+      b.olEtat = boutons.at(-1);
+      return b;
+    }));
+  };
+  const groupeRapides = () => ["quickSteps", "flash_32_light", [
+    rapides, bouton("quickSteps", "flash_32_light", AMBRE, { ...g, menu: deroulant(() => lignesRapides(win, t, choisis, lancer)) }),
+  ]];
   const ongletsMail = () => [
     ["tabMessage", [
       ["grpDelete", "delete_32_light", [
@@ -303,6 +320,7 @@ function creerRuban(win, t, { annuler }) {
           bouton("redirect", "arrow_forward_16_regular", null, { cmd: "cmd_redirect", muet: true }),
         ],
       ]],
+      groupeRapides(),
       ["grpMove", "folder_arrow_right_20_regular", [bouton("move", "folder_arrow_right_20_regular", BLEU, { ...g, menu: deplacerVers, actif: () => !!choisis()[0]?.folder })]],
       ["grpFlags", "tag_20_regular", [
         bouton("readUnread", "mail_read_32_light", null, { ...g, agir: event => lancer(choisis().some(m => !m.isRead) ? "cmd_markAsRead" : "cmd_markAsUnread", event), actif: () => !!choisis()[0]?.folder }),
@@ -353,13 +371,14 @@ function creerRuban(win, t, { annuler }) {
           bouton("redirect", "arrow_forward_16_regular", null, { cmd: "cmd_redirect", muet: true }),
         ],
       ]],
+      groupeRapides(),
       ["grpMove", "folder_arrow_right_20_regular", [[
         bouton("move", "folder_arrow_right_16_regular", BLEU, { menu: natif("toolbarMoveToPopup"), actif: () => choisis().length > 0 }),
         bouton("rules", "filter_16_regular", null, { menu: deroulant(() => {
           const adresse = MailServices.headerParser.parseEncodedHeader(choisis()[0]?.author ?? "")[0]?.email;
           const creerRegle = element(t("createRule"), null, null, () => principale().MsgFilters(adresse, choisis()[0].folder));
           creerRegle.disabled = !adresse;
-          return [creerRegle, element(t("manageRules"), "settings_16_regular", null, () => principale().MsgFilters())];
+          return [ligneBloquer(win, t, choisis), doc.createXULElement("menuseparator"), creerRegle, element(t("manageRules"), "settings_16_regular", null, () => principale().MsgFilters())];
         }) }),
         bouton("moveAgain", "folder_16_regular", null, { cmd: "cmd_moveToFolderAgain" }),
       ]]],
@@ -647,11 +666,12 @@ function creerRuban(win, t, { annuler }) {
   mesure.observe(ruban);
   const obs = {
     observe(_s, _t, nom) {
+      nom == PREF_RAPIDES && majRapides();
       nom.startsWith("extensions.") ? appliquer() : bientot();
       nom == "mail.uifontsize" && win.setTimeout(ajuster, 100);
     },
   };
-  const PREFS_SUIVIES = [PREF_RUBAN, PREF_ONGLETS_SEULS, "mail.uidensity", "mail.uifontsize", "mail.pane_config.dynamic"];
+  const PREFS_SUIVIES = [PREF_RUBAN, PREF_ONGLETS_SEULS, PREF_RAPIDES, "mail.uidensity", "mail.uifontsize", "mail.pane_config.dynamic"];
   PREFS_SUIVIES.forEach(p => Services.prefs.addObserver(p, obs));
   Services.obs.addObserver(bientot, "network:offline-status-changed");
   const surPage = () => bientot();
@@ -667,8 +687,15 @@ function creerRuban(win, t, { annuler }) {
     onFolderPropertyFlagChanged: bientot,
   };
   tabmail || MailServices.mailSession.AddFolderListener(guetteurMails, Ci.nsIFolderListener.propertyFlagChanged);
+  majRapides();
   surOnglet();
   appliquer();
+  creerTouches(win, {
+    annuler,
+    onglets: () => panneaux.map(x => x.o),
+    contenu: () => [...panneaux[choisi].p.querySelectorAll(".ol-b"), doc.getElementById("ol-ruban-fleche-principale")],
+    ouvert: () => ruban.getClientRects().length > 0,
+  });
 
   annuler.push(() => {
     win.clearTimeout(prevu);

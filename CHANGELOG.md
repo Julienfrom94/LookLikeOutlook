@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.16.0 (2027-01-01)
+
+**New**
+- **Undo send.** After you click Send, a bar counts down for 10 seconds: undo, or send right away. Esc undoes too, and closing the window stops the send. Choose 5 to 30 seconds, or no delay, on the add-on's page.
+- **Quick Steps.** One button marks as read or unread, adds a category and a follow-up, then moves, copies, archives or deletes. They are in the ribbon and the right-click menu.
+- **Mentions.** Type `@` and the start of a name in a message: the person is added to the recipients.
+- **Block a sender**, from the right-click menu or Rules. It creates one Thunderbird filter per account, which you can see in Message Filters. The same command unblocks.
+- **Signature button** in the compose ribbon: pick the signature of any of your accounts, or save selected text as a new one.
+- **Ribbon keys.** Alt shows a letter on each tab, then on each button. Off at first on a Mac, where Option is used for typing.
+- **Welcome page** after the first installation: ribbon, density, and what changes in the messages you send. You can open it again from the add-on's page.
+
+**Improved**
+- A message without a subject now shows "(No subject)" in the list, the conversation and the reading pane.
+- The reminders window has the style of the rest.
+
 ## 3.15.2 (2027-01-01)
 
 **Improved**

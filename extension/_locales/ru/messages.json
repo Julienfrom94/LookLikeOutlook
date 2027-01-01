@@ -1687,5 +1687,155 @@
   },
   "spFlagged": {
     "message": "С пометкой"
+  },
+  "quickSteps": {
+    "message": "Быстрые действия"
+  },
+  "qsNew": {
+    "message": "Новое быстрое действие…"
+  },
+  "qsManage": {
+    "message": "Управление быстрыми действиями…"
+  },
+  "qsIntro": {
+    "message": "Один щелчок выполняет всё это с выбранными сообщениями."
+  },
+  "qsEmpty": {
+    "message": "Быстрых действий пока нет."
+  },
+  "qsName": {
+    "message": "Название"
+  },
+  "qsRead": {
+    "message": "Состояние прочтения"
+  },
+  "qsKeep": {
+    "message": "Не менять"
+  },
+  "qsThen": {
+    "message": "Затем"
+  },
+  "qsStay": {
+    "message": "Оставить сообщение на месте"
+  },
+  "qsMoveTo": {
+    "message": "Переместить в папку"
+  },
+  "qsCopyTo": {
+    "message": "Копировать в папку"
+  },
+  "qsFolder": {
+    "message": "Папка"
+  },
+  "qsSave": {
+    "message": "Сохранить"
+  },
+  "qsMissing": {
+    "message": "Папка этого быстрого действия больше не существует."
+  },
+  "qsEdit": {
+    "message": "Изменить"
+  },
+  "qsUp": {
+    "message": "Вверх"
+  },
+  "qsClose": {
+    "message": "Закрыть"
+  },
+  "blockSender": {
+    "message": "Заблокировать отправителя…"
+  },
+  "unblockSender": {
+    "message": "Разблокировать отправителя"
+  },
+  "blockTitle": {
+    "message": "Блокировка отправителя"
+  },
+  "blockText": {
+    "message": "Сообщения от $1, выбранные и будущие, будут попадать в папку «$2»."
+  },
+  "blockDo": {
+    "message": "Заблокировать"
+  },
+  "blockFilter": {
+    "message": "Заблокированные отправители"
+  },
+  "undoSending": {
+    "message": "Отправка через $1 с"
+  },
+  "undoSend": {
+    "message": "Отменить отправку"
+  },
+  "optUndo": {
+    "message": "Время на отмену отправки"
+  },
+  "optUndoNone": {
+    "message": "Нет: отправлять сразу"
+  },
+  "optSeconds": {
+    "message": "$1 секунд"
+  },
+  "optUndoNote": {
+    "message": "Сообщение уйдёт по истечении этого времени. До тех пор не закрывайте Thunderbird."
+  },
+  "optMentions": {
+    "message": "Предлагать контакты после ввода @ и имени и добавлять выбранного человека в получатели"
+  },
+  "mentionList": {
+    "message": "Предлагаемые контакты"
+  },
+  "sigButton": {
+    "message": "Подпись"
+  },
+  "sigNone": {
+    "message": "Без подписи"
+  },
+  "sigSave": {
+    "message": "Сохранить выделенное как подпись…"
+  },
+  "sigName": {
+    "message": "Название подписи:"
+  },
+  "sigExists": {
+    "message": "«$1» уже существует. Заменить?"
+  },
+  "sigDelete": {
+    "message": "Удалить подпись"
+  },
+  "sigAsk": {
+    "message": "Удалить подпись «$1»?"
+  },
+  "optKeys": {
+    "message": "Показывать буквы на ленте при нажатии одной клавиши Alt (Option на Mac)"
+  },
+  "optKeysNote": {
+    "message": "В Windows и Linux строку меню тогда открывает F10. Alt с буквой, например Alt+F, работает как прежде."
+  },
+  "optKeyboard": {
+    "message": "Клавиатура"
+  },
+  "emptySubject": {
+    "message": "(Без темы)"
+  },
+  "welTitle": {
+    "message": "Добро пожаловать в LookLikeOutlook"
+  },
+  "welIntro": {
+    "message": "Несколько настроек для начала. Позже всё можно изменить."
+  },
+  "welRibbon": {
+    "message": "Лента"
+  },
+  "welSend": {
+    "message": "Отправляемые сообщения"
+  },
+  "welLater": {
+    "message": "Эти настройки находятся в разделе «Дополнения и темы», LookLikeOutlook."
+  },
+  "welStart": {
+    "message": "Начать"
+  },
+  "welAgain": {
+    "message": "Показать страницу приветствия ещё раз"
   }
 }

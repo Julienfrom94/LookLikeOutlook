@@ -1,0 +1,121 @@
+/* LookLikeOutlook : annuler l'envoi, actions rapides, page d'accueil, mentions, touches du ruban, rappels. */
+
+/* ---------- Annuler l'envoi ---------- */
+#ol-envoi-attente {
+  position: absolute; z-index: 6; inset-block-end: 20px; inset-inline: 0; display: flex; align-items: center; gap: 8px; box-sizing: border-box; inline-size: max-content; max-inline-size: calc(100% - 24px); margin-inline: auto; padding: 10px 12px 12px 16px; overflow: hidden;
+  border: 1px solid var(--ol-trait); border-radius: 8px; background: var(--ol-papier); color: var(--ol-encre); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), var(--ol-ombre);
+  & .ol-envoi-compte { margin-inline-end: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  & button { appearance: none; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
+  & button:hover { background: var(--ol-survol); }
+  & .ol-envoi-annuler { border-color: var(--ol-bouton); background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+  & .ol-envoi-annuler:hover { background: var(--ol-bouton-fonce); }
+  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
+  & .ol-envoi-jauge { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 3px; background: var(--ol-bleu); transition: inline-size 200ms linear; }
+}
+@media (prefers-reduced-motion: reduce) { #ol-envoi-attente .ol-envoi-jauge { transition: none; } }
+
+/* ---------- Fenêtres : actions rapides, accueil ---------- */
+.ol-dialogue {
+  box-sizing: border-box; inline-size: min(460px, calc(100% - 32px)); max-block-size: calc(100% - 32px); margin: auto; padding: 20px 22px 18px; overflow: auto;
+  border: 1px solid var(--ol-trait); border-radius: 8px; background: var(--ol-papier); color: var(--ol-encre); font: message-box; font-size: inherit; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.26);
+  &[open] { display: flex; flex-direction: column; gap: 12px; }
+  &::backdrop { background: rgba(0, 0, 0, 0.32); }
+  & [hidden] { display: none !important; }
+  & h2 { margin: 0; font-size: 1.35em; font-weight: 600; }
+  & .ol-d-note { margin: 0; color: var(--ol-gris); }
+  & .ol-d-champ { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 12px; }
+  & :is(input[type="text"], select) { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; min-block-size: 30px; margin: 0; padding: 4px 8px; border: 1px solid var(--ol-bord); border-block-end-color: var(--ol-bord-fort); border-radius: 4px; background-color: var(--ol-papier); color: var(--ol-encre); font: inherit; }
+  & select { padding-inline-end: 24px; }
+  & :is(input[type="text"], select):focus-visible { border-color: var(--ol-bleu); outline: 1px solid var(--ol-bleu); }
+  & input:is([type="checkbox"], [type="radio"]) { flex: none; margin: 0; accent-color: var(--ol-bouton); }
+  & button { appearance: none; min-inline-size: 0; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
+  & button:not(:disabled):hover { background-color: var(--ol-survol); }
+  & button:disabled { opacity: 0.45; }
+  & button.ol-d-ok { border-color: var(--ol-bouton); background: var(--ol-bouton); color: #ffffff; font-weight: 600; }
+  & button.ol-d-ok:not(:disabled):hover { background: var(--ol-bouton-fonce); }
+  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
+  & .ol-d-bas { display: flex; justify-content: flex-end; gap: 8px; margin-block-start: 4px; }
+  & .ol-d-liste { min-block-size: 60px; overflow: auto; }
+  & .ol-d-ligne { display: flex; align-items: center; gap: 2px; min-block-size: 36px; border-block-end: 1px solid var(--ol-trait); }
+  & .ol-d-ligne > span { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .ol-d-faux { color: var(--ol-rouge); }
+  & .ol-d-icone { inline-size: 30px; padding: 0; border-color: transparent; background: var(--ol-i) center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-icone); }
+}
+#ol-accueil {
+  inline-size: min(620px, calc(100% - 32px)); gap: 16px;
+  & h2 { font-size: 1.6em; }
+  & .ol-d-bloc { display: flex; flex-direction: column; gap: 9px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  & legend { margin: 0 0 8px; padding: 6px 0 0; font-weight: 600; }
+  & .ol-d-choix { display: flex; gap: 12px; }
+  & .ol-d-carte { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--ol-bord); border-radius: 6px; }
+  & .ol-d-carte:hover { background: var(--ol-survol); }
+  & .ol-d-carte:has(:checked) { border-color: var(--ol-bleu); outline: 1px solid var(--ol-bleu); background: var(--ol-bleu-pale); }
+  & .ol-d-carte:has(:focus-visible) { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
+  & .ol-d-nom { display: flex; align-items: center; gap: 8px; }
+  & .ol-d-case { display: flex; align-items: baseline; gap: 8px; }
+  & .ol-d-case input { translate: 0 2px; }
+  & .ol-d-dessin { display: flex; box-sizing: border-box; block-size: 44px; padding: 6px; border-radius: 4px; background: var(--ol-fond); }
+  & .ol-d-dessin > i { display: block; background: var(--ol-bord-fort); border-radius: 2px; opacity: 0.6; }
+  & .ol-d-classique { gap: 8px; }
+  & .ol-d-classique > i { flex: 1; }
+  & .ol-d-simplifie { align-items: flex-start; gap: 8px; }
+  & .ol-d-simplifie > i { flex: 1; block-size: 9px; }
+  & :is(.ol-d-classique, .ol-d-simplifie) > i:first-child { background: var(--ol-bleu); opacity: 1; }
+  & :is(.ol-d-spacieux, .ol-d-confortable, .ol-d-compact) { flex-direction: column; justify-content: flex-start; overflow: hidden; }
+  & :is(.ol-d-spacieux, .ol-d-confortable, .ol-d-compact) > i { flex: none; block-size: 3px; }
+  & .ol-d-spacieux { gap: 11px; }
+  & .ol-d-confortable { gap: 6px; }
+  & .ol-d-compact { gap: 3px; }
+}
+
+/* ---------- Ruban : actions rapides ---------- */
+.ol-rapides:empty { display: none !important; }
+.ol-rapides .ol-b-texte { max-inline-size: 150px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Mentions ---------- */
+#ol-mentions .ol-palette-boite { inline-size: 300px; gap: 0; padding: 4px; }
+.ol-mention { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 4px; }
+.ol-mention[aria-selected="true"] { background: var(--ol-bleu-clair); }
+.ol-mention-pastille { flex: none; display: grid; place-items: center; inline-size: 30px; block-size: 30px; border-radius: 50%; font-size: 0.9em; font-weight: 600; }
+.ol-mention-textes { display: flex; flex-direction: column; min-inline-size: 0; }
+.ol-mention-textes > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-mention-adresse { color: var(--ol-gris); font-size: 0.92em; }
+
+/* ---------- Touches du ruban ---------- */
+#ol-touches {
+  position: fixed; z-index: 2147483000; inset: 0; pointer-events: none;
+  & > span { position: absolute; translate: -50% 0; box-sizing: border-box; min-inline-size: 18px; padding: 1px 4px; border-radius: 3px; background: #3b3b3b; color: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); font-size: 11px; font-weight: 600; line-height: 15px; text-align: center; }
+  & > [hidden] { display: none; }
+}
+@media (prefers-color-scheme: dark) { #ol-touches > span { background: #f0f0f0; color: #1b1b1b; } }
+
+/* ---------- Message sans objet ---------- */
+.subject.ol-sans-objet { font-style: normal; opacity: 0.75; }
+
+/* ---------- Fenêtre des rappels ---------- */
+:root#calendar-alarm-dialog {
+  background: var(--ol-papier) !important; color: var(--ol-encre) !important;
+  & > body { background: var(--ol-papier); }
+  & #alarm-richlist { appearance: none; margin: 0; padding: 8px; border: 0; background: var(--ol-papier); color: var(--ol-encre); }
+  & richlistitem[is="calendar-alarm-widget-richlistitem"] { align-items: flex-start; padding: 10px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--ol-encre); }
+  & richlistitem[is="calendar-alarm-widget-richlistitem"]:hover { background: var(--ol-survol); }
+  & richlistitem[is="calendar-alarm-widget-richlistitem"][selected] { padding: 10px 12px; background: var(--ol-bleu-clair); color: var(--ol-encre); }
+  & richlistitem .alarm-calendar-image { display: block !important; box-sizing: border-box; inline-size: 20px; block-size: 20px; margin: 1px 10px 0 0; padding-inline-start: 20px; background: url("resource://modern-ribbon/icons/alert_20_regular.svg") center / 20px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-bleu); }
+  & .alarm-title-label { margin: 0; font-size: 1.08em; font-weight: 600 !important; }
+  & richlistitem .additional-information-box { display: flex !important; gap: 2px; margin-block-start: 2px; }
+  & .additional-information-box :is(label, description) { margin: 0; color: var(--ol-gris); }
+  & .additional-information-box .text-link { color: var(--ol-bleu) !important; text-decoration: none; }
+  & .additional-information-box .text-link:hover { text-decoration: underline; }
+  & richlistitem:not([selected]) .additional-information-box > hbox { display: none; }
+  & .alarm-relative-date-label { margin: 2px 0 0; color: var(--ol-gris); }
+  & .alarm-action-buttons { gap: 6px; }
+  & button { appearance: none; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font-weight: 400; }
+  & button:not([disabled]):hover { background: var(--ol-survol); }
+  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 1px; }
+  & .alarm-dismiss-button { border-color: var(--ol-bouton); background: var(--ol-bouton) !important; color: #ffffff !important; }
+  & .alarm-dismiss-button:not([disabled]):hover { background: var(--ol-bouton-fonce) !important; }
+  & #alarm-actionbar { gap: 8px; margin: 0; padding: 10px 16px; border-block-start: 1px solid var(--ol-trait); background: var(--ol-fond); }
+}
+
+/* ---------- Message sans objet, dans le volet de lecture ---------- */
+#expandedsubjectBox > .header-row-value:empty::before { content: var(--ol-sans-objet); color: var(--ol-gris); }

@@ -1687,5 +1687,155 @@
   },
   "spFlagged": {
     "message": "Gekennzeichnet"
+  },
+  "quickSteps": {
+    "message": "QuickSteps"
+  },
+  "qsNew": {
+    "message": "Neuer QuickStep…"
+  },
+  "qsManage": {
+    "message": "QuickSteps verwalten…"
+  },
+  "qsIntro": {
+    "message": "Ein Klick erledigt all das für die ausgewählten Nachrichten."
+  },
+  "qsEmpty": {
+    "message": "Noch keine QuickSteps."
+  },
+  "qsName": {
+    "message": "Name"
+  },
+  "qsRead": {
+    "message": "Lesestatus"
+  },
+  "qsKeep": {
+    "message": "Nicht ändern"
+  },
+  "qsThen": {
+    "message": "Dann"
+  },
+  "qsStay": {
+    "message": "Nachricht an ihrem Platz lassen"
+  },
+  "qsMoveTo": {
+    "message": "In einen Ordner verschieben"
+  },
+  "qsCopyTo": {
+    "message": "In einen Ordner kopieren"
+  },
+  "qsFolder": {
+    "message": "Ordner"
+  },
+  "qsSave": {
+    "message": "Speichern"
+  },
+  "qsMissing": {
+    "message": "Der Ordner dieses QuickSteps ist nicht mehr vorhanden."
+  },
+  "qsEdit": {
+    "message": "Bearbeiten"
+  },
+  "qsUp": {
+    "message": "Nach oben"
+  },
+  "qsClose": {
+    "message": "Schließen"
+  },
+  "blockSender": {
+    "message": "Absender blockieren…"
+  },
+  "unblockSender": {
+    "message": "Absender nicht mehr blockieren"
+  },
+  "blockTitle": {
+    "message": "Absender blockieren"
+  },
+  "blockText": {
+    "message": "Nachrichten von $1, die ausgewählten und alle künftigen, landen im Ordner „$2“."
+  },
+  "blockDo": {
+    "message": "Blockieren"
+  },
+  "blockFilter": {
+    "message": "Blockierte Absender"
+  },
+  "undoSending": {
+    "message": "Wird in $1 s gesendet"
+  },
+  "undoSend": {
+    "message": "Senden rückgängig machen"
+  },
+  "optUndo": {
+    "message": "Zeit, um das Senden rückgängig zu machen"
+  },
+  "optUndoNone": {
+    "message": "Keine: sofort senden"
+  },
+  "optSeconds": {
+    "message": "$1 Sekunden"
+  },
+  "optUndoNote": {
+    "message": "Die Nachricht wird nach Ablauf dieser Zeit gesendet. Lassen Sie Thunderbird bis dahin geöffnet."
+  },
+  "optMentions": {
+    "message": "Nach @ und einem Namen Kontakte vorschlagen und die gewählte Person zu den Empfängern hinzufügen"
+  },
+  "mentionList": {
+    "message": "Vorgeschlagene Kontakte"
+  },
+  "sigButton": {
+    "message": "Signatur"
+  },
+  "sigNone": {
+    "message": "Keine Signatur"
+  },
+  "sigSave": {
+    "message": "Auswahl als Signatur speichern…"
+  },
+  "sigName": {
+    "message": "Name der Signatur:"
+  },
+  "sigExists": {
+    "message": "„$1“ ist bereits vorhanden. Ersetzen?"
+  },
+  "sigDelete": {
+    "message": "Signatur löschen"
+  },
+  "sigAsk": {
+    "message": "Signatur „$1“ löschen?"
+  },
+  "optKeys": {
+    "message": "Buchstaben im Menüband anzeigen, wenn nur Alt gedrückt wird (Option auf dem Mac)"
+  },
+  "optKeysNote": {
+    "message": "Unter Windows und Linux öffnet dann F10 die Menüleiste. Alt mit einem Buchstaben, etwa Alt+F, funktioniert wie bisher."
+  },
+  "optKeyboard": {
+    "message": "Tastatur"
+  },
+  "emptySubject": {
+    "message": "(Kein Betreff)"
+  },
+  "welTitle": {
+    "message": "Willkommen bei LookLikeOutlook"
+  },
+  "welIntro": {
+    "message": "Ein paar Einstellungen für den Anfang. Sie können später alles ändern."
+  },
+  "welRibbon": {
+    "message": "Menüband"
+  },
+  "welSend": {
+    "message": "Nachrichten, die Sie senden"
+  },
+  "welLater": {
+    "message": "Diese Einstellungen finden Sie unter Add-ons und Themes, LookLikeOutlook."
+  },
+  "welStart": {
+    "message": "Los geht’s"
+  },
+  "welAgain": {
+    "message": "Willkommensseite erneut anzeigen"
   }
 }

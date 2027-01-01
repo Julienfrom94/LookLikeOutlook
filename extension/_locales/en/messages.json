@@ -1687,5 +1687,155 @@
   },
   "spFlagged": {
     "message": "Flagged"
+  },
+  "quickSteps": {
+    "message": "Quick Steps"
+  },
+  "qsNew": {
+    "message": "New Quick Step…"
+  },
+  "qsManage": {
+    "message": "Manage Quick Steps…"
+  },
+  "qsIntro": {
+    "message": "One click does all of this to the selected messages."
+  },
+  "qsEmpty": {
+    "message": "No Quick Steps yet."
+  },
+  "qsName": {
+    "message": "Name"
+  },
+  "qsRead": {
+    "message": "Read status"
+  },
+  "qsKeep": {
+    "message": "Leave as is"
+  },
+  "qsThen": {
+    "message": "Then"
+  },
+  "qsStay": {
+    "message": "Leave the message where it is"
+  },
+  "qsMoveTo": {
+    "message": "Move to a folder"
+  },
+  "qsCopyTo": {
+    "message": "Copy to a folder"
+  },
+  "qsFolder": {
+    "message": "Folder"
+  },
+  "qsSave": {
+    "message": "Save"
+  },
+  "qsMissing": {
+    "message": "The folder for this Quick Step no longer exists."
+  },
+  "qsEdit": {
+    "message": "Edit"
+  },
+  "qsUp": {
+    "message": "Move up"
+  },
+  "qsClose": {
+    "message": "Close"
+  },
+  "blockSender": {
+    "message": "Block sender…"
+  },
+  "unblockSender": {
+    "message": "Unblock sender"
+  },
+  "blockTitle": {
+    "message": "Block sender"
+  },
+  "blockText": {
+    "message": "Messages from $1, the selected ones and any new ones, will go to the “$2” folder."
+  },
+  "blockDo": {
+    "message": "Block"
+  },
+  "blockFilter": {
+    "message": "Blocked senders"
+  },
+  "undoSending": {
+    "message": "Sending in $1 s"
+  },
+  "undoSend": {
+    "message": "Undo send"
+  },
+  "optUndo": {
+    "message": "Time to undo a send"
+  },
+  "optUndoNone": {
+    "message": "None: send right away"
+  },
+  "optSeconds": {
+    "message": "$1 seconds"
+  },
+  "optUndoNote": {
+    "message": "The message leaves once this time is up. Keep Thunderbird open until then."
+  },
+  "optMentions": {
+    "message": "Suggest contacts after typing @ and a name, and add the chosen person to the recipients"
+  },
+  "mentionList": {
+    "message": "Suggested contacts"
+  },
+  "sigButton": {
+    "message": "Signature"
+  },
+  "sigNone": {
+    "message": "No signature"
+  },
+  "sigSave": {
+    "message": "Save selection as signature…"
+  },
+  "sigName": {
+    "message": "Signature name:"
+  },
+  "sigExists": {
+    "message": "“$1” already exists. Replace it?"
+  },
+  "sigDelete": {
+    "message": "Delete a signature"
+  },
+  "sigAsk": {
+    "message": "Delete the signature “$1”?"
+  },
+  "optKeys": {
+    "message": "Show the ribbon’s letters when Alt is pressed on its own (Option on a Mac)"
+  },
+  "optKeysNote": {
+    "message": "On Windows and Linux, F10 then opens the menu bar. Alt with a letter, such as Alt+F, works as before."
+  },
+  "optKeyboard": {
+    "message": "Keyboard"
+  },
+  "emptySubject": {
+    "message": "(No subject)"
+  },
+  "welTitle": {
+    "message": "Welcome to LookLikeOutlook"
+  },
+  "welIntro": {
+    "message": "A few choices to get started. You can change everything later."
+  },
+  "welRibbon": {
+    "message": "Ribbon"
+  },
+  "welSend": {
+    "message": "Messages you send"
+  },
+  "welLater": {
+    "message": "These settings are in Add-ons and Themes, LookLikeOutlook."
+  },
+  "welStart": {
+    "message": "Get started"
+  },
+  "welAgain": {
+    "message": "Show the welcome page again"
   }
 }

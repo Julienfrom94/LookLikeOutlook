@@ -333,8 +333,14 @@ function habillerListe(win, annuler) {
       avant.call(this);
       majGroupe();
       const pastille = this.querySelector(".ol-pastille");
+      this.subjectLine.classList.remove("ol-sans-objet"); // une ligne sert à plusieurs messages
       if (!pastille || this.dataset.properties.split(" ").includes("dummy")) {
         return;
+      }
+      const vide = this.subjectLine.textContent.match(/^\s*(re:)?\s*$/i);
+      if (vide) {
+        this.subjectLine.textContent = this.subjectLine.title = `${vide[1] ? `${vide[1]} ` : ""}${t("emptySubject")}`;
+        this.subjectLine.classList.add("ol-sans-objet");
       }
       const suite = charge.conversationRepliee(this.view, this.index);
       const message = suite.at(-1) ?? messageDe(this);
@@ -600,6 +606,7 @@ function habillerMessage(win) {
   charge.observerSuivi(actions, maj);
   charge.creerMenuMessage(win, t, { annuler: actions, envelopper });
   charge.creerInvitation(win, t, { annuler: actions, envelopper });
+  doc.documentElement.style.setProperty("--ol-sans-objet", JSON.stringify(t("emptySubject")));
   doc.documentElement.toggleAttribute("ol-dans-liste", win.parent != win && win.parent.location.href.startsWith("about:3pane"));
   return {
     annuler: [
@@ -616,6 +623,7 @@ function habillerMessage(win) {
         }
       },
       () => doc.documentElement.removeAttribute("ol-dans-liste"),
+      () => doc.documentElement.style.removeProperty("--ol-sans-objet"),
     ],
   };
 }
@@ -655,6 +663,7 @@ function habillerFenetre(win, annuler) {
     charge.creerTaches(win, t, { annuler, envelopper });
     charge.creerMenuBarre(win, { annuler, envelopper });
     charge.creerRuban(win, t, { annuler });
+    charge.proposerAccueil(win, t, REGLAGES, annuler);
     // Dans une conversation, Thunderbird ne sait pas quel mail est affiché : zoom sans effet, au clavier aussi.
     annuler.push(envelopper(win, "getBrowser", avant => () => avant() ?? tabmail.currentAbout3Pane?.olAffichage?.lecture() ?? null));
   } catch (e) {
@@ -718,6 +727,7 @@ function faireRuban(win, lance, menus) {
   const joindre = bouton("attach", "attachFile", () => lance("cmd_attachFile"), { texte: true });
   const plus = bouton("attach-plus", "attachFile", b => natif("button-attachPopup")?.openPopup(b, "after_end"));
   const style = c => () => win.doStyleUICommand(c);
+  const signatures = charge.creerSignatures(win, t);
 
   const groupes = [
     ["grpClipboard", [bouton("paste", "paste", () => lance("cmd_paste"), { grand: true })], [
@@ -735,7 +745,7 @@ function faireRuban(win, lance, menus) {
     ]],
     ["grpInsert", [], [
       [joindre, plus, bouton("image", "picture", () => menus.images.inserer(), { texte: true, guette: HTML }), natif("smileButtonMenu")],
-      [bouton("link", "link", b => menus.ouvrirLien(b), { texte: true, guette: HTML }), bouton("table", "table", b => menus.ouvrirTableau(b), { texte: true, guette: HTML }), natif("InsertPopupButton")],
+      [bouton("link", "link", b => menus.ouvrirLien(b), { texte: true, guette: HTML }), bouton("table", "table", b => menus.ouvrirTableau(b), { texte: true, guette: HTML }), bouton("signature", "sigButton", b => signatures(b).catch(console.error), { texte: true }), natif("InsertPopupButton")],
     ]],
     ...menus.images.groupes(bouton),
     ["grpTags", [], [[haute], [basse]]],
@@ -1524,9 +1534,12 @@ function habillerRedaction(win, annuler) {
   annuler.push(() => suiviPieces.disconnect(), () => pieces.querySelectorAll(".ol-piece-menu").forEach(b => b.remove()));
 
   const menus = faireMenus(win);
-  annuler.push(() => defaire(menus.annuler), ...faireRuban(win, lance, menus));
+  annuler.push(() => defaire(menus.annuler), ...faireRuban(win, lance, menus), () => doc.getElementById("ol-menu-signature")?.remove());
+  charge.creerDelaiEnvoi(win, t, { annuler, envelopper });
+  const COMMANDES = "#FormatToolbar :is(.ol-r-groupe :is(toolbarbutton, menulist, .color-button), #ol-r-fold)";
+  charge.creerTouches(win, { annuler, contenu: () => [envoyer, fleche, ...doc.querySelectorAll(COMMANDES)].filter(e => !e.parentElement.closest("toolbarbutton, menulist")) });
   const surCorps = () => {
-    annuler.push(adoucirReperes(win));
+    annuler.push(adoucirReperes(win), charge.brancherMentions(win, t, { initiales, peindre }));
     if (win.gMsgCompose.composeHTML) {
       menus.images.brancher();
       annuler.push(charge.brancherPuces(win, t));
@@ -1754,6 +1767,28 @@ const HABILLAGES = {
   "about:addressbook": habillerContacts,
 };
 
+/** Les réglages de la page de l'extension, partagés avec la page d'accueil. */
+const REGLAGES = {
+  cases: () => ({ citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS, puces: charge.PREF_PUCES, mentions: charge.PREF_MENTIONS }),
+  lire() {
+    return {
+      ...Object.fromEntries(Object.entries(this.cases()).map(([nom, pref]) => [nom, Services.prefs.getBoolPref(pref, true)])),
+      touches: charge.touchesActives(),
+      delai: charge.delaiEnvoi(),
+    };
+  },
+  ecrire(nom, valeur) {
+    if (nom == "delai") {
+      Services.prefs.setIntPref(charge.PREF_DELAI, Number(valeur));
+      return;
+    }
+    Services.prefs.setBoolPref(nom == "touches" ? charge.PREF_TOUCHES : this.cases()[nom], !!valeur);
+    if (nom == "sansTirets") {
+      Services.prefs.getDefaultBranch("").setBoolPref(PREF_TIRETS, !!valeur);
+    }
+  },
+};
+
 var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
   onStartup() {
     const { extension } = this;
@@ -1763,14 +1798,14 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "accueil.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);
     this.suivi = [];
     charge.guetterSuivi(this.suivi);
     charge.guetterGroupement(this.suivi);
-    this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css", "taches.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
+    this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css", "taches.css", "ajouts.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
     const defauts = Services.prefs.getDefaultBranch("");
     const choix = lireNotes(PREF_CHOIX);
     for (const [nom, valeur, absent] of PREFS) {
@@ -1799,6 +1834,10 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     }
     if (Object.keys(choix).length) {
       Services.prefs.setStringPref(PREF_CHOIX, JSON.stringify(choix));
+    }
+    if (!Services.prefs.prefHasUserValue(charge.PREF_ACCUEIL)) {
+      // Une mise à jour trouve les notes de la première installation : pas de page d'accueil.
+      Services.prefs.setStringPref(charge.PREF_ACCUEIL, Services.prefs.prefHasUserValue(PREF_DEBUT) ? "vu" : "voir");
     }
     this.premiereFois();
     this.premiersFavoris();
@@ -2066,7 +2105,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       () => this.aRemettre && this.remettre(),
       () => this.aRemettre && [...this.fenetres.keys()].filter(w => w.document.documentURI == DOC_PRINCIPAL).forEach(charge.rouvrirVolets),
       () => this.aRemettre && ["agendaVolets", "agendaAllege", "tachesAllege"].forEach(n => Services.prefs.clearUserPref(`extensions.modernribbon.${n}`)),
-      () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION, charge.PREF_RECENTES].forEach(n => Services.prefs.clearUserPref(n)),
+      () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION, charge.PREF_RECENTES, charge.PREF_ACCUEIL].forEach(n => Services.prefs.clearUserPref(n)),
       () => this.fenetres.clear(),
       () => this.enleverTheme(),
       () => defaire(this.suivi),
@@ -2093,15 +2132,13 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
   }
 
   getAPI() {
-    const cles = { citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS, puces: charge.PREF_PUCES };
     return {
       modernRibbon: {
-        lire: async () => Object.fromEntries(Object.entries(cles).map(([nom, pref]) => [nom, Services.prefs.getBoolPref(pref, true)])),
-        ecrire: async (nom, valeur) => {
-          Services.prefs.setBoolPref(cles[nom], valeur);
-          if (nom == "sansTirets") {
-            Services.prefs.getDefaultBranch("").setBoolPref(PREF_TIRETS, valeur);
-          }
+        lire: async () => REGLAGES.lire(),
+        ecrire: async (nom, valeur) => REGLAGES.ecrire(nom, valeur),
+        accueil: async () => {
+          const win = Services.wm.getMostRecentWindow("mail:3pane");
+          win && charge.ouvrirAccueil(win, t, REGLAGES);
         },
       },
     };

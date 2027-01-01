@@ -1687,5 +1687,155 @@
   },
   "spFlagged": {
     "message": "Avec suivi"
+  },
+  "quickSteps": {
+    "message": "Actions rapides"
+  },
+  "qsNew": {
+    "message": "Nouvelle action rapide…"
+  },
+  "qsManage": {
+    "message": "Gérer les actions rapides…"
+  },
+  "qsIntro": {
+    "message": "Un seul clic fait tout cela sur les messages choisis."
+  },
+  "qsEmpty": {
+    "message": "Aucune action rapide pour l’instant."
+  },
+  "qsName": {
+    "message": "Nom"
+  },
+  "qsRead": {
+    "message": "État de lecture"
+  },
+  "qsKeep": {
+    "message": "Ne rien changer"
+  },
+  "qsThen": {
+    "message": "Puis"
+  },
+  "qsStay": {
+    "message": "Laisser le message à sa place"
+  },
+  "qsMoveTo": {
+    "message": "Déplacer vers un dossier"
+  },
+  "qsCopyTo": {
+    "message": "Copier dans un dossier"
+  },
+  "qsFolder": {
+    "message": "Dossier"
+  },
+  "qsSave": {
+    "message": "Enregistrer"
+  },
+  "qsMissing": {
+    "message": "Le dossier de cette action n’existe plus."
+  },
+  "qsEdit": {
+    "message": "Modifier"
+  },
+  "qsUp": {
+    "message": "Monter"
+  },
+  "qsClose": {
+    "message": "Fermer"
+  },
+  "blockSender": {
+    "message": "Bloquer l’expéditeur…"
+  },
+  "unblockSender": {
+    "message": "Débloquer l’expéditeur"
+  },
+  "blockTitle": {
+    "message": "Bloquer l’expéditeur"
+  },
+  "blockText": {
+    "message": "Les messages de $1, ceux choisis et les prochains, iront dans le dossier « $2 »."
+  },
+  "blockDo": {
+    "message": "Bloquer"
+  },
+  "blockFilter": {
+    "message": "Expéditeurs bloqués"
+  },
+  "undoSending": {
+    "message": "Envoi dans $1 s"
+  },
+  "undoSend": {
+    "message": "Annuler l’envoi"
+  },
+  "optUndo": {
+    "message": "Temps pour annuler un envoi"
+  },
+  "optUndoNone": {
+    "message": "Aucun : envoyer tout de suite"
+  },
+  "optSeconds": {
+    "message": "$1 secondes"
+  },
+  "optUndoNote": {
+    "message": "Le message part une fois ce temps écoulé. Gardez Thunderbird ouvert jusque-là."
+  },
+  "optMentions": {
+    "message": "Proposer des contacts quand on écrit @ suivi d’un nom, et ajouter la personne choisie aux destinataires"
+  },
+  "mentionList": {
+    "message": "Contacts proposés"
+  },
+  "sigButton": {
+    "message": "Signature"
+  },
+  "sigNone": {
+    "message": "Sans signature"
+  },
+  "sigSave": {
+    "message": "Enregistrer la sélection comme signature…"
+  },
+  "sigName": {
+    "message": "Nom de la signature :"
+  },
+  "sigExists": {
+    "message": "« $1 » existe déjà. La remplacer ?"
+  },
+  "sigDelete": {
+    "message": "Supprimer une signature"
+  },
+  "sigAsk": {
+    "message": "Supprimer la signature « $1 » ?"
+  },
+  "optKeys": {
+    "message": "Afficher les lettres du ruban quand on appuie sur Alt seul (Option sur Mac)"
+  },
+  "optKeysNote": {
+    "message": "Sous Windows et Linux, F10 ouvre alors la barre de menus. Alt et une lettre, comme Alt+F, marchent comme avant."
+  },
+  "optKeyboard": {
+    "message": "Clavier"
+  },
+  "emptySubject": {
+    "message": "(Sans objet)"
+  },
+  "welTitle": {
+    "message": "Bienvenue dans LookLikeOutlook"
+  },
+  "welIntro": {
+    "message": "Quelques choix pour commencer. Vous pourrez tout changer plus tard."
+  },
+  "welRibbon": {
+    "message": "Ruban"
+  },
+  "welSend": {
+    "message": "Messages que vous envoyez"
+  },
+  "welLater": {
+    "message": "Ces réglages sont dans Modules complémentaires et thèmes, LookLikeOutlook."
+  },
+  "welStart": {
+    "message": "Commencer"
+  },
+  "welAgain": {
+    "message": "Revoir la page d’accueil"
   }
 }

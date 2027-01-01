@@ -365,7 +365,7 @@ function creerConversations(win, t, { annuler, envelopper, nomSeul, initiales, p
       haut.scrollIntoView();
     }
     const jeton = ++passage;
-    titre.textContent = messages[0].mime2DecodedSubject || "—";
+    titre.textContent = messages[0].mime2DecodedSubject || t("emptySubject");
     volet.hidden = false;
     ranger(messages);
     const dernier = articles.get(messages.at(-1).messageId);

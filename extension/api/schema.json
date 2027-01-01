@@ -20,14 +20,32 @@
             "enum": [
               "citation",
               "sansTirets",
-              "puces"
+              "puces",
+              "mentions",
+              "touches",
+              "delai"
             ]
           },
           {
             "name": "valeur",
-            "type": "boolean"
+            "choices": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60
+              }
+            ]
           }
         ]
+      },
+      {
+        "name": "accueil",
+        "type": "function",
+        "async": true,
+        "parameters": []
       }
     ]
   }

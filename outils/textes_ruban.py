@@ -263,6 +263,56 @@ spRecent|Recherches récentes|Recent searches|Ricerche recenti|Letzte Suchanfrag
 spForget|Effacer la liste|Clear list|Cancella elenco|Liste löschen|Borrar lista|Очистить список|清除列表
 spReset|Réinitialiser|Reset|Reimposta|Zurücksetzen|Restablecer|Сбросить|重置
 spGo|Rechercher|Search|Cerca|Suchen|Buscar|Найти|搜索
+quickSteps|Actions rapides|Quick Steps|Passaggi rapidi|QuickSteps|Pasos rápidos|Быстрые действия|快速步骤
+qsNew|Nouvelle action rapide…|New Quick Step…|Nuovo passaggio rapido…|Neuer QuickStep…|Nuevo paso rápido…|Новое быстрое действие…|新建快速步骤…
+qsManage|Gérer les actions rapides…|Manage Quick Steps…|Gestisci passaggi rapidi…|QuickSteps verwalten…|Administrar pasos rápidos…|Управление быстрыми действиями…|管理快速步骤…
+qsIntro|Un seul clic fait tout cela sur les messages choisis.|One click does all of this to the selected messages.|Un solo clic esegue tutto questo sui messaggi selezionati.|Ein Klick erledigt all das für die ausgewählten Nachrichten.|Un solo clic hace todo esto con los mensajes seleccionados.|Один щелчок выполняет всё это с выбранными сообщениями.|单击一次即可对所选邮件执行以下全部操作。
+qsEmpty|Aucune action rapide pour l’instant.|No Quick Steps yet.|Ancora nessun passaggio rapido.|Noch keine QuickSteps.|Todavía no hay pasos rápidos.|Быстрых действий пока нет.|还没有快速步骤。
+qsName|Nom|Name|Nome|Name|Nombre|Название|名称
+qsRead|État de lecture|Read status|Stato di lettura|Lesestatus|Estado de lectura|Состояние прочтения|阅读状态
+qsKeep|Ne rien changer|Leave as is|Non modificare|Nicht ändern|No cambiar|Не менять|保持不变
+qsThen|Puis|Then|Poi|Dann|Después|Затем|然后
+qsStay|Laisser le message à sa place|Leave the message where it is|Lascia il messaggio dov’è|Nachricht an ihrem Platz lassen|Dejar el mensaje en su sitio|Оставить сообщение на месте|将邮件留在原处
+qsMoveTo|Déplacer vers un dossier|Move to a folder|Sposta in una cartella|In einen Ordner verschieben|Mover a una carpeta|Переместить в папку|移动到文件夹
+qsCopyTo|Copier dans un dossier|Copy to a folder|Copia in una cartella|In einen Ordner kopieren|Copiar en una carpeta|Копировать в папку|复制到文件夹
+qsFolder|Dossier|Folder|Cartella|Ordner|Carpeta|Папка|文件夹
+qsSave|Enregistrer|Save|Salva|Speichern|Guardar|Сохранить|保存
+qsMissing|Le dossier de cette action n’existe plus.|The folder for this Quick Step no longer exists.|La cartella di questo passaggio rapido non esiste più.|Der Ordner dieses QuickSteps ist nicht mehr vorhanden.|La carpeta de este paso rápido ya no existe.|Папка этого быстрого действия больше не существует.|此快速步骤的文件夹已不存在。
+qsEdit|Modifier|Edit|Modifica|Bearbeiten|Editar|Изменить|编辑
+qsUp|Monter|Move up|Sposta su|Nach oben|Subir|Вверх|上移
+qsClose|Fermer|Close|Chiudi|Schließen|Cerrar|Закрыть|关闭
+blockSender|Bloquer l’expéditeur…|Block sender…|Blocca mittente…|Absender blockieren…|Bloquear remitente…|Заблокировать отправителя…|阻止发件人…
+unblockSender|Débloquer l’expéditeur|Unblock sender|Sblocca mittente|Absender nicht mehr blockieren|Desbloquear remitente|Разблокировать отправителя|取消阻止发件人
+blockTitle|Bloquer l’expéditeur|Block sender|Blocca mittente|Absender blockieren|Bloquear remitente|Блокировка отправителя|阻止发件人
+blockText|Les messages de $1, ceux choisis et les prochains, iront dans le dossier « $2 ».|Messages from $1, the selected ones and any new ones, will go to the “$2” folder.|I messaggi di $1, quelli selezionati e i prossimi, andranno nella cartella «$2».|Nachrichten von $1, die ausgewählten und alle künftigen, landen im Ordner „$2“.|Los mensajes de $1, los seleccionados y los próximos, irán a la carpeta «$2».|Сообщения от $1, выбранные и будущие, будут попадать в папку «$2».|来自 $1 的邮件（所选邮件及以后的邮件）将移至“$2”文件夹。
+blockDo|Bloquer|Block|Blocca|Blockieren|Bloquear|Заблокировать|阻止
+blockFilter|Expéditeurs bloqués|Blocked senders|Mittenti bloccati|Blockierte Absender|Remitentes bloqueados|Заблокированные отправители|已阻止的发件人
+undoSending|Envoi dans $1 s|Sending in $1 s|Invio tra $1 s|Wird in $1 s gesendet|Se enviará en $1 s|Отправка через $1 с|将在 $1 秒后发送
+undoSend|Annuler l’envoi|Undo send|Annulla invio|Senden rückgängig machen|Deshacer envío|Отменить отправку|撤销发送
+optUndo|Temps pour annuler un envoi|Time to undo a send|Tempo per annullare un invio|Zeit, um das Senden rückgängig zu machen|Tiempo para deshacer un envío|Время на отмену отправки|撤销发送的时限
+optUndoNone|Aucun : envoyer tout de suite|None: send right away|Nessuno: invia subito|Keine: sofort senden|Ninguno: enviar al momento|Нет: отправлять сразу|无：立即发送
+optSeconds|$1 secondes|$1 seconds|$1 secondi|$1 Sekunden|$1 segundos|$1 секунд|$1 秒
+optUndoNote|Le message part une fois ce temps écoulé. Gardez Thunderbird ouvert jusque-là.|The message leaves once this time is up. Keep Thunderbird open until then.|Il messaggio parte allo scadere del tempo. Fino ad allora tieni aperto Thunderbird.|Die Nachricht wird nach Ablauf dieser Zeit gesendet. Lassen Sie Thunderbird bis dahin geöffnet.|El mensaje sale cuando termina ese tiempo. Mantenga Thunderbird abierto hasta entonces.|Сообщение уйдёт по истечении этого времени. До тех пор не закрывайте Thunderbird.|时间到后邮件才会发出。在此之前请保持 Thunderbird 打开。
+optMentions|Proposer des contacts quand on écrit @ suivi d’un nom, et ajouter la personne choisie aux destinataires|Suggest contacts after typing @ and a name, and add the chosen person to the recipients|Suggerisci contatti dopo aver digitato @ e un nome e aggiungi la persona scelta ai destinatari|Nach @ und einem Namen Kontakte vorschlagen und die gewählte Person zu den Empfängern hinzufügen|Sugerir contactos al escribir @ y un nombre, y añadir a la persona elegida a los destinatarios|Предлагать контакты после ввода @ и имени и добавлять выбранного человека в получатели|输入 @ 和姓名时推荐联系人，并将所选的人添加为收件人
+mentionList|Contacts proposés|Suggested contacts|Contatti suggeriti|Vorgeschlagene Kontakte|Contactos sugeridos|Предлагаемые контакты|推荐的联系人
+sigButton|Signature|Signature|Firma|Signatur|Firma|Подпись|签名
+sigNone|Sans signature|No signature|Nessuna firma|Keine Signatur|Sin firma|Без подписи|无签名
+sigSave|Enregistrer la sélection comme signature…|Save selection as signature…|Salva la selezione come firma…|Auswahl als Signatur speichern…|Guardar la selección como firma…|Сохранить выделенное как подпись…|将所选内容保存为签名…
+sigName|Nom de la signature :|Signature name:|Nome della firma:|Name der Signatur:|Nombre de la firma:|Название подписи:|签名名称：
+sigExists|« $1 » existe déjà. La remplacer ?|“$1” already exists. Replace it?|«$1» esiste già. Sostituirla?|„$1“ ist bereits vorhanden. Ersetzen?|«$1» ya existe. ¿Reemplazarla?|«$1» уже существует. Заменить?|“$1”已存在。是否替换？
+sigDelete|Supprimer une signature|Delete a signature|Elimina una firma|Signatur löschen|Eliminar una firma|Удалить подпись|删除签名
+sigAsk|Supprimer la signature « $1 » ?|Delete the signature “$1”?|Eliminare la firma «$1»?|Signatur „$1“ löschen?|¿Eliminar la firma «$1»?|Удалить подпись «$1»?|删除签名“$1”？
+optKeys|Afficher les lettres du ruban quand on appuie sur Alt seul (Option sur Mac)|Show the ribbon’s letters when Alt is pressed on its own (Option on a Mac)|Mostra le lettere della barra multifunzione quando si preme solo Alt (Opzione su Mac)|Buchstaben im Menüband anzeigen, wenn nur Alt gedrückt wird (Option auf dem Mac)|Mostrar las letras de la cinta al pulsar solo Alt (Opción en Mac)|Показывать буквы на ленте при нажатии одной клавиши Alt (Option на Mac)|单独按 Alt（Mac 上为 Option）时显示功能区按键提示
+optKeysNote|Sous Windows et Linux, F10 ouvre alors la barre de menus. Alt et une lettre, comme Alt+F, marchent comme avant.|On Windows and Linux, F10 then opens the menu bar. Alt with a letter, such as Alt+F, works as before.|Su Windows e Linux, F10 apre allora la barra dei menu. Alt con una lettera, come Alt+F, funziona come prima.|Unter Windows und Linux öffnet dann F10 die Menüleiste. Alt mit einem Buchstaben, etwa Alt+F, funktioniert wie bisher.|En Windows y Linux, F10 abre entonces la barra de menús. Alt con una letra, como Alt+F, funciona como antes.|В Windows и Linux строку меню тогда открывает F10. Alt с буквой, например Alt+F, работает как прежде.|在 Windows 和 Linux 上，此时用 F10 打开菜单栏。Alt 加字母（如 Alt+F）仍照常使用。
+optKeyboard|Clavier|Keyboard|Tastiera|Tastatur|Teclado|Клавиатура|键盘
+emptySubject|(Sans objet)|(No subject)|(Nessun oggetto)|(Kein Betreff)|(Sin asunto)|(Без темы)|(无主题)
+welTitle|Bienvenue dans LookLikeOutlook|Welcome to LookLikeOutlook|Benvenuto in LookLikeOutlook|Willkommen bei LookLikeOutlook|Le damos la bienvenida a LookLikeOutlook|Добро пожаловать в LookLikeOutlook|欢迎使用 LookLikeOutlook
+welIntro|Quelques choix pour commencer. Vous pourrez tout changer plus tard.|A few choices to get started. You can change everything later.|Alcune scelte per iniziare. Potrai cambiare tutto in seguito.|Ein paar Einstellungen für den Anfang. Sie können später alles ändern.|Algunas opciones para empezar. Podrá cambiarlo todo más tarde.|Несколько настроек для начала. Позже всё можно изменить.|先做几项选择。以后都可以更改。
+welRibbon|Ruban|Ribbon|Barra multifunzione|Menüband|Cinta|Лента|功能区
+welSend|Messages que vous envoyez|Messages you send|Messaggi inviati|Nachrichten, die Sie senden|Mensajes que envía|Отправляемые сообщения|您发送的邮件
+welLater|Ces réglages sont dans Modules complémentaires et thèmes, LookLikeOutlook.|These settings are in Add-ons and Themes, LookLikeOutlook.|Queste impostazioni sono in Componenti aggiuntivi e temi, LookLikeOutlook.|Diese Einstellungen finden Sie unter Add-ons und Themes, LookLikeOutlook.|Estos ajustes están en Complementos y temas, LookLikeOutlook.|Эти настройки находятся в разделе «Дополнения и темы», LookLikeOutlook.|这些设置位于“附加组件和主题”中的 LookLikeOutlook。
+welStart|Commencer|Get started|Inizia|Los geht’s|Empezar|Начать|开始使用
+welAgain|Revoir la page d’accueil|Show the welcome page again|Mostra di nuovo la pagina di benvenuto|Willkommensseite erneut anzeigen|Volver a mostrar la página de bienvenida|Показать страницу приветствия ещё раз|再次显示欢迎页
 """
 for i,l in enumerate(L):
     f=D/l/"messages.json"; d=json.loads(f.read_text())
