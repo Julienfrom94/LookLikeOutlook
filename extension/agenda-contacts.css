@@ -272,28 +272,33 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   & .ol-ev-onglet { appearance: none; min-block-size: 32px; padding: 4px 8px 3px; border: 0; border-block-end: 2px solid transparent; border-radius: 0; background: transparent; color: var(--ol-encre); }
   & .ol-ev-onglet:hover { border-block-end-color: var(--ol-bord-fort); }
   & .ol-ev-onglet[aria-selected="true"] { border-block-end-color: var(--ol-bleu); font-weight: 600; }
-  & .ol-ev-ruban { display: flex; margin-block-start: 6px; padding: 6px 4px 4px; box-sizing: border-box; min-block-size: 122px; overflow: auto hidden; scrollbar-width: thin; border-radius: var(--ol-rayon); background: var(--ol-papier); box-shadow: var(--ol-ombre); }
+  & .ol-ev-ruban { display: flex; margin-block-start: 6px; padding: 6px 4px 4px; box-sizing: border-box; min-block-size: 108px; overflow: auto hidden; scrollbar-width: thin; border-radius: var(--ol-rayon); background: var(--ol-papier); box-shadow: var(--ol-ombre); }
   & .ol-ev-groupe { display: flex; flex: none; flex-direction: column; justify-content: space-between; padding-inline: 8px; }
   & .ol-ev-groupe + .ol-ev-groupe { border-inline-start: 1px solid var(--ol-trait); }
   & .ol-ev-dedans { display: flex; flex: 1; gap: 2px; align-items: stretch; }
   & .ol-ev-colonne { display: flex; flex-direction: column; }
   & .ol-ev-legende { padding-block: 3px 1px; color: var(--ol-gris); font-size: 0.88em; text-align: center; }
   & :is(.ol-ev-grand, .ol-ev-petit) { appearance: none; margin: 0; border: 0; border-radius: 4px; background: transparent; color: var(--ol-encre); }
-  & .ol-ev-grand { display: flex; flex-direction: column; align-items: center; gap: 5px; min-inline-size: 62px; max-inline-size: 104px; min-block-size: 78px; padding: 8px 6px 4px; line-height: 1.25; }
+  & .ol-ev-grand { display: flex; flex-direction: column; align-items: center; gap: 4px; min-inline-size: 62px; max-inline-size: 104px; min-block-size: 76px; padding: 4px 6px 2px; line-height: 1.25; }
   & .ol-ev-petit { display: flex; align-items: center; gap: 7px; min-block-size: 26px; padding: 2px 8px; white-space: nowrap; }
   & .ol-ev-icone { flex: none; inline-size: 24px; block-size: 24px; background: var(--ol-ev-icone) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: var(--ol-icone); fill: var(--ol-icone); }
   & .ol-ev-petit .ol-ev-icone { inline-size: 18px; block-size: 18px; }
+  /* Toutes les grandes icônes dans une case de même hauteur : les textes commencent sur la même ligne. */
+  & .ol-ev-grand .ol-ev-icone { inline-size: 28px; block-size: 28px; background-size: 24px; }
+  & .ol-ev-colonne { justify-content: space-evenly; }
+  & .ol-ev-colonne:has(> :only-child) { justify-content: flex-start; padding-block-start: 5px; } /* seule, à la hauteur des grandes icônes */
+  & #ol-ev-copier { max-inline-size: 150px; }
   & .ol-ev-muet { justify-content: center; min-inline-size: 28px; padding-inline: 5px; }
   & .ol-ev-muet .ol-ev-texte { display: none; }
   & :is(#ol-ev-inviter, #ol-ev-ajoutgens) .ol-ev-icone { fill: #107c41; }
-  & #ol-ev-inviter .ol-ev-icone { inline-size: 28px; block-size: 28px; }
+  & #ol-ev-inviter .ol-ev-icone { background-size: 28px; }
   & #ol-ev-inviter[ol-annule] .ol-ev-icone { fill: #c4314b; }
   & :is(#ol-ev-enregistrer, #ol-ev-envoi) .ol-ev-icone { fill: var(--ol-bleu); }
   & #ol-ev-supprimer:not(:disabled) .ol-ev-icone { stroke: #c4314b; }
 
   /* Classer : le menu de Thunderbird couvre le bouton, invisible */
   & #ol-ev-classer { position: relative; }
-  & #ol-ev-classer .ol-ev-icone { inline-size: 22px; block-size: 22px; }
+  & #ol-ev-classer .ol-ev-icone { background-size: 22px; }
   & #ol-ev-classer:hover { background: var(--ol-fond); }
   & #ol-ev-classer:focus-within { outline: 2px solid var(--ol-bleu); outline-offset: -2px; }
   & #ol-ev-classer:has(menulist[disabled]) { opacity: 0.45; }
@@ -303,6 +308,8 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   & #ol-ev-format { justify-content: space-between; }
   & #ol-ev-format .ol-ev-dedans { align-items: center; }
   & #FormatToolbar .formatting-button { min-block-size: 32px; min-inline-size: 32px; justify-content: center; }
+  & #FormatToolbar { align-items: center; }
+  & #FormatToolbar :is(toolbarseparator, .toolbarbutton-separator, [class*="separator"]) { align-self: center; block-size: 20px; min-block-size: 20px; margin-block: 0; }
   & #ol-ev-haute .ol-ev-icone { stroke: #d13438; }
   & #ol-ev-faible .ol-ev-icone { stroke: var(--ol-bleu); }
   & .ol-ev-chevron { display: inline-block; inline-size: 12px; block-size: 12px; margin-inline-start: 2px; vertical-align: -2px; background: url("resource://modern-ribbon/icons/chevron_down_16_regular.svg") center / contain no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }
@@ -310,11 +317,11 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
   & :is(.ol-ev-grand, .ol-ev-petit)[aria-pressed="true"] { background: var(--ol-bleu-clair); }
   & :is(.ol-ev-grand, .ol-ev-petit):disabled { opacity: 0.45; }
   & :is(.ol-ev-onglet, .ol-ev-grand, .ol-ev-petit, .ol-ev-lien, .ol-ev-nom, .ol-ev-croix, #ol-ev-envoi, .ol-ev-defile):focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: -2px; }
-  & .ol-ev-reglages { display: grid; flex: 0 1 auto; min-inline-size: 0; grid-template-columns: max-content minmax(96px, 172px); align-content: center; gap: 3px 8px; padding-inline-end: 6px; }
+  & .ol-ev-reglages { display: grid; flex: 0 1 auto; min-inline-size: 0; grid-template-columns: max-content minmax(96px, 172px); align-content: space-evenly; gap: 1px 8px; padding-inline-end: 6px; }
   & .ol-ev-groupe:has(.ol-ev-reglages) { flex: 0 1 auto; min-inline-size: 270px; }
   & .ol-ev-reglages > label { align-self: center; color: var(--ol-gris); }
   & .ol-ev-reglage > * { inline-size: 100%; min-inline-size: 0; }
-  & .ol-ev-reglage menulist { min-inline-size: 0 !important; min-block-size: 25px !important; inline-size: 100%; margin: 0 !important; }
+  & .ol-ev-reglage menulist { min-inline-size: 0 !important; min-block-size: 25px !important; block-size: 25px; inline-size: 100%; margin: 0 !important; }
   & .ol-ev-reglage #event-grid-alarm-picker-box menulist { flex: 1; }
   & .ol-ev-reglage #event-grid-alarm-picker-box { min-inline-size: 0; overflow: hidden; }
   & .ol-ev-reglage #item-alarm { min-inline-size: 70px !important; }
@@ -324,15 +331,16 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
 
   /* Flèche et ruban simplifié : une ligne, sans titres de groupe */
   & #ol-ev-haut { position: relative; }
-  & #ol-ev-fleche { position: absolute; inset-block-end: 12px; inset-inline-end: 14px; background-color: var(--ol-papier); }
+  & #ol-ev-fleche { position: absolute; inset-block-end: 10px; inset-inline-end: 14px; background-color: var(--ol-papier); }
   & .ol-ev-ruban { padding-inline-end: 30px; }
   &[ol-simple] {
     & .ol-ev-ruban { align-items: center; min-block-size: 0; padding-block: 4px; scrollbar-width: none; }
     & .ol-ev-legende { display: none; }
+    & #ol-ev-fleche { inset-block-end: 16px; }
+    & .ol-ev-colonne { padding-block: 0 !important; }
     & :is(.ol-ev-dedans, .ol-ev-colonne) { flex-direction: row; align-items: center; }
-    & :is(#ol-ev-inviter, #ol-ev-classer) .ol-ev-icone { inline-size: 18px !important; block-size: 18px !important; }
     & .ol-ev-grand { flex-direction: row; gap: 7px; min-inline-size: 0; max-inline-size: none; min-block-size: 28px; padding: 2px 8px; white-space: nowrap; }
-    & .ol-ev-grand .ol-ev-icone { inline-size: 18px; block-size: 18px; }
+    & .ol-ev-grand .ol-ev-icone { inline-size: 18px; block-size: 18px; background-size: contain !important; }
     & .ol-ev-groupe { flex: none !important; min-inline-size: 0 !important; }
     /* Onglet Réunion : les icônes seules (le nom au survol) ; la petite flèche des menus reste. */
     & .ol-ev-ruban:has(#ol-ev-inviter) :is(.ol-ev-grand, .ol-ev-petit) .ol-ev-texte { font-size: 0; }
@@ -497,7 +505,7 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
 @media (max-width: 1000px) {
   :root#calendar-event-dialog-inner[ol-evenement] {
     & .ol-ev-groupe { padding-inline: 4px; }
-    & .ol-ev-grand { min-inline-size: 52px; max-inline-size: 84px; padding-inline: 4px; }
+    & .ol-ev-grand { min-inline-size: 52px; max-inline-size: 98px; padding-inline: 4px; }
     & .ol-ev-groupe:has(.ol-ev-reglages) { min-inline-size: 0; }
     & .ol-ev-reglages > label { display: none; }
     & .ol-ev-reglages { grid-template-columns: minmax(96px, 150px); }
@@ -508,6 +516,7 @@ button:is(.button-primary, .primary):not(:disabled):hover { background-color: va
     --ol-ev-etiquette: 100px;
     & .ol-ev-ruban:has(#ol-ev-inviter) :is(.ol-ev-grand, .ol-ev-petit) .ol-ev-texte { font-size: 0; }
     & .ol-ev-grand { min-inline-size: 40px; min-block-size: 54px; justify-content: center; }
+    & .ol-ev-ruban:has(#ol-ev-inviter) .ol-ev-colonne { justify-content: space-evenly; padding-block: 0; }
     & .ol-ev-ruban:has(#ol-ev-inviter) { min-block-size: 92px; }
     & #event-grid-startdate-picker-box, & #event-grid-enddate-picker-box { flex-wrap: wrap; row-gap: 4px; }
   }

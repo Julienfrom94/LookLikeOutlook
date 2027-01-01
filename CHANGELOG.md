@@ -6,6 +6,9 @@
 - Automatic bullets: type `- text` and press Enter, and the line becomes a bulleted list. Undo right afterwards brings the hyphen back. A tick box on the add-on's page turns this off.
 - A small button next to an automatic list offers to bring the hyphens back this time, or to stop creating bullets automatically.
 
+**Improved**
+- Event window: in the ribbon, icons, labels and lists now line up from one group to the next, and the empty space under them is gone. The Scheduling Assistant, Tracking and Format Text tabs follow the same layout.
+
 ## 3.9.1 (2027-01-01)
 
 Prepared for the Thunderbird add-ons catalogue. No change in behaviour.
