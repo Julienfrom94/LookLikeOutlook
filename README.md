@@ -91,7 +91,7 @@ Found a problem? [Open an issue](../../issues) with your Thunderbird version, yo
 
 ## Build
 
-`./emballer.sh` creates `looklikeoutlook.xpi` from the `extension` folder. The scripts in `outils` download the icons and the emoji names again, and write the translations. `python essais/systeme.py <thunderbird> looklikeoutlook.xpi photos` runs the automatic test in a throwaway profile. Code comments are in French.
+`./emballer.sh` creates `looklikeoutlook.xpi` from the `extension` folder. The scripts in `outils` download the icons and the emoji names again, and write the translations. `python essais/systeme.py <thunderbird> looklikeoutlook.xpi photos` runs the automatic test in a throwaway profile. Code comments are in French. Step by step: [BUILD.md](BUILD.md).
 
 More: [changelog](CHANGELOG.md), [full documentation](docs/DOCUMENTATION.md), [third-party files](VENDORS.md).
 
