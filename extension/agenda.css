@@ -39,7 +39,7 @@
 #primaryButtonSidePanel { justify-content: flex-start !important; padding: 10px 12px !important; }
 #primaryButtonSidePanel > button { min-block-size: 34px; margin: 0 !important; padding-inline-end: 18px !important; border: 0 !important; font-weight: 600; }
 #calMinimonthBox { inline-size: 100%; }
-#calMinimonth {
+:is(#calMinimonth, #ol-ta-mois) {
   --mmMainBackground: transparent !important;
   --mmBoxBackground: transparent !important;
   --mmBoxItemBorderColor: transparent !important;
@@ -197,28 +197,6 @@ calendar-month-day-box-item .item-time-label { color: var(--ol-gris); font-weigh
 #today-pane-panel { border-inline-start: 1px solid var(--ol-trait) !important; }
 #today-pane-panel .sidebar-header, #today-pane-panel #mini-day-box, #today-pane-panel #agenda-toolbar { background: var(--ol-papier) !important; border-color: var(--ol-trait) !important; }
 #agenda .agenda-date-header { background: var(--ol-fond) !important; color: var(--ol-encre) !important; border: 0 !important; }
-
-/* ---------- Onglet Tâches ---------- */
-#calendar-task-box, #calendar-task-box > vbox { background: var(--ol-papier) !important; }
-#task-addition-box { block-size: auto !important; min-block-size: 56px; flex: none; box-sizing: border-box; align-items: center; gap: 8px; padding: 12px 16px !important; border: 0 !important; background: var(--ol-papier) !important; }
-#calendar-add-task-button { display: none !important; } /* le bouton bleu de gauche fait la même chose */
-#task-addition-box > box { flex: 1; }
-#task-addition-box .input-container { flex: 1; }
-#task-addition-box input { flex: 1; min-block-size: 32px; margin: 0 !important; padding-block: 0 !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; background-color: var(--ol-papier) !important; color: var(--ol-encre) !important; }
-#view-task-edit-field { padding-inline: 12px !important; }
-#task-addition-box input:focus { border-color: var(--ol-bleu) !important; outline: none !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
-#calendar-task-tree { margin: 0 !important; border: 0 !important; background: var(--ol-papier) !important; color: var(--ol-encre) !important; }
-#calendar-task-tree treecols, #calendar-task-tree treecol, #calendar-task-tree treecolpicker, #calendar-task-tree .tree-columnpicker-button { min-block-size: 32px; border-color: var(--ol-trait) !important; border-inline: 0 !important; background: var(--ol-papier) !important; color: var(--ol-gris) !important; }
-#calendar-task-tree treecol:hover { background: var(--ol-survol-fond) !important; }
-.calendar-task-treechildren::-moz-tree-row { min-height: 34px !important; border: 0 !important; border-bottom: 1px solid var(--ol-trait) !important; background: var(--ol-papier) !important; }
-.calendar-task-treechildren::-moz-tree-row(hover) { background: var(--ol-survol-fond) !important; }
-.calendar-task-treechildren::-moz-tree-row(selected) { background: var(--ol-bleu-clair) !important; }
-.calendar-task-treechildren::-moz-tree-cell-text(selected) { color: var(--ol-encre) !important; }
-.calendar-task-treechildren::-moz-tree-cell-text(completed) { color: var(--ol-gris) !important; font-style: normal !important; }
-#calendar-task-view-splitter { border: 0 !important; border-block-start: 1px solid var(--ol-trait) !important; background: var(--ol-papier) !important; }
-#calendar-task-details-container, #calendar-task-details, #calendar-task-details-box, #calendar-task-details-description-wrapper { border-color: var(--ol-trait) !important; background: var(--ol-papier) !important; color: var(--ol-encre) !important; }
-#calendar-task-details { padding: 8px 12px !important; }
-#calendar-task-details-grid th { opacity: 1 !important; color: var(--ol-gris) !important; font-weight: 400 !important; padding-inline-end: 12px !important; }
 
 calendar-month-day-box[ol-choisi] { background-color: var(--ol-bleu-clair) !important; }
 

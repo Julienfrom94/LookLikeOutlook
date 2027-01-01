@@ -777,6 +777,7 @@ function habillerFenetre(win, annuler) {
   try {
     annuler.push(...charge.creerAgenda(win, t, envelopper));
     charge.creerClasserAgenda(win, t, { annuler });
+    charge.creerTaches(win, t, { annuler, envelopper });
     charge.creerMenuBarre(win, { annuler, envelopper });
     charge.creerRuban(win, t, { annuler });
     // Dans une conversation, Thunderbird ne sait pas quel mail est affiché : zoom sans effet, au clavier aussi.
@@ -1887,14 +1888,14 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "theme.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension);
     this.suivi = [];
     charge.guetterSuivi(this.suivi);
     charge.guetterGroupement(this.suivi);
-    this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
+    this.styles = ["icones.css", "outlook.css", "agenda-contacts.css", "agenda.css", "taches.css"].map(f => `resource://modern-ribbon/${f}?${extension.version}`);
     const defauts = Services.prefs.getDefaultBranch("");
     const choix = lireNotes(PREF_CHOIX);
     for (const [nom, valeur, absent] of PREFS) {

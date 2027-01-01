@@ -127,11 +127,15 @@ function rouvrirVolets(win) {
   }
   const cote = doc.getElementById("today-pane-panel");
   const modes = (cote?.getAttribute("collapsedinmodes") ?? "").split(",");
-  if (replies.includes("jour") && modes.includes("calendar")) {
-    if (win.gCurrentMode == "calendar") {
+  for (const [replie, mode] of [["jour", "calendar"], ["taches", "task"]]) {
+    if (!replies.includes(replie) || !modes.includes(mode)) {
+      continue;
+    }
+    if (win.gCurrentMode == mode) {
       cote.setVisible(true, true, true);
     } else {
-      cote.setAttribute("collapsedinmodes", modes.filter(x => x != "calendar").join(",") || ",");
+      const reste = (cote.getAttribute("collapsedinmodes") ?? "").split(",").filter(x => x != mode);
+      cote.setAttribute("collapsedinmodes", reste.join(",") || ",");
       Services.xulStore.persist(cote, "collapsedinmodes");
     }
   }
@@ -332,7 +336,7 @@ function creerAgenda(win, t, envelopper) {
       return;
     }
     Services.prefs.setBoolPref(PREF_AGENDA, true);
-    const replies = [];
+    const replies = Services.prefs.getStringPref(PREF_VOLETS, "").split(",").filter(Boolean);
     if (!doc.getElementById("bottom-events-box").hidden) {
       win.toggleUnifinder();
       replies.push("liste");

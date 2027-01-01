@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.13.0 (not released yet)
+
+**New**
+- The Tasks tab is laid out like the mail: filters with icons on the left, a list grouped by due date (Overdue, Today, Tomorrow, This week…) in the middle, and the selected task on the right.
+- Add a task from the top of the list: type it, pick a due date, a category, the importance or the calendar if needed, and press Enter. The blue New Task button goes to the same field. In the Today list, a new task is due today.
+- The pane on the right edits everything in place: title, due date, reminder, recurrence, category, importance, progress, calendar and notes. Each change can be undone.
+- Sort tasks by due date, importance, category, title or creation date. Groups can be folded.
+- Completing a task created by a follow-up flag also completes the flag on the message.
+
+**Improved**
+- Today and Next 7 days only list tasks that are due or started by then, and Overdue no longer includes tasks due later today.
+- The Today Pane folds itself once in the Tasks tab, as it already did in the calendar. The small calendar, which did nothing there, is hidden in this tab.
+
 ## 3.12.1 (not released yet)
 
 **New**

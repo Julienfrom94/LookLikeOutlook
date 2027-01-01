@@ -1291,5 +1291,116 @@
   },
   "hideSection": {
     "message": "隐藏此部分"
+  },
+  "taskAdd": {
+    "message": "添加任务"
+  },
+  "taskAddButton": {
+    "message": "添加"
+  },
+  "taskDue": {
+    "message": "截止日期"
+  },
+  "taskOverdue": {
+    "message": "已逾期"
+  },
+  "taskLater": {
+    "message": "以后"
+  },
+  "taskCompleted": {
+    "message": "已完成"
+  },
+  "taskSort": {
+    "message": "排序"
+  },
+  "taskImportance": {
+    "message": "重要性"
+  },
+  "taskNormal": {
+    "message": "普通重要性"
+  },
+  "taskTitle": {
+    "message": "标题"
+  },
+  "taskCreated": {
+    "message": "创建日期"
+  },
+  "taskCreatedOn": {
+    "message": "创建时间：$1"
+  },
+  "taskDoneOn": {
+    "message": "完成时间：$1"
+  },
+  "taskNotes": {
+    "message": "备注"
+  },
+  "taskAddNote": {
+    "message": "添加备注"
+  },
+  "taskRichNote": {
+    "message": "带格式的备注：打开任务进行编辑"
+  },
+  "taskProgress": {
+    "message": "进度"
+  },
+  "taskNotStarted": {
+    "message": "未开始"
+  },
+  "taskTime": {
+    "message": "时间"
+  },
+  "taskEmpty": {
+    "message": "此处没有任务"
+  },
+  "taskNoResult": {
+    "message": "没有符合搜索条件的任务"
+  },
+  "taskSelect": {
+    "message": "选择一个任务进行查看"
+  },
+  "taskSelected": {
+    "message": "已选择任务：$1"
+  },
+  "taskOpenMail": {
+    "message": "打开邮件"
+  },
+  "taskFromMail": {
+    "message": "已关联邮件"
+  },
+  "taskReopen": {
+    "message": "标记为未完成"
+  },
+  "taskSeriesNote": {
+    "message": "定期任务：更改仅应用于本次。"
+  },
+  "taskEditSeries": {
+    "message": "定期任务：打开以进行更改"
+  },
+  "taskFullForm": {
+    "message": "打开完整窗口"
+  },
+  "taskMore": {
+    "message": "显示更多"
+  },
+  "taskNoCategory": {
+    "message": "无类别"
+  },
+  "taskUntitled": {
+    "message": "无标题"
+  },
+  "taskCurrent": {
+    "message": "当前"
+  },
+  "taskWeek": {
+    "message": "未来 7 天"
+  },
+  "taskNotStartedAll": {
+    "message": "未开始"
+  },
+  "taskOpen": {
+    "message": "待办"
+  },
+  "taskAll": {
+    "message": "全部"
   }
 }

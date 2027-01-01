@@ -1291,5 +1291,116 @@
   },
   "hideSection": {
     "message": "Diesen Abschnitt ausblenden"
+  },
+  "taskAdd": {
+    "message": "Aufgabe hinzufügen"
+  },
+  "taskAddButton": {
+    "message": "Hinzufügen"
+  },
+  "taskDue": {
+    "message": "Fälligkeit"
+  },
+  "taskOverdue": {
+    "message": "Überfällig"
+  },
+  "taskLater": {
+    "message": "Später"
+  },
+  "taskCompleted": {
+    "message": "Erledigt"
+  },
+  "taskSort": {
+    "message": "Sortieren"
+  },
+  "taskImportance": {
+    "message": "Wichtigkeit"
+  },
+  "taskNormal": {
+    "message": "Normale Wichtigkeit"
+  },
+  "taskTitle": {
+    "message": "Titel"
+  },
+  "taskCreated": {
+    "message": "Erstellungsdatum"
+  },
+  "taskCreatedOn": {
+    "message": "Erstellt: $1"
+  },
+  "taskDoneOn": {
+    "message": "Erledigt: $1"
+  },
+  "taskNotes": {
+    "message": "Notizen"
+  },
+  "taskAddNote": {
+    "message": "Notiz hinzufügen"
+  },
+  "taskRichNote": {
+    "message": "Formatierte Notiz: zum Bearbeiten die Aufgabe öffnen"
+  },
+  "taskProgress": {
+    "message": "Fortschritt"
+  },
+  "taskNotStarted": {
+    "message": "Nicht begonnen"
+  },
+  "taskTime": {
+    "message": "Uhrzeit"
+  },
+  "taskEmpty": {
+    "message": "Keine Aufgaben"
+  },
+  "taskNoResult": {
+    "message": "Keine Aufgabe entspricht der Suche"
+  },
+  "taskSelect": {
+    "message": "Wählen Sie eine Aufgabe aus, um sie anzuzeigen"
+  },
+  "taskSelected": {
+    "message": "Ausgewählte Aufgaben: $1"
+  },
+  "taskOpenMail": {
+    "message": "Nachricht öffnen"
+  },
+  "taskFromMail": {
+    "message": "Mit einer Nachricht verknüpft"
+  },
+  "taskReopen": {
+    "message": "Als nicht erledigt markieren"
+  },
+  "taskSeriesNote": {
+    "message": "Wiederkehrende Aufgabe: Änderungen gelten für diesen Termin."
+  },
+  "taskEditSeries": {
+    "message": "Wiederkehrende Aufgabe: zum Ändern öffnen"
+  },
+  "taskFullForm": {
+    "message": "Vollständiges Fenster öffnen"
+  },
+  "taskMore": {
+    "message": "Mehr anzeigen"
+  },
+  "taskNoCategory": {
+    "message": "Ohne Kategorie"
+  },
+  "taskUntitled": {
+    "message": "Ohne Titel"
+  },
+  "taskCurrent": {
+    "message": "Aktuell"
+  },
+  "taskWeek": {
+    "message": "Nächste 7 Tage"
+  },
+  "taskNotStartedAll": {
+    "message": "Nicht begonnen"
+  },
+  "taskOpen": {
+    "message": "Zu erledigen"
+  },
+  "taskAll": {
+    "message": "Alle"
   }
 }

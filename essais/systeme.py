@@ -220,6 +220,22 @@ r = m.js("""w.document.querySelector('#ol-fiche .ol-fi-tete').lastElementChild.c
   return [e.getProperty('CLASS'),e.getProperty('PRIORITY'),/COUNT=5/.test(e.icalString)].join()""")
 controle("évènement : une série garde ses données", r == "PRIVATE,1,true", r)
 
+# Onglet Tâches : ajouter, cocher, modifier, filtrer, sans que rien de caché reste choisi.
+TACHES = """const D=w.document,T=D.getElementById('calendar-task-tree'),q=s=>D.querySelector(s),de=n=>[...D.querySelectorAll('.ol-ta-ligne')].find(x=>x.textContent.includes(n)),c=w.cal.manager.getCalendars()[0],lire=async n=>c.getItem(T.mTaskArray.find(x=>x.title==n).id);"""
+r = m.js(TACHES + """tm.openTab('tasks');await z(1200);w.taskViewUpdate('throughtoday');await z(400);
+  const ajouter=async n=>{q('#sidePanelNewTask').click();const i=q('#ol-ta-nouvelle');i.value=n;i.dispatchEvent(new w.Event('input'));i.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await attendre(()=>de(n));await z(500)};
+  await ajouter('Call the printer');const o=[q('.ol-ta-groupe').dataset.cle,q('.ol-ta-detail-titre').value];
+  w.taskViewUpdate('completed');await z(400);await ajouter('Sort the photos');o.push(T.getAttribute('filterValue'),q('.ol-ta-groupe:has([aria-selected=true])').dataset.cle);
+  const n=q('.ol-ta-notes');n.value='See https://example.test/a.';n.dispatchEvent(new w.Event('input'));n.dispatchEvent(new w.Event('blur'));await attendre(async()=>(await lire('Sort the photos')).descriptionText);o.push(q('.ol-ta-lien').textContent);
+  q('.ol-ta-champs [data-nom=echeance]').click();const V=D.getElementById('ol-ta-date');await attendre(()=>V.state=='open');V.querySelectorAll('.ol-ta-rapide')[1].click();await attendre(async()=>(await lire('Sort the photos')).dueDate);await z(300);o.push(q('.ol-ta-groupe:has([aria-selected=true])').dataset.cle);return o.join('|')""")
+controle("tâches : ajouter et modifier", r == "jour|Call the printer|open|sans|https://example.test/a|demain", r)
+photo(m, "9b-taches", "messenger.xhtml")
+r = m.js(TACHES + """const o=[];w.taskViewUpdate('throughtoday');await z(500);T.view.selection.selectAll();await z(200);o.push(T.mTaskArray.length>T.selectedTasks.length,!!de('Sort'));
+  const r=de('Call the printer');r.dispatchEvent(new w.MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2,screenX:400,screenY:400}));const M=D.getElementById('taskitem-context-menu');await attendre(()=>M.state=='open');o.push(M.children[0].disabled);M.hidePopup();
+  de('Call the printer').querySelector('.ol-ta-rond').click();await attendre(async()=>(await lire('Call the printer')).isCompleted);await z(300);o.push(!!de('Call'),T.selectedTasks.length);return o.join()""")
+controle("tâches : filtre, clic droit, cocher", r == "true,false,false,false,0", r)
+m.js("tm.switchToTab(tm.tabInfo.find(x=>x.mode.name=='calendar'));await z(500)")
+
 r = m.js("""tm.switchToTab(0);const A=tm.currentAbout3Pane,F=A.folderPane,o=[F.activeModes.join('+')];const menu=async n=>{w.document.querySelector('[data-nom=folderPane]').click();await z(400);const k=w.document.getElementById('ol-menu-bouton');k.children[n].doCommand();k.hidePopup();await z(900)};
   A.gFolder.setFlag(Ci.nsMsgFolderFlags.Favorite);await z(300);o.push(F._modes.favorite.containerList.children.length);const u=A.gFolder.URI;await menu(4);o.push(F.activeModes.join('+'),F._modes.smart.containerList.querySelectorAll(':scope>li[data-server-type]').length);
   A.folderTree.updateSelection(F._modes.smart.containerList.firstElementChild);await attendre(()=>A.document.querySelector('.ol-commun .ol-dossier')?.textContent=='me@example.test');A.displayFolder(u);await z(900);await menu(4);o.push(F.activeModes.join('+'),A.gFolder.URI==u);A.gFolder.clearFlag(Ci.nsMsgFolderFlags.Favorite);

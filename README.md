@@ -36,7 +36,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 - A meeting window with Scheduling Assistant and Tracking tabs, attendees picked from your address book, and Outlook's availability types: free, tentative, busy, away, working elsewhere.
 - Clear cards for the invitations and replies you receive.
 
-Tasks and contacts share the same style. The add-on is available in English, French, German, Italian, Spanish, Russian and Simplified Chinese.
+The Tasks tab is laid out like the mail: a list grouped by due date, and a pane to edit the selected task. Contacts share the same style. The add-on is available in English, French, German, Italian, Spanish, Russian and Simplified Chinese.
 
 ## Install
 

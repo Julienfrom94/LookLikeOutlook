@@ -131,6 +131,43 @@ bulletsMenu|Options des puces automatiques|Automatic bullets options|Opzioni deg
 bulletsUndo|Annuler les puces automatiques|Undo automatic bullets|Annulla elenco puntato automatico|Automatische Aufzählung rückgängig machen|Deshacer viñetas automáticas|Отменить автоматические маркеры|撤消自动项目符号
 bulletsNever|Ne plus créer de puces automatiquement|Stop automatically creating bulleted lists|Non creare più elenchi puntati automatici|Aufzählungen nicht mehr automatisch erstellen|Dejar de crear viñetas automáticamente|Больше не создавать маркированные списки автоматически|不再自动创建项目符号列表
 optBulletsNote|Pour garder le tiret une seule fois, annulez juste après (Ctrl+Z, ou Cmd+Z sur Mac).|To keep the hyphen just once, undo right afterwards (Ctrl+Z, or Cmd+Z on a Mac).|Per mantenere il trattino una sola volta, annulla subito dopo (Ctrl+Z, o Cmd+Z su Mac).|Um den Bindestrich nur dieses Mal zu behalten, machen Sie den Schritt direkt danach rückgängig (Strg+Z, auf dem Mac Cmd+Z).|Para conservar el guion solo esta vez, deshaga justo después (Ctrl+Z, o Cmd+Z en Mac).|Чтобы оставить дефис только в этот раз, сразу отмените действие (Ctrl+Z или Cmd+Z на Mac).|如果只想这一次保留连字符，请立即撤销（Ctrl+Z，Mac 上为 Cmd+Z）。
+taskAdd|Ajouter une tâche|Add a task|Aggiungi un’attività|Aufgabe hinzufügen|Agregar una tarea|Добавить задачу|添加任务
+taskAddButton|Ajouter|Add|Aggiungi|Hinzufügen|Agregar|Добавить|添加
+taskDue|Échéance|Due date|Scadenza|Fälligkeit|Vencimiento|Срок|截止日期
+taskOverdue|En retard|Overdue|In ritardo|Überfällig|Con retraso|Просрочено|已逾期
+taskLater|Plus tard|Later|Più avanti|Später|Más adelante|Позже|以后
+taskCompleted|Terminées|Completed|Completate|Erledigt|Completadas|Завершённые|已完成
+taskSort|Trier|Sort|Ordina|Sortieren|Ordenar|Сортировка|排序
+taskImportance|Importance|Importance|Priorità|Wichtigkeit|Importancia|Важность|重要性
+taskNormal|Importance normale|Normal importance|Priorità normale|Normale Wichtigkeit|Importancia normal|Обычная важность|普通重要性
+taskTitle|Titre|Title|Titolo|Titel|Título|Название|标题
+taskCreated|Date de création|Creation date|Data di creazione|Erstellungsdatum|Fecha de creación|Дата создания|创建日期
+taskCreatedOn|Créée : $1|Created: $1|Creata: $1|Erstellt: $1|Creada: $1|Создано: $1|创建时间：$1
+taskDoneOn|Terminée : $1|Completed: $1|Completata: $1|Erledigt: $1|Completada: $1|Завершено: $1|完成时间：$1
+taskNotes|Notes|Notes|Note|Notizen|Notas|Заметки|备注
+taskAddNote|Ajouter une note|Add a note|Aggiungi una nota|Notiz hinzufügen|Agregar una nota|Добавить заметку|添加备注
+taskRichNote|Note mise en forme : ouvrir la tâche pour la modifier|Formatted note: open the task to edit it|Nota formattata: apri l’attività per modificarla|Formatierte Notiz: zum Bearbeiten die Aufgabe öffnen|Nota con formato: abra la tarea para editarla|Заметка с форматированием: откройте задачу, чтобы изменить её|带格式的备注：打开任务进行编辑
+taskProgress|Avancement|Progress|Avanzamento|Fortschritt|Progreso|Выполнение|进度
+taskNotStarted|Non commencée|Not started|Non iniziata|Nicht begonnen|No iniciada|Не начата|未开始
+taskTime|Heure|Time|Ora|Uhrzeit|Hora|Время|时间
+taskEmpty|Aucune tâche ici|No tasks here|Nessuna attività qui|Keine Aufgaben|No hay tareas aquí|Здесь нет задач|此处没有任务
+taskNoResult|Aucune tâche ne correspond à la recherche|No task matches your search|Nessuna attività corrisponde alla ricerca|Keine Aufgabe entspricht der Suche|Ninguna tarea coincide con la búsqueda|Нет задач, соответствующих поиску|没有符合搜索条件的任务
+taskSelect|Sélectionnez une tâche pour l’afficher|Select a task to view it|Seleziona un’attività per visualizzarla|Wählen Sie eine Aufgabe aus, um sie anzuzeigen|Seleccione una tarea para verla|Выберите задачу для просмотра|选择一个任务进行查看
+taskSelected|Tâches sélectionnées : $1|Tasks selected: $1|Attività selezionate: $1|Ausgewählte Aufgaben: $1|Tareas seleccionadas: $1|Выбрано задач: $1|已选择任务：$1
+taskOpenMail|Ouvrir le message|Open the message|Apri il messaggio|Nachricht öffnen|Abrir el mensaje|Открыть сообщение|打开邮件
+taskFromMail|Liée à un message|Linked to a message|Collegata a un messaggio|Mit einer Nachricht verknüpft|Vinculada a un mensaje|Связана с сообщением|已关联邮件
+taskReopen|Marquer comme non terminée|Mark as not completed|Segna come non completata|Als nicht erledigt markieren|Marcar como no completada|Отметить как незавершённую|标记为未完成
+taskSeriesNote|Tâche périodique : vos changements valent pour cette occurrence.|Recurring task: your changes apply to this occurrence.|Attività ricorrente: le modifiche valgono per questa occorrenza.|Wiederkehrende Aufgabe: Änderungen gelten für diesen Termin.|Tarea periódica: los cambios se aplican a esta repetición.|Повторяющаяся задача: изменения относятся к этому повторению.|定期任务：更改仅应用于本次。
+taskEditSeries|Tâche périodique : ouvrez-la pour la modifier|Recurring task: open it to change it|Attività ricorrente: aprila per modificarla|Wiederkehrende Aufgabe: zum Ändern öffnen|Tarea periódica: ábrala para modificarla|Повторяющаяся задача: откройте её для изменения|定期任务：打开以进行更改
+taskFullForm|Ouvrir la fenêtre complète|Open the full window|Apri la finestra completa|Vollständiges Fenster öffnen|Abrir la ventana completa|Открыть полное окно|打开完整窗口
+taskMore|Afficher plus|Show more|Mostra altro|Mehr anzeigen|Mostrar más|Показать ещё|显示更多
+taskNoCategory|Sans catégorie|No category|Senza categoria|Ohne Kategorie|Sin categoría|Без категории|无类别
+taskCurrent|En cours|Current|In corso|Aktuell|En curso|Текущие|当前
+taskWeek|7 prochains jours|Next 7 days|Prossimi 7 giorni|Nächste 7 Tage|Próximos 7 días|Ближайшие 7 дней|未来 7 天
+taskNotStartedAll|Non commencées|Not started|Non iniziate|Nicht begonnen|No iniciadas|Не начатые|未开始
+taskOpen|À faire|To do|Da fare|Zu erledigen|Pendientes|К выполнению|待办
+taskAll|Toutes|All|Tutte|Alle|Todas|Все|全部
+taskUntitled|Sans titre|Untitled|Senza titolo|Ohne Titel|Sin título|Без названия|无标题
 """
 for i,l in enumerate(L):
     f=D/l/"messages.json"; d=json.loads(f.read_text())

@@ -1,0 +1,192 @@
+/* LookLikeOutlook : l'onglet Tâches (api/taches.js). Couleurs : outlook.css. */
+
+/* ---------- Colonne de gauche : des filtres comme des dossiers ---------- */
+#calendarContent:has(#calendar-task-box[ol-taches]:not([collapsed])) :is(#minimonth-pane, #minimonth-splitter) { display: none; }
+#task-tree-filter-header { display: none !important; }
+#task-filter-pane { margin-block-end: 10px; }
+#task-tree-filtergroup {
+  margin: 0 !important;
+  padding: 0 !important;
+
+  & > radio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 32px;
+    margin: 0 !important;
+    padding: 0 14px 0 18px !important;
+    border: 0 !important;
+    outline: 0 !important;
+    color: var(--ol-encre);
+  }
+  & > radio::before { content: ""; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: var(--ol-icone); fill: var(--ol-icone); }
+  & > radio[ol-compte]::after { content: attr(ol-compte); margin-inline-start: auto; color: var(--ol-bleu); font-size: 0.92em; font-weight: 600; }
+  & > radio[value="overdue"][ol-compte]::after { color: var(--ol-rouge); }
+  & .radio-check { display: none !important; }
+  & .radio-label-box { margin: 0 !important; padding: 0 !important; }
+  & > radio:hover { background: var(--ol-survol-fond) !important; }
+  & > radio[selected] { background: var(--ol-bleu-clair) !important; color: var(--ol-bleu) !important; font-weight: 600; }
+  & > radio[selected]::before { stroke: var(--ol-bleu); fill: var(--ol-bleu); }
+  &:focus-visible > radio[selected] { box-shadow: inset 0 0 0 1px var(--ol-bleu); }
+}
+
+/* ---------- La page : deux cartes, comme le courrier ---------- */
+#calendar-task-box[ol-taches] {
+  container: taches / inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--ol-fond) !important;
+
+  & > #task-addition-box { display: none !important; }
+  /* La liste de Thunderbird travaille toujours, sans se montrer. */
+  & > vbox:has(> #calendar-task-tree) { position: absolute; inset: 0 auto auto 0; inline-size: 400px; block-size: 200px; visibility: hidden; pointer-events: none; }
+}
+#ol-taches {
+  flex: 1;
+  contain: size; /* la liste défile, elle n'agrandit pas la fenêtre */
+  display: flex;
+  gap: var(--ol-ecart);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 6px var(--ol-ecart) var(--ol-ecart);
+  color: var(--ol-encre);
+
+  & button, & input, & textarea { appearance: none; box-sizing: border-box; min-inline-size: 0; min-block-size: 0; margin: 0; color: inherit; font: inherit; }
+  & button { border: 0; background: none; }
+  & button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: -1px; }
+  & button:disabled { opacity: 1; }
+}
+.ol-ta-carte { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; overflow: hidden; border-radius: var(--ol-rayon); background: var(--ol-papier); box-shadow: var(--ol-ombre); }
+.ol-ta-liste { flex: 1 1 56%; }
+.ol-ta-detail { flex: 1 1 44%; max-inline-size: 620px; }
+
+.ol-ta-signe { display: inline-block; flex: none; inline-size: 16px; block-size: 16px; background: var(--ol-i) center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: currentColor; fill: currentColor; }
+.ol-ta-signe.haute { color: var(--ol-rouge); }
+.ol-ta-signe.basse { color: var(--ol-bleu); }
+.ol-ta-gris { color: var(--ol-gris) !important; }
+.ol-ta-icone { display: grid; place-items: center; flex: none; inline-size: 30px; block-size: 30px; padding: 0; border-radius: 4px; color: var(--ol-gris) !important; }
+.ol-ta-icone:hover { background: var(--ol-survol-fond) !important; color: var(--ol-encre) !important; }
+.ol-ta-plein { flex: none; padding: 5px 16px !important; border: 0; border-radius: 4px; background: var(--ol-bouton) !important; color: #ffffff !important; font-weight: 600 !important; }
+.ol-ta-plein:not(:disabled):hover { background: var(--ol-bouton-fonce) !important; }
+.ol-ta-plein:disabled { background: var(--ol-survol-fond) !important; color: var(--ol-eteint) !important; }
+.ol-ta-point { display: inline-block; flex: none; inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--ol-teinte); }
+.ol-ta-categorie { flex: none; max-inline-size: 14em; padding: 0 7px; overflow: hidden; border: 1px solid var(--ol-c); border-radius: 4px; background: color-mix(in srgb, var(--ol-c) 22%, var(--ol-papier)); color: var(--ol-encre); text-overflow: ellipsis; white-space: nowrap; }
+
+/* En-tête */
+.ol-ta-tete { display: flex; align-items: center; gap: 8px; flex: none; padding: 12px 12px 8px 18px; }
+.ol-ta-tete h2 { margin: 0; overflow: hidden; font-size: 1.25rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.ol-ta-nombre { color: var(--ol-gris); font-weight: 400; }
+.ol-ta-recherche { position: relative; flex: 0 1 240px; min-inline-size: 110px; margin-inline-start: auto; }
+.ol-ta-recherche > .ol-ta-signe { position: absolute; inset-block-start: 8px; inset-inline-start: 9px; color: var(--ol-gris); pointer-events: none; }
+#ol-taches #task-text-filter-field { inline-size: 100%; block-size: 32px; padding: 0 8px 0 32px !important; border: 1px solid var(--ol-bord) !important; border-radius: 4px !important; outline: 0 !important; background: var(--ol-papier) !important; color: var(--ol-encre) !important; }
+#ol-taches #task-text-filter-field:focus { border-block-end-color: var(--ol-bleu) !important; box-shadow: inset 0 -1px 0 var(--ol-bleu) !important; }
+
+/* Ajouter une tâche */
+.ol-ta-saisie { flex: none; margin: 2px 14px 10px; border: 1px solid var(--ol-bord); border-radius: 6px; background: var(--ol-papier); }
+.ol-ta-saisie:hover { border-color: var(--ol-bord-fort); }
+.ol-ta-saisie.ouverte { border-color: var(--ol-bleu); box-shadow: 0 2px 8px var(--ol-voile); }
+.ol-ta-champ { display: flex; align-items: center; gap: 12px; padding-inline: 12px 6px; }
+.ol-ta-champ > .ol-ta-signe { color: var(--ol-bleu); }
+#ol-ta-nouvelle { flex: 1; block-size: 40px; padding: 0 !important; border: 0 !important; outline: 0 !important; background: none !important; box-shadow: none !important; }
+#ol-ta-nouvelle::placeholder { color: var(--ol-bleu); opacity: 1; }
+.ouverte #ol-ta-nouvelle::placeholder { color: var(--ol-gris); }
+.ol-ta-choix { display: none; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 8px; border-block-start: 1px solid var(--ol-trait); border-radius: 0 0 5px 5px; background: var(--ol-weekend); }
+.ouverte > .ol-ta-choix { display: flex; }
+.ol-ta-saisie:not(.ouverte) :is(.ol-ta-champ > .ol-ta-icone, .ol-ta-plein) { display: none; }
+.ol-ta-puces { display: inline-flex; align-items: center; border-radius: 4px; background: var(--ol-bleu-clair); }
+.ol-ta-puces .ol-ta-icone { inline-size: 24px; color: var(--ol-bleu) !important; }
+.ol-ta-puce { display: inline-flex; align-items: center; gap: 6px; max-inline-size: 15em; block-size: 30px; padding: 0 9px !important; border-radius: 4px; color: var(--ol-gris) !important; }
+.ol-ta-puce > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-ta-puce:hover { background: var(--ol-survol-fond) !important; color: var(--ol-encre) !important; }
+.ol-ta-puce.actif { background: var(--ol-bleu-clair) !important; color: var(--ol-bleu) !important; }
+
+/* ---------- La liste ---------- */
+.ol-ta-lignes { flex: 1; min-block-size: 0; overflow: auto; border-block-start: 1px solid var(--ol-trait); outline: 0; user-select: none; }
+#ol-taches .ol-ta-titre { position: sticky; z-index: 1; inset-block-start: 0; display: flex; align-items: center; gap: 10px; inline-size: 100%; block-size: 32px; padding: 0 18px; border-block-end: 1px solid var(--ol-trait); background: var(--ol-fond); font-weight: 600; text-align: start; }
+#ol-taches .ol-ta-titre:hover { background: var(--ol-survol-fond); }
+.ol-ta-titre .ol-ta-signe { color: var(--ol-gris); }
+.ol-ta-groupe[data-cle="retard"] > .ol-ta-titre > span:nth-child(2) { color: var(--ol-rouge); }
+.ol-ta-ligne { position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-block-size: 46px; padding: 6px 12px 6px 16px; border-block-end: 1px solid var(--ol-trait); }
+.ol-ta-ligne:hover { background: var(--ol-survol); }
+.ol-ta-ligne[aria-selected="true"] { background: var(--ol-bleu-clair); }
+.ol-ta-lignes:focus-visible .ol-ta-ligne[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--ol-bleu); }
+.ol-ta-lignes:focus-visible:dir(rtl) .ol-ta-ligne[aria-selected="true"] { box-shadow: inset -3px 0 0 var(--ol-bleu); }
+.ol-ta-milieu { flex: 1; min-inline-size: 0; }
+.ol-ta-nom { overflow: hidden; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.ol-ta-infos { display: flex; align-items: center; gap: 9px; overflow: hidden; color: var(--ol-gris); font-size: 0.92em; line-height: 1.5; white-space: nowrap; }
+.ol-ta-infos .ol-ta-signe { inline-size: 14px; block-size: 14px; }
+.ol-ta-infos .ol-ta-categorie { font-size: 0.95em; line-height: 1.35; }
+.ol-ta-date-ligne, .ol-ta-agenda { display: inline-flex; align-items: center; gap: 5px; }
+.ol-ta-date-ligne.jour { color: var(--ol-bleu); }
+.ol-ta-date-ligne.retard, .ol-ta-valeur.retard { color: var(--ol-rouge) !important; }
+.ol-ta-ligne.fait .ol-ta-nom, .ol-ta-detail-titre.fait { color: var(--ol-gris) !important; text-decoration: line-through; }
+.ol-ta-actions { display: flex; flex: none; }
+.ol-ta-actions .ol-ta-icone { inline-size: 28px; opacity: 0; }
+.ol-ta-actions .ol-ta-icone.haute { color: var(--ol-rouge) !important; }
+.ol-ta-actions .fixe, .ol-ta-ligne:hover .ol-ta-icone { opacity: 1; }
+#ol-taches .ol-ta-plus { display: block; inline-size: 100%; padding: 10px; color: var(--ol-bleu); }
+#ol-taches .ol-ta-plus:hover { background: var(--ol-survol); }
+
+/* Le rond à cocher : une coche grise s'annonce au passage de la souris */
+#ol-taches .ol-ta-rond { position: relative; flex: none; display: grid; place-items: center; inline-size: 20px; block-size: 20px; padding: 0; border: 1.5px solid var(--ol-bord-fort); border-radius: 50%; }
+.ol-ta-rond::after { content: ""; position: absolute; inset: -8px; } /* zone de clic plus large que le dessin */
+.ol-ta-rond::before { content: ""; inline-size: 12px; block-size: 12px; background: url("resource://modern-ribbon/icons/checkmark_16_filled.svg") center / contain no-repeat; -moz-context-properties: stroke, fill; stroke: var(--ol-bleu); fill: var(--ol-bleu); opacity: 0; }
+#ol-taches .ol-ta-rond:not(:disabled):hover { border-color: var(--ol-bleu); }
+.ol-ta-rond:not(:disabled):hover::before { opacity: 1; }
+#ol-taches .ol-ta-rond[aria-checked="true"] { border-color: var(--ol-bouton); background: var(--ol-bouton); }
+.ol-ta-rond[aria-checked="true"]::before { stroke: #ffffff; fill: #ffffff; opacity: 1; }
+#ol-taches .ol-ta-rond:disabled { border-style: dashed; }
+
+.ol-ta-rien { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 48px 24px; color: var(--ol-gris); text-align: center; }
+.ol-ta-rien > .ol-ta-signe { inline-size: 40px; block-size: 40px; color: var(--ol-eteint); }
+.ol-ta-rien > p { margin: 0; }
+
+/* ---------- Le détail ---------- */
+.ol-ta-detail-corps { flex: 1; display: flex; flex-direction: column; gap: 12px; min-block-size: 0; padding: 14px 18px; overflow: auto; }
+.ol-ta-detail-tete { display: flex; align-items: flex-start; gap: 12px; }
+.ol-ta-detail-tete > .ol-ta-rond { margin-block-start: 7px !important; }
+.ol-ta-outils { display: flex; flex: none; margin-block-start: 2px; }
+#ol-taches textarea { inline-size: 100%; flex: none; overflow: hidden; border: 1px solid transparent; border-radius: 4px; outline: 0; background: transparent; resize: none; }
+#ol-taches textarea:not([readonly]):hover { border-color: var(--ol-bord); }
+#ol-taches textarea:not([readonly]):focus { border-color: var(--ol-bord); border-block-end-color: var(--ol-bleu); box-shadow: inset 0 -1px 0 var(--ol-bleu); }
+#ol-taches textarea::placeholder { color: var(--ol-gris); opacity: 1; }
+#ol-taches .ol-ta-detail-titre { flex: 1; inline-size: auto; padding: 3px 6px; font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+#ol-taches .ol-ta-notes { min-block-size: 88px; padding: 8px 10px; border-color: var(--ol-trait); line-height: 1.45; user-select: text; }
+.ol-ta-champs { display: flex; flex-direction: column; gap: 2px; padding-block: 8px; border-block: 1px solid var(--ol-trait); }
+.ol-ta-champ-ligne { display: flex; align-items: center; gap: 12px; min-block-size: 34px; padding-inline-start: 2px; }
+.ol-ta-champ-ligne > .ol-ta-signe { color: var(--ol-gris); }
+.ol-ta-etiquette { flex: 0 0 7.5em; overflow: hidden; color: var(--ol-gris); text-overflow: ellipsis; white-space: nowrap; }
+#ol-taches .ol-ta-valeur { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-block-size: 30px; padding: 3px 8px; border-radius: 4px; text-align: start; overflow-wrap: anywhere; }
+#ol-taches .ol-ta-valeur:not(:disabled):hover { background: var(--ol-survol-fond); }
+.ol-ta-jauge { inline-size: 64px; block-size: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ol-bleu) var(--ol-part), var(--ol-survol-fond) 0); }
+.ol-ta-sous { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.ol-ta-sous:empty { display: none; }
+#ol-taches .ol-ta-lien { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; padding: 5px 8px; border-radius: 4px; color: var(--ol-bleu); }
+.ol-ta-lien > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ol-taches .ol-ta-lien:hover { background: var(--ol-survol-fond); }
+.ol-ta-detail-pied { flex: none; padding: 9px 20px; border-block-start: 1px solid var(--ol-trait); color: var(--ol-gris); font-size: 0.92em; }
+.ol-ta-fermer { display: none; }
+
+/* Fenêtre étroite : le détail prend la place de la liste, une croix y ramène. */
+@container taches (width < 680px) {
+  #ol-taches:not([ol-detail]) > .ol-ta-detail, #ol-taches[ol-detail] > .ol-ta-liste { display: none; }
+  .ol-ta-detail { max-inline-size: none; }
+  .ol-ta-fermer { display: grid; }
+}
+
+/* ---------- Choisir une date ---------- */
+#ol-ta-date { --panel-padding: 0; --panel-background: var(--ol-papier); --panel-color: var(--ol-encre); --panel-border-color: var(--ol-trait); --panel-border-radius: 8px; }
+.ol-ta-date {
+  inline-size: 270px;
+  padding: 8px;
+  color: var(--ol-encre);
+
+  & button { appearance: none; min-inline-size: 0; min-block-size: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; }
+  & .ol-ta-rapides { display: flex; flex-direction: column; margin-block-end: 6px; padding-block-end: 6px; border-block-end: 1px solid var(--ol-trait); }
+  & .ol-ta-rapide { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 4px; }
+  & .ol-ta-rapide:hover, & .ol-ta-rapide:focus-visible { outline: 0; background: var(--ol-survol-fond); }
+  & .ol-ta-pied-date { display: flex; align-items: center; justify-content: space-between; margin-block-start: 6px; padding: 8px 6px 2px; border-block-start: 1px solid var(--ol-trait); }
+  & .ol-ta-heure { display: flex; align-items: center; gap: 8px; color: var(--ol-gris); }
+  & input { box-sizing: border-box; block-size: 30px; margin: 0; padding: 0 6px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
+}

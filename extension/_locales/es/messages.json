@@ -1291,5 +1291,116 @@
   },
   "hideSection": {
     "message": "Ocultar esta sección"
+  },
+  "taskAdd": {
+    "message": "Agregar una tarea"
+  },
+  "taskAddButton": {
+    "message": "Agregar"
+  },
+  "taskDue": {
+    "message": "Vencimiento"
+  },
+  "taskOverdue": {
+    "message": "Con retraso"
+  },
+  "taskLater": {
+    "message": "Más adelante"
+  },
+  "taskCompleted": {
+    "message": "Completadas"
+  },
+  "taskSort": {
+    "message": "Ordenar"
+  },
+  "taskImportance": {
+    "message": "Importancia"
+  },
+  "taskNormal": {
+    "message": "Importancia normal"
+  },
+  "taskTitle": {
+    "message": "Título"
+  },
+  "taskCreated": {
+    "message": "Fecha de creación"
+  },
+  "taskCreatedOn": {
+    "message": "Creada: $1"
+  },
+  "taskDoneOn": {
+    "message": "Completada: $1"
+  },
+  "taskNotes": {
+    "message": "Notas"
+  },
+  "taskAddNote": {
+    "message": "Agregar una nota"
+  },
+  "taskRichNote": {
+    "message": "Nota con formato: abra la tarea para editarla"
+  },
+  "taskProgress": {
+    "message": "Progreso"
+  },
+  "taskNotStarted": {
+    "message": "No iniciada"
+  },
+  "taskTime": {
+    "message": "Hora"
+  },
+  "taskEmpty": {
+    "message": "No hay tareas aquí"
+  },
+  "taskNoResult": {
+    "message": "Ninguna tarea coincide con la búsqueda"
+  },
+  "taskSelect": {
+    "message": "Seleccione una tarea para verla"
+  },
+  "taskSelected": {
+    "message": "Tareas seleccionadas: $1"
+  },
+  "taskOpenMail": {
+    "message": "Abrir el mensaje"
+  },
+  "taskFromMail": {
+    "message": "Vinculada a un mensaje"
+  },
+  "taskReopen": {
+    "message": "Marcar como no completada"
+  },
+  "taskSeriesNote": {
+    "message": "Tarea periódica: los cambios se aplican a esta repetición."
+  },
+  "taskEditSeries": {
+    "message": "Tarea periódica: ábrala para modificarla"
+  },
+  "taskFullForm": {
+    "message": "Abrir la ventana completa"
+  },
+  "taskMore": {
+    "message": "Mostrar más"
+  },
+  "taskNoCategory": {
+    "message": "Sin categoría"
+  },
+  "taskUntitled": {
+    "message": "Sin título"
+  },
+  "taskCurrent": {
+    "message": "En curso"
+  },
+  "taskWeek": {
+    "message": "Próximos 7 días"
+  },
+  "taskNotStartedAll": {
+    "message": "No iniciadas"
+  },
+  "taskOpen": {
+    "message": "Pendientes"
+  },
+  "taskAll": {
+    "message": "Todas"
   }
 }

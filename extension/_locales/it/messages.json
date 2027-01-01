@@ -1291,5 +1291,116 @@
   },
   "hideSection": {
     "message": "Nascondi questa sezione"
+  },
+  "taskAdd": {
+    "message": "Aggiungi un’attività"
+  },
+  "taskAddButton": {
+    "message": "Aggiungi"
+  },
+  "taskDue": {
+    "message": "Scadenza"
+  },
+  "taskOverdue": {
+    "message": "In ritardo"
+  },
+  "taskLater": {
+    "message": "Più avanti"
+  },
+  "taskCompleted": {
+    "message": "Completate"
+  },
+  "taskSort": {
+    "message": "Ordina"
+  },
+  "taskImportance": {
+    "message": "Priorità"
+  },
+  "taskNormal": {
+    "message": "Priorità normale"
+  },
+  "taskTitle": {
+    "message": "Titolo"
+  },
+  "taskCreated": {
+    "message": "Data di creazione"
+  },
+  "taskCreatedOn": {
+    "message": "Creata: $1"
+  },
+  "taskDoneOn": {
+    "message": "Completata: $1"
+  },
+  "taskNotes": {
+    "message": "Note"
+  },
+  "taskAddNote": {
+    "message": "Aggiungi una nota"
+  },
+  "taskRichNote": {
+    "message": "Nota formattata: apri l’attività per modificarla"
+  },
+  "taskProgress": {
+    "message": "Avanzamento"
+  },
+  "taskNotStarted": {
+    "message": "Non iniziata"
+  },
+  "taskTime": {
+    "message": "Ora"
+  },
+  "taskEmpty": {
+    "message": "Nessuna attività qui"
+  },
+  "taskNoResult": {
+    "message": "Nessuna attività corrisponde alla ricerca"
+  },
+  "taskSelect": {
+    "message": "Seleziona un’attività per visualizzarla"
+  },
+  "taskSelected": {
+    "message": "Attività selezionate: $1"
+  },
+  "taskOpenMail": {
+    "message": "Apri il messaggio"
+  },
+  "taskFromMail": {
+    "message": "Collegata a un messaggio"
+  },
+  "taskReopen": {
+    "message": "Segna come non completata"
+  },
+  "taskSeriesNote": {
+    "message": "Attività ricorrente: le modifiche valgono per questa occorrenza."
+  },
+  "taskEditSeries": {
+    "message": "Attività ricorrente: aprila per modificarla"
+  },
+  "taskFullForm": {
+    "message": "Apri la finestra completa"
+  },
+  "taskMore": {
+    "message": "Mostra altro"
+  },
+  "taskNoCategory": {
+    "message": "Senza categoria"
+  },
+  "taskUntitled": {
+    "message": "Senza titolo"
+  },
+  "taskCurrent": {
+    "message": "In corso"
+  },
+  "taskWeek": {
+    "message": "Prossimi 7 giorni"
+  },
+  "taskNotStartedAll": {
+    "message": "Non iniziate"
+  },
+  "taskOpen": {
+    "message": "Da fare"
+  },
+  "taskAll": {
+    "message": "Tutte"
   }
 }

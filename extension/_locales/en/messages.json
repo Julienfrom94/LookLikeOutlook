@@ -1291,5 +1291,116 @@
   },
   "hideSection": {
     "message": "Hide this section"
+  },
+  "taskAdd": {
+    "message": "Add a task"
+  },
+  "taskAddButton": {
+    "message": "Add"
+  },
+  "taskDue": {
+    "message": "Due date"
+  },
+  "taskOverdue": {
+    "message": "Overdue"
+  },
+  "taskLater": {
+    "message": "Later"
+  },
+  "taskCompleted": {
+    "message": "Completed"
+  },
+  "taskSort": {
+    "message": "Sort"
+  },
+  "taskImportance": {
+    "message": "Importance"
+  },
+  "taskNormal": {
+    "message": "Normal importance"
+  },
+  "taskTitle": {
+    "message": "Title"
+  },
+  "taskCreated": {
+    "message": "Creation date"
+  },
+  "taskCreatedOn": {
+    "message": "Created: $1"
+  },
+  "taskDoneOn": {
+    "message": "Completed: $1"
+  },
+  "taskNotes": {
+    "message": "Notes"
+  },
+  "taskAddNote": {
+    "message": "Add a note"
+  },
+  "taskRichNote": {
+    "message": "Formatted note: open the task to edit it"
+  },
+  "taskProgress": {
+    "message": "Progress"
+  },
+  "taskNotStarted": {
+    "message": "Not started"
+  },
+  "taskTime": {
+    "message": "Time"
+  },
+  "taskEmpty": {
+    "message": "No tasks here"
+  },
+  "taskNoResult": {
+    "message": "No task matches your search"
+  },
+  "taskSelect": {
+    "message": "Select a task to view it"
+  },
+  "taskSelected": {
+    "message": "Tasks selected: $1"
+  },
+  "taskOpenMail": {
+    "message": "Open the message"
+  },
+  "taskFromMail": {
+    "message": "Linked to a message"
+  },
+  "taskReopen": {
+    "message": "Mark as not completed"
+  },
+  "taskSeriesNote": {
+    "message": "Recurring task: your changes apply to this occurrence."
+  },
+  "taskEditSeries": {
+    "message": "Recurring task: open it to change it"
+  },
+  "taskFullForm": {
+    "message": "Open the full window"
+  },
+  "taskMore": {
+    "message": "Show more"
+  },
+  "taskNoCategory": {
+    "message": "No category"
+  },
+  "taskUntitled": {
+    "message": "Untitled"
+  },
+  "taskCurrent": {
+    "message": "Current"
+  },
+  "taskWeek": {
+    "message": "Next 7 days"
+  },
+  "taskNotStartedAll": {
+    "message": "Not started"
+  },
+  "taskOpen": {
+    "message": "To do"
+  },
+  "taskAll": {
+    "message": "All"
   }
 }

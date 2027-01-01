@@ -1291,5 +1291,116 @@
   },
   "hideSection": {
     "message": "Скрыть этот раздел"
+  },
+  "taskAdd": {
+    "message": "Добавить задачу"
+  },
+  "taskAddButton": {
+    "message": "Добавить"
+  },
+  "taskDue": {
+    "message": "Срок"
+  },
+  "taskOverdue": {
+    "message": "Просрочено"
+  },
+  "taskLater": {
+    "message": "Позже"
+  },
+  "taskCompleted": {
+    "message": "Завершённые"
+  },
+  "taskSort": {
+    "message": "Сортировка"
+  },
+  "taskImportance": {
+    "message": "Важность"
+  },
+  "taskNormal": {
+    "message": "Обычная важность"
+  },
+  "taskTitle": {
+    "message": "Название"
+  },
+  "taskCreated": {
+    "message": "Дата создания"
+  },
+  "taskCreatedOn": {
+    "message": "Создано: $1"
+  },
+  "taskDoneOn": {
+    "message": "Завершено: $1"
+  },
+  "taskNotes": {
+    "message": "Заметки"
+  },
+  "taskAddNote": {
+    "message": "Добавить заметку"
+  },
+  "taskRichNote": {
+    "message": "Заметка с форматированием: откройте задачу, чтобы изменить её"
+  },
+  "taskProgress": {
+    "message": "Выполнение"
+  },
+  "taskNotStarted": {
+    "message": "Не начата"
+  },
+  "taskTime": {
+    "message": "Время"
+  },
+  "taskEmpty": {
+    "message": "Здесь нет задач"
+  },
+  "taskNoResult": {
+    "message": "Нет задач, соответствующих поиску"
+  },
+  "taskSelect": {
+    "message": "Выберите задачу для просмотра"
+  },
+  "taskSelected": {
+    "message": "Выбрано задач: $1"
+  },
+  "taskOpenMail": {
+    "message": "Открыть сообщение"
+  },
+  "taskFromMail": {
+    "message": "Связана с сообщением"
+  },
+  "taskReopen": {
+    "message": "Отметить как незавершённую"
+  },
+  "taskSeriesNote": {
+    "message": "Повторяющаяся задача: изменения относятся к этому повторению."
+  },
+  "taskEditSeries": {
+    "message": "Повторяющаяся задача: откройте её для изменения"
+  },
+  "taskFullForm": {
+    "message": "Открыть полное окно"
+  },
+  "taskMore": {
+    "message": "Показать ещё"
+  },
+  "taskNoCategory": {
+    "message": "Без категории"
+  },
+  "taskUntitled": {
+    "message": "Без названия"
+  },
+  "taskCurrent": {
+    "message": "Текущие"
+  },
+  "taskWeek": {
+    "message": "Ближайшие 7 дней"
+  },
+  "taskNotStartedAll": {
+    "message": "Не начатые"
+  },
+  "taskOpen": {
+    "message": "К выполнению"
+  },
+  "taskAll": {
+    "message": "Все"
   }
 }

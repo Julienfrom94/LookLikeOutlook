@@ -66,7 +66,11 @@
 ### Contacts et tâches
 
 - Contacts : initiales colorées et fiche dans le même style. Un contact d'un carnet en lecture seule (celui du Mac, par exemple) propose « Modifier dans Contacts » ou « Copier dans Thunderbird et modifier ».
-- Tâches : mêmes couleurs et mêmes icônes. La fenêtre d'une tâche garde la disposition de Thunderbird.
+- **Tâches :** disposées comme le courrier. À gauche les filtres, au milieu la liste groupée par échéance, à droite la tâche choisie.
+  - Ajouter : écrire dans le champ en haut de la liste, puis Entrée. Échéance, catégorie, importance et agenda se choisissent juste en dessous. Le bouton bleu mène au même champ.
+  - Modifier : tout se change dans le volet de droite et s'enregistre aussitôt. Pour une tâche périodique, le changement vaut pour l'occurrence choisie ; la ligne Périodicité ouvre la série.
+  - Un double-clic, ou Entrée, ouvre la fenêtre complète, qui garde la disposition de Thunderbird.
+  - Cocher une tâche née d'un suivi termine aussi le suivi sur le message.
 
 ### Langues
 
@@ -139,7 +143,7 @@ Les API ordinaires des extensions ne permettent pas de remodeler les fenêtres d
 1. Thunderbird charge `api/outlook.js` au démarrage et appelle `onStartup()`.
 2. L'adresse `resource://modern-ribbon/` est reliée au dossier de l'extension, puis les autres fichiers de `api/` sont chargés dans l'objet `charge`.
 3. Les couleurs, les réglages et la disposition initiale sont posés.
-4. Chaque fenêtre, ouverte ou à venir, passe par `traiter()`. Cette fonction ajoute les quatre feuilles de style, puis appelle la fonction prévue pour cette page dans `HABILLAGES`.
+4. Chaque fenêtre, ouverte ou à venir, passe par `traiter()`. Cette fonction ajoute les cinq feuilles de style, puis appelle la fonction prévue pour cette page dans `HABILLAGES`.
 
 | Page de Thunderbird | Fonction |
 |---|---|
@@ -174,15 +178,17 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/puces.js` | Puces automatiques, leur bouton et son menu |
 | `api/agenda.js` | Vues de l'agenda, disponibilités, création en glissant |
 | `api/fiche.js` | Fiche d'un évènement |
+| `api/taches.js` | Onglet Tâches : liste, ajout, volet de détail. La liste de Thunderbird reste dessous, invisible : elle charge, filtre et porte la sélection |
 | `api/evenement.js` | Fenêtre de réunion et périodicité |
 | `api/invitation.js` | Carte des invitations et des réponses |
 | `api/theme.js` | Couleurs générales, en clair et en sombre |
 | `outlook.css` | Style général, courrier, rédaction |
 | `agenda.css`, `agenda-contacts.css` | Agenda, fenêtre de réunion, contacts |
+| `taches.css` | Onglet Tâches |
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages (trois cases) |
-| `_locales/` | Textes, 419 par langue |
+| `_locales/` | Textes, 463 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -196,7 +202,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 
 **Ajouter une langue :** créer le dossier dans `_locales`, ajouter le code dans `LANGUES` (`api/outlook.js`), puis ajouter la langue dans `outils/emoji.py` et le lancer.
 
-**Ajouter une icône :** la citer dans `outils/icones.py`, ou directement dans `api/ruban.js`, puis lancer `outils/icones.py`. Il faut une connexion. Certains noms d'icônes sont composés dans le code : une simple recherche ne suffit pas pour juger qu'une icône est inutile.
+**Ajouter une icône :** la citer dans `outils/icones.py`, ou directement dans `api/ruban.js` ou `api/taches.js`, puis lancer `outils/icones.py`. Il faut une connexion. Certains noms d'icônes sont composés dans le code : une simple recherche ne suffit pas pour juger qu'une icône est inutile.
 
 **Habiller une autre fenêtre :** ajouter son adresse dans `HABILLAGES`, avec une fonction `(win, annuler)`. Tout changement doit ajouter son annulation dans `annuler`.
 
