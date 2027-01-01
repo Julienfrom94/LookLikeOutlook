@@ -1636,5 +1636,56 @@
   },
   "shParens": {
     "message": "Parentheses come first"
+  },
+  "spPanel": {
+    "message": "Search options"
+  },
+  "spOnly": {
+    "message": "Show only"
+  },
+  "spUnread": {
+    "message": "Unread"
+  },
+  "spToMe": {
+    "message": "Sent to me"
+  },
+  "spFromMe": {
+    "message": "Sent by me"
+  },
+  "sp7Days": {
+    "message": "7 days"
+  },
+  "sp30Days": {
+    "message": "30 days"
+  },
+  "spYear": {
+    "message": "This year"
+  },
+  "spFromDate": {
+    "message": "From"
+  },
+  "spToDate": {
+    "message": "To"
+  },
+  "spName": {
+    "message": "Name or address"
+  },
+  "spAllFolders": {
+    "message": "All folders"
+  },
+  "spRecent": {
+    "message": "Recent searches"
+  },
+  "spForget": {
+    "message": "Clear list"
+  },
+  "spReset": {
+    "message": "Reset"
+  },
+  "spGo": {
+    "message": "Search"
+  },
+  "spFlagged": {
+    "message": "Flagged"
   }
 }

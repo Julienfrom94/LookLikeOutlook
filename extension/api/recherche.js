@@ -8,7 +8,8 @@
  * L'index de Thunderbird mélange À, Cc et Cci, ne trouve que des débuts de mots et s'arrête à 1000 résultats :
  * il ne sert ici que pour ce que les en-têtes ne contiennent pas, le texte des messages et le nom des pièces jointes. */
 
-/* global Services, ChromeUtils, Ci, lireRequete, criteres, sansCritere, ecrireRequete, requeteAvancee, roleDossier, plier, MOTS */
+/* global Services, ChromeUtils, Ci, lireRequete, criteres, sansCritere, ecrireRequete, requeteAvancee, roleDossier, plier, conditions, champVise,
+ * changerConditions, ecrireValeur, lireJour, ecrireJour, MOTS */
 
 var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
 var { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
@@ -576,6 +577,265 @@ function rubriquesAide(t, m, langue) {
   ];
 }
 
+// ---------------------------------------------------------------- Le panneau qui se déplie sous le champ
+
+var PREF_RECENTES = "extensions.modernribbon.recherches";
+const recentes = () => {
+  try {
+    return JSON.parse(Services.prefs.getStringPref(PREF_RECENTES, "[]")).filter(x => typeof x == "string");
+  } catch (e) {
+    return [];
+  }
+};
+const noterRecente = texte => Services.prefs.setStringPref(PREF_RECENTES, JSON.stringify([texte, ...recentes().filter(x => x != texte)].slice(0, 4)));
+
+/** Cases, dates, personnes, dossier, recherches récentes. Chaque réglage s'écrit dans le champ : c'est lui seul qui dit la recherche. */
+var creerPanneauRecherche = (win, t, { html, barre, champ, mots, langueDates }) => {
+  const doc = win.document;
+  const panneau = doc.createXULElement("panel");
+  panneau.id = "ol-options-recherche";
+  panneau.className = "ol-palette";
+  panneau.setAttribute("type", "arrow");
+  panneau.setAttribute("noautofocus", "true"); // on continue à écrire dans le champ
+  panneau.setAttribute("consumeoutsideclicks", "false"); // un clic ailleurs agit tout de suite
+  panneau.setAttribute("norolluponanchor", "true");
+  panneau.setAttribute("aria-label", t("spPanel"));
+  doc.getElementById("mainPopupSet").append(panneau);
+
+  const reglages = []; // un par commande : la met d'accord avec le champ
+  const peindre = () => {
+    const { arbre, partout } = lireRequete(champ().value, langueDates());
+    const liste = [...conditions(arbre), ...(partout ? [{ champ: "partout" }] : [])];
+    reglages.forEach(f => f(liste));
+  };
+  const changer = (retirer, ajout) => {
+    champ().value = changerConditions(champ().value, langueDates(), mots, retirer, ajout);
+    peindre();
+  };
+  const lancer = () => {
+    doc.activeElement?.closest?.("#ol-options-recherche") && doc.activeElement.blur(); // une date tapée compte sans attendre qu'on quitte sa case
+    if (champ().value.trim() && !panneau.querySelector("[ol-faux]")) {
+      panneau.hidePopup();
+      barre().shadowRoot.querySelector("form").requestSubmit();
+    }
+  };
+
+  const caseACocher = (texte, est, ajout) => {
+    const l = html("label", "ol-f-case");
+    const x = html("input", "");
+    x.type = "checkbox";
+    x.addEventListener("change", () => changer(est, x.checked ? ajout : ""));
+    reglages.push(liste => (x.checked = liste.some(est)));
+    l.append(x, html("span", "", texte));
+    return l;
+  };
+  const choix = (texte, est, agir) => {
+    const b = html("button", "ol-choix", texte);
+    b.addEventListener("click", () => agir(b.getAttribute("aria-pressed") == "true"));
+    reglages.push(liste => b.setAttribute("aria-pressed", est(liste)));
+    return b;
+  };
+  const groupe = (titre, ...contenu) => {
+    const s = html("section", "ol-options-groupe");
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-label", titre);
+    s.append(html("div", "ol-palette-titre", titre), ...contenu);
+    return s;
+  };
+  const rangee = (...contenu) => {
+    const e = html("div", "ol-options-rangee");
+    e.append(...contenu);
+    return e;
+  };
+
+  // Dates : des périodes toutes prêtes, ou deux bornes que l'on tape ou que l'on choisit dans le calendrier.
+  const estDate = x => x.champ == "date";
+  const periode = (texte, ajout) => {
+    const meme = x => {
+      const voulu = lireRequete(ajout, langueDates()).arbre;
+      return estDate(x) && +(x.debut ?? 0) == +voulu.debut && +(x.fin ?? 0) == +(voulu.fin ?? 0);
+    };
+    return choix(texte, liste => liste.some(meme), deja => changer(estDate, deja ? "" : ajout));
+  };
+  const calendrier = doc.createXULElement("calendar-minimonth");
+  calendrier.id = "ol-options-mois";
+  calendrier.hidden = true;
+  let bornee = null; // la case que le calendrier remplit
+  const bornes = ["spFromDate", "spToDate"].map(cle => {
+    const l = html("label", "ol-options-borne");
+    const x = html("input", "ol-champ");
+    x.addEventListener("focus", () => {
+      bornee = x;
+      calendrier.hidden = false;
+      calendrier.value = lireJour(x.value, langueDates()) ?? new Date();
+    });
+    x.addEventListener("input", () => x.removeAttribute("ol-faux"));
+    x.addEventListener("change", () => ecrireBornes());
+    l.append(html("span", "", t(cle)), x);
+    return l;
+  });
+  const [du, au] = bornes.map(l => l.querySelector("input"));
+  const ecrireBornes = () => {
+    const jours = [du, au].map(x => {
+      const jour = x.value.trim() ? lireJour(x.value, langueDates()) : null;
+      x.toggleAttribute("ol-faux", !!x.value.trim() && !jour);
+      return jour;
+    });
+    if ([du, au].some(x => x.hasAttribute("ol-faux"))) {
+      return;
+    }
+    if (jours[0] && jours[1] && jours[0] > jours[1]) {
+      jours.reverse();
+    }
+    const [a, b] = jours.map(j => (j ? ecrireJour(j, langueDates()) : ""));
+    changer(estDate, b ? `${mots.date}:${a}..${b}` : a && `${mots.depuis}:${a}`);
+  };
+  reglages.push(liste => {
+    const x = liste.find(estDate);
+    const veille = x?.fin && new Date(x.fin.getFullYear(), x.fin.getMonth(), x.fin.getDate() - 1);
+    du.value = x?.debut ? ecrireJour(x.debut, langueDates()) : "";
+    au.value = veille ? ecrireJour(veille, langueDates()) : "";
+    [du, au].forEach(y => y.removeAttribute("ol-faux"));
+  });
+  calendrier.addEventListener("select", () => {
+    bornee.value = ecrireJour(new Date(calendrier.value.getFullYear(), calendrier.value.getMonth(), calendrier.value.getDate()), langueDates());
+    calendrier.hidden = true;
+    ecrireBornes();
+  });
+
+  const personne = (cle, texte) => {
+    const l = html("label", "ol-options-borne");
+    const x = html("input", "ol-champ");
+    x.placeholder = t("spName");
+    const est = n => champVise(n) == cle && !n.moi; // « moi » a sa case
+    x.addEventListener("input", () => changer(est, ecrireValeur(mots[cle], x.value)));
+    reglages.push(liste => {
+      if (doc.activeElement != x) {
+        x.value = liste.filter(est).map(n => ecrireRequete(n, mots, true).replace(/^[^:]*:/, "").replace(/^\((.*)\)$/, "$1")).join(" ");
+      }
+    });
+    l.append(html("span", "", t(texte)), x);
+    return l;
+  };
+
+  const estDossier = x => champVise(x) == "dossier";
+  const ici = choix("", liste => !!ici.textContent && liste.some(x => estDossier(x) && x.pli == plier(ici.textContent)), deja => changer(estDossier, deja ? "" : `${mots.dossier}:"${ici.textContent}"`));
+  const boiteRecentes = groupe(t("spRecent"));
+  const oublier = html("button", "ol-options-lien", t("spForget"));
+  oublier.addEventListener("click", () => {
+    Services.prefs.clearUserPref(PREF_RECENTES);
+    boiteRecentes.hidden = true;
+  });
+  boiteRecentes.firstChild.append(oublier);
+  const lesRecentes = html("div", "ol-recentes");
+  boiteRecentes.append(lesRecentes);
+
+  const valider = html("button", "ol-valider", t("spGo"));
+  valider.addEventListener("click", lancer);
+  const vider = html("button", "ol-secondaire", t("spReset"));
+  vider.addEventListener("click", () => {
+    champ().focus(); // d'abord : une case où l'on écrit encore n'est pas repeinte
+    champ().value = "";
+    peindre();
+  });
+  reglages.push(() => (valider.disabled = vider.disabled = !champ().value.trim()));
+
+  const cases = html("div", "ol-options-cases");
+  const etat = e => x => x.etat == e;
+  const moi = cle => x => x.champ == cle && x.moi;
+  cases.append(
+    caseACocher(t("spUnread"), etat("nonlu"), `${mots.est}:${mots.nonlu}`),
+    caseACocher(t("srHasFile"), etat("pj"), `${mots.pj}:${mots.oui}`),
+    caseACocher(t("spFlagged"), etat("suivi"), `${mots.est}:${mots.suivi}`),
+    caseACocher(t("highImportance"), etat("haute"), `${mots.est}:${mots.haute}`),
+    caseACocher(t("spToMe"), moi("a"), `${mots.a}:${mots.moi}`),
+    caseACocher(t("spFromMe"), moi("de"), `${mots.de}:${mots.moi}`)
+  );
+  const boite = html("div", "ol-palette-boite");
+  const pied = html("div", "ol-palette-bas");
+  pied.append(vider, valider);
+  boite.append(
+    groupe(t("shPeople"), rangee(personne("de", "bySender"), personne("a", "to"))),
+    groupe(
+      t("byDate"),
+      rangee(
+        periode(t("today"), `${mots.date}:${mots.auj}`),
+        periode(t("yesterday"), `${mots.date}:${mots.hier}`),
+        periode(t("sp7Days"), `${mots.depuis}:${mots.jours}`),
+        periode(t("sp30Days"), `${mots.depuis}:${mots.jours.replace("7", "30")}`),
+        periode(t("spYear"), `${mots.date}:${new Date().getFullYear()}`)
+      ),
+      rangee(...bornes),
+      calendrier
+    ),
+    groupe(t("spOnly"), cases),
+    groupe(
+      t("shWhere"),
+      rangee(choix(t("spAllFolders"), liste => !liste.some(estDossier), () => changer(estDossier)), ici),
+      caseACocher(t("srTrash"), x => x.champ == "partout", `${mots.dossier}:${mots.partout}`)
+    ),
+    boiteRecentes,
+    pied
+  );
+  panneau.append(boite);
+
+  // Le calendrier se replie dès que l'on passe à autre chose.
+  boite.addEventListener("focusin", event => {
+    if (event.target != du && event.target != au && !calendrier.contains(event.target)) {
+      calendrier.hidden = true;
+    }
+  });
+  boite.addEventListener("keydown", event => {
+    if (event.key == "Enter" && event.target.localName == "input") {
+      event.preventDefault();
+      lancer();
+    }
+  });
+
+  const annoncer = ouvert => champ()?.setAttribute("aria-expanded", ouvert);
+  panneau.addEventListener("popupshown", event => event.target == panneau && annoncer(true));
+  panneau.addEventListener("popuphiding", event => {
+    // Échap depuis une case : on revient dans le champ, pas nulle part.
+    event.target == panneau && panneau.contains(doc.activeElement) && champ()?.focus();
+  });
+  panneau.addEventListener("popuphidden", event => event.target == panneau && annoncer(false));
+
+  return {
+    panneau,
+    peindre,
+    ouvrir(auClavier = false) {
+      if (panneau.state == "closed") {
+        const dossier = doc.getElementById("tabmail").currentAbout3Pane?.gFolder;
+        // Pendant une recherche, il n'y a plus de dossier ouvert : on garde celui de la recherche, ou le dernier vu.
+        ici.textContent = conditions(lireRequete(champ().value, langueDates()).arbre).find(estDossier)?.valeur ?? (dossier && !dossier.isServer ? dossier.localizedName.replaceAll('"', "") : ici.textContent);
+        ici.hidden = !ici.textContent;
+        calendrier.hidden = true;
+        lesRecentes.replaceChildren(
+          ...recentes().map(texte => {
+            const b = html("button", "ol-recente", texte);
+            b.title = texte;
+            b.addEventListener("click", () => {
+              champ().value = texte;
+              lancer();
+            });
+            return b;
+          })
+        );
+        boiteRecentes.hidden = !lesRecentes.childElementCount;
+        peindre();
+        boite.style.setProperty("--ol-largeur", `${Math.round(barre().getBoundingClientRect().width)}px`);
+        // Les suggestions de Thunderbird prendraient la même place.
+        barre().controller.matchCount = 0;
+        barre().popup.closePopup();
+        auClavier && panneau.addEventListener("popupshown", () => boite.querySelector("input").focus(), { once: true });
+        panneau.openPopup(champ(), "after_start");
+      } else if (auClavier) {
+        boite.querySelector("input").focus();
+      }
+    },
+  };
+};
+
 var creerChampRecherche = (win, t, { annuler, envelopper, langueDates, langue }) => {
   const doc = win.document;
   const tabmail = doc.getElementById("tabmail");
@@ -591,6 +851,10 @@ var creerChampRecherche = (win, t, { annuler, envelopper, langueDates, langue })
   };
   const barre = () => doc.querySelector("#unifiedToolbarContent global-search-bar");
   const champ = () => barre()?.shadowRoot?.querySelector("input");
+  const invite = () => barre()?.querySelector("[slot='placeholder']");
+  const plus = new Map(); // les « + » effacés, à remettre en partant
+
+  const { panneau, peindre, ouvrir } = creerPanneauRecherche(win, t, { html, barre, champ, mots, langueDates });
 
   // L'aide
   const aide = doc.createXULElement("panel");
@@ -643,6 +907,15 @@ var creerChampRecherche = (win, t, { annuler, envelopper, langueDates, langue })
           background: url("resource://modern-ribbon/icons/search_16_regular.svg") center / 16px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-gris); }`);
       style.id = "ol-style";
       racine.append(style);
+      champ().setAttribute("aria-haspopup", "dialog");
+      champ().setAttribute("aria-expanded", "false");
+    }
+    // « Rechercher… Ctrl+K » : les touches sont masquées par le style, le « + » entre elles ne peut l'être qu'ici.
+    for (const n of invite()?.childNodes ?? []) {
+      if (n.nodeType == 3 && n.data.trim() == "+") {
+        plus.set(n, n.data);
+        n.data = " ";
+      }
     }
     const place = barre().closest("li");
     if (place && !place.querySelector("#ol-aide-bouton")) {
@@ -671,14 +944,17 @@ var creerChampRecherche = (win, t, { annuler, envelopper, langueDates, langue })
   poser();
   const guetteur = new win.MutationObserver(poser);
   guetteur.observe(doc.querySelector("unified-toolbar"), { childList: true, subtree: true });
-  for (const attente of [100, 500, 2000]) {
-    win.setTimeout(poser, attente);
-  }
+  const rappels = [100, 500, 2000].map(attente => win.setTimeout(poser, attente));
   annuler.push(() => {
     guetteur.disconnect();
+    rappels.forEach(n => win.clearTimeout(n));
     barre()?.shadowRoot?.getElementById("ol-style")?.remove();
     doc.getElementById("ol-aide-bouton")?.remove();
+    plus.forEach((texte, n) => (n.data = texte));
+    champ()?.removeAttribute("aria-haspopup");
+    champ()?.removeAttribute("aria-expanded");
     aide.remove();
+    panneau.remove();
   });
 
   // Le champ garde le texte pendant la recherche, et se vide à la sortie.
@@ -696,19 +972,41 @@ var creerChampRecherche = (win, t, { annuler, envelopper, langueDates, langue })
     }
   };
   const surTouche = event => {
-    if (event.key == "Escape" && event.target == barre()) {
+    if (event.target != barre()) {
+      return;
+    }
+    const ouvert = panneau.state == "open";
+    const simple = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+    if ((event.key == "Escape" && ouvert) || (event.key == "ArrowDown" && simple && !barre().popup.mPopupOpen)) {
+      // Échap ferme d'abord le panneau, sans effacer la saisie ; Flèche bas l'ouvre et y entre.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      event.key == "Escape" ? panneau.hidePopup() : ouvrir(true);
+    } else if (event.key == "Escape") {
       tabmail.currentAbout3Pane?.olQuitterRecherche?.();
+    }
+  };
+  const surClic = event => {
+    if (event.button == 0 && event.target == barre() && !event.composedPath().some(x => x.localName == "button")) {
+      ouvrir();
+    }
+  };
+  // Dès que l'on tape ou que l'on valide, la place revient aux suggestions et aux résultats. Un champ vidé d'un clic garde le panneau.
+  const surSaisie = event => {
+    if (event.target == barre()) {
+      panneau.state == "open" && !champ().value ? peindre() : panneau.hidePopup();
     }
   };
   // Les suggestions de Thunderbird ne connaissent pas « de:… » : elles proposeraient n'importe quoi.
   const surSuggestion = event => {
-    if (event.target == barre() && requeteAvancee(event.detail ?? "", langueDates())) {
+    if (event.target == barre() && (panneau.state == "open" || requeteAvancee(event.detail ?? "", langueDates()))) {
       event.stopImmediatePropagation();
       barre().controller.matchCount = 0;
       barre().popup.closePopup();
+      panneau.state == "open" && peindre(); // la croix du champ vient de tout effacer
     }
   };
-  for (const [type, action] of [["ol-recherche", surDebut], ["ol-fin-recherche", surFin], ["keydown", surTouche], ["autocomplete", surSuggestion]]) {
+  for (const [type, action] of [["ol-recherche", surDebut], ["ol-fin-recherche", surFin], ["keydown", surTouche], ["click", surClic], ["input", surSaisie], ["search", surSaisie], ["autocomplete", surSuggestion]]) {
     doc.addEventListener(type, action, true);
     annuler.push(() => doc.removeEventListener(type, action, true));
   }
@@ -727,6 +1025,7 @@ var creerChampRecherche = (win, t, { annuler, envelopper, langueDates, langue })
       if (!liste?.olRechercher) {
         return avant.call(this, mode, args, ...reste);
       }
+      texte && noterRecente(texte);
       liste.olRechercher(texte ?? "", texte ? null : args.query);
       return tabmail.currentTabInfo;
     })

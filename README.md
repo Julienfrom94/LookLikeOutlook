@@ -24,7 +24,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 - A ribbon with Home, Send / Receive, Folder and View tabs. The small arrow on its right switches between the classic ribbon, the simplified one and tabs only. A message opened in its own window has a ribbon too.
 - Sender avatars, a preview line, quick actions when you hover over a message, All / Unread tabs and three densities.
 - Conversations, colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and settings.
-- Search with criteria: `from:`, `to:`, `cc:`, `date:`, `is:unread`… combined with AND, OR and NOT. The "?" next to the search box lists them all.
+- Search with criteria: `from:`, `to:`, `cc:`, `date:`, `is:unread`… combined with AND, OR and NOT. Click the box to pick dates, people, unread or attachments instead of typing. The "?" next to it lists every criterion.
 
 **Writing**
 - A full ribbon, font and paragraph windows, emoji search, and attachments above the text.

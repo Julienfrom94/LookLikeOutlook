@@ -1636,5 +1636,56 @@
   },
   "shParens": {
     "message": "Скобки выполняются первыми"
+  },
+  "spPanel": {
+    "message": "Параметры поиска"
+  },
+  "spOnly": {
+    "message": "Показать только"
+  },
+  "spUnread": {
+    "message": "Непрочитанные"
+  },
+  "spToMe": {
+    "message": "Адресованные мне"
+  },
+  "spFromMe": {
+    "message": "Отправленные мной"
+  },
+  "sp7Days": {
+    "message": "7 дней"
+  },
+  "sp30Days": {
+    "message": "30 дней"
+  },
+  "spYear": {
+    "message": "Этот год"
+  },
+  "spFromDate": {
+    "message": "С"
+  },
+  "spToDate": {
+    "message": "По"
+  },
+  "spName": {
+    "message": "Имя или адрес"
+  },
+  "spAllFolders": {
+    "message": "Все папки"
+  },
+  "spRecent": {
+    "message": "Недавние запросы"
+  },
+  "spForget": {
+    "message": "Очистить список"
+  },
+  "spReset": {
+    "message": "Сбросить"
+  },
+  "spGo": {
+    "message": "Найти"
+  },
+  "spFlagged": {
+    "message": "С пометкой"
   }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.15.0 (not released yet)
+
+**New**
+- Click the search box to unfold a panel of ready-made choices: From and To, dates (today, yesterday, 7 days, 30 days, this year, or two dates picked in a calendar), unread, with attachment, flagged, high importance, sent to me, sent by me, this folder only, trash and junk included.
+- Each choice writes its criterion in the search box, so both ways of searching can be mixed.
+- The panel also lists your last four searches. One click runs a search again; another clears the list. They stay on your computer.
+
+**Fixed**
+- On Windows and Linux, and in German, the search box showed a stray "+" after "Search…".
+
 ## 3.14.1 (not released yet)
 
 **Fixed**

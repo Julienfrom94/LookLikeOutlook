@@ -1636,5 +1636,56 @@
   },
   "shParens": {
     "message": "Los paréntesis van primero"
+  },
+  "spPanel": {
+    "message": "Opciones de búsqueda"
+  },
+  "spOnly": {
+    "message": "Mostrar solo"
+  },
+  "spUnread": {
+    "message": "No leídos"
+  },
+  "spToMe": {
+    "message": "Dirigidos a mí"
+  },
+  "spFromMe": {
+    "message": "Enviados por mí"
+  },
+  "sp7Days": {
+    "message": "7 días"
+  },
+  "sp30Days": {
+    "message": "30 días"
+  },
+  "spYear": {
+    "message": "Este año"
+  },
+  "spFromDate": {
+    "message": "Del"
+  },
+  "spToDate": {
+    "message": "Al"
+  },
+  "spName": {
+    "message": "Nombre o dirección"
+  },
+  "spAllFolders": {
+    "message": "Todas las carpetas"
+  },
+  "spRecent": {
+    "message": "Búsquedas recientes"
+  },
+  "spForget": {
+    "message": "Borrar lista"
+  },
+  "spReset": {
+    "message": "Restablecer"
+  },
+  "spGo": {
+    "message": "Buscar"
+  },
+  "spFlagged": {
+    "message": "Con seguimiento"
   }
 }

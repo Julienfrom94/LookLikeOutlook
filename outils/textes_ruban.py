@@ -246,6 +246,23 @@ shNot|Le premier, mais pas le second|The first, but not the second|Il primo, ma 
 shMinus|Pareil, avec un tiret collé au mot|Same, with a hyphen stuck to the word|Lo stesso, con un trattino attaccato alla parola|Dasselbe, mit Bindestrich direkt am Wort|Lo mismo, con un guion pegado a la palabra|То же, с дефисом вплотную к слову|效果相同：在词前加连字符
 shGroup|Plusieurs valeurs pour un critère|Several values for one criterion|Più valori per un criterio|Mehrere Werte für ein Kriterium|Varios valores para un criterio|Несколько значений одного условия|一个条件的多个值
 shParens|Les parenthèses passent d’abord|Parentheses come first|Le parentesi hanno la precedenza|Klammern haben Vorrang|Los paréntesis van primero|Скобки выполняются первыми|括号优先
+spPanel|Options de recherche|Search options|Opzioni di ricerca|Suchoptionen|Opciones de búsqueda|Параметры поиска|搜索选项
+spOnly|Afficher seulement|Show only|Mostra solo|Nur anzeigen|Mostrar solo|Показать только|仅显示
+spUnread|Non lus|Unread|Non letti|Ungelesen|No leídos|Непрочитанные|未读
+spFlagged|Avec suivi|Flagged|Contrassegnati|Gekennzeichnet|Con seguimiento|С пометкой|已标记
+spToMe|Adressés à moi|Sent to me|Inviati a me|An mich gesendet|Dirigidos a mí|Адресованные мне|发给我的
+spFromMe|Envoyés par moi|Sent by me|Inviati da me|Von mir gesendet|Enviados por mí|Отправленные мной|我发送的
+sp7Days|7 jours|7 days|7 giorni|7 Tage|7 días|7 дней|7 天
+sp30Days|30 jours|30 days|30 giorni|30 Tage|30 días|30 дней|30 天
+spYear|Cette année|This year|Quest’anno|Dieses Jahr|Este año|Этот год|今年
+spFromDate|Du|From|Dal|Von|Del|С|从
+spToDate|Au|To|Al|Bis|Al|По|到
+spName|Nom ou adresse|Name or address|Nome o indirizzo|Name oder Adresse|Nombre o dirección|Имя или адрес|姓名或地址
+spAllFolders|Tous les dossiers|All folders|Tutte le cartelle|Alle Ordner|Todas las carpetas|Все папки|所有文件夹
+spRecent|Recherches récentes|Recent searches|Ricerche recenti|Letzte Suchanfragen|Búsquedas recientes|Недавние запросы|最近的搜索
+spForget|Effacer la liste|Clear list|Cancella elenco|Liste löschen|Borrar lista|Очистить список|清除列表
+spReset|Réinitialiser|Reset|Reimposta|Zurücksetzen|Restablecer|Сбросить|重置
+spGo|Rechercher|Search|Cerca|Suchen|Buscar|Найти|搜索
 """
 for i,l in enumerate(L):
     f=D/l/"messages.json"; d=json.loads(f.read_text())

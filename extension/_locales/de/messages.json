@@ -1636,5 +1636,56 @@
   },
   "shParens": {
     "message": "Klammern haben Vorrang"
+  },
+  "spPanel": {
+    "message": "Suchoptionen"
+  },
+  "spOnly": {
+    "message": "Nur anzeigen"
+  },
+  "spUnread": {
+    "message": "Ungelesen"
+  },
+  "spToMe": {
+    "message": "An mich gesendet"
+  },
+  "spFromMe": {
+    "message": "Von mir gesendet"
+  },
+  "sp7Days": {
+    "message": "7 Tage"
+  },
+  "sp30Days": {
+    "message": "30 Tage"
+  },
+  "spYear": {
+    "message": "Dieses Jahr"
+  },
+  "spFromDate": {
+    "message": "Von"
+  },
+  "spToDate": {
+    "message": "Bis"
+  },
+  "spName": {
+    "message": "Name oder Adresse"
+  },
+  "spAllFolders": {
+    "message": "Alle Ordner"
+  },
+  "spRecent": {
+    "message": "Letzte Suchanfragen"
+  },
+  "spForget": {
+    "message": "Liste löschen"
+  },
+  "spReset": {
+    "message": "Zurücksetzen"
+  },
+  "spGo": {
+    "message": "Suchen"
+  },
+  "spFlagged": {
+    "message": "Gekennzeichnet"
   }
 }

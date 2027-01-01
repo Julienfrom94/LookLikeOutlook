@@ -47,7 +47,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Sender avatars, a preview line, quick actions when you hover over a message, and All / Unread tabs.</li>
 <li>Conversations in the list and in the reading pane, or separate messages.</li>
 <li>Colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and tasks.</li>
-<li>Search with criteria such as from:, to:, cc:, date: or is:unread, combined with AND, OR and NOT. A help button lists them all.</li>
+<li>Search with criteria such as from:, to:, cc:, date: or is:unread, combined with AND, OR and NOT. Click the search box to pick dates, people, unread or attachments instead of typing.</li>
 </ul>
 
 <b>Writing</b>
@@ -103,11 +103,11 @@ LookLikeOutlook is an independent project, not affiliated with or endorsed by Mi
 **Privacy policy**
 
 ```
-LookLikeOutlook does not collect, store or share personal data, and it contains no statistics, advertising or tracking.
+LookLikeOutlook does not collect or share personal data, and it contains no statistics, advertising or tracking.
 
 What it reads. To show its windows, the add-on reads messages, contacts, calendars and settings that are already in Thunderbird. It does this on your computer only.
 
-What it saves. In your Thunderbird profile, it saves its own display choices (for example the ribbon layout, the grouping of conversations and recently used emoji) and a follow-up note on the messages you flag. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
+What it saves. In your Thunderbird profile, it saves its own display choices (for example the ribbon layout, the grouping of conversations and recently used emoji), your last four searches, which you can clear from the search panel, and a follow-up note on the messages you flag. Categories, follow-up dates, events and contacts that you create are saved as ordinary Thunderbird tags, tasks, events and contacts. If these belong to an online account, Thunderbird synchronises them with that account as usual.
 
 What is sent. The add-on itself makes no network connection. Thunderbird sends the messages, invitations and replies that you choose to send. When you open the Scheduling Assistant, Thunderbird asks your own calendar servers whether the attendees are free, which sends them the attendees' addresses and the dates.
 
@@ -208,7 +208,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Pastilles des expéditeurs, ligne d’aperçu, actions rapides au survol d’un message, onglets Tous / Non lus.</li>
 <li>Conversations dans la liste et dans le volet de lecture, ou messages séparés.</li>
 <li>Catégories de couleur, suivi avec échéance et importance. Ce sont les étiquettes, les étoiles et les tâches de Thunderbird.</li>
-<li>Recherche par critères, comme de:, à:, cc:, date: ou est:nonlu, combinés avec ET, OU et SAUF. Un bouton d’aide les montre tous.</li>
+<li>Recherche par critères, comme de:, à:, cc:, date: ou est:nonlu, combinés avec ET, OU et SAUF. Un clic dans le champ permet de choisir dates, personnes, non lus ou pièces jointes sans rien taper.</li>
 </ul>
 
 <b>Rédaction</b>
@@ -253,11 +253,11 @@ LookLikeOutlook est un projet indépendant, sans lien avec Microsoft ni Mozilla.
 **Règles de confidentialité**
 
 ```
-LookLikeOutlook ne collecte, n’enregistre et ne partage aucune donnée personnelle. L’extension ne contient ni statistiques, ni publicité, ni suivi.
+LookLikeOutlook ne collecte et ne partage aucune donnée personnelle. L’extension ne contient ni statistiques, ni publicité, ni suivi.
 
 Ce qu’elle lit. Pour afficher ses fenêtres, l’extension lit les messages, les contacts, les agendas et les réglages déjà présents dans Thunderbird, uniquement sur votre ordinateur.
 
-Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple la forme du ruban, le regroupement des conversations et les emojis récents) et une note de suivi sur les messages que vous marquez. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
+Ce qu’elle enregistre. Dans votre profil Thunderbird, elle enregistre ses propres choix d’affichage (par exemple la forme du ruban, le regroupement des conversations et les emojis récents), vos quatre dernières recherches, que vous pouvez effacer depuis le panneau de recherche, et une note de suivi sur les messages que vous marquez. Les catégories, les échéances, les évènements et les contacts que vous créez sont des étiquettes, des tâches, des évènements et des contacts ordinaires de Thunderbird. S’ils appartiennent à un compte en ligne, Thunderbird les synchronise avec ce compte comme d’habitude.
 
 Ce qui est envoyé. L’extension n’établit elle-même aucune connexion. Thunderbird envoie les messages, les invitations et les réponses que vous décidez d’envoyer. Quand vous ouvrez l’Assistant Planification, Thunderbird demande à vos propres serveurs d’agenda si les participants sont libres, ce qui leur transmet les adresses des participants et les dates.
 

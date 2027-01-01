@@ -1636,5 +1636,56 @@
   },
   "shParens": {
     "message": "括号优先"
+  },
+  "spPanel": {
+    "message": "搜索选项"
+  },
+  "spOnly": {
+    "message": "仅显示"
+  },
+  "spUnread": {
+    "message": "未读"
+  },
+  "spToMe": {
+    "message": "发给我的"
+  },
+  "spFromMe": {
+    "message": "我发送的"
+  },
+  "sp7Days": {
+    "message": "7 天"
+  },
+  "sp30Days": {
+    "message": "30 天"
+  },
+  "spYear": {
+    "message": "今年"
+  },
+  "spFromDate": {
+    "message": "从"
+  },
+  "spToDate": {
+    "message": "到"
+  },
+  "spName": {
+    "message": "姓名或地址"
+  },
+  "spAllFolders": {
+    "message": "所有文件夹"
+  },
+  "spRecent": {
+    "message": "最近的搜索"
+  },
+  "spForget": {
+    "message": "清除列表"
+  },
+  "spReset": {
+    "message": "重置"
+  },
+  "spGo": {
+    "message": "搜索"
+  },
+  "spFlagged": {
+    "message": "已标记"
   }
 }

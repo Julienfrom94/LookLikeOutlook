@@ -27,7 +27,17 @@
 
 ### Recherche
 
-La recherche se tape dans le champ du bandeau, puis Entrée. Sans critère, un mot est cherché partout : objet, texte, noms, adresses, pièces jointes.
+Un clic dans le champ du bandeau déplie un panneau :
+
+- **Personnes :** De et À ;
+- **Date :** aujourd'hui, hier, 7 jours, 30 jours, cette année, ou deux bornes « Du » et « Au », tapées ou choisies dans un calendrier ;
+- **Afficher seulement :** non lus, avec pièce jointe, avec suivi, importance haute, adressés à moi, envoyés par moi ;
+- **Où chercher :** tous les dossiers ou celui qui était ouvert, avec ou sans la corbeille et les indésirables ;
+- **Recherches récentes :** les quatre dernières, que l'on peut effacer.
+
+Chaque réglage écrit son critère dans le champ, et le panneau se règle sur ce que le champ contient déjà. « Rechercher » ou Entrée lance la recherche. Au clavier, Flèche bas ouvre le panneau et Échap le ferme. Dès que l'on tape dans le champ, il laisse la place aux suggestions.
+
+Tout peut aussi se taper directement, puis Entrée. Sans critère, un mot est cherché partout : objet, texte, noms, adresses, pièces jointes.
 
 | Critère | Cherche |
 |---|---|
@@ -142,6 +152,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
 | `conversations`, `conversationLecture` | Regroupement, ordre dans le volet de lecture | Reste |
 | `planningZoom` | Zoom de l'Assistant Planification | Reste |
+| `recherches` | Les quatre dernières recherches, montrées sous le champ | Reste |
 | `tachesTri`, `tachesPliees` | Tri de l'onglet Tâches, groupes repliés | Reste |
 | `ruban`, `rubanOnglets`, `rubanReduit`, `rubanReunion` | Forme des rubans | Effacé |
 | `emojiRecents` | Derniers emojis choisis | Effacé |
@@ -223,7 +234,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages (trois cases) |
-| `_locales/` | Textes, 541 par langue |
+| `_locales/` | Textes, 558 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -249,7 +260,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 25 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 26 contrôles :
 
 1. installation ;
 2. boîte de réception ;
@@ -257,25 +268,26 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 4. conversation ;
 5. recherche : critères combinés, croix, critère non compris ;
 6. sortie de la recherche et aide ;
-7. ruban de rédaction sans chevauchement, à quatre largeurs ;
-8. bloc De / Envoyé / À ;
-9. puces automatiques ;
-10. bouton des puces automatiques et son menu ;
-11. fenêtre Police ;
-12. aperçu direct de cette fenêtre : visible aussitôt, retiré par Annuler, gardé par OK en une seule étape d'annulation ;
-13. clic droit : étiquette, suivi, importance ;
-14. création en glissant dans l'agenda ;
-15. participants ;
-16. Assistant Planification ;
-17. périodicité ;
-18. fiche d'un évènement ;
-19. série qui garde ses données ;
-20. tâches : ajouter et modifier ;
-21. tâches : filtre, clic droit, cocher ;
-22. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
-23. regroupement accordé au réglage de Thunderbird ;
-24. désactivation sans trace, puis réactivation ;
-25. aucune erreur de l'extension dans la console.
+7. panneau de recherche : De, période, case, bouton, recherche récente ;
+8. ruban de rédaction sans chevauchement, à quatre largeurs ;
+9. bloc De / Envoyé / À ;
+10. puces automatiques ;
+11. bouton des puces automatiques et son menu ;
+12. fenêtre Police ;
+13. aperçu direct de cette fenêtre : visible aussitôt, retiré par Annuler, gardé par OK en une seule étape d'annulation ;
+14. clic droit : étiquette, suivi, importance ;
+15. création en glissant dans l'agenda ;
+16. participants ;
+17. Assistant Planification ;
+18. périodicité ;
+19. fiche d'un évènement ;
+20. série qui garde ses données ;
+21. tâches : ajouter et modifier ;
+22. tâches : filtre, clic droit, cocher ;
+23. volet des dossiers : favoris, tous les comptes, ordre, masquage ;
+24. regroupement accordé au réglage de Thunderbird ;
+25. désactivation sans trace, puis réactivation ;
+26. aucune erreur de l'extension dans la console.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`.
 
@@ -285,6 +297,8 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.15.0 | 26 sur 26 |
+| macOS | 163.0b4 (bêta) | 3.15.0 | 26 sur 26 |
 | macOS | 162.0 | 3.14.1 | 25 sur 25 |
 | macOS | 162.0 | 3.14.0 | 25 sur 25 |
 | macOS | 163.0b4 (bêta) | 3.14.0 | 25 sur 25 |
@@ -308,7 +322,8 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - contacts en lecture seule ;
 - onglet Tâches : tous les champs du détail, tâches périodiques, annulation, clavier, tris, filtres, plusieurs agendas dont un en lecture seule, fenêtre étroite, mode sombre, 461 tâches à la fois ;
 - accord avec les réglages natifs de l'agenda ;
-- recherche : 35 requêtes sur des messages inventés, suppression, filtre et regroupement dans les résultats, recherches lancées coup sur coup, boîte de 30 000 messages.
+- recherche : 35 requêtes sur des messages inventés, suppression, filtre et regroupement dans les résultats, recherches lancées coup sur coup, boîte de 30 000 messages ;
+- panneau de recherche : chaque commande, calendrier, date mal écrite, clavier, souris, mode sombre, ouverture depuis l'agenda, et les sept langues avec les traductions officielles de Thunderbird.
 
 ### Ce qui n'a pas été vérifié
 
@@ -316,7 +331,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - de vrais serveurs de disponibilité (Exchange, CalDAV) ;
 - les lecteurs d'écran ;
 - la recherche dans une vraie boîte, et sur un compte Gmail, où elle doit écarter les doublons de « Tous les messages » ;
-- la 3.14.0 sous Windows et Linux ;
+- les versions 3.10.0 à 3.15.0 sous Windows et Linux ;
 - l'ouverture réelle de l'application Contacts du Mac ;
 - le déplacement d'un évènement à la souris dans la vue Mois ;
 - le glisser d'une tâche vers l'agenda ;
@@ -363,6 +378,9 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - **Note pas encore enregistrée (corrigé en 3.14.1).** Une note s'enregistre deux secondes après la dernière frappe, ou en quittant le champ. `ouvrirFenetre()` l'enregistre avant d'ouvrir la fenêtre complète, qui sinon partirait de l'ancienne version.
 - **Filtres des tâches.** Thunderbird compte en retard une tâche du jour même et range dans « Aujourd'hui » toute tâche sans date de début. `convient()` corrige les deux après son filtre.
 - **Beaucoup de tâches d'un coup.** Une synchronisation les apporte une à une. `bientot()` espace les dessins de la liste selon le temps que prend chacun, et un groupe montre 200 lignes à la fois.
+- **Essais et Thunderbird ouvert.** Sur Mac, ouvrir une application déjà lancée la ramène devant. Un essai sans écran empêchait donc d'ouvrir son propre Thunderbird : rien ne s'affichait. `essais/systeme.py` lance depuis une copie temporaire de l'application.
+- **Panneau de recherche.** Le champ est la seule source : une commande modifie le texte, puis le panneau se repeint d'après lui. La case où l'on écrit n'est pas repeinte, sinon le curseur sauterait.
+- **Minuteurs au démarrage.** Un `setTimeout` qui repose nos ajouts doit être annulé à la désactivation, sinon ils reviennent juste après.
 - **Brouillon perdu (corrigé en 3.9.0).** Ajouter ou retirer une feuille de style reconstruit l'éditeur d'une rédaction ouverte, qui oublie que le message a changé. Thunderbird le fermait alors sans rien demander. `retenir()` note le changement avant chaque ajout et chaque retrait.
 - **Réglage personnel égal au nôtre.** Thunderbird n'enregistre pas un choix identique à la valeur par défaut. Comme l'extension change cette valeur, le choix de la personne disparaîtrait. `choixPerso` le garde.
 - **Fenêtre à moitié habillée.** Si une étape échoue dans une fenêtre, tout y est défait, plutôt que de laisser un mélange.

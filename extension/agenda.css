@@ -39,7 +39,7 @@
 #primaryButtonSidePanel { justify-content: flex-start !important; padding: 10px 12px !important; }
 #primaryButtonSidePanel > button { min-block-size: 34px; margin: 0 !important; padding-inline-end: 18px !important; border: 0 !important; font-weight: 600; }
 #calMinimonthBox { inline-size: 100%; }
-:is(#calMinimonth, #ol-ta-mois) {
+:is(#calMinimonth, #ol-ta-mois, #ol-options-mois) {
   --mmMainBackground: transparent !important;
   --mmBoxBackground: transparent !important;
   --mmBoxItemBorderColor: transparent !important;

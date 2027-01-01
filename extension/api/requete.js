@@ -87,13 +87,13 @@ var roleDossier = valeur => LES_ROLES.get(colle(valeur)) ?? null;
 
 // Ce que l'aide montre, langue par langue : mots-clés, puis valeurs d'exemple.
 var MOTS = {
-  fr: { de: "de", a: "à", cc: "cc", cci: "cci", avec: "avec", objet: "objet", corps: "corps", pj: "pj", etiquette: "étiquette", dossier: "dans", compte: "compte", date: "date", depuis: "depuis", apres: "après", avant: "avant", taille: "taille", est: "est", priorite: "priorité", ET: "ET", OU: "OU", NON: "SAUF", moi: "moi", oui: "oui", nonlu: "nonlu", lu: "lu", suivi: "suivi", repondu: "répondu", transfere: "transféré", haute: "important", hier: "hier", semaine: "semaine", partout: "partout", envoyes: "envoyés", jours: "7j", mo: "5Mo", nom: "julien", nom2: "marie", mot: "contrat", mot2: "devis", phrase: "bon de commande", etiq: "travail", comp: "gmail" },
-  en: { de: "from", a: "to", cc: "cc", cci: "bcc", avec: "with", objet: "subject", corps: "body", pj: "file", etiquette: "tag", dossier: "in", compte: "account", date: "date", depuis: "since", apres: "after", avant: "before", taille: "size", est: "is", priorite: "priority", ET: "AND", OU: "OR", NON: "NOT", moi: "me", oui: "yes", nonlu: "unread", lu: "read", suivi: "flagged", repondu: "replied", transfere: "forwarded", haute: "important", hier: "yesterday", semaine: "week", partout: "everywhere", envoyes: "sent", jours: "7d", mo: "5MB", nom: "julia", nom2: "mark", mot: "contract", mot2: "quote", phrase: "purchase order", etiq: "work", comp: "gmail" },
-  it: { de: "da", a: "a", cc: "cc", cci: "ccn", avec: "con", objet: "oggetto", corps: "corpo", pj: "allegato", etiquette: "etichetta", dossier: "in", compte: "account", date: "data", depuis: "dal", apres: "dopo", avant: "prima", taille: "dimensione", est: "stato", priorite: "priorità", ET: "E", OU: "O", NON: "NON", moi: "io", oui: "sì", nonlu: "nonletto", lu: "letto", suivi: "contrassegnato", repondu: "risposto", transfere: "inoltrato", haute: "importante", hier: "ieri", semaine: "settimana", partout: "ovunque", envoyes: "inviati", jours: "7g", mo: "5MB", nom: "giulia", nom2: "marco", mot: "contratto", mot2: "preventivo", phrase: "ordine di acquisto", etiq: "lavoro", comp: "gmail" },
-  de: { de: "von", a: "an", cc: "cc", cci: "bcc", avec: "mit", objet: "betreff", corps: "text", pj: "anhang", etiquette: "schlagwort", dossier: "ordner", compte: "konto", date: "datum", depuis: "seit", apres: "nach", avant: "vor", taille: "größe", est: "ist", priorite: "priorität", ET: "UND", OU: "ODER", NON: "NICHT", moi: "ich", oui: "ja", nonlu: "ungelesen", lu: "gelesen", suivi: "markiert", repondu: "beantwortet", transfere: "weitergeleitet", haute: "wichtig", hier: "gestern", semaine: "woche", partout: "überall", envoyes: "gesendet", jours: "7t", mo: "5MB", nom: "julia", nom2: "markus", mot: "vertrag", mot2: "angebot", phrase: "offene rechnung", etiq: "arbeit", comp: "gmail" },
-  es: { de: "de", a: "para", cc: "cc", cci: "cco", avec: "con", objet: "asunto", corps: "cuerpo", pj: "adjunto", etiquette: "etiqueta", dossier: "en", compte: "cuenta", date: "fecha", depuis: "desde", apres: "después", avant: "antes", taille: "tamaño", est: "es", priorite: "prioridad", ET: "Y", OU: "O", NON: "NO", moi: "yo", oui: "sí", nonlu: "noleído", lu: "leído", suivi: "destacado", repondu: "respondido", transfere: "reenviado", haute: "importante", hier: "ayer", semaine: "semana", partout: "todo", envoyes: "enviados", jours: "7d", mo: "5MB", nom: "julia", nom2: "marcos", mot: "contrato", mot2: "presupuesto", phrase: "orden de compra", etiq: "trabajo", comp: "gmail" },
-  ru: { de: "от", a: "кому", cc: "копия", cci: "скрытая", avec: "участник", objet: "тема", corps: "текст", pj: "вложение", etiquette: "метка", dossier: "папка", compte: "аккаунт", date: "дата", depuis: "с", apres: "после", avant: "до", taille: "размер", est: "есть", priorite: "важность", ET: "И", OU: "ИЛИ", NON: "НЕ", moi: "я", oui: "да", nonlu: "непрочитано", lu: "прочитано", suivi: "отмечено", repondu: "отвечено", transfere: "переслано", haute: "важное", hier: "вчера", semaine: "неделя", partout: "везде", envoyes: "отправленные", jours: "7д", mo: "5МБ", nom: "юлия", nom2: "марк", mot: "договор", mot2: "смета", phrase: "счёт на оплату", etiq: "работа", comp: "gmail" },
-  zh: { de: "发件人", a: "收件人", cc: "抄送", cci: "密送", avec: "参与人", objet: "主题", corps: "正文", pj: "附件", etiquette: "标签", dossier: "文件夹", compte: "帐户", date: "日期", depuis: "自", apres: "之后", avant: "之前", taille: "大小", est: "是", priorite: "重要性", ET: "和", OU: "或", NON: "非", moi: "我", oui: "是", nonlu: "未读", lu: "已读", suivi: "已标记", repondu: "已答复", transfere: "已转发", haute: "重要", hier: "昨天", semaine: "本周", partout: "全部", envoyes: "已发送", jours: "7天", mo: "5MB", nom: "王芳", nom2: "李明", mot: "合同", mot2: "报价", phrase: "采购订单", etiq: "工作", comp: "gmail" },
+  fr: { de: "de", a: "à", cc: "cc", cci: "cci", avec: "avec", objet: "objet", corps: "corps", pj: "pj", etiquette: "étiquette", dossier: "dans", compte: "compte", date: "date", depuis: "depuis", apres: "après", avant: "avant", taille: "taille", est: "est", priorite: "priorité", ET: "ET", OU: "OU", NON: "SAUF", moi: "moi", oui: "oui", nonlu: "nonlu", lu: "lu", suivi: "suivi", repondu: "répondu", transfere: "transféré", haute: "important", auj: "aujourd'hui", hier: "hier", semaine: "semaine", partout: "partout", envoyes: "envoyés", jours: "7j", mo: "5Mo", nom: "julien", nom2: "marie", mot: "contrat", mot2: "devis", phrase: "bon de commande", etiq: "travail", comp: "gmail" },
+  en: { de: "from", a: "to", cc: "cc", cci: "bcc", avec: "with", objet: "subject", corps: "body", pj: "file", etiquette: "tag", dossier: "in", compte: "account", date: "date", depuis: "since", apres: "after", avant: "before", taille: "size", est: "is", priorite: "priority", ET: "AND", OU: "OR", NON: "NOT", moi: "me", oui: "yes", nonlu: "unread", lu: "read", suivi: "flagged", repondu: "replied", transfere: "forwarded", haute: "important", auj: "today", hier: "yesterday", semaine: "week", partout: "everywhere", envoyes: "sent", jours: "7d", mo: "5MB", nom: "julia", nom2: "mark", mot: "contract", mot2: "quote", phrase: "purchase order", etiq: "work", comp: "gmail" },
+  it: { de: "da", a: "a", cc: "cc", cci: "ccn", avec: "con", objet: "oggetto", corps: "corpo", pj: "allegato", etiquette: "etichetta", dossier: "in", compte: "account", date: "data", depuis: "dal", apres: "dopo", avant: "prima", taille: "dimensione", est: "stato", priorite: "priorità", ET: "E", OU: "O", NON: "NON", moi: "io", oui: "sì", nonlu: "nonletto", lu: "letto", suivi: "contrassegnato", repondu: "risposto", transfere: "inoltrato", haute: "importante", auj: "oggi", hier: "ieri", semaine: "settimana", partout: "ovunque", envoyes: "inviati", jours: "7g", mo: "5MB", nom: "giulia", nom2: "marco", mot: "contratto", mot2: "preventivo", phrase: "ordine di acquisto", etiq: "lavoro", comp: "gmail" },
+  de: { de: "von", a: "an", cc: "cc", cci: "bcc", avec: "mit", objet: "betreff", corps: "text", pj: "anhang", etiquette: "schlagwort", dossier: "ordner", compte: "konto", date: "datum", depuis: "seit", apres: "nach", avant: "vor", taille: "größe", est: "ist", priorite: "priorität", ET: "UND", OU: "ODER", NON: "NICHT", moi: "ich", oui: "ja", nonlu: "ungelesen", lu: "gelesen", suivi: "markiert", repondu: "beantwortet", transfere: "weitergeleitet", haute: "wichtig", auj: "heute", hier: "gestern", semaine: "woche", partout: "überall", envoyes: "gesendet", jours: "7t", mo: "5MB", nom: "julia", nom2: "markus", mot: "vertrag", mot2: "angebot", phrase: "offene rechnung", etiq: "arbeit", comp: "gmail" },
+  es: { de: "de", a: "para", cc: "cc", cci: "cco", avec: "con", objet: "asunto", corps: "cuerpo", pj: "adjunto", etiquette: "etiqueta", dossier: "en", compte: "cuenta", date: "fecha", depuis: "desde", apres: "después", avant: "antes", taille: "tamaño", est: "es", priorite: "prioridad", ET: "Y", OU: "O", NON: "NO", moi: "yo", oui: "sí", nonlu: "noleído", lu: "leído", suivi: "destacado", repondu: "respondido", transfere: "reenviado", haute: "importante", auj: "hoy", hier: "ayer", semaine: "semana", partout: "todo", envoyes: "enviados", jours: "7d", mo: "5MB", nom: "julia", nom2: "marcos", mot: "contrato", mot2: "presupuesto", phrase: "orden de compra", etiq: "trabajo", comp: "gmail" },
+  ru: { de: "от", a: "кому", cc: "копия", cci: "скрытая", avec: "участник", objet: "тема", corps: "текст", pj: "вложение", etiquette: "метка", dossier: "папка", compte: "аккаунт", date: "дата", depuis: "с", apres: "после", avant: "до", taille: "размер", est: "есть", priorite: "важность", ET: "И", OU: "ИЛИ", NON: "НЕ", moi: "я", oui: "да", nonlu: "непрочитано", lu: "прочитано", suivi: "отмечено", repondu: "отвечено", transfere: "переслано", haute: "важное", auj: "сегодня", hier: "вчера", semaine: "неделя", partout: "везде", envoyes: "отправленные", jours: "7д", mo: "5МБ", nom: "юлия", nom2: "марк", mot: "договор", mot2: "смета", phrase: "счёт на оплату", etiq: "работа", comp: "gmail" },
+  zh: { de: "发件人", a: "收件人", cc: "抄送", cci: "密送", avec: "参与人", objet: "主题", corps: "正文", pj: "附件", etiquette: "标签", dossier: "文件夹", compte: "帐户", date: "日期", depuis: "自", apres: "之后", avant: "之前", taille: "大小", est: "是", priorite: "重要性", ET: "和", OU: "或", NON: "非", moi: "我", oui: "是", nonlu: "未读", lu: "已读", suivi: "已标记", repondu: "已答复", transfere: "已转发", haute: "重要", auj: "今天", hier: "昨天", semaine: "本周", partout: "全部", envoyes: "已发送", jours: "7天", mo: "5MB", nom: "王芳", nom2: "李明", mot: "合同", mot2: "报价", phrase: "采购订单", etiq: "工作", comp: "gmail" },
 };
 
 // ---------------------------------------------------------------- Dates et tailles
@@ -506,3 +506,42 @@ var ecrireRequete = (nœud, mots, dansUnGroupe = false) => {
 
 /** Vrai si la saisie dépasse une simple suite de mots : la liste de suggestions de Thunderbird n'a alors rien à dire. */
 var requeteAvancee = (texte, langue) => reperer(decouper(texte), langue).some(m => m.type != "mot");
+
+// ---------------------------------------------------------------- Le panneau sous le champ
+
+/** Les conditions à remplir toutes à la fois : ce que les cases du panneau montrent et modifient. */
+var conditions = arbre => (arbre ? (arbre.et ?? [arbre]) : []);
+
+/** Le champ visé par une condition, si elle n'en vise qu'un : « de:(julien OU marie) » → "de". */
+var champVise = nœud => {
+  const champs = new Set((nœud.ou ?? [nœud]).map(x => x.champ));
+  return champs.size == 1 ? [...champs][0] : undefined;
+};
+
+/** La saisie sans les conditions à retirer, plus une autre. Ce qui n'avait pas été compris reste en place. */
+var changerConditions = (texte, langue, mots, retirer, ajout = "") => {
+  const { arbre, ignores, partout } = lireRequete(texte, langue);
+  const restent = conditions(arbre).filter(x => !retirer(x));
+  const autres = [partout && !retirer({ champ: "partout" }) ? `${mots.dossier}:${mots.partout}` : "", ...ignores, ajout].filter(Boolean);
+  // « a OU b » prend des parenthèses dès que quelque chose le suit.
+  return [...restent.map(x => ecrireRequete(x, mots, restent.length + autres.length > 1)), ...autres].join(" ");
+};
+
+/** Ce qui est tapé dans une case « De » ou « À » : « julien petit » → « de:(julien petit) ». Vide s'il n'y a rien à chercher. */
+var ecrireValeur = (nom, texte) => {
+  const net = (texte.split('"').length % 2 ? texte : texte.replaceAll('"', "")).replace(/[()]/g, " ").trim();
+  if (!/[\p{L}\p{N}*]/u.test(net)) {
+    return "";
+  }
+  return `${nom}:${/^"[^"]*"$|^[^\s"-][^\s"]*$/.test(net) ? (EST_MOI.has(colle(net)) ? `"${net}"` : net) : `(${net})`}`;
+};
+
+/** Le premier jour de la période écrite (« 31/12 », « lundi », « décembre »), ou null. */
+var lireJour = (texte, langue, maintenant = new Date()) => lirePeriode(texte, langue, maintenant)?.debut ?? null;
+
+/** Un jour, écrit comme dans cette langue et sans espace, pour tenir dans un critère. */
+var ecrireJour = (date, langue) => {
+  const texte = date.toLocaleDateString(langue, { day: "2-digit", month: "2-digit", year: "numeric" });
+  const lisible = !/\s/.test(texte) && +(lireJour(texte, langue) ?? 0) == +date;
+  return lisible ? texte : [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+};

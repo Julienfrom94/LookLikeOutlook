@@ -192,5 +192,49 @@ if (reste != "à:acme contrat") {
   console.log("RATÉ  sansCritere", reste);
 }
 
+// Panneau sous le champ : cocher, décocher, remplir une case
+const egal = (obtenu, attendu, quoi) => {
+  if (obtenu !== attendu) {
+    rates++;
+    console.log(`RATÉ  ${quoi}\n      attendu ${attendu}\n      obtenu  ${obtenu}`);
+  }
+};
+const changer = (texte, retirer, ajout) => contexte.changerConditions(texte, "fr", MOTS.fr, retirer, ajout);
+const [estNonLu, estDate, estDe, estPartout] = [x => x.etat == "nonlu", x => x.champ == "date", x => contexte.champVise(x) == "de" && !x.moi, x => x.champ == "partout"];
+for (const [texte, retirer, ajout, attendu] of [
+  ["", estNonLu, "est:nonlu", "est:nonlu"],
+  ["est:nonlu", estNonLu, "", ""],
+  ["contrat est:non lu", estNonLu, "", "contrat"],
+  ["a1 OU b1", estNonLu, "est:nonlu", "(a1 OU b1) est:nonlu"],
+  ["(a1 OU b1) est:nonlu", estNonLu, "", "a1 OU b1"],
+  ["-est:nonlu", estNonLu, "est:nonlu", "-est:nonlu est:nonlu"],
+  ["date:hier contrat", estDate, "depuis:7j", "contrat depuis:7j"],
+  ["depuis:lundi", estDate, "", ""],
+  ["de:(julien OU marie) pj:oui", estDe, "de:paul", "pj:oui de:paul"],
+  ["de:moi de:julien", estDe, "de:ju", "de:moi de:ju"],
+  ["contrat dans:partout", estNonLu, "est:nonlu", "contrat dans:partout est:nonlu"],
+  ["contrat dans:partout", estPartout, "", "contrat"],
+  ["contrat date:bidule", estNonLu, "est:nonlu", "contrat date:bidule est:nonlu"],
+]) {
+  egal(changer(texte, retirer, ajout), attendu, `panneau : « ${texte} » + « ${ajout} »`);
+}
+for (const [texte, attendu] of [["julien", "de:julien"], [" julien petit ", "de:(julien petit)"], ['"julien petit"', 'de:"julien petit"'], ['"julien', "de:julien"], ["julien OU marie", "de:(julien OU marie)"], ["moi", 'de:"moi"'], ["-julien", "de:(-julien)"], [",", ""], [" ", ""], ["(a1", "de:a1"]]) {
+  egal(contexte.ecrireValeur("de", texte), attendu, `case « De » : ${texte}`);
+}
+for (const langue of ["fr", "en-US", "en-GB", "it", "de", "es", "ru", "zh-CN", "hu", "sv", "ja"]) {
+  for (const d of [new Date(2026, 11, 31), new Date(2026, 1, 3), new Date(2026, 2, 4)]) {
+    const ecrit = contexte.ecrireJour(d, langue);
+    egal(/\s/.test(ecrit) ? "espace" : jour(contexte.lireJour(ecrit, langue, MAINTENANT)), jour(d), `date écrite en ${langue} : ${ecrit}`);
+  }
+}
+egal(contexte.ecrireJour(new Date(2026, 11, 31), "fr"), "31/12/2026", "date en français");
+egal(contexte.lireJour("bidule", "fr", MAINTENANT), null, "date incomprise");
+for (const [langue, m] of Object.entries(MOTS)) {
+  essai(`${m.date}:${m.auj}`, "date[2027-01-01..2027-01-02]", langue);
+  essai(`${m.depuis}:${m.jours.replace("7", "30")}`, "date[2026-12-02..]", langue);
+  essai(`${m.date}:..${contexte.ecrireJour(new Date(2026, 11, 15), langue)}`, "date[..2026-12-16]", langue);
+  essai(`${m.a}:${m.moi}`, "a:MOI", langue);
+}
+
 console.log(rates ? `${rates} essai(s) raté(s)` : "Tout est bon");
 process.exit(rates ? 1 : 0);
