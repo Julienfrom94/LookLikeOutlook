@@ -135,6 +135,13 @@ If you installed an earlier version from a file, save your open drafts before yo
 ## Notes for reviewers
 
 ```
+BUILD INSTRUCTIONS
+The source archive contains README.md and BUILD.md. On macOS or Linux, with Python 3.9 or later, zip 3.0 and an internet connection:
+1. Unzip the source archive and open a terminal in its folder.
+2. Run ./build.sh. It creates looklikeoutlook.xpi.
+3. Unzip that file and the submitted XPI into two folders, then run diff -r on them: the files are identical.
+No Node.js or npm is needed. Tested on macOS 15 and Debian 12.
+
 WHAT IT IS
 A restyling of Thunderbird's own windows: main window, message window, compose, event window, calendar and address book. No account, server or payment is needed. Nothing is minified or compiled: the XPI is the "extension" folder of the public repository, zipped. Three small scripts write the icons, the emoji names and part of the translations; In the source archive, ./build.sh runs every step, and BUILD.md gives the requirements and how to compare the result with the XPI. The add-on downloads nothing when it runs. Source: https://github.com/Julienfrom94/LookLikeOutlook
 
