@@ -122,6 +122,7 @@ prefs = {
     "offline.startup_state": 3, "network.online": False, "mailnews.start_page.enabled": False, "mail.rights.version": 1, "mail.provider.suppress_dialog_on_startup": True,
     "app.update.enabled": False, "app.donation.eoy.version.viewed": 999, "datareporting.policy.dataSubmissionEnabled": False, "toolkit.telemetry.enabled": False,
     "extensions.autoDisableScopes": 0, "extensions.update.enabled": False, "extensions.getAddons.cache.enabled": False, "mail.shell.checkDefaultClient": False,
+    "calendar.alarms.playsound": False,
     "mail.inappnotifications.enabled": False, "mail.pane_config.dynamic": 2, "mail.winsearch.firstRunDone": True, "marionette.port": PORT, "ui.systemUsesDarkTheme": 0, "intl.locale.requested": "en-US",
 }
 if ECHELLE:

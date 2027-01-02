@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.17.1
+# Catalogue listing for LookLikeOutlook 3.17.2
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,8 +13,8 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.17.1.xpi` |
-| Source code | Yes: `looklikeoutlook-3.17.1-source.zip`. Scripts write the icons, the emoji names and part of the translations |
+| File | `looklikeoutlook-3.17.2.xpi` |
+| Source code | Yes: `looklikeoutlook-3.17.2-source.zip`. Scripts write the icons, the emoji names and part of the translations |
 
 ## Describe the add-on
 
@@ -124,12 +124,15 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.17.1**
+**Release notes for 3.17.2**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
 
-If you installed an earlier version from a file, save your open drafts before you update, then restart Thunderbird.
+If you installed an earlier version from a file:
+- The Colors panel now keeps the colors you see when you click OK, even if Thunderbird was set to the other mode, light or dark.
+- The panel offers Light, Dark or Automatic (like your computer). It is the same setting as in Add-ons and Themes.
+- Save your open drafts before you update, then restart Thunderbird.
 ```
 
 ## Notes for reviewers
@@ -170,10 +173,10 @@ POINTS YOU MAY WANT TO CHECK
 - Blocked senders: one filter per account, created with Thunderbird's filter API after a confirmation, visible in Message Filters.
 - Files: the add-on writes one file, looklikeoutlook-signatures.json, in the profile.
 - Welcome page: a dialog in the main window, shown once after the first installation. It makes no network request.
-- Colors: the themes are one style sheet, built from the constants in api/palettes.js and loaded as a data: URL. A personal palette is stored as JSON in a preference; on reading, only known names and #rrggbb values are kept. Received messages and the compose area get the theme's background and text colour from a user style sheet, only on screen: nothing is written in the message. The White page button of the compose window (fondBlanc in api/outlook.js) works the same way.
+- Colors: the themes are one style sheet, built from the constants in api/palettes.js and loaded as a data: URL. A personal palette is stored as JSON in a preference; on reading, only known names and #rrggbb values are kept. Received messages and the compose area get the theme's background and text colour from a user style sheet, only on screen: nothing is written in the message. Light, Dark and Automatic in the panel write Thunderbird's own preference, ui.systemUsesDarkTheme, as the Add-ons and Themes page does (ecrireMode in api/theme.js). If Thunderbird's Light or Dark theme is active, choosing a mode enables the System theme instead. This happens only when the user picks a mode; Cancel restores both, and the choice stays after removal. The White page button of the compose window (fondBlanc in api/outlook.js) works the same way.
 - Icon names: a few are assembled in the code (for example person_add / person_delete in api/evenement.js), so a text search can make a used icon look unused.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
-- Settings: the list is PREFS in api/outlook.js. They are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
+- Settings: the list is PREFS in api/outlook.js. Those are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
 - Changes to sent messages: the header block in replies and forwards, the signature separator, automatic bullets and mentions. All four are described in the listing, the first three are also on the welcome page, and all can be turned off on the options page.
 - Cleanup: every change to a window has an undo function, run on shutdown in reverse order. The automatic test disables the add-on and checks that no element of it is left.
 
@@ -188,11 +191,11 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 8. Open the Tasks tab, type a task in "Add a task" and press Enter. Edit it in the pane on the right.
 9. In the ribbon, Quick Steps > New Quick Step: choose a category and a folder, save, then click it with a message selected.
 10. Write a message to yourself and click Send: a bar counts down for 10 seconds. "Undo send" returns to the message.
-11. In the ribbon, View > Colors: pick Sand, then Dark and Dracula. The window changes at once. Cancel puts everything back.
+11. In the ribbon, View > Colors: pick Sand, then Dark and Dracula. The window changes at once. Cancel puts everything back; OK keeps what you see.
 12. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 43 checks in a throwaway profile, with a small mail server on the local machine. 3.17.1 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 44 checks in a throwaway profile, with a small mail server on the local machine. 3.17.2 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
@@ -361,7 +364,10 @@ Questions : utilisez le site d’assistance indiqué sur cette page.
 ```
 Première version dans le catalogue de Thunderbird, pour Thunderbird 162 et 163.
 
-Si vous aviez installé une version précédente depuis un fichier, enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
+Si vous aviez installé une version précédente depuis un fichier :
+- Le panneau Couleurs garde maintenant les couleurs affichées quand vous cliquez sur OK, même si Thunderbird était réglé sur l’autre mode, clair ou sombre.
+- Le panneau propose En clair, En sombre ou Automatique (comme l’ordinateur). C’est le même réglage que dans Modules complémentaires et thèmes.
+- Enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
 ```
 
 **Descriptions des captures**
