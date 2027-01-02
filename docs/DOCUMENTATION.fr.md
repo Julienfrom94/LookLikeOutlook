@@ -346,6 +346,9 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.19.0 | 47 sur 47 |
+| macOS | 163.0b4 (bêta) | 3.19.0 | 47 sur 47 |
+| Windows, Windows à 150 %, Linux | 162.0 | 3.19.0 | 49 sur 49 |
 | macOS | 162.0 | 3.18.1 | 47 sur 47 |
 | macOS | 163.0b4 (bêta) | 3.18.1 | 47 sur 47 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.18.1 | 47 sur 47 |
