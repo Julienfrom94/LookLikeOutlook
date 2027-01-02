@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.19.0
+# Catalogue listing for LookLikeOutlook 3.20.0
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,8 +13,8 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.19.0.xpi` |
-| Source code | Yes: `looklikeoutlook-3.19.0-source.zip`. Scripts write the icons, the emoji names and part of the translations |
+| File | `looklikeoutlook-3.20.0.xpi` |
+| Source code | Yes: `looklikeoutlook-3.20.0-source.zip`. Scripts write the icons, the emoji names and part of the translations |
 
 ## Describe the add-on
 
@@ -60,6 +60,7 @@ Used to Outlook? LookLikeOutlook gives Thunderbird a familiar layout: a ribbon, 
 <li>Picture tools: border, shadow, crop, rotate, resize and alt text.</li>
 <li>Replies and forwards show the original message under a From / Sent / To / Subject block.</li>
 <li>Automatic bullets: type a hyphen, a space and some text, then press Enter.</li>
+<li>Web and email addresses become links as you type.</li>
 <li>In dark mode, the White page button shows your message on white while you write. Only the display changes.</li>
 </ul>
 
@@ -76,7 +77,7 @@ Pick your colors from the View tab: Outlook, Mist or Sand in light mode, Outlook
 
 <b>What it changes in Thunderbird</b>
 <ul>
-<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, no "-- " line above your signature, automatic bullets, and @names turned into links. Sending is also delayed by 10 seconds. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
+<li>Messages you send: the From / Sent / To / Subject block in replies and forwards, no "-- " line above your signature, automatic bullets, and addresses and @names turned into links. Sending is also delayed by 10 seconds. You can turn off each of these in Add-ons and Themes, LookLikeOutlook.</li>
 <li>Display: colours, icons, toolbar, message font, double-click opens a message in a new window, event location shown in the calendar. Thunderbird's other colour themes have no effect while the add-on is active.</li>
 </ul>
 Turning the add-on off gives you back Thunderbird's own look and settings. The tags, flags and tasks you created are kept, and so are the filter of blocked senders and your saved signatures.
@@ -124,17 +125,15 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.19.0**
+**Release notes for 3.20.0**
 
 ```
-First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
+New: automatic links.
+- Type a web address (https://... or www...) or an email address, then a space or Enter: it becomes a link right away.
+- Undo brings the plain text back.
+- A small button next to the link lets you undo it this time, or stop creating links automatically. You can also change this in the add-on's settings.
 
-If you installed an earlier version from a file:
-- From feedback on Reddit: on Windows and Linux, the menu bar is now in the title bar, next to the search box. Alt shows or hides it.
-- Undo send: the compose window disappears as soon as you click Send, and a small box at the bottom right of the main window counts down. Undo brings the message back as it was.
-- The Colors panel now keeps the colors you see when you click OK, even if Thunderbird was set to the other mode, light or dark.
-- The panel offers Light, Dark or Automatic (like your computer). It is the same setting as in Add-ons and Themes.
-- Save your open drafts before you update, then restart Thunderbird.
+Save your open drafts before you update, then restart Thunderbird.
 ```
 
 ## Notes for reviewers
@@ -153,14 +152,14 @@ A restyling of Thunderbird's own windows: main window, message window, compose, 
 WHY AN EXPERIMENT
 Built-in WebExtension APIs cannot restyle these windows, replace the message list row, add a ribbon to them or add tabs to the event window. That is the whole purpose of the add-on, so there is one Experiment ("modernRibbon") started at "startup".
 I know the guidelines prefer small Experiments with the logic in the WebExtension. Here almost all the code builds or adjusts elements inside Thunderbird's own documents, so it has to run there. It is split into one file per area (see below). I am ready to restructure parts of it if you tell me which ones matter to you.
-The API exposed to the options page has four functions: "lire" (read), "ecrire" (write), limited by the schema to eight named settings (booleans, whole numbers from 0 to 60, and the ribbon layout "classique" or "simplifie"), "accueil", which opens the welcome page, and "couleurs", which opens the Colors panel.
+The API exposed to the options page has four functions: "lire" (read), "ecrire" (write), limited by the schema to nine named settings (booleans, whole numbers from 0 to 60, and the ribbon layout "classique" or "simplifie"), "accueil", which opens the welcome page, and "couleurs", which opens the Colors panel.
 
 WHERE TO LOOK
 - api/outlook.js: startup, shutdown, settings, message list, message header, compose ribbon. Start at "Mise en place" (setup), near the end.
 - api/ruban.js: main ribbon. api/conversations.js: conversations. api/signes.js: tags, follow-up, context menus.
 - api/requete.js: parser of the search box. api/recherche.js: goes through the message headers, and reads the Gloda index (SELECT only) for message text and attachment names.
 - api/dossiers.js: folder pane. api/taches.js: Tasks tab.
-- api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
+- api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets. api/liens.js: automatic links.
 - api/envoi.js: undo send. api/mentions.js: @name. api/signature.js: signatures. api/rapides.js: Quick Steps. api/bloquer.js: sender blocking. api/touches.js: ribbon keys. api/menus.js: place of the menu bar. api/accueil.js: welcome page.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/palettes.js: colour themes and the user's own palette. api/theme.js: Thunderbird's general colours. api/couleurs.js: Colors panel.
@@ -179,7 +178,7 @@ POINTS YOU MAY WANT TO CHECK
 - Icon names: a few are assembled in the code (for example person_add / person_delete in api/evenement.js), so a text search can make a used icon look unused.
 - Messages in a conversation are displayed by Thunderbird's own about:message page, so remote content blocking is unchanged.
 - Settings: the list is PREFS in api/outlook.js. Those are changed on the default branch only, while the add-on is active, and put back on shutdown. The initial layout of the toolbar, quick filter bar and folder pane header is noted before it is changed, and put back when the add-on is disabled or removed.
-- Changes to sent messages: the header block in replies and forwards, the signature separator, automatic bullets and mentions. All four are described in the listing, the first three are also on the welcome page, and all can be turned off on the options page.
+- Changes to sent messages: the header block in replies and forwards, the signature separator, automatic bullets, automatic links (Thunderbird makes the same links itself when sending) and mentions. All five are described in the listing, the first three are also on the welcome page, and all can be turned off on the options page.
 - Cleanup: every change to a window has an undo function, run on shutdown in reverse order. The automatic test disables the add-on and checks that no element of it is left.
 
 HOW TO TEST (about 5 minutes, any profile with one mail account)
@@ -197,7 +196,7 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 12. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 47 checks on macOS and 49 on Windows and Linux, in a throwaway profile, with a small mail server on the local machine. 3.19.0 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 49 checks on macOS and 51 on Windows and Linux, in a throwaway profile, with a small mail server on the local machine. 3.20.0 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
@@ -314,6 +313,7 @@ Vous avez l’habitude d’Outlook ? LookLikeOutlook donne à Thunderbird une di
 <li>Outils d’image : bordure, ombre, rognage, rotation, taille et texte de remplacement.</li>
 <li>Les réponses et les transferts montrent le message d’origine sous un bloc De / Envoyé / À / Objet.</li>
 <li>Puces automatiques : tapez un tiret, une espace et du texte, puis appuyez sur Entrée.</li>
+<li>Les adresses de sites et de courriel deviennent des liens pendant que vous écrivez.</li>
 <li>En mode sombre, le bouton « Fond blanc » montre votre message sur du blanc pendant que vous écrivez. Seul l’affichage change.</li>
 </ul>
 
@@ -330,7 +330,7 @@ Choisissez vos couleurs dans l’onglet Affichage : Outlook, Brume ou Sable en c
 
 <b>Ce que l’extension change dans Thunderbird</b>
 <ul>
-<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne « -- » retirée au-dessus de la signature, les puces automatiques et les @noms transformés en liens. L’envoi est aussi retardé de 10 secondes. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
+<li>Les messages que vous envoyez : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne « -- » retirée au-dessus de la signature, les puces automatiques, les adresses et les @noms transformés en liens. L’envoi est aussi retardé de 10 secondes. Chacun se désactive dans Modules complémentaires et thèmes, LookLikeOutlook.</li>
 <li>L’affichage : couleurs, icônes, barre d’outils, police des messages, ouverture dans une nouvelle fenêtre au double-clic, lieu des évènements dans l’agenda. Les autres thèmes de couleur de Thunderbird sont sans effet tant que l’extension est active.</li>
 </ul>
 Désactiver l’extension rend à Thunderbird son aspect et ses réglages. Les étiquettes, les suivis et les tâches que vous avez créés sont conservés, ainsi que le filtre des expéditeurs bloqués et vos signatures enregistrées.
@@ -370,14 +370,12 @@ Questions : utilisez le site d’assistance indiqué sur cette page.
 **Notes de version**
 
 ```
-Première version dans le catalogue de Thunderbird, pour Thunderbird 162 et 163.
+Nouveau : les liens automatiques.
+- Tapez une adresse de site (https://... ou www...) ou de courriel, puis une espace ou Entrée : elle devient aussitôt un lien.
+- Annuler rend le texte simple.
+- Un petit bouton à côté du lien permet de l'annuler cette fois-ci, ou de ne plus créer de liens automatiquement. Le choix se trouve aussi dans les réglages de l'extension.
 
-Si vous aviez installé une version précédente depuis un fichier :
-- D'après des retours sur Reddit : sous Windows et Linux, la barre de menus est maintenant dans la barre de titre, à côté de la recherche. Alt l'affiche ou la cache.
-- Annuler l’envoi : la fenêtre de rédaction disparaît dès le clic sur Envoyer, et une petite case en bas à droite de la fenêtre principale fait le décompte. Annuler fait revenir le message tel quel.
-- Le panneau Couleurs garde maintenant les couleurs affichées quand vous cliquez sur OK, même si Thunderbird était réglé sur l’autre mode, clair ou sombre.
-- Le panneau propose En clair, En sombre ou Automatique (comme l’ordinateur). C’est le même réglage que dans Modules complémentaires et thèmes.
-- Enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
+Enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
 ```
 
 **Descriptions des captures**

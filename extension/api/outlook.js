@@ -1605,7 +1605,7 @@ function habillerRedaction(win, annuler) {
     annuler.push(adoucirReperes(win), charge.brancherMentions(win, t, { initiales, peindre }));
     if (win.gMsgCompose.composeHTML) {
       menus.images.brancher();
-      annuler.push(charge.brancherPuces(win, t));
+      annuler.push(charge.brancherPuces(win, t), charge.brancherLiens(win, t)); // dans cet ordre : sur Entrée, la puce d'abord
     }
   };
   annuler.push(
@@ -1832,7 +1832,7 @@ const HABILLAGES = {
 
 /** Les réglages de la page de l'extension, partagés avec la page d'accueil. */
 const REGLAGES = {
-  cases: () => ({ citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS, puces: charge.PREF_PUCES, mentions: charge.PREF_MENTIONS }),
+  cases: () => ({ citation: PREF_CITATION, sansTirets: PREF_SANS_TIRETS, puces: charge.PREF_PUCES, liens: charge.PREF_LIENS, mentions: charge.PREF_MENTIONS }),
   lire() {
     return {
       ...Object.fromEntries(Object.entries(this.cases()).map(([nom, pref]) => [nom, Services.prefs.getBoolPref(pref, true)])),
@@ -1879,7 +1879,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "palettes.js", "theme.js", "couleurs.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "menus.js", "accueil.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "liens.js", "police.js", "palettes.js", "theme.js", "couleurs.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "menus.js", "accueil.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension, () => this.changerPalette());

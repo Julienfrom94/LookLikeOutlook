@@ -1957,5 +1957,20 @@
   },
   "colAuto": {
     "message": "Automatic"
+  },
+  "optLinks": {
+    "message": "Turn a web or email address into a link when it is followed by a space or Enter"
+  },
+  "optLinksNote": {
+    "message": "Without this option, the address stays plain text while you write. Thunderbird still turns it into a link when the message is sent."
+  },
+  "linksMenu": {
+    "message": "Automatic links options"
+  },
+  "linksUndo": {
+    "message": "Undo automatic link"
+  },
+  "linksNever": {
+    "message": "Stop automatically creating links"
   }
 }

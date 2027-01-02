@@ -260,6 +260,20 @@ r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrent
   for(const k of [0,1]){const p=e.document.createElement('p');p.append(e.document.createElement('br'));e.insertNode(p,b,0);e.selection.collapse(p,0);await taper('- un\\ndeux');o.push(!B.hidden);B.click();await attendre(()=>M.state=='open');M.children[k].doCommand();M.hidePopup();await z(50);o.push(b.firstElementChild.textContent,b.children[1].textContent,B.hidden)}
   o.push(Services.prefs.getBoolPref('extensions.modernribbon.pucesAuto',true),/ol-puces/.test(b.innerHTML));Services.prefs.clearUserPref('extensions.modernribbon.pucesAuto');return o.join('|')""")
 controle("rédaction : bouton des puces automatiques", r == "true|- un|- deux|true|true|- un|- deux|true|false|false", r)
+# Liens automatiques : espace ou Entrée, ponctuation laissée dehors, curseur hors du lien, une annulation le retire sans rien effacer.
+LIENS = """const P='extensions.modernribbon.liensAuto',c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrentEditor(),b=e.document.body,o=[],B=c.document.getElementById('ol-liens-bouton'),M=c.document.getElementById('ol-liens-menu');const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor);
+  const taper=async s=>{for(const x of s){tip.beginInputTransactionForTests(c);const k=new c.KeyboardEvent('',x=='\\n'?{key:'Enter',code:'Enter',keyCode:13}:{key:x});tip.keydown(k);tip.keyup(k);await z(5)}};
+  c.document.getElementById('messageEditor').focus();const debut=()=>{const p=e.document.createElement('p');p.append(e.document.createElement('br'));e.insertNode(p,b,0);e.selection.collapse(p,0)};
+  const L=p=>p.textContent.replace(/\\u00a0/g,' ')+' ['+[...p.querySelectorAll('a')].map(x=>x.textContent+(x.getAttribute('href')==x.textContent?'':'>'+x.getAttribute('href'))).join()+']';"""
+r = m.js(LIENS + """debut();await taper('voir https://a.example/v_ puis www.b.example, ok');o.push(L(b.children[0]));await taper('\\n(moi@c.example).\\nfin @d exemple.fr ');o.push(L(b.children[1]),L(b.children[2]),B.hidden);
+  debut();await taper('- https://e.example\\nf');o.push(L(b.querySelector('ul')),!B.hidden);b.querySelector('ul').remove();return o.join('|')""")
+controle("rédaction : liens automatiques", r == "voir https://a.example/v_ puis www.b.example, ok [https://a.example/v_,www.b.example>http://www.b.example]|(moi@c.example). [moi@c.example>mailto:moi@c.example]|fin @d exemple.fr  []|false|https://e.examplef [https://e.example]|true", r)
+r = m.js(LIENS + """debut();await taper('un https://a.example ');e.undo(1);o.push(e.selection.isCollapsed);await taper('deux ');o.push(L(b.children[0]));
+  debut();await taper('un https://a.example ');e.undo(1);e.redo(1);await taper('deux');o.push(L(b.children[0]));
+  for(const k of [0,1]){debut();await taper('un https://a.example ');o.push(!B.hidden);B.click();await attendre(()=>M.state=='open');M.children[k].doCommand();M.hidePopup();await z(50);await taper('deux ');o.push(L(b.children[0]),B.hidden)}
+  o.push(Services.prefs.getBoolPref(P,true));debut();await taper('https://a.example ');o.push(L(b.children[0]),/ol-liens|ol-auto/.test(b.innerHTML));Services.prefs.clearUserPref(P);debut();await taper('Le site : https://www.exemple.example/page ');return o.join('|')""")
+controle("rédaction : bouton des liens automatiques", r == "true|un https://a.example deux  []|un https://a.example deux [https://a.example]|true|un https://a.example deux  []|true|true|un https://a.example deux  []|true|false|https://a.example  []|false", r)
+photo(m, "4f-lien-automatique", "messengercompose.xhtml")
 r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose');c.document.getElementById('messageEditor').focus();c.document.getElementById('ol-r-police').doCommand();const p=c.document.getElementById('ol-palette-police');for(let i=0;i<60&&p.state!='open';i++)await z(100);const s=p.state;p.hidePopup();return s""")
 controle("fenêtre Police", r == "open", r)
 r = m.js("""const c=Services.wm.getMostRecentWindow('msgcompose'),e=c.GetCurrentEditor(),b=e.document.body,o=[],P=c.document.getElementById('ol-palette-police');

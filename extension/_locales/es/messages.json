@@ -1957,5 +1957,20 @@
   },
   "colAuto": {
     "message": "Automático"
+  },
+  "optLinks": {
+    "message": "Convertir en vínculo una dirección web o de correo seguida de un espacio o de Intro"
+  },
+  "optLinksNote": {
+    "message": "Sin esta opción, la dirección sigue siendo texto mientras escribe. Thunderbird la convierte igualmente en vínculo al enviar el mensaje."
+  },
+  "linksMenu": {
+    "message": "Opciones de vínculos automáticos"
+  },
+  "linksUndo": {
+    "message": "Deshacer vínculo automático"
+  },
+  "linksNever": {
+    "message": "Dejar de crear vínculos automáticamente"
   }
 }

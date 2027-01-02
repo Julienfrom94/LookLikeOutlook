@@ -142,56 +142,57 @@ function rendreTirets(editeur, liste, enParagraphes) {
   return tirets;
 }
 
-/** Le petit bouton à côté de la première puce, et son menu. */
-function creerBoutonPuces(win, t, { rendre, arreter }) {
+/**
+ * Le petit bouton à côté de ce qui vient d'être mis en forme tout seul, et son menu : puces ici, liens dans liens.js.
+ * « choix » : [texte, action(cible)] ; « ou(cible, k, cote) » : sa place dans le cadre du message, en pixels de la fenêtre.
+ */
+function creerBoutonAuto(win, t, { nom, titre, choix, ou }) {
   const doc = win.document;
   const zone = doc.getElementById("messageArea");
   const cadre = doc.getElementById("messageEditor");
   const page = win.GetCurrentEditor().document;
   const b = doc.createElementNS("http://www.w3.org/1999/xhtml", "button");
   b.type = "button";
-  b.id = "ol-puces-bouton";
+  b.id = `ol-${nom}-bouton`;
+  b.className = "ol-auto-bouton";
   b.hidden = true;
-  b.title = t("bulletsMenu");
+  b.title = t(titre);
   b.setAttribute("aria-label", b.title);
   b.setAttribute("aria-haspopup", "menu");
   const menu = doc.createXULElement("menupopup");
-  menu.id = "ol-puces-menu";
+  menu.id = `ol-${nom}-menu`;
   menu.setAttribute("ol-menu", "");
-  let puce = null;
+  let cible = null;
   const cacher = () => {
-    puce = null;
+    cible = null;
     b.hidden = true;
   };
-  for (const [cle, agir] of [["bulletsUndo", rendre], ["bulletsNever", arreter]]) {
+  for (const [cle, agir] of choix) {
     const m = doc.createXULElement("menuitem");
     m.setAttribute("label", t(cle));
     m.addEventListener("command", () => {
-      const li = puce;
+      const x = cible;
       cacher();
       cadre.focus();
-      agir(li);
+      agir(x);
     });
     menu.append(m);
   }
   const placer = () => {
-    if (!puce) {
+    if (!cible) {
       return;
     }
-    if (!puce.isConnected) {
+    if (!cible.isConnected) {
       cacher();
       return;
     }
     // Un mail agrandi (Ctrl +) a ses propres pixels.
     const k = page.defaultView.devicePixelRatio / win.devicePixelRatio;
-    const q = puce.getBoundingClientRect();
     const c = cadre.getBoundingClientRect();
     const z = zone.getBoundingClientRect();
     const cote = 22;
-    const droite = page.defaultView.getComputedStyle(puce).direction == "rtl";
-    const ligne = Math.min(q.height, 24) * k;
-    const x = droite ? Math.min(q.right * k + 20, c.width - cote - 2) : Math.max(2, q.left * k - 20 - cote);
-    const y = q.top * k + (ligne - cote) / 2;
+    const [gauche, y] = ou(cible, k, cote);
+    const x = Math.max(2, Math.min(gauche, c.width - cote - 2));
     b.hidden = y < 0 || y + cote > c.height;
     b.style.left = `${Math.round(c.left - z.left + x)}px`;
     b.style.top = `${Math.round(c.top - z.top + y)}px`;
@@ -205,13 +206,13 @@ function creerBoutonPuces(win, t, { rendre, arreter }) {
   page.addEventListener("scroll", placer, true);
   page.defaultView.addEventListener("resize", placer);
   return {
-    montrer: li => {
-      puce = li;
+    montrer: x => {
+      cible = x;
       placer();
     },
     placer,
     cacher,
-    liste: () => puce?.parentElement,
+    cible: () => cible,
     enlever: () => {
       mesure.disconnect();
       page.removeEventListener("scroll", placer, true);
@@ -236,11 +237,20 @@ function brancherPuces(win, t) {
       win.document.commandDispatcher.updateCommands("style");
     }
   };
-  const bouton = creerBoutonPuces(win, t, {
-    rendre,
-    arreter: li => {
-      Services.prefs.setBoolPref(PREF_PUCES, false);
-      rendre(li);
+  const bouton = creerBoutonAuto(win, t, {
+    nom: "puces",
+    titre: "bulletsMenu",
+    choix: [
+      ["bulletsUndo", rendre],
+      ["bulletsNever", li => {
+        Services.prefs.setBoolPref(PREF_PUCES, false);
+        rendre(li);
+      }],
+    ],
+    ou: (li, k, cote) => {
+      const q = li.getBoundingClientRect();
+      const droite = page.defaultView.getComputedStyle(li).direction == "rtl";
+      return [droite ? q.right * k + 20 : q.left * k - 20 - cote, q.top * k + (Math.min(q.height, 24) * k - cote) / 2];
     },
   });
   const avant = event => {
@@ -259,7 +269,7 @@ function brancherPuces(win, t) {
         gardes.add(dernier); // puces annulées : ce tiret-là reste
       }
       // Le bouton s'en va quand on écrit ailleurs que dans la liste.
-      const liste = bouton.liste();
+      const liste = bouton.cible()?.parentElement;
       if (liste && event.inputType != "insertParagraph" && !liste.contains(win.GetCurrentEditor().selection.focusNode)) {
         bouton.cacher();
       }

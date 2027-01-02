@@ -42,6 +42,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 - Picture tools: borders, shadows, cropping, rotation and resizing.
 - A From / Sent / To / Subject block above the original message when you reply or forward.
 - Type `- text` and press Enter to start a bulleted list. Undo, or the small button next to the list, brings the hyphens back.
+- Web and email addresses become links as you type. The same small button undoes the link or turns this off.
 
 **Calendar**
 - Click an event to see its details, join the video call or answer the invitation. Drag across the grid to create one.
@@ -69,6 +70,7 @@ A welcome page asks for the main choices after the first installation. Everythin
 - the From / Sent / To / Subject block in replies and forwards;
 - leaving out the `-- ` line above the signature;
 - starting a bulleted list when a line begins with a hyphen and a space;
+- turning web and email addresses into links as you type;
 - turning `@name` into a link and adding the person to the recipients;
 - the delay before a message leaves (10 seconds at first).
 
@@ -112,7 +114,7 @@ This is an independent project. It is not affiliated with or endorsed by Microso
 LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel, en clair et en sombre.
 
 - **Courrier :** ruban classique ou simplifié, pastilles des expéditeurs, conversations, catégories de couleur, suivi avec échéance, importance, actions rapides, blocage d'un expéditeur.
-- **Rédaction :** 10 secondes pour annuler un envoi, `@nom` pour ajouter un destinataire, choix de la signature, ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses et les transferts, puces automatiques (`- texte`, puis Entrée).
+- **Rédaction :** 10 secondes pour annuler un envoi, `@nom` pour ajouter un destinataire, choix de la signature, ruban complet, fenêtres Police et Paragraphe, emojis, outils d'image, bloc De / Envoyé / À / Objet dans les réponses et les transferts, puces automatiques (`- texte`, puis Entrée), liens automatiques.
 - **Agenda :** fiche de l'évènement au clic, création en glissant la souris, fenêtre de réunion avec Assistant Planification et Suivi, disponibilités d'Outlook, cartes claires pour les invitations et les réponses reçues.
 - **Langues :** français, anglais, allemand, italien, espagnol, russe et chinois simplifié.
 
@@ -124,7 +126,7 @@ LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel,
 
 Thunderbird prévient que l'extension a un accès complet à l'ordinateur : c'est le cas de toutes celles qui modifient ses fenêtres. LookLikeOutlook n'envoie aucune donnée. Pour mettre à jour : enregistre tes brouillons ouverts, installe le nouveau fichier de la même façon, puis redémarre Thunderbird.
 
-Une page d'accueil propose les choix principaux à la première installation. Ce qui touche aux mails envoyés se règle ensuite dans la page de l'extension : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature, les puces automatiques, les `@nom` et le délai avant l'envoi. La touche Alt montre une lettre sur chaque bouton du ruban, et sous Windows et Linux les menus à côté de la recherche (sur Mac, les lettres s'activent dans la même page). Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
+Une page d'accueil propose les choix principaux à la première installation. Ce qui touche aux mails envoyés se règle ensuite dans la page de l'extension : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature, les puces et les liens automatiques, les `@nom` et le délai avant l'envoi. La touche Alt montre une lettre sur chaque bouton du ruban, et sous Windows et Linux les menus à côté de la recherche (sur Mac, les lettres s'activent dans la même page). Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
 
 **Testé** avec Thunderbird 162, la bêta 163 et des comptes d'essai, surtout sur Mac. Sous Windows et Linux, un test automatique vérifie les fenêtres principales à chaque version. L'allemand, l'italien, l'espagnol, le russe et le chinois n'ont pas été relus par des personnes dont c'est la langue.
 

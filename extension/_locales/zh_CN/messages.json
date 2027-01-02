@@ -1957,5 +1957,20 @@
   },
   "colAuto": {
     "message": "自动"
+  },
+  "optLinks": {
+    "message": "输入网址或邮箱地址后按空格或 Enter 时自动转为链接"
+  },
+  "optLinksNote": {
+    "message": "关闭此选项后，撰写时地址保持为普通文本，但 Thunderbird 仍会在发送时将其转为链接。"
+  },
+  "linksMenu": {
+    "message": "自动链接选项"
+  },
+  "linksUndo": {
+    "message": "撤消自动链接"
+  },
+  "linksNever": {
+    "message": "不再自动创建链接"
   }
 }

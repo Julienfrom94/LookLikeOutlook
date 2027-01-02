@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.20.0 (2027-01-02)
+
+**New**
+- Automatic links: type a web address (`https://…` or `www.…`) or an email address, then a space or Enter, and it becomes a link right away. Undo brings the plain text back. Until now, Thunderbird only made these links when the message was sent.
+- A small button next to the link offers to undo it this time, or to stop creating links automatically. There is also a tick box on the add-on's page.
+
 ## 3.19.0 (2027-01-02)
 
 This version comes from feedback on Reddit. Thank you, and keep it coming!

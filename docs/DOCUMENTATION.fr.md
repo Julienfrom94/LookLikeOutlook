@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.19.0, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.20.0, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -97,6 +97,7 @@ Tout peut aussi se taper directement, puis Entrée. Sans critère, un mot est ch
 - **Images :** bordure, ombre, rognage, rotation, taille, texte de remplacement. Les effets sont dessinés dans l'image, parce que beaucoup de messageries ignorent ces effets en CSS.
 - **Réponses et transferts :** bloc De / Envoyé / À / Cc / Objet au-dessus du message d'origine, et curseur au-dessus. Cela ne concerne que les messages en HTML.
 - **Puces automatiques :** une ligne qui commence par un tiret et une espace devient une liste à puces quand on appuie sur Entrée. Annuler rend le tiret. Un petit bouton à côté de la première puce permet de rendre les tirets, ou de désactiver la fonction pour toujours ; il est posé sur la fenêtre, jamais dans le message. Sous une ligne qui a gardé son tiret, les tirets restent. Le texte cité, les listes existantes et les messages en texte brut ne sont pas touchés.
+- **Liens automatiques :** une adresse de site (`https://`, `http://`, `ftp://` ou `www.`) ou de courriel devient un lien quand une espace ou Entrée la suit. La ponctuation autour reste dehors. Une seule annulation retire le lien, et l'adresse reste alors du texte. Le même petit bouton que pour les puces annule le lien ou désactive la fonction. Thunderbird fait de toute façon ces liens à l'envoi (`MessageSend`, `kURLs`) : désactiver la fonction ne change que ce qu'on voit en écrivant.
 - **Fond blanc :** en sombre, un bouton en haut de la rédaction montre le message sur du blanc, pour cette fenêtre seulement. C'est une feuille de style posée sur l'éditeur (`fondBlanc`, `api/outlook.js`) : rien n'est écrit dans le message.
 
 ### Agenda
@@ -160,6 +161,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `reponseEnTete` | Bloc De / Envoyé / À / Objet (case dans la page de l'extension) | Reste |
 | `sansTirets` | Ligne « -- » retirée (case dans la page de l'extension) | Reste |
 | `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
+| `liensAuto` | Liens automatiques (case dans la page de l'extension) | Reste |
 | `mentions`, `delaiEnvoi`, `touches` | Mentions, délai avant l'envoi en secondes (0 : aucun), touches du ruban. Tous dans la page de l'extension | Reste |
 | `actionsRapides` | Actions rapides | Reste |
 | `themeClair`, `themeSombre`, `paletteClair`, `paletteSombre` | Thème de couleur en clair et en sombre ; palette personnelle : thème de départ et couleurs changées | Reste |
@@ -175,7 +177,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 
 ### Messages envoyés
 
-Quatre changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, la ligne « -- » retirée, les puces automatiques et les mentions. L'envoi est aussi retardé de 10 secondes, ce qui se règle au même endroit.
+Cinq changements, actifs au départ, avec une case chacun dans la page de l'extension : le bloc d'en-tête des réponses et des transferts, la ligne « -- » retirée, les puces automatiques, les liens automatiques et les mentions. L'envoi est aussi retardé de 10 secondes, ce qui se règle au même endroit.
 
 ### Données créées par la personne
 
@@ -244,7 +246,8 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/accueil.js` | Page d'accueil |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
-| `api/puces.js` | Puces automatiques, leur bouton et son menu |
+| `api/puces.js` | Puces automatiques ; le petit bouton et son menu, partagés avec les liens |
+| `api/liens.js` | Liens automatiques |
 | `api/agenda.js` | Vues de l'agenda, disponibilités, création en glissant |
 | `api/fiche.js` | Fiche d'un évènement |
 | `api/taches.js` | Onglet Tâches : liste, ajout, volet de détail. La liste de Thunderbird reste dessous, invisible : elle charge, filtre et porte la sélection |
@@ -336,7 +339,9 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 46. quitter pendant l'attente : le message revient, rien ne part ;
 47. barre de menus dans le bandeau, Fichier et Aide à portée de clic, rien de décalé (sur Mac : rien ne bouge) ;
 48. Windows et Linux : menus montrés et cachés par Alt, gardés par un clic le temps du menu ;
-49. Windows et Linux : fenêtre étroite, F10, et noms de menus longs.
+49. Windows et Linux : fenêtre étroite, F10, et noms de menus longs ;
+50. liens automatiques : espace, Entrée, ponctuation, dans une puce ;
+51. bouton des liens automatiques, son menu, annuler et rétablir.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 

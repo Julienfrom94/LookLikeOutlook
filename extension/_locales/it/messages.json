@@ -1957,5 +1957,20 @@
   },
   "colAuto": {
     "message": "Automatico"
+  },
+  "optLinks": {
+    "message": "Trasformare in collegamento un indirizzo web o e-mail seguito da uno spazio o da Invio"
+  },
+  "optLinksNote": {
+    "message": "Senza questa opzione, l’indirizzo resta testo mentre scrivi. Thunderbird lo trasforma comunque in collegamento al momento dell’invio."
+  },
+  "linksMenu": {
+    "message": "Opzioni dei collegamenti automatici"
+  },
+  "linksUndo": {
+    "message": "Annulla collegamento automatico"
+  },
+  "linksNever": {
+    "message": "Non creare più collegamenti automatici"
   }
 }

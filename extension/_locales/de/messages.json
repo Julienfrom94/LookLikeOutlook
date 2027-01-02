@@ -1957,5 +1957,20 @@
   },
   "colAuto": {
     "message": "Automatisch"
+  },
+  "optLinks": {
+    "message": "Web- und E-Mail-Adressen in Links umwandeln, wenn ein Leerzeichen oder die Eingabetaste folgt"
+  },
+  "optLinksNote": {
+    "message": "Ohne diese Option bleibt die Adresse beim Schreiben normaler Text. Thunderbird macht beim Senden trotzdem einen Link daraus."
+  },
+  "linksMenu": {
+    "message": "Optionen für automatische Links"
+  },
+  "linksUndo": {
+    "message": "Automatischen Link rückgängig machen"
+  },
+  "linksNever": {
+    "message": "Links nicht mehr automatisch erstellen"
   }
 }

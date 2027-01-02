@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.19.0, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.20.0, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -99,6 +99,7 @@ Everything can also be typed directly, then Enter. Without a criterion, a word i
 - **Pictures:** border, shadow, crop, rotate, size, alt text. The effects are drawn into the picture, because many mail programs ignore these effects in CSS.
 - **Replies and forwards:** a From / Sent / To / Cc / Subject block above the original message, with the cursor above it. This applies to HTML messages only.
 - **Automatic bullets:** a line that begins with a hyphen and a space becomes a bulleted list when Enter is pressed. Undo brings the hyphen back. A small button next to the first bullet can turn the list back into hyphens, or turn the feature off for good; it is drawn over the window, never in the message. Under a line that kept its hyphen, hyphens stay. Quoted text, existing lists and plain text messages are left alone.
+- **Automatic links:** a web address (`https://`, `http://`, `ftp://` or `www.`) or an email address becomes a link when a space or Enter follows. The punctuation around it is left out. One undo removes the link and the address then stays as text. The same small button as for bullets undoes the link or turns the feature off. Thunderbird makes these links anyway when the message is sent (`MessageSend`, `kURLs`): turning the feature off only changes what is seen while writing.
 - **White page:** in dark mode, a button at the top of the compose window shows the message on white, for that window only. It is a style sheet on the editor (`fondBlanc`, `api/outlook.js`): nothing is written in the message.
 
 ### Calendar
@@ -162,6 +163,7 @@ They start with `extensions.modernribbon.`, an older name kept so that existing 
 | `reponseEnTete` | From / Sent / To / Subject block (tick box on the add-on's page) | Kept |
 | `sansTirets` | "-- " line left out (tick box on the add-on's page) | Kept |
 | `pucesAuto` | Automatic bullets (tick box on the add-on's page) | Kept |
+| `liensAuto` | Automatic links (tick box on the add-on's page) | Kept |
 | `mentions`, `delaiEnvoi`, `touches` | Mentions, delay before sending in seconds (0: none), ribbon keys. All on the add-on's page | Kept |
 | `actionsRapides` | Quick Steps | Kept |
 | `themeClair`, `themeSombre`, `paletteClair`, `paletteSombre` | Colour theme for light and for dark; personal palette: starting theme and changed colours | Kept |
@@ -177,7 +179,7 @@ They start with `extensions.modernribbon.`, an older name kept so that existing 
 
 ### Messages sent
 
-Four changes, on at first, each with a tick box on the add-on's page: the header block of replies and forwards, the "-- " line left out, automatic bullets, and mentions. Sending is also delayed by 10 seconds, which can be changed there.
+Five changes, on at first, each with a tick box on the add-on's page: the header block of replies and forwards, the "-- " line left out, automatic bullets, automatic links, and mentions. Sending is also delayed by 10 seconds, which can be changed there.
 
 ### Data created by the person
 
@@ -246,7 +248,8 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | `api/accueil.js` | Welcome page |
 | `api/images.js` | Picture tools |
 | `api/police.js`, `api/paragraphe.js` | Font and Paragraph windows |
-| `api/puces.js` | Automatic bullets, their button and its menu |
+| `api/puces.js` | Automatic bullets; the small button and its menu, shared with links |
+| `api/liens.js` | Automatic links |
 | `api/agenda.js` | Calendar views, availability, creation by dragging |
 | `api/fiche.js` | Event card |
 | `api/taches.js` | Tasks tab: list, quick add, details pane. Thunderbird's own list stays underneath, invisible: it loads, filters and holds the selection |
@@ -338,7 +341,9 @@ It creates a throwaway offline profile with invented messages and calendars, and
 46. quitting during the countdown: the message comes back, nothing leaves;
 47. menu bar in the title band, File and Help within reach, nothing pushed down (on a Mac: nothing moves);
 48. Windows and Linux: menus shown and hidden by Alt, kept by a click while a menu is open;
-49. Windows and Linux: narrow window, F10, and long menu names.
+49. Windows and Linux: narrow window, F10, and long menu names;
+50. automatic links: space, Enter, punctuation, in a bullet;
+51. button of the automatic links, its menu, undo and redo.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`. So do the colours: `node essais/contraste.js` checks that every text of every theme has a contrast of at least 4.5, and that the Outlook colours of `palettes.js` match `outlook.css`.
 

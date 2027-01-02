@@ -1957,5 +1957,20 @@
   },
   "colAuto": {
     "message": "Automatique"
+  },
+  "optLinks": {
+    "message": "Transformer en lien une adresse de site ou de courriel, suivie d’une espace ou d’Entrée"
+  },
+  "optLinksNote": {
+    "message": "Sans cette option, l’adresse reste du texte pendant que vous écrivez. Thunderbird en fait tout de même un lien au moment de l’envoi."
+  },
+  "linksMenu": {
+    "message": "Options des liens automatiques"
+  },
+  "linksUndo": {
+    "message": "Annuler le lien automatique"
+  },
+  "linksNever": {
+    "message": "Ne plus créer de liens automatiquement"
   }
 }
