@@ -343,6 +343,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 |---|---|---|---|
 | macOS | 162.0 | 3.18.0 | 46 sur 46 |
 | macOS | 163.0b4 (bêta) | 3.18.0 | 46 sur 46 |
+| Windows, Windows à 150 %, Linux | 162.0 | 3.18.0 | 46 sur 46 |
 | macOS | 162.0 | 3.17.2 | 44 sur 44 |
 | macOS | 163.0b4 (bêta) | 3.17.2 | 44 sur 44 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.17.2 | 44 sur 44 |

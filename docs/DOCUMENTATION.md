@@ -345,6 +345,7 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 |---|---|---|---|
 | macOS | 162.0 | 3.18.0 | 46 of 46 |
 | macOS | 163.0b4 (beta) | 3.18.0 | 46 of 46 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.18.0 | 46 of 46 |
 | macOS | 162.0 | 3.17.2 | 44 of 44 |
 | macOS | 163.0b4 (beta) | 3.17.2 | 44 of 44 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.17.2 | 44 of 44 |
