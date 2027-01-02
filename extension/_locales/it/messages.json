@@ -1809,7 +1809,7 @@
     "message": "Mostra le lettere della barra multifunzione quando si preme solo Alt (Opzione su Mac)"
   },
   "optKeysNote": {
-    "message": "Su Windows e Linux, F10 apre allora la barra dei menu. Alt con una lettera, come Alt+F, funziona come prima."
+    "message": "Su Windows e Linux, Alt mostra anche i menu (File, Modifica…) a destra della ricerca e F10 vi entra. Alt con una lettera, come Alt+F, funziona come prima."
   },
   "optKeyboard": {
     "message": "Tastiera"

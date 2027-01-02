@@ -1809,7 +1809,7 @@
     "message": "Mostrar las letras de la cinta al pulsar solo Alt (Opción en Mac)"
   },
   "optKeysNote": {
-    "message": "En Windows y Linux, F10 abre entonces la barra de menús. Alt con una letra, como Alt+F, funciona como antes."
+    "message": "En Windows y Linux, Alt también muestra los menús (Archivo, Editar…) a la derecha de la búsqueda y F10 entra en ellos. Alt con una letra, como Alt+F, funciona como antes."
   },
   "optKeyboard": {
     "message": "Teclado"

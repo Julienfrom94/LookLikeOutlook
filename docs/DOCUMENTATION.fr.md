@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.18.1, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.19.0, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -25,7 +25,7 @@
 - **Recherche** par critères, dont les résultats prennent la place de la liste. Voir [Recherche](#recherche).
 - **Actions rapides :** une action nommée marque comme lu ou non lu, ajoute une catégorie et un suivi, puis déplace, copie, archive ou supprime. Les trois premières sont des boutons du ruban ; toutes sont dans son menu et au clic droit. Une action dont le dossier a disparu est grisée.
 - **Touches du ruban :** Alt seul montre une lettre sur chaque onglet, puis sur chaque bouton, dans la fenêtre principale, celle d'un message et celle de rédaction. Échap remonte d'un niveau. La fenêtre de réunion ne les a pas.
-- **Barre de menus** (Windows et Linux) : quand elle est affichée, elle est sous le bandeau du titre et au-dessus du ruban. Thunderbird la range après sa barre d'outils ; `outlook.css` la déplace (`--ol-menus` est sa hauteur, 0 quand elle est masquée).
+- **Barre de menus** (Windows et Linux) : dans le bandeau du titre, à droite de la recherche, qui rétrécit pour lui faire de la place. Cachée au départ, comme dans Thunderbird ; Alt la montre avec les touches du ruban, Alt ou Échap la cache, F10 y entre. Si elle est toujours affichée et que la fenêtre est trop étroite, elle s'efface et vient par-dessus la recherche quand on l'appelle. `api/menus.js` mesure la place et l'écrit dans l'attribut `ol-menus` ; `outlook.css` fait le reste.
 - **Page d'accueil :** montrée une fois après la première installation, jamais après une mise à jour. Elle attend qu'un compte existe.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
 - **Couleurs :** des thèmes prêts (Outlook, Brume et Sable en clair ; Outlook, Dracula et Nord en sombre) ou une palette personnelle de 16 éléments, une pour le clair et une pour le sombre. Ruban, Affichage, Couleurs. Le panneau reste posé sur la fenêtre, qui change aussitôt ; on y choisit aussi le mode : clair, sombre ou automatique (comme l'ordinateur). C'est le réglage de Thunderbird lui-même, celui de Modules complémentaires et thèmes. Annuler et Échap rendent les couleurs et le mode d'avant. Un fond personnel trop foncé (en clair) ou trop clair (en sombre) n'est pas appliqué aux messages eux-mêmes, car beaucoup imposent leur couleur de texte.
@@ -240,6 +240,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/mentions.js` | `@nom` dans un message |
 | `api/signature.js` | Choix et enregistrement d'une signature |
 | `api/touches.js` | Touches du ruban |
+| `api/menus.js` | Place de la barre de menus (Windows et Linux) |
 | `api/accueil.js` | Page d'accueil |
 | `api/images.js` | Outils d'image |
 | `api/police.js`, `api/paragraphe.js` | Fenêtres Police et Paragraphe |
@@ -333,7 +334,9 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 44. couleurs : même mode que Thunderbird ;
 45. envoi raté : la fenêtre de rédaction revient ;
 46. quitter pendant l'attente : le message revient, rien ne part ;
-47. barre de menus au-dessus du ruban, Fichier et Aide à portée de clic, aucun vide quand elle est masquée (sur Mac : aucun vide).
+47. barre de menus dans le bandeau, Fichier et Aide à portée de clic, rien de décalé (sur Mac : rien ne bouge) ;
+48. Windows et Linux : menus montrés et cachés par Alt, gardés par un clic le temps du menu ;
+49. Windows et Linux : fenêtre étroite, F10, et noms de menus longs.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 

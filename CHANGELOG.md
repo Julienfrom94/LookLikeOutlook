@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.19.0 (2027-01-02)
+
+This version comes from feedback on Reddit. Thank you, and keep it coming!
+
+**Improved, on Windows and Linux**
+- The menu bar (File, Edit, View…) now sits in the title bar, to the right of the search box. It no longer takes a row of its own, above or below the ribbon.
+- Press Alt to show the menus together with the ribbon's letters, and Alt or Esc to hide them. F10 moves into the menus.
+- If you chose to always show the menu bar, it stays visible in its new place. In a narrow window it makes way for the search box: Alt or F10 brings it back, and the ≡ button is always there.
+
 ## 3.18.1 (2027-01-02)
 
 **Fixed**

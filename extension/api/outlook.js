@@ -663,7 +663,7 @@ function habillerFenetre(win, annuler) {
     charge.creerClasserAgenda(win, t, { annuler });
     charge.creerTaches(win, t, { annuler, envelopper });
     charge.creerMenuBarre(win, { annuler, envelopper });
-    charge.creerRuban(win, t, { annuler });
+    charge.creerRuban(win, t, { annuler, menus: charge.creerBarreMenus(win, { annuler }) });
     charge.proposerAccueil(win, t, REGLAGES, annuler);
     // Dans une conversation, Thunderbird ne sait pas quel mail est affiché : zoom sans effet, au clavier aussi.
     annuler.push(envelopper(win, "getBrowser", avant => () => avant() ?? tabmail.currentAbout3Pane?.olAffichage?.lecture() ?? null));
@@ -1879,7 +1879,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
     this.prefsAvant = [];
     this.ressources = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
     this.ressources.setSubstitution("modern-ribbon", extension.rootURI);
-    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "palettes.js", "theme.js", "couleurs.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "accueil.js"]) {
+    for (const f of ["images.js", "paragraphe.js", "puces.js", "police.js", "palettes.js", "theme.js", "couleurs.js", "agenda.js", "fiche.js", "signes.js", "taches.js", "conversations.js", "dossiers.js", "evenement.js", "invitation.js", "ruban.js", "requete.js", "recherche.js", "envoi.js", "bloquer.js", "rapides.js", "mentions.js", "signature.js", "touches.js", "menus.js", "accueil.js"]) {
       Services.scriptloader.loadSubScriptWithOptions(`resource://modern-ribbon/api/${f}`, { target: charge, ignoreCache: true });
     }
     this.enleverTheme = charge.poserTheme(extension, () => this.changerPalette());

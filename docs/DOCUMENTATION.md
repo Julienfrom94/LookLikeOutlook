@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.18.1, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.19.0, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -27,7 +27,7 @@ File names, function names and code comments are in French. Names used below are
 - **Search** with criteria, whose results take the place of the list. See [Search](#search).
 - **Quick Steps:** a named action marks as read or unread, adds a category and a follow-up, then moves, copies, archives or deletes. The first three are direct buttons of the ribbon; all are in its menu and in the right-click menu. An action whose folder is gone is greyed out.
 - **Ribbon keys:** Alt alone shows a letter on each tab, then on each button, in the main window, the message window and the compose window. Esc goes back one level. The meeting window does not have them.
-- **Menu bar** (Windows and Linux): when it is shown, it sits under the title band and above the ribbon. Thunderbird places it after its toolbar, so `outlook.css` moves it (`--ol-menus` is its height, 0 when it is hidden).
+- **Menu bar** (Windows and Linux): in the title band, to the right of the search box, which gets shorter to make room. Hidden by default, as in Thunderbird; Alt shows it with the ribbon keys, Alt or Esc hides it, F10 moves into it. If it is always shown and the window is too narrow, it fades out and comes over the search box when called. `api/menus.js` measures the room and writes the result in the `ol-menus` attribute; `outlook.css` does the rest.
 - **Welcome page:** shown once after the first installation, never after an update. It waits until an account exists.
 - **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
 - **Colours:** ready-made themes (Outlook, Mist and Sand in light mode; Outlook, Dracula and Nord in dark mode) or a personal palette of 16 elements, one for light and one for dark. Ribbon, View, Colors. The panel stays on top of the window, which changes at once; it also sets the mode: light, dark or automatic (like the computer). This is Thunderbird's own setting, the one in Add-ons and Themes. Cancel and Esc restore the previous colours and mode. A personal background that is too dark (in light mode) or too light (in dark mode) is not applied to the messages themselves, since many impose their own text colour.
@@ -242,6 +242,7 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | `api/mentions.js` | `@name` in a message |
 | `api/signature.js` | Choosing and saving a signature |
 | `api/touches.js` | Ribbon keys |
+| `api/menus.js` | Place of the menu bar (Windows and Linux) |
 | `api/accueil.js` | Welcome page |
 | `api/images.js` | Picture tools |
 | `api/police.js`, `api/paragraphe.js` | Font and Paragraph windows |
@@ -335,7 +336,9 @@ It creates a throwaway offline profile with invented messages and calendars, and
 44. colours: same mode as Thunderbird;
 45. failed send: the compose window comes back;
 46. quitting during the countdown: the message comes back, nothing leaves;
-47. menu bar above the ribbon, File and Help within reach, no gap when it is hidden (on a Mac: no gap).
+47. menu bar in the title band, File and Help within reach, nothing pushed down (on a Mac: nothing moves);
+48. Windows and Linux: menus shown and hidden by Alt, kept by a click while a menu is open;
+49. Windows and Linux: narrow window, F10, and long menu names.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`. So do the colours: `node essais/contraste.js` checks that every text of every theme has a contrast of at least 4.5, and that the Outlook colours of `palettes.js` match `outlook.css`.
 

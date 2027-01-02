@@ -1809,7 +1809,7 @@
     "message": "Buchstaben im Menüband anzeigen, wenn nur Alt gedrückt wird (Option auf dem Mac)"
   },
   "optKeysNote": {
-    "message": "Unter Windows und Linux öffnet dann F10 die Menüleiste. Alt mit einem Buchstaben, etwa Alt+F, funktioniert wie bisher."
+    "message": "Unter Windows und Linux zeigt Alt auch die Menüs (Datei, Bearbeiten…) rechts neben der Suche, und F10 wechselt dorthin. Alt mit einem Buchstaben, etwa Alt+F, funktioniert wie bisher."
   },
   "optKeyboard": {
     "message": "Tastatur"

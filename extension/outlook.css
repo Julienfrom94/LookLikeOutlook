@@ -34,7 +34,7 @@
   --ol-dose: 14%;
   --ol-dose-forte: 30%;
   --ol-bandeau: 44px;
-  --ol-menus: 0px;
+  --ol-recherche: min(440px, 45vw);
   --ol-ecart: 8px;
   --ol-rayon: 8px;
   --ol-ombre: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
@@ -107,7 +107,7 @@ unified-toolbar { border-block-end: 0 !important; }
   position: relative;
   inline-size: 100vw !important;
   box-sizing: border-box;
-  padding-block-start: calc(var(--ol-bandeau) + var(--ol-menus));
+  padding-block-start: var(--ol-bandeau);
   background: var(--ol-cadre);
 }
 :root:not(.customizingUnifiedToolbar) #unifiedToolbarContainer > .titlebar-buttonbox-container {
@@ -121,7 +121,7 @@ unified-toolbar { border-block-end: 0 !important; }
   position: absolute;
   inset-block-start: 7px;
   inset-inline-start: 252px;
-  inline-size: calc(min(440px, 45vw) + 34px);
+  inline-size: calc(var(--ol-recherche) + 34px);
   block-size: 30px;
   display: flex;
   align-items: center;
@@ -148,25 +148,27 @@ unified-toolbar { border-block-end: 0 !important; }
   margin-inline-start: var(--spaces-total-width) !important;
 }
 
-/* Barre de menus (Windows et Linux) : sous le bandeau et au-dessus du ruban, alors que Thunderbird la range après. */
-@media not (-moz-platform: macos) {
-  :root:not(.customizingUnifiedToolbar) #titlebar { position: relative; }
-  :root:not(.customizingUnifiedToolbar) #titlebar:has(> #toolbar-menubar:not([autohide][inactive="true"])) { --ol-menus: max(28px, 2.2rem); }
-  :root:not(.customizingUnifiedToolbar) #titlebar > #toolbar-menubar:not([autohide][inactive="true"]) {
-    position: absolute;
-    inset-block-start: var(--ol-bandeau);
-    inset-inline: 0;
-    box-sizing: border-box;
-    block-size: var(--ol-menus);
-    min-block-size: 0;
-    align-items: center;
-    padding: 0 8px !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: var(--ol-encre);
-  }
-  :root:not(.customizingUnifiedToolbar) #spacesToolbar:not([hidden]) ~ #navigation-toolbox #toolbar-menubar { inset-inline-start: var(--spaces-total-width) !important; }
+/* Barre de menus (Windows et Linux) : dans le bandeau, à droite de la recherche, qui lui fait de la place. Voir api/menus.js. */
+:root[ol-menus="bandeau"] { --ol-recherche: min(440px, 45vw, 100vw - 500px - var(--ol-menus)); }
+:root[ol-menus]:not(.customizingUnifiedToolbar) #titlebar { position: relative; }
+:root[ol-menus]:not(.customizingUnifiedToolbar) #titlebar > #toolbar-menubar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(252px + var(--ol-recherche) + 44px);
+  box-sizing: border-box;
+  block-size: var(--ol-bandeau);
+  min-block-size: 0;
+  align-items: center;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ol-encre);
 }
+:root[ol-menus="dessus"]:not(.customizingUnifiedToolbar) #titlebar > #toolbar-menubar { z-index: 2; inset-inline: 0 190px; padding-inline-start: 8px !important; background: var(--ol-cadre) !important; }
+:root[ol-menus="etroit"]:not(.customizingUnifiedToolbar) #titlebar > #toolbar-menubar { opacity: 0; pointer-events: none; }
+:root[ol-menus]:not(.customizingUnifiedToolbar) #mail-menubar { flex: none; -moz-window-dragging: no-drag; }
+:root[ol-menus]:not(.customizingUnifiedToolbar) #mail-menubar > menu { margin: 0; padding: 4px 7px !important; border: 0 !important; border-radius: 4px; }
+:root[ol-menus]:not(.customizingUnifiedToolbar) #mail-menubar > menu:is(:hover, [open], [_moz-menuactive]) { background-color: var(--ol-voile) !important; color: var(--ol-encre) !important; }
 
 /* ---------- Trois panneaux ---------- */
 body#paneLayout {

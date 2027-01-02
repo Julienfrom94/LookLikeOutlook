@@ -1809,7 +1809,7 @@
     "message": "单独按 Alt（Mac 上为 Option）时显示功能区按键提示"
   },
   "optKeysNote": {
-    "message": "在 Windows 和 Linux 上，此时用 F10 打开菜单栏。Alt 加字母（如 Alt+F）仍照常使用。"
+    "message": "在 Windows 和 Linux 上，Alt 还会在搜索框右侧显示菜单（文件、编辑…），F10 可进入菜单。Alt 加字母（如 Alt+F）仍照常使用。"
   },
   "optKeyboard": {
     "message": "键盘"

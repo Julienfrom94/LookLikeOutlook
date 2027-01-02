@@ -398,15 +398,34 @@ photo(m, "1b-touches", "messenger.xhtml")
 # Fonction éteinte : Alt ouvre la barre de menus de Thunderbird sous Windows et Linux. Allumée, jamais.
 r += m.js("await w.olT('Escape');await w.olT('Escape');const o=[!!w.document.getElementById('ol-touches'),w.olMenus];Services.prefs.setBoolPref('extensions.modernribbon.touches',false);await w.olT('Alt');o.push(!!w.document.getElementById('ol-touches'),w.olMenus==(Services.appinfo.OS=='Darwin'?0:1));if(w.olMenus)await w.olT('Alt');delete w.olT;Services.prefs.clearUserPref('extensions.modernribbon.touches');return ','+o.join()")
 controle("touches du ruban", r == "4,View,true,true,false,0,false,true", r)
-# Barre de menus, sous Windows et Linux : sous le bandeau, au-dessus du ruban, à droite des espaces. Masquée, elle ne laisse pas de vide. Sur Mac, elle est en haut de l'écran.
-MENUS = """const D=w.document,B=D.getElementById('toolbar-menubar'),q=x=>D.getElementById(x).getBoundingClientRect(),bord=q('unifiedToolbarContainer').top,haut=()=>Math.round(q('ol-ruban').top-bord); // Windows dessine un bord d'un pixel en haut
-  """
-r = m.js(MENUS + """const o=[haut()];B.removeAttribute('autohide');await z(500);if(Services.appinfo.OS=='Darwin'){o.push(haut()==o[0]);return o.join()}
-  const b=q('toolbar-menubar'),f=q('menu_File'),h=q('helpMenu'),s=q('spacesToolbar'),sous=x=>D.elementFromPoint(x.left+x.width/2,x.top+x.height/2)?.closest('menu')?.id;
-  o.push(Math.round(b.top-bord),b.height>=24,Math.abs(q('ol-ruban').top-b.bottom)<=1,f.left>=s.right,f.top>=b.top&&f.bottom<=b.bottom+1,sous(f),sous(h));return o.join()""")
-photo(m, "1d-barre-de-menus", "messenger.xhtml")
-r += m.js(MENUS + "B.setAttribute('autohide','true');B.setAttribute('inactive','true');await z(500);return ','+haut()")
-controle("barre de menus au-dessus du ruban", r in ("44,true,44", "44,44,true,true,true,true,menu_File,helpMenu,44"), r)
+# Barre de menus, sous Windows et Linux : dans le bandeau, entre l'aide et le bouton ≡, sans rien décaler. Sur Mac, elle est en haut de l'écran.
+MENUS = """const D=w.document,B=D.getElementById('toolbar-menubar'),F=D.getElementById('menu_File'),q=x=>D.getElementById(x).getBoundingClientRect(),etat=()=>D.documentElement.getAttribute('ol-menus'),haut=()=>Math.round(q('ol-ruban').top-q('unifiedToolbarContainer').top),o=[];
+  const tip=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor),touche=async(key,keyCode)=>{tip.beginInputTransactionForTests(w);const k=new w.KeyboardEvent('',{key,keyCode});tip.keydown(k);tip.keyup(k);await z(400)};
+  const sous=x=>D.elementFromPoint(x.left+x.width/2,x.top+x.height/2)?.closest('menu')?.id,bien=()=>{const f=q('menu_File'),h=q('helpMenu'),b=q('unifiedToolbarContainer');return f.left>=q('ol-aide-bouton').right&&h.right<=q('button-appmenu').left&&f.top>=b.top&&f.bottom<=b.top+44&&sous(f)=='menu_File'&&sous(h)=='helpMenu'};"""
+MAC = sys.platform == "darwin"
+r = m.js(MENUS + "o.push(haut(),etat());B.removeAttribute('autohide');await z(500);o.push(haut(),etat());if(Services.appinfo.OS!='Darwin')o.push(bien(),Math.round(D.querySelector('li[item-id=search-bar]').getBoundingClientRect().width)>=230);return o.join()")
+photo(m, "1d-menus-toujours", "messenger.xhtml")
+controle("barre de menus dans le bandeau", r == ("44,,44," if MAC else "44,,44,bandeau,true,true"), r)
+if not MAC:
+    # Alt montre les menus avec les lettres du ruban ; Alt encore les cache ; un clic sur File les garde le temps du menu.
+    r = m.js(MENUS + "Services.prefs.setBoolPref('extensions.modernribbon.touches',true);B.setAttribute('autohide','true');B.setAttribute('inactive','true');await z(300);o.push(etat());await touche('Alt',18);o.push(etat(),!!D.getElementById('ol-touches'),bien());return o.join()")
+    photo(m, "1e-menus-alt", "messenger.xhtml")
+    m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',1);await z(1200)")
+    photo(m, "1e-menus-alt-sombre", "messenger.xhtml")
+    m.js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',0);await z(800)")
+    r += m.js(MENUS + """await touche('Alt',18);o.push(etat(),!!D.getElementById('ol-touches'));await touche('Alt',18);await touche('Escape',27);o.push(etat());await touche('Alt',18);
+      const f=q('menu_File'),clic=t=>w.synthesizeMouseEvent(t,f.left+f.width/2,f.top+f.height/2,{button:0,clickCount:1,buttons:t=='mousedown'?1:0},{isDOMEventSynthesized:true});clic('mousedown');clic('mouseup');await z(700);o.push(etat(),F.menupopup.state,!!D.getElementById('ol-touches'));return ','+o.join()""")
+    photo(m, "1f-menu-ouvert", "messenger.xhtml")
+    r += m.js(MENUS + "F.menupopup.hidePopup();await z(500);o.push(etat());return ','+o.join()")
+    controle("menus avec Alt, puis un clic", r == ",bandeau,true,true,,false,,bandeau,open,false,", r)
+    # Fenêtre étroite : la barre fixe s'efface, F10 l'amène par-dessus la recherche. Des noms longs, comme en français, sont comptés.
+    r = m.js(MENUS + """B.removeAttribute('autohide');B.removeAttribute('inactive');w.resizeTo(940,820);await z(900);o.push(etat());await touche('F10',121);const h=q('helpMenu');o.push(etat(),sous(q('menu_File')),sous(h),h.right<=q('button-appmenu').left);return o.join()""")
+    photo(m, "1g-menus-etroit", "messenger.xhtml")
+    r += m.js(MENUS + """await touche('F10',121);o.push(etat());w.resizeTo(1400,820);const M=[...D.querySelectorAll('#mail-menubar > menu')].filter(x=>x.getClientRects().length),avant=M.map(x=>x.label);['Fichier','Édition','Affichage','Aller à','Message','Événements et tâches','Outils','Aide'].forEach((n,i)=>{if(M[i])M[i].label=n});await z(900);o.push(etat(),bien());w.olAvant=avant;return ','+o.join()""")
+    photo(m, "1h-menus-longs", "messenger.xhtml")
+    m.js(MENUS + "const M=[...D.querySelectorAll('#mail-menubar > menu')].filter(x=>x.getClientRects().length);w.olAvant.forEach((n,i)=>M[i].label=n);delete w.olAvant;Services.prefs.clearUserPref('extensions.modernribbon.touches');w.resizeTo(1280,820);await z(600)")
+    controle("menus dans une fenêtre étroite", r == "etroit,dessus,menu_File,helpMenu,true,etroit,bandeau,true", r)
+m.js(MENUS + "B.setAttribute('autohide','true');B.setAttribute('inactive','true');await z(300)")
 r = m.js(LISTE + """D.querySelector('#ol-panneau-tabHome .ol-b-grand[data-nom=quickSteps]:not(.ol-ruban-resume)').click();const M=await attendre(()=>D.getElementById('ol-menu-bouton'));await z(300);M.children[0].doCommand();M.hidePopup();const d=await attendre(()=>D.querySelector('#ol-rapide .ol-d-ok')?.closest('dialog')),s=[...d.querySelectorAll('select')];
   ['nonlu','$label1','demain','deplacer'].forEach((v,i)=>{s[i].value=v;s[i].dispatchEvent(new w.Event('change'))});s[4].value=R.getChildNamed('Done').URI;s[4].dispatchEvent(new w.Event('change'));await z(300)""")
 photo(m, "1c-action-rapide", "messenger.xhtml")

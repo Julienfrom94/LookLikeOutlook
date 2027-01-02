@@ -55,7 +55,7 @@ var choixDisposition = (t, classique, choisir) => [t("ribbonLayout"), [
   [t("ribbonSimplified"), !classique, () => choisir(false)],
 ]];
 
-function creerRuban(win, t, { annuler }) {
+function creerRuban(win, t, { annuler, menus }) {
   const doc = win.document;
   const racine = doc.documentElement;
   const tabmail = doc.getElementById("tabmail");
@@ -695,7 +695,8 @@ function creerRuban(win, t, { annuler }) {
     annuler,
     onglets: () => panneaux.map(x => x.o),
     contenu: () => [...panneaux[choisi].p.querySelectorAll(".ol-b"), doc.getElementById("ol-ruban-fleche-principale")],
-    ouvert: () => ruban.getClientRects().length > 0,
+    ouvert: () => ruban.getClientRects().length > 0 && !menus?.sert(),
+    menus,
   });
 
   annuler.push(() => {

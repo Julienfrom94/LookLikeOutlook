@@ -35,7 +35,7 @@ function attribuerTouches(elements) {
 }
 
 /** « onglets » et « contenu » donnent les éléments au moment voulu ; sans onglet visible, on va droit au contenu. */
-function creerTouches(win, { annuler, onglets = () => [], contenu, ouvert = () => true }) {
+function creerTouches(win, { annuler, onglets = () => [], contenu, ouvert = () => true, menus }) {
   const doc = win.document;
   const visible = e => e.getClientRects().length > 0 && win.getComputedStyle(e).visibility != "hidden";
   const eteint = e => e.disabled === true || e.hasAttribute("disabled");
@@ -45,7 +45,8 @@ function creerTouches(win, { annuler, onglets = () => [], contenu, ouvert = () =
   let debut = "";
   let seul = 0; // moment où Alt a été enfoncé, sans rien d'autre depuis
 
-  const fermer = () => {
+  const fermer = event => {
+    voile && menus?.cacher(event);
     voile?.remove();
     voile = null;
     montrees.clear();
@@ -73,7 +74,7 @@ function creerTouches(win, { annuler, onglets = () => [], contenu, ouvert = () =
       montrees.set(touche, e);
     }
     (doc.body ?? doc.documentElement).append(voile);
-    montrees.size || fermer();
+    montrees.size ? menus?.montrer() : fermer();
   };
   const ongletsVisibles = () => onglets().filter(visible).length > 1;
   const agir = e => {
@@ -118,7 +119,7 @@ function creerTouches(win, { annuler, onglets = () => [], contenu, ouvert = () =
     }
     // Un clavier russe ou chinois : la lettre gravée au même endroit sur un clavier latin.
     const lettre = /^[a-z0-9]$/i.test(event.key) ? event.key.toUpperCase() : event.code.match(/^(?:Key|Digit)(.)$/)?.[1];
-    if (!lettre || event.ctrlKey || event.metaKey) {
+    if (!lettre || event.ctrlKey || event.metaKey || event.altKey) { // Alt+F ouvre le menu Fichier
       fermer();
       return;
     }
@@ -143,13 +144,13 @@ function creerTouches(win, { annuler, onglets = () => [], contenu, ouvert = () =
       avaler(event);
       fermer();
     } else if (bref && touchesActives() && ouvert() && !doc.querySelector("dialog[open]")) {
-      avaler(event); // sinon Windows et Linux montreraient la barre de menus (F10 le fait toujours)
+      avaler(event); // sinon Windows et Linux iraient dans la barre de menus : on la montre, sans y entrer (F10 le fait toujours)
       montrer(ongletsVisibles() ? 0 : 1);
     }
   };
-  const ailleurs = () => {
+  const ailleurs = event => {
     seul = 0;
-    fermer();
+    fermer(event);
   };
   win.addEventListener("keydown", surEnfonce, true);
   win.addEventListener("keyup", surRelache, true);

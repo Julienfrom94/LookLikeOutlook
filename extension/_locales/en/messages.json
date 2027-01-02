@@ -1809,7 +1809,7 @@
     "message": "Show the ribbon’s letters when Alt is pressed on its own (Option on a Mac)"
   },
   "optKeysNote": {
-    "message": "On Windows and Linux, F10 then opens the menu bar. Alt with a letter, such as Alt+F, works as before."
+    "message": "On Windows and Linux, Alt also shows the menus (File, Edit…) to the right of the search box, and F10 moves into them. Alt with a letter, such as Alt+F, works as before."
   },
   "optKeyboard": {
     "message": "Keyboard"

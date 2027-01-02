@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.18.1
+# Catalogue listing for LookLikeOutlook 3.19.0
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,8 +13,8 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.18.1.xpi` |
-| Source code | Yes: `looklikeoutlook-3.18.1-source.zip`. Scripts write the icons, the emoji names and part of the translations |
+| File | `looklikeoutlook-3.19.0.xpi` |
+| Source code | Yes: `looklikeoutlook-3.19.0-source.zip`. Scripts write the icons, the emoji names and part of the translations |
 
 ## Describe the add-on
 
@@ -124,13 +124,13 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.18.1**
+**Release notes for 3.19.0**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
 
 If you installed an earlier version from a file:
-- On Windows and Linux, the menu bar is now above the ribbon, and its File menu is no longer hidden.
+- From feedback on Reddit: on Windows and Linux, the menu bar is now in the title bar, next to the search box. Alt shows or hides it.
 - Undo send: the compose window disappears as soon as you click Send, and a small box at the bottom right of the main window counts down. Undo brings the message back as it was.
 - The Colors panel now keeps the colors you see when you click OK, even if Thunderbird was set to the other mode, light or dark.
 - The panel offers Light, Dark or Automatic (like your computer). It is the same setting as in Add-ons and Themes.
@@ -161,7 +161,7 @@ WHERE TO LOOK
 - api/requete.js: parser of the search box. api/recherche.js: goes through the message headers, and reads the Gloda index (SELECT only) for message text and attachment names.
 - api/dossiers.js: folder pane. api/taches.js: Tasks tab.
 - api/images.js, api/police.js, api/paragraphe.js: picture, font and paragraph tools. api/puces.js: automatic bullets.
-- api/envoi.js: undo send. api/mentions.js: @name. api/signature.js: signatures. api/rapides.js: Quick Steps. api/bloquer.js: sender blocking. api/touches.js: ribbon keys. api/accueil.js: welcome page.
+- api/envoi.js: undo send. api/mentions.js: @name. api/signature.js: signatures. api/rapides.js: Quick Steps. api/bloquer.js: sender blocking. api/touches.js: ribbon keys. api/menus.js: place of the menu bar. api/accueil.js: welcome page.
 - api/agenda.js, api/fiche.js, api/evenement.js, api/invitation.js: calendar, event card, event window, invitation card.
 - api/palettes.js: colour themes and the user's own palette. api/theme.js: Thunderbird's general colours. api/couleurs.js: Colors panel.
 Comments are in French. docs/DOCUMENTATION.md in the repository describes the architecture in English, with the meaning of the French names. I can translate any part you need.
@@ -197,7 +197,7 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 12. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 47 checks in a throwaway profile, with a small mail server on the local machine. 3.18.1 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 47 checks on macOS and 49 on Windows and Linux, in a throwaway profile, with a small mail server on the local machine. 3.19.0 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
@@ -373,7 +373,7 @@ Questions : utilisez le site d’assistance indiqué sur cette page.
 Première version dans le catalogue de Thunderbird, pour Thunderbird 162 et 163.
 
 Si vous aviez installé une version précédente depuis un fichier :
-- Sous Windows et Linux, la barre de menus est maintenant au-dessus du ruban, et son menu Fichier n'est plus caché.
+- D'après des retours sur Reddit : sous Windows et Linux, la barre de menus est maintenant dans la barre de titre, à côté de la recherche. Alt l'affiche ou la cache.
 - Annuler l’envoi : la fenêtre de rédaction disparaît dès le clic sur Envoyer, et une petite case en bas à droite de la fenêtre principale fait le décompte. Annuler fait revenir le message tel quel.
 - Le panneau Couleurs garde maintenant les couleurs affichées quand vous cliquez sur OK, même si Thunderbird était réglé sur l’autre mode, clair ou sombre.
 - Le panneau propose En clair, En sombre ou Automatique (comme l’ordinateur). C’est le même réglage que dans Modules complémentaires et thèmes.

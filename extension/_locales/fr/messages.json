@@ -1809,7 +1809,7 @@
     "message": "Afficher les lettres du ruban quand on appuie sur Alt seul (Option sur Mac)"
   },
   "optKeysNote": {
-    "message": "Sous Windows et Linux, F10 ouvre alors la barre de menus. Alt et une lettre, comme Alt+F, marchent comme avant."
+    "message": "Sous Windows et Linux, Alt montre aussi les menus (Fichier, Édition…) à droite de la recherche, et F10 y entre. Alt et une lettre, comme Alt+F, marchent comme avant."
   },
   "optKeyboard": {
     "message": "Clavier"

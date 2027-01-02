@@ -74,7 +74,7 @@ A welcome page asks for the main choices after the first installation. Everythin
 
 **Colors:** choose **View → Colors** in the ribbon. Light mode has Outlook, Mist and Sand; dark mode has Outlook, Dracula and Nord; and you can change each element yourself. Thunderbird changes as you choose.
 
-On Windows and Linux, press Alt to show a letter on each ribbon button. On a Mac, turn this on in the same page.
+On Windows and Linux, press Alt to show a letter on each ribbon button, and the menus (File, Edit, View…) next to the search box. On a Mac, turn the letters on in the same page.
 
 Disabling or removing the add-on gives you Thunderbird's own look and settings back. The tags, flags and tasks you created are kept, and so is the filter that blocks senders.
 
@@ -124,7 +124,7 @@ LookLikeOutlook donne à Thunderbird l'aspect et les outils de l'Outlook actuel,
 
 Thunderbird prévient que l'extension a un accès complet à l'ordinateur : c'est le cas de toutes celles qui modifient ses fenêtres. LookLikeOutlook n'envoie aucune donnée. Pour mettre à jour : enregistre tes brouillons ouverts, installe le nouveau fichier de la même façon, puis redémarre Thunderbird.
 
-Une page d'accueil propose les choix principaux à la première installation. Ce qui touche aux mails envoyés se règle ensuite dans la page de l'extension : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature, les puces automatiques, les `@nom` et le délai avant l'envoi. La touche Alt montre une lettre sur chaque bouton du ruban (sur Mac, à activer dans la même page). Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
+Une page d'accueil propose les choix principaux à la première installation. Ce qui touche aux mails envoyés se règle ensuite dans la page de l'extension : le bloc De / Envoyé / À / Objet dans les réponses et les transferts, la ligne `-- ` retirée au-dessus de la signature, les puces automatiques, les `@nom` et le délai avant l'envoi. La touche Alt montre une lettre sur chaque bouton du ruban, et sous Windows et Linux les menus à côté de la recherche (sur Mac, les lettres s'activent dans la même page). Désactiver l'extension rend à Thunderbird son aspect et ses réglages d'origine.
 
 **Testé** avec Thunderbird 162, la bêta 163 et des comptes d'essai, surtout sur Mac. Sous Windows et Linux, un test automatique vérifie les fenêtres principales à chaque version. L'allemand, l'italien, l'espagnol, le russe et le chinois n'ont pas été relus par des personnes dont c'est la langue.
 
