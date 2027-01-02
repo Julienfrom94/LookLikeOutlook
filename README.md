@@ -30,7 +30,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 
 **Mail**
 - A ribbon with Home, Send / Receive, Folder and View tabs. The small arrow on its right switches between the classic ribbon, the simplified one and tabs only. A message opened in its own window has a ribbon too.
-- Sender avatars, a preview line, quick actions when you hover over a message, All / Unread tabs and three densities.
+- Sender avatars, a preview line, quick actions when you hover over a message, All / Unread tabs and three densities. The folder pane can have its own density.
 - Quick Steps that do several things in one click, and a command to block a sender.
 - Conversations, colour categories, follow-up flags with a due date, and importance marks. They use Thunderbird's own tags, stars and settings.
 - Search with criteria: `from:`, `to:`, `cc:`, `date:`, `is:unread`… combined with AND, OR and NOT. Click the box to pick dates, people, unread or attachments instead of typing. The "?" next to it lists every criterion.

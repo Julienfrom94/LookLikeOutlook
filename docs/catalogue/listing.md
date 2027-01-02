@@ -128,10 +128,11 @@ Questions: use the support website shown on this page.
 **Release notes for 3.20.0**
 
 ```
-New: automatic links.
+New: automatic links, and a separate density for the folder pane.
 - Type a web address (https://... or www...) or an email address, then a space or Enter: it becomes a link right away.
 - Undo brings the plain text back.
 - A small button next to the link lets you undo it this time, or stop creating links automatically. You can also change this in the add-on's settings.
+- The folder pane can have its own density, for example compact folders with normal spacing everywhere else: View > Folder pane, or the add-on's settings. Suggested by a user on GitHub.
 
 Save your open drafts before you update, then restart Thunderbird.
 ```
@@ -370,10 +371,11 @@ Questions : utilisez le site d’assistance indiqué sur cette page.
 **Notes de version**
 
 ```
-Nouveau : les liens automatiques.
+Nouveau : les liens automatiques, et une densité propre au volet des dossiers.
 - Tapez une adresse de site (https://... ou www...) ou de courriel, puis une espace ou Entrée : elle devient aussitôt un lien.
 - Annuler rend le texte simple.
 - Un petit bouton à côté du lien permet de l'annuler cette fois-ci, ou de ne plus créer de liens automatiquement. Le choix se trouve aussi dans les réglages de l'extension.
+- Le volet des dossiers peut avoir sa propre densité, par exemple des dossiers compacts et le reste en confortable : Affichage > Volet Dossiers, ou les réglages de l'extension. Une idée reçue sur GitHub.
 
 Enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
 ```

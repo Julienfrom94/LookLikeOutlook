@@ -5,6 +5,7 @@
 **New**
 - Automatic links: type a web address (`https://…` or `www.…`) or an email address, then a space or Enter, and it becomes a link right away. Undo brings the plain text back. Until now, Thunderbird only made these links when the message was sent.
 - A small button next to the link offers to undo it this time, or to stop creating links automatically. There is also a tick box on the add-on's page.
+- The folder pane can have its own density, for example compact folders with normal spacing everywhere else. Choose it in View > Folder pane, or on the add-on's page. By default it follows the rest, as before. Suggested on GitHub: thank you!
 
 ## 3.19.0 (2027-01-02)
 

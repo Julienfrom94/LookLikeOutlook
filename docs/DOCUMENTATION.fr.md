@@ -21,7 +21,7 @@
 - **Liste des messages** sur trois lignes : pastille de l'expéditeur, objet, aperçu du texte. Au survol, des boutons permettent d'archiver, de supprimer, de marquer comme lu ou de poser un drapeau.
 - **Onglets Tous / Non lus**, branchés sur le filtre rapide de Thunderbird, et bandeau de date au-dessus de la liste.
 - **Volet des dossiers** en trois parties : Favoris, Tous les comptes, chaque compte. Affichage > Volet Dossiers montre ou cache chacune, et le bouton « … » d'un titre la masque ; « Tous les comptes » est cachée au départ. Un favori s'ajoute par clic droit et montre son compte en dessous. Dans une boîte commune, chaque message porte le nom et la couleur de son compte.
-- **Densité** en trois niveaux, avec le réglage de Thunderbird.
+- **Densité** en trois niveaux, avec le réglage de Thunderbird. Le volet des dossiers peut avoir la sienne (Affichage > Volet Dossiers, ou la page de l'extension) ; sinon il suit le reste.
 - **Recherche** par critères, dont les résultats prennent la place de la liste. Voir [Recherche](#recherche).
 - **Actions rapides :** une action nommée marque comme lu ou non lu, ajoute une catégorie et un suivi, puis déplace, copie, archive ou supprime. Les trois premières sont des boutons du ruban ; toutes sont dans son menu et au clic droit. Une action dont le dossier a disparu est grisée.
 - **Touches du ruban :** Alt seul montre une lettre sur chaque onglet, puis sur chaque bouton, dans la fenêtre principale, celle d'un message et celle de rédaction. Échap remonte d'un niveau. La fenêtre de réunion ne les a pas.
@@ -161,6 +161,7 @@ Préfixe `extensions.modernribbon.`, hérité d'un ancien nom et gardé pour ne 
 | `reponseEnTete` | Bloc De / Envoyé / À / Objet (case dans la page de l'extension) | Reste |
 | `sansTirets` | Ligne « -- » retirée (case dans la page de l'extension) | Reste |
 | `pucesAuto` | Puces automatiques (case dans la page de l'extension) | Reste |
+| `densiteDossiers` | Densité du volet des dossiers : 0 compact, 1 confortable, 2 spacieux ; absent : comme le reste | Effacé |
 | `liensAuto` | Liens automatiques (case dans la page de l'extension) | Reste |
 | `mentions`, `delaiEnvoi`, `touches` | Mentions, délai avant l'envoi en secondes (0 : aucun), touches du ruban. Tous dans la page de l'extension | Reste |
 | `actionsRapides` | Actions rapides | Reste |
@@ -263,7 +264,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `icones.css` | Icônes, **fabriqué par** `outils/icones.py` |
 | `icons/`, `emoji/` | Données extérieures, voir [VENDORS.md](../VENDORS.md) |
 | `options/` | Page de réglages |
-| `_locales/` | Textes, 647 par langue |
+| `_locales/` | Textes, 655 par langue |
 
 Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôle « désactivation sans trace » s'appuie sur ce préfixe.
 
@@ -341,7 +342,8 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 48. Windows et Linux : menus montrés et cachés par Alt, gardés par un clic le temps du menu ;
 49. Windows et Linux : fenêtre étroite, F10, et noms de menus longs ;
 50. liens automatiques : espace, Entrée, ponctuation, dans une puce ;
-51. bouton des liens automatiques, son menu, annuler et rétablir.
+51. bouton des liens automatiques, son menu, annuler et rétablir ;
+52. volet des dossiers : sa propre densité, depuis le ruban.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 
