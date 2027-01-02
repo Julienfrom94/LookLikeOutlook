@@ -1,4 +1,4 @@
-# Catalogue listing for LookLikeOutlook 3.17.2
+# Catalogue listing for LookLikeOutlook 3.18.0
 
 Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order of the submission form. On GitHub, each block has a copy button.
 
@@ -13,8 +13,8 @@ Texts for [addons.thunderbird.net](https://addons.thunderbird.net), in the order
 | Field | Value |
 |---|---|
 | Where to distribute | On this site |
-| File | `looklikeoutlook-3.17.2.xpi` |
-| Source code | Yes: `looklikeoutlook-3.17.2-source.zip`. Scripts write the icons, the emoji names and part of the translations |
+| File | `looklikeoutlook-3.18.0.xpi` |
+| Source code | Yes: `looklikeoutlook-3.18.0-source.zip`. Scripts write the icons, the emoji names and part of the translations |
 
 ## Describe the add-on
 
@@ -124,12 +124,13 @@ Removal. When you remove the add-on, Thunderbird's own look and settings return.
 Questions: use the support website shown on this page.
 ```
 
-**Release notes for 3.17.2**
+**Release notes for 3.18.0**
 
 ```
 First version in the Thunderbird add-ons catalogue, for Thunderbird 162 and 163.
 
 If you installed an earlier version from a file:
+- Undo send: the compose window disappears as soon as you click Send, and a small box at the bottom right of the main window counts down. Undo brings the message back as it was.
 - The Colors panel now keeps the colors you see when you click OK, even if Thunderbird was set to the other mode, light or dark.
 - The panel offers Light, Dark or Automatic (like your computer). It is the same setting as in Add-ons and Themes.
 - Save your open drafts before you update, then restart Thunderbird.
@@ -169,7 +170,7 @@ POINTS YOU MAY WANT TO CHECK
 - innerHTML: only read, to detect a change (api/police.js) and to save a signature (api/signature.js). Never assigned. A signature is inserted through nsIParserUtils.parseFragment, which removes scripts and forms. A mention is built with DOM methods, then inserted in the editor with the insertHTML command so that it can be undone. DOMParser: used once, to give a size to an SVG picture that the user inserts (api/images.js); the picture is then turned into a PNG.
 - nsIProcess: used once, in habillerContacts (api/outlook.js), on macOS only. When the user clicks "Edit in Contacts" on a card of the system address book, or double-clicks it, /usr/bin/open receives an addressbook:// link with the card's identifier.
 - Search: I know the guide prefers browser.messages.query() to an Experiment that uses Gloda. Most criteria (sender, recipients, date, size, tags, flags, folder) are tested on the message headers, because they can be combined with AND, OR, NOT and parentheses, and the results open in Thunderbird's own message list. Gloda is used for one thing only, in lireIndex (api/recherche.js): one SELECT that finds the words typed in message text or attachment names. I can move that lookup to messages.query() if you prefer.
-- Undo send: CompleteGenericSendMessage in the compose window is wrapped. It waits for the chosen delay, then calls Thunderbird's own function, or stops if the user cancels or closes the window. The add-on never sends anything itself.
+- Undo send: CompleteGenericSendMessage in the compose window is wrapped. It hides the compose window (nsIBaseWindow.visibility), shows a small box in the main window, waits for the chosen delay, then calls Thunderbird's own function, or stops if the user cancels or quits. The window is never closed by the add-on, and it is shown again on cancel, on quit, when Thunderbird opens a dialog for it, and when sending fails. The add-on never sends anything itself.
 - Blocked senders: one filter per account, created with Thunderbird's filter API after a confirmation, visible in Message Filters.
 - Files: the add-on writes one file, looklikeoutlook-signatures.json, in the profile.
 - Welcome page: a dialog in the main window, shown once after the first installation. It makes no network request.
@@ -190,12 +191,12 @@ HOW TO TEST (about 5 minutes, any profile with one mail account)
 7. Click an event in the calendar: its card opens.
 8. Open the Tasks tab, type a task in "Add a task" and press Enter. Edit it in the pane on the right.
 9. In the ribbon, Quick Steps > New Quick Step: choose a category and a folder, save, then click it with a message selected.
-10. Write a message to yourself and click Send: a bar counts down for 10 seconds. "Undo send" returns to the message.
+10. Write a message to yourself and click Send: the window disappears and a small box at the bottom right of the main window counts down for 10 seconds. "Undo" brings the message back.
 11. In the ribbon, View > Colors: pick Sand, then Dark and Dracula. The window changes at once. Cancel puts everything back; OK keeps what you see.
 12. Disable the add-on: Thunderbird's own interface returns.
 
 AUTOMATIC TEST
-essais/systeme.py runs 44 checks in a throwaway profile, with a small mail server on the local machine. 3.17.2 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
+essais/systeme.py runs 46 checks in a throwaway profile, with a small mail server on the local machine. 3.18.0 passes all of them on macOS with Thunderbird 162.0 and 163.0b4, and on Windows and Linux with 162.0.
 
 VALIDATOR MESSAGES
 "strict_max_version" is set on purpose: this is an Experiment, so each new Thunderbird version is tested before it is allowed.
@@ -210,7 +211,7 @@ These are added on the add-on's own page, after the upload.
 
 **Icon:** [`icon-512.png`](icon-512.png), 512 × 512. It is the add-on's own `icons/logo.svg`, drawn for this project.
 
-**Screenshots:** ten PNG files of 2400 × 1800, in [`docs/screenshots`](../screenshots), made by `outils/captures.py`. Names, messages and availability are invented. Add them in this order, and paste each description into the caption field.
+**Screenshots:** eleven PNG files of 2400 × 1800, in [`docs/screenshots`](../screenshots), made by `outils/captures.py`. Names, messages and availability are invented. Add them in this order, and paste each description into the caption field.
 
 1. `01-mail.png`
 
@@ -270,6 +271,12 @@ These are added on the add-on's own page, after the upload.
 
     ```
     A message opened in its own window, with its own ribbon to reply, file, categorize, print or zoom.
+    ```
+
+11. `11-undo-send.png`
+
+    ```
+    Undo send: after you click Send, a small box counts down at the bottom right. Undo brings the message back as it was.
     ```
 
 ## French version
@@ -365,6 +372,7 @@ Questions : utilisez le site d’assistance indiqué sur cette page.
 Première version dans le catalogue de Thunderbird, pour Thunderbird 162 et 163.
 
 Si vous aviez installé une version précédente depuis un fichier :
+- Annuler l’envoi : la fenêtre de rédaction disparaît dès le clic sur Envoyer, et une petite case en bas à droite de la fenêtre principale fait le décompte. Annuler fait revenir le message tel quel.
 - Le panneau Couleurs garde maintenant les couleurs affichées quand vous cliquez sur OK, même si Thunderbird était réglé sur l’autre mode, clair ou sombre.
 - Le panneau propose En clair, En sombre ou Automatique (comme l’ordinateur). C’est le même réglage que dans Modules complémentaires et thèmes.
 - Enregistrez vos brouillons ouverts avant la mise à jour, puis redémarrez Thunderbird.
@@ -430,4 +438,10 @@ Si vous aviez installé une version précédente depuis un fichier :
 
     ```
     Un message ouvert dans sa propre fenêtre, avec son ruban pour répondre, classer, ajouter une catégorie, imprimer ou zoomer.
+    ```
+
+11. `11-undo-send.png`
+
+    ```
+    Annuler l’envoi : après le clic sur Envoyer, une petite case fait le décompte en bas à droite. Annuler fait revenir le message tel quel.
     ```

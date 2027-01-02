@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.17.2, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.18.0, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -88,7 +88,7 @@ Tout peut aussi se taper directement, puis Entrée. Sans critère, un mot est ch
 ### Rédaction
 
 - Ruban complet, bouton Envoyer à gauche de l'expéditeur, pièces jointes au-dessus du texte, croix dans chaque destinataire.
-- **Annuler l'envoi :** le message attend 10 secondes dans sa fenêtre, verrouillée. « Annuler l'envoi », Échap ou la fermeture de la fenêtre l'arrêtent ; « Envoyer maintenant » n'attend pas. Rien ne part avant la fin du délai. « Envoyer plus tard » n'est pas retardé.
+- **Annuler l'envoi :** la fenêtre de rédaction disparaît et une petite case, en bas à droite de la fenêtre principale, compte 10 secondes. « Annuler » ou Échap ramène le message tel quel ; la flèche d'envoi n'attend pas. Plusieurs envois s'empilent. La fenêtre est cachée, pas fermée : elle revient si l'envoi échoue, si Thunderbird pose une question ou si on le quitte. Si la fenêtre principale est fermée ou réduite, ou si la rédaction est en plein écran, elle reste ouverte et la case s'affiche dans son coin. Rien ne part avant la fin du délai. « Envoyer plus tard » n'est pas retardé.
 - **Mentions :** `@` et le début d'un nom proposent des contacts. Entrée ou Tab insère un lien `mailto:` et ajoute la personne dans À, sauf si elle est déjà destinataire. Un `@` à l'intérieur d'une adresse ne fait rien.
 - **Signature :** le bouton liste les signatures des comptes et celles enregistrées, « Sans signature » et l'enregistrement du texte choisi. Le remplacement est une seule étape d'annulation.
 - Fenêtres **Police** (police, style, taille, couleurs, soulignement, effets, espacement) et **Paragraphe** (alignement, retraits, espacement, interligne), ouvertes par la petite flèche en bas de leur groupe. Chaque réglage se voit aussitôt dans le message. OK, ou un clic en dehors de la fenêtre, le garde en une seule étape d'annulation ; Annuler ou Échap remet tout comme avant.
@@ -284,7 +284,7 @@ Les classes et identifiants ajoutés aux pages commencent par `ol-`. Le contrôl
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-Il crée un profil jetable hors ligne, avec des messages et des agendas inventés, et un petit serveur d'envoi sur l'ordinateur lui-même, qui montre ce qui est vraiment parti. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 43 contrôles :
+Il crée un profil jetable hors ligne, avec des messages et des agendas inventés, et un petit serveur d'envoi sur l'ordinateur lui-même, qui montre ce qui est vraiment parti. `SANS_ECRAN=1` cache la fenêtre. Un quatrième argument fixe l'échelle de l'affichage, par exemple `1.5`. `PORT=…` permet d'en lancer deux à la fois. Il fait 46 contrôles :
 
 1. installation ;
 2. boîte de réception, aucun texte rogné ;
@@ -329,7 +329,9 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 41. fond blanc en rédaction, en mode sombre, message inchangé ;
 42. désactivation sans trace, puis réactivation ;
 43. aucune erreur de l'extension dans la console ;
-44. couleurs : même mode que Thunderbird.
+44. couleurs : même mode que Thunderbird ;
+45. envoi raté : la fenêtre de rédaction revient ;
+46. quitter pendant l'attente : le message revient, rien ne part.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 
@@ -339,6 +341,8 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.18.0 | 46 sur 46 |
+| macOS | 163.0b4 (bêta) | 3.18.0 | 46 sur 46 |
 | macOS | 162.0 | 3.17.2 | 44 sur 44 |
 | macOS | 163.0b4 (bêta) | 3.17.2 | 44 sur 44 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.17.2 | 44 sur 44 |
@@ -421,7 +425,7 @@ D'autres essais ont été faits à la main ou par des scripts ponctuels, avec de
 - L'Assistant Planification dépend de ce que le serveur d'agenda partage.
 - Sur Mac, les contacts du système se lisent mais ne se modifient pas dans Thunderbird.
 - Volet de lecture en bas sur un petit écran : la liste devient courte.
-- L'envoi ne s'annule que tant que la fenêtre de rédaction est ouverte : ensuite, le message est parti.
+- L'envoi ne s'annule que pendant le décompte : ensuite, le message est parti.
 - Un expéditeur bloqué est reconnu à son adresse. Avec un compte IMAP, le filtre agit quand Thunderbird est ouvert.
 - Une conversation dépliée dans la liste va du plus ancien au plus récent.
 - Gardent l'aspect de Thunderbird : la fenêtre d'une tâche, le choix d'un agenda, la création d'une liste de contacts.

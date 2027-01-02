@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.17.2, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.18.0, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -90,7 +90,7 @@ Everything can also be typed directly, then Enter. Without a criterion, a word i
 ### Writing
 
 - Full ribbon, Send button to the left of the sender, attachments above the text, a cross in each recipient.
-- **Undo send:** the message waits in its window, locked, for 10 seconds. "Undo send", Esc or closing the window cancels; "Send now" skips the wait. Nothing leaves before the end of the delay. "Send Later" is not delayed.
+- **Undo send:** the compose window disappears and a small box at the bottom right of the main window counts down 10 seconds. "Undo" or Esc brings the message back as it was; the send arrow skips the wait. Several messages stack up. The window is hidden, not closed: it comes back if sending fails, if Thunderbird asks a question or if you quit. If the main window is closed or minimized, or if the compose window is in full screen, it stays open and shows the box in its corner. Nothing leaves before the end of the delay. "Send Later" is not delayed.
 - **Mentions:** `@` and the start of a name propose contacts. Enter or Tab inserts a `mailto:` link and adds the person to To, unless already a recipient. An `@` inside an address does nothing.
 - **Signature:** the button lists the signatures of the accounts and the saved ones, "No signature", and "Save selection as signature". Replacing a signature is a single undo step.
 - **Font** window (font, style, size, colours, underline, effects, spacing) and **Paragraph** window (alignment, indentation, spacing, line spacing), opened with the small arrow at the bottom of their group. Each change shows in the message at once. OK, or a click outside the window, keeps it as a single undo step; Cancel or Esc puts everything back.
@@ -286,7 +286,7 @@ The classes and identifiers added to the pages start with `ol-`. The "disabling 
 python3 essais/systeme.py <thunderbird> looklikeoutlook.xpi photos
 ```
 
-It creates a throwaway offline profile with invented messages and calendars, and a small mail server on the computer itself, which shows what was really sent. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 43 checks:
+It creates a throwaway offline profile with invented messages and calendars, and a small mail server on the computer itself, which shows what was really sent. `SANS_ECRAN=1` hides the window. A fourth argument sets the display scale, for example `1.5`. `PORT=…` lets two of them run at once. It makes 46 checks:
 
 1. installation;
 2. inbox, no text cut off;
@@ -331,7 +331,9 @@ It creates a throwaway offline profile with invented messages and calendars, and
 41. white page while writing in dark mode, message unchanged;
 42. disabling leaves no trace, then enabling again;
 43. no error from the add-on in the console;
-44. colours: same mode as Thunderbird.
+44. colours: same mode as Thunderbird;
+45. failed send: the compose window comes back;
+46. quitting during the countdown: the message comes back, nothing leaves.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`. So do the colours: `node essais/contraste.js` checks that every text of every theme has a contrast of at least 4.5, and that the Outlook colours of `palettes.js` match `outlook.css`.
 
@@ -341,6 +343,8 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.18.0 | 46 of 46 |
+| macOS | 163.0b4 (beta) | 3.18.0 | 46 of 46 |
 | macOS | 162.0 | 3.17.2 | 44 of 44 |
 | macOS | 163.0b4 (beta) | 3.17.2 | 44 of 44 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.17.2 | 44 of 44 |
@@ -423,7 +427,7 @@ Other tests were made by hand or with one-off scripts, using invented accounts a
 - The Scheduling Assistant depends on what the calendar server shares.
 - On a Mac, system contacts can be read but not changed in Thunderbird.
 - With the reading pane at the bottom of a small screen, the list becomes short.
-- Undo send works only while the compose window is open: afterwards, the message is gone.
+- Undo send works only during the countdown: afterwards, the message is gone.
 - A blocked sender is recognised by address. With an IMAP account, the filter runs when Thunderbird is open.
 - A conversation expanded in the list goes from oldest to newest.
 - These keep Thunderbird's look: the window of a task, the choice of a calendar, the creation of a contact list.

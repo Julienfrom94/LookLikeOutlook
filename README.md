@@ -22,6 +22,10 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 |---|---|
 | ![Compose window](docs/screenshots/04-compose.png) | ![Invitation](docs/screenshots/09-invitation.png) |
 
+| Undo send, at the bottom right |
+|---|
+| ![Undo send](docs/screenshots/11-undo-send.png) |
+
 ## What it changes
 
 **Mail**
@@ -32,7 +36,7 @@ Makes Thunderbird look and work like modern Outlook, in light and dark mode.
 - Search with criteria: `from:`, `to:`, `cc:`, `date:`, `is:unread`… combined with AND, OR and NOT. Click the box to pick dates, people, unread or attachments instead of typing. The "?" next to it lists every criterion.
 
 **Writing**
-- Undo send: 10 seconds to change your mind after you click Send.
+- Undo send: 10 seconds to change your mind after you click Send. The message waits in a small box at the bottom right.
 - Type `@` and a name to add someone to the recipients, and pick your signature from the ribbon.
 - A full ribbon, font and paragraph windows, emoji search, and attachments above the text.
 - Picture tools: borders, shadows, cropping, rotation and resizing.

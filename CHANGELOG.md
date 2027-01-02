@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.18.0 (2027-01-02)
+
+**Improved**
+- Undo send: the compose window now disappears as soon as you click Send. A small box at the bottom right of the main window counts down, with the subject of the message, Undo, and a button to send right away. Undo brings the message back as it was. Several messages can wait at once.
+- The compose window comes back on its own if the message could not be sent, if Thunderbird has a question, or if you quit during the countdown. If the main window is closed or minimized, the compose window stays open and shows the box in its corner.
+
 ## 3.17.2 (2027-01-02)
 
 **Fixed**

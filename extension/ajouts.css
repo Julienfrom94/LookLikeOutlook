@@ -1,19 +1,26 @@
 /* LookLikeOutlook : annuler l'envoi, actions rapides, page d'accueil, mentions, touches du ruban, rappels. */
 
 /* ---------- Annuler l'envoi ---------- */
-#ol-envoi-attente {
-  position: absolute; z-index: 6; inset-block-end: 20px; inset-inline: 0; display: flex; align-items: center; gap: 8px; box-sizing: border-box; inline-size: max-content; max-inline-size: calc(100% - 24px); margin-inline: auto; padding: 10px 12px 12px 16px; overflow: hidden;
-  border: 1px solid var(--ol-trait); border-radius: 8px; background: var(--ol-papier); color: var(--ol-encre); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), var(--ol-ombre);
+#ol-envois { position: fixed; z-index: 90; inset-block-end: 40px; inset-inline-end: 20px; display: flex; flex-direction: column; gap: 8px; inline-size: max-content; min-inline-size: 290px; max-inline-size: calc(100% - 40px); }
+.ol-attente {
+  position: relative; display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 10px 10px 12px 14px; overflow: hidden; animation: ol-attente-entree 160ms ease-out;
+  border: 1px solid var(--ol-trait); border-radius: 8px; background: var(--ol-papier); color: var(--ol-encre); font: message-box; font-size: inherit; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), var(--ol-ombre);
 }
-#ol-envoi-attente .ol-envoi-compte { margin-inline-end: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
-#ol-envoi-attente button { appearance: none; min-block-size: 30px; margin: 0; padding: 4px 14px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
-#ol-envoi-attente button:hover { background: var(--ol-survol); }
-#ol-envoi-attente .ol-envoi-annuler { border-color: var(--ol-bouton); background: var(--ol-bouton); color: var(--ol-sur-bouton); font-weight: 600; }
-#ol-envoi-attente .ol-envoi-annuler:hover { background: var(--ol-bouton-fonce); }
-#ol-envoi-attente button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
-#ol-envoi-attente .ol-envoi-jauge { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 3px; background: var(--ol-bleu); transition: inline-size 200ms linear; }
+@keyframes ol-attente-entree { from { opacity: 0; translate: 0 8px; } }
+.ol-attente .ol-envoi-textes { display: flex; flex: 1; flex-direction: column; min-inline-size: 0; }
+.ol-attente .ol-envoi-textes > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-attente .ol-envoi-compte { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ol-attente .ol-envoi-objet { inline-size: 0; min-inline-size: 100%; color: var(--ol-gris); }
+.ol-attente button { appearance: none; flex: none; min-inline-size: 0; min-block-size: 30px; margin: 0; padding: 4px 12px; border: 1px solid var(--ol-bord); border-radius: 4px; background: var(--ol-papier); color: var(--ol-encre); font: inherit; }
+.ol-attente button:hover { background-color: var(--ol-survol); }
+.ol-attente .ol-envoi-annuler { border-color: var(--ol-bouton); background: var(--ol-bouton); color: var(--ol-sur-bouton); font-weight: 600; }
+.ol-attente .ol-envoi-annuler:hover { background: var(--ol-bouton-fonce); }
+.ol-attente .ol-envoi-partir { inline-size: 30px; padding: 0; border-color: transparent; background: url("resource://modern-ribbon/icons/send_20_regular.svg") center / 18px no-repeat; -moz-context-properties: stroke; stroke: var(--ol-icone); }
+.ol-attente button:focus-visible { outline: 2px solid var(--ol-bleu); outline-offset: 2px; }
+.ol-attente .ol-envoi-jauge { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 3px; background: var(--ol-bleu); transition: inline-size 200ms linear; }
 @media (prefers-reduced-motion: reduce) {
-  #ol-envoi-attente .ol-envoi-jauge { transition: none; }
+  .ol-attente { animation: none; }
+  .ol-attente .ol-envoi-jauge { transition: none; }
 }
 
 /* ---------- Fenêtres : actions rapides, accueil ---------- */

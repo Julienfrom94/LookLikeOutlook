@@ -366,12 +366,25 @@ time.sleep(2)
 r = m.js(C + """e.selection.collapse(b,0);let M=await signature();o.push([...M.children].filter(x=>!x.hidden).map(x=>x.getAttribute('label')??'-').join('/'));const s=()=>[...b.querySelectorAll('.moz-signature')].map(x=>x.textContent).join();o.push(s());M.children[0].doCommand();M.hidePopup();await z(100);o.push(s());e.undo(1);o.push(s());e.redo(1);
   M=await signature();[...M.children].find(x=>/^No sig/.test(x.getAttribute('label'))).doCommand();M.hidePopup();await z(100);o.push(s());return o.join('|')""")
 controle("rédaction : choisir et enregistrer une signature", r == "Short/-/Test User <me@example.test>/-/No signature/-/Save selection as signature…/Delete a signature|Test User|@Camille Laurent|Test User|", r)
-r = m.js(C + """const s=D.getElementById('msgSubject');s.value='Undo me';s.dispatchEvent(new c.Event('input'));await z(300);D.querySelector('.ol-envoyer').click();await attendre(()=>D.getElementById('ol-envoi-attente'));await z(400);o.push(c.gWindowLocked,D.activeElement.className);return o.join()""")
-photo(m, "4d-envoi", "messengercompose.xhtml")
-r += m.js(C + "await touche('Escape',27);await z(4000);return ','+[!!D.getElementById('ol-envoi-attente'),c.gWindowLocked,c.closed].join()")
-controle("annuler l'envoi : rien ne part", r == "true,ol-envoi-annuler,false,false,false" and not recus, [r, len(recus)])
-r = m.js(C + "const t=Date.now();D.querySelector('.ol-envoyer').click();await attendre(()=>c.closed);return Date.now()-t")
-controle("envoi après le délai", isinstance(r, int) and r >= 2900 and len(recus) == 1 and "Subject: Undo me" in recus[0], [r, len(recus)])
+# Thunderbird ne sait pas dire de façon fiable qu'une fenêtre est cachée : on lit la marque posée par l'extension.
+ENVOI = C + """const visible=f=>!f.document.documentElement.hasAttribute('ol-cachee'),cases=(f=w)=>[...f.document.querySelectorAll('.ol-attente')],envoyer=async()=>{D.querySelector('.ol-envoyer').click();await attendre(()=>cases().length);await z(400)};"""
+r = m.js(ENVOI + """const s=D.getElementById('msgSubject');s.value='Undo me';s.dispatchEvent(new c.Event('input'));await z(300);await envoyer();const q=cases()[0].getBoundingClientRect();
+  o.push(visible(c),c.gWindowLocked,w.document.activeElement.className,q.right>w.innerWidth-30&&q.bottom>w.innerHeight-60&&q.width<=320&&q.height<70);return o.join()""")
+photo(m, "4d-envoi", "messenger.xhtml")
+r += m.js(ENVOI + "await touche('Escape',27,w);await z(4000);return ','+[cases().length,visible(c),c.gWindowLocked,c.closed].join()")
+controle("annuler l'envoi : la fenêtre revient, rien ne part", r == "false,true,ol-envoi-annuler,true,0,true,false,false" and not recus, [r, len(recus)])
+# Un serveur injoignable : la fenêtre doit revenir, et l'erreur s'afficher devant elle.
+m.js(ENVOI + REPONDRE + "const S='mail.smtpserver.smtp1.port';w.olPort=Services.prefs.getIntPref(S);Services.prefs.setIntPref(S,1);await envoyer();repondre()")
+time.sleep(7)
+r = m.js(ENVOI + "Services.prefs.setIntPref('mail.smtpserver.smtp1.port',w.olPort);return [visible(c),c.gWindowLocked,c.closed,cases().length].join()")
+controle("envoi raté : la fenêtre revient", r == "true,false,false,0" and not recus, [r, len(recus)])
+# Quitter pendant l'attente : Thunderbird demande quoi faire du message. On répond « Annuler », il reste ouvert.
+m.js(ENVOI + REPONDRE.replace("'accept'", "'cancel'") + "await envoyer();repondre();w.setTimeout(()=>{const k=Cc['@mozilla.org/supports-PRBool;1'].createInstance(Ci.nsISupportsPRBool);Services.obs.notifyObservers(k,'quit-application-requested');w.olVeto=k.data},0)")
+time.sleep(5)
+r = m.js(ENVOI + "return [w.olVeto,visible(c),c.gWindowLocked,c.closed,cases().length].join()")
+controle("quitter pendant l'attente : le message revient, rien ne part", r == "true,true,false,false,0" and not recus, [r, len(recus)])
+r = m.js(ENVOI + "const t=Date.now();let vue=0;await envoyer();await attendre(()=>{if(c.closed)return true;vue+=visible(c)});return [Date.now()-t>=2900,vue].join()")
+controle("envoi après le délai, fenêtre cachée jusqu'au bout", r == "true,0" and len(recus) == 1 and "Subject: Undo me" in recus[0], [r, len(recus)])
 
 # Message sans objet, touches du ruban, action rapide, expéditeur bloqué.
 LISTE = """const A=tm.currentAbout3Pane,D=w.document,R=A.MailServices.accounts.defaultAccount.incomingServer.rootFolder,I=R.getChildNamed('Inbox'),o=[];const choisir=async n=>{for(let i=0;i<A.gDBView.rowCount;i++)if(A.gDBView.getMsgHdrAt(i).mime2DecodedAuthor.includes(n))A.threadTree.selectedIndex=i;await z(1200)};
