@@ -1972,5 +1972,11 @@
   },
   "linksNever": {
     "message": "Dejar de crear vínculos automáticamente"
+  },
+  "optFolderDensity": {
+    "message": "Densidad del panel de carpetas"
+  },
+  "sameDensity": {
+    "message": "Igual que el resto"
   }
 }

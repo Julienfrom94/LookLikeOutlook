@@ -6,7 +6,7 @@ p { max-width: 60ch; opacity: 0.75; }
 p + h1 { margin-top: 20px; }
 label:has(select) { align-items: center; }
 #accueil { margin-block-start: 20px; }
-label + h1 { margin-block-start: 28px; }
+label + h1, .choix + h1 { margin-block-start: 28px; }
 #onglets { display: flex; gap: 4px; margin-block-end: 16px; border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 [role="tab"] { appearance: none; margin: 0 0 -1px; padding: 7px 14px; border: 0; border-block-end: 3px solid transparent; background: none; color: inherit; font: inherit; }
 [role="tab"]:hover { background: color-mix(in srgb, currentColor 8%, transparent); }

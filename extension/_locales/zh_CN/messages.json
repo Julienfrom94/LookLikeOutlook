@@ -1972,5 +1972,11 @@
   },
   "linksNever": {
     "message": "不再自动创建链接"
+  },
+  "optFolderDensity": {
+    "message": "文件夹窗格密度"
+  },
+  "sameDensity": {
+    "message": "与其他部分相同"
   }
 }

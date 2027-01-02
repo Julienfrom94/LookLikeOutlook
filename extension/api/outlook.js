@@ -1840,6 +1840,7 @@ const REGLAGES = {
       delai: charge.delaiEnvoi(),
       ruban: Services.prefs.getStringPref(charge.PREF_RUBAN, "classique"),
       densite: Services.prefs.getIntPref("mail.uidensity", 1),
+      densiteDossiers: charge.lireDensiteDossiers(),
     };
   },
   ecrire(nom, valeur) {
@@ -1853,6 +1854,10 @@ const REGLAGES = {
     }
     if (nom == "densite") {
       Services.prefs.setIntPref("mail.uidensity", Math.min(2, Number(valeur) || 0));
+      return;
+    }
+    if (nom == "densiteDossiers") {
+      charge.ecrireDensiteDossiers(valeur);
       return;
     }
     Services.prefs.setBoolPref(nom == "touches" ? charge.PREF_TOUCHES : this.cases()[nom], !!valeur);
@@ -2214,7 +2219,7 @@ var modernRibbon = class extends ExtensionCommon.ExtensionAPI {
       () => this.aRemettre && this.remettre(),
       () => this.aRemettre && [...this.fenetres.keys()].filter(w => w.document.documentURI == DOC_PRINCIPAL).forEach(charge.rouvrirVolets),
       () => this.aRemettre && ["agendaVolets", "agendaAllege", "tachesAllege"].forEach(n => Services.prefs.clearUserPref(`extensions.modernribbon.${n}`)),
-      () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION, charge.PREF_RECENTES, charge.PREF_ACCUEIL].forEach(n => Services.prefs.clearUserPref(n)),
+      () => this.retrait && [PREF_EMOJI, PREF_COMPACT, charge.PREF_RUBAN, charge.PREF_ONGLETS_SEULS, charge.PREF_RUBAN_REUNION, charge.PREF_RECENTES, charge.PREF_ACCUEIL, charge.PREF_DENSITE_DOSSIERS].forEach(n => Services.prefs.clearUserPref(n)),
       () => this.fenetres.clear(),
       () => this.enleverTheme(),
       () => clearTimeout(this.attenteFonds),

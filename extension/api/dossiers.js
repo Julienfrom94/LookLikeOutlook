@@ -10,6 +10,10 @@
 
 var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
 
+var PREF_DENSITE_DOSSIERS = "extensions.modernribbon.densiteDossiers"; // 0 compact, 1 confortable, 2 spacieux ; absent : comme le reste
+var lireDensiteDossiers = () => Services.prefs.getIntPref(PREF_DENSITE_DOSSIERS, -1);
+var ecrireDensiteDossiers = valeur => ([0, 1, 2].includes(valeur) ? Services.prefs.setIntPref(PREF_DENSITE_DOSSIERS, valeur) : Services.prefs.clearUserPref(PREF_DENSITE_DOSSIERS));
+
 var SECTIONS = ["favorite", "smart", "all"]; // de haut en bas
 const TITRES = { favorite: "favorites", smart: "allAccounts" };
 const COULEURS_COMPTES = ["#0f6cbd", "#ca5010", "#107c41", "#8764b8", "#c239b3", "#038387", "#986f0b", "#d13438"];
@@ -223,6 +227,20 @@ function habillerDossiers(win, t, { annuler, envelopper }) {
       trait.remove();
     });
   }
+
+  // 6. La densité du volet : la sienne, sinon celle de Thunderbird. Les hauteurs sont dans outlook.css.
+  const PREFS_DENSITE = [PREF_DENSITE_DOSSIERS, "mail.uidensity"];
+  const poserDensite = () => {
+    const sienne = lireDensiteDossiers();
+    const densite = sienne == -1 ? Services.prefs.getIntPref("mail.uidensity", 1) : sienne;
+    doc.documentElement.setAttribute("ol-dossiers", ["compact", "normal", "touch"][densite] ?? "normal");
+  };
+  PREFS_DENSITE.forEach(p => Services.prefs.addObserver(p, poserDensite));
+  annuler.push(() => {
+    PREFS_DENSITE.forEach(p => Services.prefs.removeObserver(p, poserDensite));
+    doc.documentElement.removeAttribute("ol-dossiers");
+  });
+  poserDensite();
 
   nommer();
   renommer();

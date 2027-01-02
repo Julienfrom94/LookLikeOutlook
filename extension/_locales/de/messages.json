@@ -1972,5 +1972,11 @@
   },
   "linksNever": {
     "message": "Links nicht mehr automatisch erstellen"
+  },
+  "optFolderDensity": {
+    "message": "Dichte des Ordnerbereichs"
+  },
+  "sameDensity": {
+    "message": "Wie der Rest"
   }
 }

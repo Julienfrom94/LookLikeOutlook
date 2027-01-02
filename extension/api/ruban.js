@@ -453,12 +453,20 @@ function creerRuban(win, t, { annuler, menus }) {
           const coupe = liste().paneLayout.folderPaneSplitter;
           const ouvert = !coupe.isCollapsed;
           const actifs = liste().folderPane.activeModes;
+          const titreDensite = element(t("density"));
+          titreDensite.className = "ol-menu-titre";
+          titreDensite.setAttribute("disabled", "true");
           return [
             ...lignesRadio([[t("paneNormal"), ouvert, () => coupe.expand()], [t("paneOff"), !ouvert, () => coupe.collapse()]]),
             doc.createXULElement("menuseparator"),
             // La dernière partie affichée ne se cache pas : le volet serait vide.
             ...lignesRadio([["favorites", "favorite"], ["allAccounts", "smart"], ["eachAccount", "all"]].map(([cle, mode]) => [
               t(cle), actifs.includes(mode), () => basculerSection(liste(), mode), !ouvert || (actifs.length == 1 && actifs[0] == mode),
+            ])),
+            doc.createXULElement("menuseparator"),
+            titreDensite,
+            ...lignesRadio([["sameDensity", -1], ["roomy", 2], ["cozy", 1], ["compact", 0]].map(([cle, valeur]) => [
+              t(cle), lireDensiteDossiers() == valeur, () => ecrireDensiteDossiers(valeur), !ouvert,
             ])),
           ];
         }) }),

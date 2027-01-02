@@ -1972,5 +1972,11 @@
   },
   "linksNever": {
     "message": "Больше не создавать ссылки автоматически"
+  },
+  "optFolderDensity": {
+    "message": "Плотность области папок"
+  },
+  "sameDensity": {
+    "message": "Как и всё остальное"
   }
 }

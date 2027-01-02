@@ -1972,5 +1972,11 @@
   },
   "linksNever": {
     "message": "Ne plus créer de liens automatiquement"
+  },
+  "optFolderDensity": {
+    "message": "Densité du volet Dossiers"
+  },
+  "sameDensity": {
+    "message": "Comme le reste"
   }
 }

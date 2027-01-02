@@ -210,8 +210,9 @@ PAGE = """const P=Services.prefs,d=w.document,trouver=r=>{for(const e of r.query
 r = m.js(PAGE + """const o=[],dire=()=>agir("sendAsyncMessage('llo',[...d.querySelectorAll('[role=tabpanel]')].map(x=>x.id+!x.hidden).join())");tm.openTab('contentTab',{url:'about:addons'});const W=tm.currentTabInfo.browser.contentWindow;await attendre(()=>W.loadView);await z(800);
   await W.loadView('addons://detail/'+encodeURIComponent('%s')+'/preferences');await attendre(()=>page()?.currentURI?.spec.endsWith('options.html'));await z(1200);page().messageManager.addMessageListener('llo',x=>o.push(x.data));
   await dire();await agir("d.querySelector('[name=ruban][value=simplifie]').click();d.querySelectorAll('[name=densite]')[2].click()");o.push(P.getStringPref('extensions.modernribbon.ruban'),P.getIntPref('mail.uidensity'));
-  await agir("d.querySelector('[name=ruban][value=classique]').click();d.querySelectorAll('[name=densite]')[1].click();d.getElementById('o-messages').click()");o.push(P.getStringPref('extensions.modernribbon.ruban'),P.getIntPref('mail.uidensity'));await dire();return o.join('|')""" % ID)
-controle("page de l'extension : onglets, ruban, densité", r == "apparencetrue,messagesfalse|simplifie|0|classique|1|apparencefalse,messagestrue", r)
+  await agir("d.querySelector('[name=ruban][value=classique]').click();d.querySelectorAll('[name=densite]')[1].click();d.getElementById('o-messages').click()");o.push(P.getStringPref('extensions.modernribbon.ruban'),P.getIntPref('mail.uidensity'));await dire();
+  for(const i of [3,0]){await agir("d.querySelectorAll('[name=densiteDossiers]')["+i+"].click()");o.push(P.getIntPref('extensions.modernribbon.densiteDossiers',-1))}o.push(P.getIntPref('mail.uidensity'));return o.join('|')""" % ID)
+controle("page de l'extension : onglets, ruban, densité", r == "apparencetrue,messagesfalse|simplifie|0|classique|1|apparencefalse,messagestrue|0|-1|1", r)
 r = m.js(PAGE + """await agir("d.getElementById('couleurs').click()");const D=await attendre(()=>d.getElementById('ol-couleurs')),o=[tm.tabInfo.indexOf(tm.currentTabInfo),D.open];D.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await z(500);P.clearUserPref('extensions.modernribbon.aideCouleurs');
   while(tm.tabInfo.length>1)tm.closeTab(tm.tabInfo.at(-1));await z(500);return o.join('|')""")
 controle("page de l'extension : Couleurs s'ouvre sur le courrier", r == "0|true", r)
@@ -359,6 +360,13 @@ r = m.js("""tm.switchToTab(0);const A=tm.currentAbout3Pane,F=A.folderPane,o=[F.a
   const k=w.document.getElementById('menu_smartFolders');k.toggleAttribute('checked',true);w.PanelUI.folderViewMenuOnCommand({target:k});await z(900);o.push(F.activeModes.join('+'));
   const ote=async m=>{F._modes[m].container.querySelector('.mode-button').click();await z(500);A.document.getElementById('ol-masquer-partie').doCommand();F.folderPaneModeContext.hidePopup();await z(700);o.push(F.activeModes.join('+'))};await ote('smart');await ote('favorite');F.activeModes=['favorite','all'];await z(500);return o.join()""")
 controle("volet des dossiers : favoris, tous les comptes", r == "favorite+all,1,favorite+smart+all,0,favorite+all,true,favorite+smart+all,favorite+all,all", r)
+# Densité du volet : la sienne, ou celle du reste. La liste des messages ne bouge pas.
+r = m.js("""const A=tm.currentAbout3Pane,P=Services.prefs,o=[],dire=()=>o.push(A.document.querySelector('#folderTree li[data-mode=all] .container').getBoundingClientRect().height+'/'+A.document.documentElement.getAttribute('uidensity'));
+  const menu=async n=>{w.document.querySelector('[data-nom=folderPane]').click();await z(400);const k=w.document.getElementById('ol-menu-bouton');if(n)k.children[n].doCommand();else o.push([...k.children].slice(7).map(x=>x.getAttribute('label')+(x.hasAttribute('checked')?'*':'')).join('+'));k.hidePopup();await z(500)};
+  dire();await menu(11);dire();await menu();P.setIntPref('mail.uidensity',2);await z(500);dire();await menu(8);dire();P.setIntPref('mail.uidensity',0);await z(500);dire();await menu(9);dire();P.setIntPref('mail.uidensity',1);await menu(11);return o.join()""")
+photo(m, "1g-dossiers-compacts", "messenger.xhtml")
+r += m.js("Services.prefs.clearUserPref('extensions.modernribbon.densiteDossiers');await z(400);return ','+tm.currentAbout3Pane.document.querySelector('#folderTree li[data-mode=all] .container').getBoundingClientRect().height")
+controle("volet des dossiers : sa propre densité", r == "30/normal,26/normal,Density+Same as the rest+Roomy+Cozy+Compact*,26/touch,42/touch,26/compact,42/compact,30", r)
 
 r = m.js("""tm.switchToTab(0);const o=[];const P=Services.prefs;for(const n of [1,64,0]){P.setIntPref('mailnews.default_view_flags',n);await z(700);o.push(P.getStringPref('extensions.modernribbon.conversations','').split(':')[0])}P.clearUserPref('mailnews.default_view_flags');await z(400);return o.join()""")
 controle("regroupement accordé au réglage de Thunderbird", len(set(str(r).split(","))) == 3, r)

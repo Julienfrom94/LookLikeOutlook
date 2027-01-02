@@ -1972,5 +1972,11 @@
   },
   "linksNever": {
     "message": "Stop automatically creating links"
+  },
+  "optFolderDensity": {
+    "message": "Folder pane density"
+  },
+  "sameDensity": {
+    "message": "Same as the rest"
   }
 }

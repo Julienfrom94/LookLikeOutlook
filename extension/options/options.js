@@ -14,7 +14,7 @@ browser.modernRibbon.lire().then(valeurs => {
   }
   for (const x of document.querySelectorAll("input[type=radio]")) {
     x.checked = x.value == String(valeurs[x.name]);
-    x.addEventListener("change", () => browser.modernRibbon.ecrire(x.name, x.name == "densite" ? Number(x.value) : x.value));
+    x.addEventListener("change", () => browser.modernRibbon.ecrire(x.name, x.name.startsWith("densite") ? Number(x.value) : x.value));
   }
   const delai = document.querySelector("select");
   for (const n of new Set([0, 5, 10, 20, 30, valeurs.delai].sort((a, b) => a - b))) {

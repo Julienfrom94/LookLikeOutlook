@@ -353,6 +353,9 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.20.0 | 49 of 49 |
+| macOS | 163.0b4 (beta) | 3.20.0 | 49 of 49 |
+| Windows, Windows at 150%, Linux | 162.0 | 3.20.0 | 51 of 51 |
 | macOS | 162.0 | 3.19.0 | 47 of 47 |
 | macOS | 163.0b4 (beta) | 3.19.0 | 47 of 47 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.19.0 | 49 of 49 |
