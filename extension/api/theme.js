@@ -77,8 +77,39 @@ const themeDepuis = (p, base) =>
       }
     : base;
 const PREF_THEME = "extensions.activeThemeID";
-var changerModeForce = () => {}; // « clair » ou « sombre » : le montrer le temps d'un réglage ; null : revenir au choix habituel
+const PREF_MODE = "ui.systemUsesDarkTheme"; // le choix de Thunderbird dans Modules complémentaires et thèmes : 0 clair, 1 sombre, absent : comme l'ordinateur
+const THEME_SYSTEME = "default-theme@mozilla.org";
 const SIGNAL_THEME = "lightweight-theme-styling-update";
+
+// Un seul réglage pour Thunderbird et pour le panneau Couleurs : « clair », « sombre » ou « auto » (comme l'ordinateur).
+/** Les thèmes « Clair » et « Sombre » de Thunderbird imposent leur mode, quel que soit PREF_MODE. */
+const themeImpose = () => /compact-(dark|light)/.exec(Services.prefs.getStringPref(PREF_THEME, ""))?.[1];
+var lireMode = () => {
+  const impose = themeImpose();
+  return impose ? (impose == "dark" ? "sombre" : "clair") : (["clair", "sombre"][Services.prefs.getIntPref(PREF_MODE, -1)] ?? "auto");
+};
+let activation = Promise.resolve(); // l'une après l'autre : la dernière demandée l'emporte
+const activerTheme = id => {
+  const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+  activation = activation.then(async () => (await AddonManager.getAddonByID(id))?.enable()).catch(console.error);
+};
+var ecrireMode = mode => {
+  mode == "auto" ? Services.prefs.clearUserPref(PREF_MODE) : Services.prefs.setIntPref(PREF_MODE, mode == "sombre" ? 1 : 0);
+  if (themeImpose()) {
+    activerTheme(THEME_SYSTEME); // sinon ce thème garderait son propre mode
+  }
+};
+/** Note le mode actuel ; la fonction rendue le remet. */
+var retenirMode = () => {
+  const valeur = Services.prefs.getIntPref(PREF_MODE, -1);
+  const theme = themeImpose() && Services.prefs.getStringPref(PREF_THEME);
+  return () => {
+    valeur == -1 ? Services.prefs.clearUserPref(PREF_MODE) : Services.prefs.setIntPref(PREF_MODE, valeur);
+    if (theme) {
+      activerTheme(theme);
+    }
+  };
+};
 
 /** « auChangement » est appelé quand la personne choisit d'autres couleurs. */
 function poserTheme(extension, auChangement) {
@@ -87,7 +118,6 @@ function poserTheme(extension, auChangement) {
   let avant = LightweightThemeManager.themeData; // le thème à rendre quand l'extension s'arrête
   let arrete = false;
   let enCours = false;
-  let force = null;
   let prevu = false;
 
   const envoyer = donnees => {
@@ -106,7 +136,7 @@ function poserTheme(extension, auChangement) {
     const clair = details(themeDepuis(paletteChoisie("clair"), THEME_CLAIR), "light");
     const sombre = details(themeDepuis(paletteChoisie("sombre"), THEME_SOMBRE), "dark");
     const choisi = Services.prefs.getStringPref(PREF_THEME, "");
-    const paire = force ? [force == "sombre" ? sombre : clair] : choisi.includes("compact-dark") ? [sombre] : choisi.includes("compact-light") ? [clair] : [clair, sombre];
+    const paire = choisi.includes("compact-dark") ? [sombre] : choisi.includes("compact-light") ? [clair] : [clair, sombre];
     envoyer(LightweightThemeManager.themeDataFrom(paire[0], paire[1], null, extension.baseURI, extension.id, extension.version, extension.logger));
   };
   // Un autre thème vient de s'installer par-dessus : on remet nos couleurs, dans le mode qu'il demande.
@@ -138,12 +168,6 @@ function poserTheme(extension, auChangement) {
     });
   };
   const suivies = MODES_COULEUR.flatMap(mode => Object.values(PREFS_PALETTES[mode]));
-  changerModeForce = mode => {
-    if (force != mode) {
-      force = mode;
-      appliquer();
-    }
-  };
   suivies.forEach(n => Services.prefs.addObserver(n, surPalette));
   appliquer();
 
@@ -151,7 +175,6 @@ function poserTheme(extension, auChangement) {
     arrete = true;
     Services.obs.removeObserver(observateur, SIGNAL_THEME);
     Services.prefs.removeObserver(PREF_THEME, observateur);
-    changerModeForce = () => {};
     suivies.forEach(n => Services.prefs.removeObserver(n, surPalette));
     envoyer(avant?.theme && avant.theme.id != extension.id ? avant : { theme: null });
   };

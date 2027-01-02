@@ -1842,7 +1842,7 @@
     "message": "Farben"
   },
   "optColorsNote": {
-    "message": "Thunderbird wechselt zusammen mit dem Computer zwischen Hell und Dunkel. Um immer bei einem zu bleiben, aktivieren Sie unter Add-ons und Themes das Thunderbird-Theme Hell oder Dunkel."
+    "message": "Hier wählen Sie auch den Modus: hell, dunkel oder automatisch wie der Computer. Es ist dieselbe Einstellung wie unter Add-ons und Themes."
   },
   "themeMist": {
     "message": "Nebel"
@@ -1954,5 +1954,8 @@
   },
   "darkPageTip": {
     "message": "Zurück zum dunklen Hintergrund"
+  },
+  "colAuto": {
+    "message": "Automatisch"
   }
 }

@@ -1842,7 +1842,7 @@
     "message": "Colores"
   },
   "optColorsNote": {
-    "message": "Thunderbird cambia entre claro y oscuro a la vez que el equipo. Para quedarse siempre en uno, active el tema Claro u Oscuro de Thunderbird en Complementos y temas."
+    "message": "En el panel también se elige el modo: claro, oscuro o automático para seguir al equipo. Es el mismo ajuste que en Complementos y temas."
   },
   "themeMist": {
     "message": "Bruma"
@@ -1954,5 +1954,8 @@
   },
   "darkPageTip": {
     "message": "Volver al fondo oscuro"
+  },
+  "colAuto": {
+    "message": "Automático"
   }
 }

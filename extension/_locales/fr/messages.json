@@ -1842,7 +1842,7 @@
     "message": "Couleurs"
   },
   "optColorsNote": {
-    "message": "Thunderbird passe du clair au sombre en même temps que l’ordinateur. Pour rester toujours en clair ou en sombre, activez le thème Clair ou Sombre de Thunderbird dans Modules complémentaires et thèmes."
+    "message": "Dans ce panneau, choisissez aussi le mode : clair, sombre, ou automatique pour suivre l’ordinateur. C’est le même réglage que dans Modules complémentaires et thèmes."
   },
   "themeMist": {
     "message": "Brume"
@@ -1954,5 +1954,8 @@
   },
   "darkPageTip": {
     "message": "Revenir au fond sombre"
+  },
+  "colAuto": {
+    "message": "Automatique"
   }
 }

@@ -2,7 +2,7 @@
 
 *[English version](DOCUMENTATION.md)*
 
-État du projet à la version 3.17.1, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
+État du projet à la version 3.17.2, le 2 janvier 2027. Ce document s'adresse à la personne qui maintient l'extension. Le mode d'emploi court est dans le [README](../README.md), l'historique dans le [CHANGELOG](../CHANGELOG.md), les textes du catalogue dans [catalogue/listing.md](catalogue/listing.md).
 
 1. [Ce que fait l'extension](#1-ce-que-fait-lextension)
 2. [Ce qu'elle change dans Thunderbird](#2-ce-quelle-change-dans-thunderbird)
@@ -27,7 +27,7 @@
 - **Touches du ruban :** Alt seul montre une lettre sur chaque onglet, puis sur chaque bouton, dans la fenêtre principale, celle d'un message et celle de rédaction. Échap remonte d'un niveau. La fenêtre de réunion ne les a pas.
 - **Page d'accueil :** montrée une fois après la première installation, jamais après une mise à jour. Elle attend qu'un compte existe.
 - **Mode sombre** complet. Il suit le système, ou le thème « Clair » ou « Sombre » choisi dans Thunderbird.
-- **Couleurs :** des thèmes prêts (Outlook, Brume et Sable en clair ; Outlook, Dracula et Nord en sombre) ou une palette personnelle de 16 éléments, une pour le clair et une pour le sombre. Ruban, Affichage, Couleurs. Le panneau reste posé sur la fenêtre, qui change aussitôt ; il peut montrer le sombre alors que l'ordinateur est en clair. Annuler et Échap rendent le choix d'avant. Un fond personnel trop foncé (en clair) ou trop clair (en sombre) n'est pas appliqué aux messages eux-mêmes, car beaucoup imposent leur couleur de texte.
+- **Couleurs :** des thèmes prêts (Outlook, Brume et Sable en clair ; Outlook, Dracula et Nord en sombre) ou une palette personnelle de 16 éléments, une pour le clair et une pour le sombre. Ruban, Affichage, Couleurs. Le panneau reste posé sur la fenêtre, qui change aussitôt ; on y choisit aussi le mode : clair, sombre ou automatique (comme l'ordinateur). C'est le réglage de Thunderbird lui-même, celui de Modules complémentaires et thèmes. Annuler et Échap rendent les couleurs et le mode d'avant. Un fond personnel trop foncé (en clair) ou trop clair (en sombre) n'est pas appliqué aux messages eux-mêmes, car beaucoup imposent leur couleur de texte.
 
 ### Recherche
 
@@ -249,7 +249,7 @@ Les méthodes de Thunderbird sont remplacées par `envelopper(objet, nom, avant 
 | `api/evenement.js` | Fenêtre de réunion et périodicité |
 | `api/invitation.js` | Carte des invitations et des réponses |
 | `api/palettes.js` | Thèmes de couleur, palette personnelle, calculs sur les couleurs. Une seule feuille de style contient tous les thèmes ; un attribut sur chaque fenêtre (`ol-clair`, `ol-sombre`) choisit le bon, donc changer de thème ne recharge rien |
-| `api/theme.js` | Couleurs générales de Thunderbird, tirées de la palette ; aperçu temporaire du clair ou du sombre |
+| `api/theme.js` | Couleurs générales de Thunderbird, tirées de la palette ; lecture et changement du mode de Thunderbird (`ui.systemUsesDarkTheme`) |
 | `api/couleurs.js` | Panneau Couleurs |
 | `outlook.css` | Style général, courrier, rédaction |
 | `agenda.css`, `agenda-contacts.css` | Agenda, fenêtre de réunion, contacts |
@@ -328,7 +328,8 @@ Il crée un profil jetable hors ligne, avec des messages et des agendas inventé
 40. page de l'extension : Couleurs s'ouvre sur le courrier ;
 41. fond blanc en rédaction, en mode sombre, message inchangé ;
 42. désactivation sans trace, puis réactivation ;
-43. aucune erreur de l'extension dans la console.
+43. aucune erreur de l'extension dans la console ;
+44. couleurs : même mode que Thunderbird.
 
 La langue du champ de recherche a son propre essai, sans Thunderbird : `node essais/requete.js`. Les couleurs aussi : `node essais/contraste.js` vérifie que chaque texte de chaque thème a un contraste d'au moins 4,5, et que les couleurs Outlook de `palettes.js` sont celles d'`outlook.css`.
 
@@ -338,6 +339,7 @@ Sur GitHub, Actions > « Windows and Linux » > « Run workflow » lance le mêm
 
 | Système | Thunderbird | Version de l'extension | Résultat |
 |---|---|---|---|
+| macOS | 162.0 | 3.17.2 | 44 sur 44 |
 | macOS | 162.0 | 3.17.1 | 43 sur 43 |
 | macOS | 163.0b4 (bêta) | 3.17.1 | 43 sur 43 |
 | Windows, Windows à 150 %, Linux | 162.0 | 3.17.1 | 43 sur 43 |

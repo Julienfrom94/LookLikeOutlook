@@ -1842,7 +1842,7 @@
     "message": "Colori"
   },
   "optColorsNote": {
-    "message": "Thunderbird passa dal chiaro allo scuro insieme al computer. Per restare sempre in uno dei due, attiva il tema Chiaro o Scuro di Thunderbird in Componenti aggiuntivi e temi."
+    "message": "Nel pannello si sceglie anche la modalità: chiara, scura o automatica per seguire il computer. È la stessa impostazione di Componenti aggiuntivi e temi."
   },
   "themeMist": {
     "message": "Nebbia"
@@ -1954,5 +1954,8 @@
   },
   "darkPageTip": {
     "message": "Torna allo sfondo scuro"
+  },
+  "colAuto": {
+    "message": "Automatico"
   }
 }

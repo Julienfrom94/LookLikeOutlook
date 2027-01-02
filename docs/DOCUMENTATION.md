@@ -2,7 +2,7 @@
 
 *[Version française](DOCUMENTATION.fr.md)*
 
-State of the project at version 3.17.1, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
+State of the project at version 3.17.2, January 2, 2027. This document is for whoever maintains or reviews the add-on. The short user guide is in the [README](../README.md), the history in the [CHANGELOG](../CHANGELOG.md), and the catalogue texts in [catalogue/listing.md](catalogue/listing.md).
 
 1. [What the add-on does](#1-what-the-add-on-does)
 2. [What it changes in Thunderbird](#2-what-it-changes-in-thunderbird)
@@ -29,7 +29,7 @@ File names, function names and code comments are in French. Names used below are
 - **Ribbon keys:** Alt alone shows a letter on each tab, then on each button, in the main window, the message window and the compose window. Esc goes back one level. The meeting window does not have them.
 - **Welcome page:** shown once after the first installation, never after an update. It waits until an account exists.
 - **Dark mode** everywhere. It follows the system, or the "Light" or "Dark" theme chosen in Thunderbird.
-- **Colours:** ready-made themes (Outlook, Mist and Sand in light mode; Outlook, Dracula and Nord in dark mode) or a personal palette of 16 elements, one for light and one for dark. Ribbon, View, Colors. The panel stays on top of the window, which changes at once; it can show the dark colours while the computer is in light mode. Cancel and Esc restore the previous choice. A personal background that is too dark (in light mode) or too light (in dark mode) is not applied to the messages themselves, since many impose their own text colour.
+- **Colours:** ready-made themes (Outlook, Mist and Sand in light mode; Outlook, Dracula and Nord in dark mode) or a personal palette of 16 elements, one for light and one for dark. Ribbon, View, Colors. The panel stays on top of the window, which changes at once; it also sets the mode: light, dark or automatic (like the computer). This is Thunderbird's own setting, the one in Add-ons and Themes. Cancel and Esc restore the previous colours and mode. A personal background that is too dark (in light mode) or too light (in dark mode) is not applied to the messages themselves, since many impose their own text colour.
 
 ### Search
 
@@ -251,7 +251,7 @@ Thunderbird's methods are replaced with `envelopper(object, name, original => fu
 | `api/evenement.js` | Meeting window and recurrence |
 | `api/invitation.js` | Card for invitations and replies |
 | `api/palettes.js` | Colour themes, personal palette, colour calculations. One style sheet holds every theme; an attribute on each window (`ol-clair`, `ol-sombre`) selects it, so changing theme reloads nothing |
-| `api/theme.js` | General colours of Thunderbird, drawn from the palette; temporary light or dark preview |
+| `api/theme.js` | General colours of Thunderbird, drawn from the palette; reads and changes Thunderbird's own mode (`ui.systemUsesDarkTheme`) |
 | `api/couleurs.js` | Colors panel |
 | `outlook.css` | General style, mail, compose |
 | `agenda.css`, `agenda-contacts.css` | Calendar, meeting window, contacts |
@@ -330,7 +330,8 @@ It creates a throwaway offline profile with invented messages and calendars, and
 40. add-on's page: Colors opens over the mail;
 41. white page while writing in dark mode, message unchanged;
 42. disabling leaves no trace, then enabling again;
-43. no error from the add-on in the console.
+43. no error from the add-on in the console;
+44. colours: same mode as Thunderbird.
 
 The language of the search box has its own test, without Thunderbird: `node essais/requete.js`. So do the colours: `node essais/contraste.js` checks that every text of every theme has a contrast of at least 4.5, and that the Outlook colours of `palettes.js` match `outlook.css`.
 
@@ -340,6 +341,7 @@ On GitHub, Actions > "Windows and Linux" > "Run workflow" runs the same test on 
 
 | System | Thunderbird | Add-on version | Result |
 |---|---|---|---|
+| macOS | 162.0 | 3.17.2 | 44 of 44 |
 | macOS | 162.0 | 3.17.1 | 43 of 43 |
 | macOS | 163.0b4 (beta) | 3.17.1 | 43 of 43 |
 | Windows, Windows at 150%, Linux | 162.0 | 3.17.1 | 43 of 43 |

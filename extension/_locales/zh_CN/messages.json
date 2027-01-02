@@ -1842,7 +1842,7 @@
     "message": "颜色"
   },
   "optColorsNote": {
-    "message": "Thunderbird 会随电脑在浅色和深色之间切换。若要始终保持其中一种，请在“附加组件和主题”中启用 Thunderbird 的浅色或深色主题。"
+    "message": "在该面板中还可以选择模式：浅色、深色，或自动跟随电脑。这与“附加组件和主题”中的设置相同。"
   },
   "themeMist": {
     "message": "薄雾"
@@ -1954,5 +1954,8 @@
   },
   "darkPageTip": {
     "message": "恢复深色背景"
+  },
+  "colAuto": {
+    "message": "自动"
   }
 }

@@ -1842,7 +1842,7 @@
     "message": "Colors"
   },
   "optColorsNote": {
-    "message": "Thunderbird switches between light and dark along with your computer. To stay in one of them, enable Thunderbird’s Light or Dark theme in Add-ons and Themes."
+    "message": "The panel also sets the mode: light, dark, or automatic to follow your computer. It is the same setting as in Add-ons and Themes."
   },
   "themeMist": {
     "message": "Mist"
@@ -1954,5 +1954,8 @@
   },
   "darkPageTip": {
     "message": "Back to the dark background"
+  },
+  "colAuto": {
+    "message": "Automatic"
   }
 }

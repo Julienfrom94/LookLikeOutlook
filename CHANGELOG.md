@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.17.2 (2027-01-02)
+
+**Fixed**
+- Colors panel: when Thunderbird was set to the other mode, OK went back to the previous colors. What you see is now what you keep.
+
+**Improved**
+- The panel offers Light, Dark or Automatic (like your computer). It is the same setting as in Thunderbird's Add-ons and Themes, so the two always agree. Cancel puts it back too.
+
 ## 3.17.1 (2027-01-02)
 
 **New**

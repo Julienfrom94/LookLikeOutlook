@@ -3,7 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /* Choix des couleurs : un panneau posé sur Thunderbird, qui change de couleurs à chaque geste. Thèmes prêts à l'emploi,
- * ou palette personnelle, élément par élément. Le clair et le sombre se règlent à part, même si l'ordinateur est dans l'autre mode.
+ * ou palette personnelle, élément par élément. Le clair et le sombre se règlent à part.
+ * Clair, sombre ou automatique : c'est le réglage de Thunderbird lui-même (theme.js), pour que les deux disent toujours la même chose.
  * Palettes et calculs : palettes.js. Styles : ajouts.css. */
 
 /* global Services */
@@ -38,7 +39,9 @@ function ouvrirCouleurs(win, t) {
   const nomElement = Object.fromEntries(ELEMENTS.flatMap(([, lignes]) => lignes).map(([n, cle]) => [n, t(cle)]));
   const suivies = MODES_COULEUR.flatMap(m => Object.values(PREFS_PALETTES[m]));
   const avant = suivies.map(n => [n, Services.prefs.getStringPref(n, null)]);
-  let mode = win.matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair";
+  const remettreMode = retenirMode();
+  const sombre = win.matchMedia("(prefers-color-scheme: dark)");
+  let mode = sombre.matches ? "sombre" : "clair"; // le mode affiché : c'est lui qu'on règle
 
   const radios = (classe, groupe, options, agir) => {
     const f = creer("div", classe);
@@ -187,9 +190,9 @@ function ouvrirCouleurs(win, t) {
     maj.forEach(f => f(palette));
   };
 
-  const changerMode = m => {
-    mode = m;
-    changerModeForce(m); // montre le sombre en plein jour, et l'inverse, le temps du réglage
+  // Vient d'un choix dans ce panneau, ou de l'ordinateur en automatique.
+  const suivreMode = () => {
+    mode = sombre.matches ? "sombre" : "clair";
     remplirThemes();
     remplirDetail();
   };
@@ -197,6 +200,7 @@ function ouvrirCouleurs(win, t) {
   const fermer = garder => {
     if (!garder) {
       avant.forEach(([n, v]) => (v === null ? Services.prefs.clearUserPref(n) : Services.prefs.setStringPref(n, v)));
+      remettreMode();
     }
     d.close();
   };
@@ -207,7 +211,9 @@ function ouvrirCouleurs(win, t) {
   ok.addEventListener("click", () => fermer(true));
   bas.append(annuler, ok);
 
-  corps.append(radios("ol-co-modes", "mode", [["clair", t("colLight"), mode == "clair"], ["sombre", t("colDark"), mode == "sombre"]], changerMode), choixTheme, alerte, detail);
+  const modeChoisi = lireMode();
+  const modes = [["clair", "colLight"], ["sombre", "colDark"], ["auto", "colAuto"]].map(([m, cle]) => [m, t(cle), m == modeChoisi]);
+  corps.append(radios("ol-co-modes", "mode", modes, ecrireMode), choixTheme, alerte, detail);
   d.append(corps, bas);
 
   // La première fois : le reste s'assombrit, jusqu'au premier geste, et une aide dit quoi faire.
@@ -240,8 +246,8 @@ function ouvrirCouleurs(win, t) {
   }
   remplirThemes();
   remplirDetail();
-  d.addEventListener("close", () => changerModeForce(null));
-  win.addEventListener("unload", () => d.isConnected && changerModeForce(null), { once: true });
+  sombre.addEventListener("change", suivreMode);
+  d.addEventListener("close", () => sombre.removeEventListener("change", suivreMode));
   d.addEventListener("keydown", event => {
     if (event.key == "Escape") {
       event.preventDefault();
