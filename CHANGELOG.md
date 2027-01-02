@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.18.1 (2027-01-02)
+
+**Fixed**
+- On Windows and Linux, the menu bar (File, Edit, View…) was shown below the ribbon. It is now above it, just under the title bar.
+- Its first menu, File, was hidden behind the column of icons on the left. It is back.
+
 ## 3.18.0 (2027-01-02)
 
 **Improved**

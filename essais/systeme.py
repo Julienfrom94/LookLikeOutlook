@@ -398,6 +398,15 @@ photo(m, "1b-touches", "messenger.xhtml")
 # Fonction éteinte : Alt ouvre la barre de menus de Thunderbird sous Windows et Linux. Allumée, jamais.
 r += m.js("await w.olT('Escape');await w.olT('Escape');const o=[!!w.document.getElementById('ol-touches'),w.olMenus];Services.prefs.setBoolPref('extensions.modernribbon.touches',false);await w.olT('Alt');o.push(!!w.document.getElementById('ol-touches'),w.olMenus==(Services.appinfo.OS=='Darwin'?0:1));if(w.olMenus)await w.olT('Alt');delete w.olT;Services.prefs.clearUserPref('extensions.modernribbon.touches');return ','+o.join()")
 controle("touches du ruban", r == "4,View,true,true,false,0,false,true", r)
+# Barre de menus, sous Windows et Linux : sous le bandeau, au-dessus du ruban, à droite des espaces. Masquée, elle ne laisse pas de vide. Sur Mac, elle est en haut de l'écran.
+MENUS = """const D=w.document,B=D.getElementById('toolbar-menubar'),q=x=>D.getElementById(x).getBoundingClientRect(),bord=q('unifiedToolbarContainer').top,haut=()=>Math.round(q('ol-ruban').top-bord); // Windows dessine un bord d'un pixel en haut
+  """
+r = m.js(MENUS + """const o=[haut()];B.removeAttribute('autohide');await z(500);if(Services.appinfo.OS=='Darwin'){o.push(haut()==o[0]);return o.join()}
+  const b=q('toolbar-menubar'),f=q('menu_File'),h=q('helpMenu'),s=q('spacesToolbar'),sous=x=>D.elementFromPoint(x.left+x.width/2,x.top+x.height/2)?.closest('menu')?.id;
+  o.push(Math.round(b.top-bord),b.height>=24,Math.abs(q('ol-ruban').top-b.bottom)<=1,f.left>=s.right,f.top>=b.top&&f.bottom<=b.bottom+1,sous(f),sous(h));return o.join()""")
+photo(m, "1d-barre-de-menus", "messenger.xhtml")
+r += m.js(MENUS + "B.setAttribute('autohide','true');B.setAttribute('inactive','true');await z(500);return ','+haut()")
+controle("barre de menus au-dessus du ruban", r in ("44,true,44", "44,44,true,true,true,true,menu_File,helpMenu,44"), r)
 r = m.js(LISTE + """D.querySelector('#ol-panneau-tabHome .ol-b-grand[data-nom=quickSteps]:not(.ol-ruban-resume)').click();const M=await attendre(()=>D.getElementById('ol-menu-bouton'));await z(300);M.children[0].doCommand();M.hidePopup();const d=await attendre(()=>D.querySelector('#ol-rapide .ol-d-ok')?.closest('dialog')),s=[...d.querySelectorAll('select')];
   ['nonlu','$label1','demain','deplacer'].forEach((v,i)=>{s[i].value=v;s[i].dispatchEvent(new w.Event('change'))});s[4].value=R.getChildNamed('Done').URI;s[4].dispatchEvent(new w.Event('change'));await z(300)""")
 photo(m, "1c-action-rapide", "messenger.xhtml")

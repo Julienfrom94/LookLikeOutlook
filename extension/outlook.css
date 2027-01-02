@@ -34,6 +34,7 @@
   --ol-dose: 14%;
   --ol-dose-forte: 30%;
   --ol-bandeau: 44px;
+  --ol-menus: 0px;
   --ol-ecart: 8px;
   --ol-rayon: 8px;
   --ol-ombre: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
@@ -106,7 +107,7 @@ unified-toolbar { border-block-end: 0 !important; }
   position: relative;
   inline-size: 100vw !important;
   box-sizing: border-box;
-  padding-block-start: var(--ol-bandeau);
+  padding-block-start: calc(var(--ol-bandeau) + var(--ol-menus));
   background: var(--ol-cadre);
 }
 :root:not(.customizingUnifiedToolbar) #unifiedToolbarContainer > .titlebar-buttonbox-container {
@@ -145,6 +146,26 @@ unified-toolbar { border-block-end: 0 !important; }
 :root:not(.customizingUnifiedToolbar) #spacesToolbar { inset-block-start: var(--ol-bandeau) !important; }
 :root:not(.customizingUnifiedToolbar) #spacesToolbar:not([hidden]) ~ #navigation-toolbox :is(#unifiedToolbar, #ol-ruban, #tabs-toolbar) {
   margin-inline-start: var(--spaces-total-width) !important;
+}
+
+/* Barre de menus (Windows et Linux) : sous le bandeau et au-dessus du ruban, alors que Thunderbird la range après. */
+@media not (-moz-platform: macos) {
+  :root:not(.customizingUnifiedToolbar) #titlebar { position: relative; }
+  :root:not(.customizingUnifiedToolbar) #titlebar:has(> #toolbar-menubar:not([autohide][inactive="true"])) { --ol-menus: max(28px, 2.2rem); }
+  :root:not(.customizingUnifiedToolbar) #titlebar > #toolbar-menubar:not([autohide][inactive="true"]) {
+    position: absolute;
+    inset-block-start: var(--ol-bandeau);
+    inset-inline: 0;
+    box-sizing: border-box;
+    block-size: var(--ol-menus);
+    min-block-size: 0;
+    align-items: center;
+    padding: 0 8px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--ol-encre);
+  }
+  :root:not(.customizingUnifiedToolbar) #spacesToolbar:not([hidden]) ~ #navigation-toolbox #toolbar-menubar { inset-inline-start: var(--spaces-total-width) !important; }
 }
 
 /* ---------- Trois panneaux ---------- */
